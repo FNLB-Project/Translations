@@ -463,7 +463,12 @@
 			"selectMicrophone": "Select a microphone",
 			"selectSpeaker": "Select a speaker",
 			"allowMicrophone": "Allow microphone to talk",
-			"listenOnlyHint": "You can hear the party. Allow the microphone to talk."
+			"listenOnlyHint": "You can hear the party. Allow the microphone to talk.",
+			"microphoneBlocked": "Microphone access is blocked. Allow it in the browser (site settings) or in your system privacy settings.",
+			"microphoneMissing": "No microphone was found. Plug one in or pick another in voice settings.",
+			"microphoneBusy": "The microphone is in use by another app or could not start.",
+			"listenOnlyMissing": "You can hear the party. No microphone was found to talk.",
+			"listenOnlyBusy": "You can hear the party. Your microphone is in use by another app."
 		}
 	},
 	"partyMember": {
