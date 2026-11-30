@@ -1328,6 +1328,26 @@
 		},
 		"run": {}
 	},
+	"sound": {
+		"config": {
+			"description": "Plays a sound in party voice: one of the owner's uploaded sounds or a default sound.",
+			"usage": {
+				"sound": {
+					"name": "Sound",
+					"description": "The sound id, or the name of a default sound."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "Voice chat is turned off for this bot.",
+				"party_empty": "There is no one in the party to hear it.",
+				"play_failed": "Could not play the sound: {{error}}",
+				"sound_not_found": "Sound {{query}} not found!",
+				"playing": "Playing sound ({{seconds}}s)!"
+			}
+		}
+	},
 	"set_custom_key": {
 		"config": {
 			"description": "Sets a custom matchmaking key.",

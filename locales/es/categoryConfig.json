@@ -196,6 +196,11 @@
 				"itemDenomination": "enviar solicitud de miembro",
 				"description": "Enviar una solicitud de amistad a los nuevos miembros cuando se unan al grupo."
 			},
+			"enableVoiceChat": {
+				"name": "Activar Chat de Voz",
+				"itemDenomination": "chat de voz",
+				"description": "Permite que los bots usen el chat de voz del grupo: sonidos al unirse, la mesa de sonidos y el SDK. Desactívalo para que los bots no hablen."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "Ejecutar Comandos sin Prefijo",
 				"itemDenomination": "ejecutar comandos",
@@ -314,6 +319,11 @@
 				"itemDenomination": "gesto",
 				"description": "Gesto(s) al unirse a un grupo."
 			},
+			"joinSound": {
+				"name": "Sonido al Unirse",
+				"itemDenomination": "sonido",
+				"description": "Sonido(s) que se reproducen en el chat de voz al unirse a un grupo. Se elige uno al azar."
+			},
 			"joinShoes": {
 				"name": "Zapatos al Unirse",
 				"itemDenomination": "zapatos",
@@ -348,6 +358,11 @@
 				"name": "Gesto al Unirse un Miembro",
 				"itemDenomination": "gesto",
 				"description": "Gesto(s) al unirse un miembro al grupo."
+			},
+			"memberJoinSound": {
+				"name": "Sonido al Unirse un Miembro",
+				"itemDenomination": "sonido",
+				"description": "Sonido(s) que se reproducen en el chat de voz cuando alguien se une al grupo. Se elige uno al azar."
 			},
 			"memberJoinShoes": {
 				"name": "Zapatos al Unirse un Miembro",

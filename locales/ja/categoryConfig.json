@@ -196,6 +196,11 @@
 				"itemDenomination": "新メンバーフレンド申請送信",
 				"description": "新しいメンバーがグループに参加した際にフレンド申請を送信します。"
 			},
+			"enableVoiceChat": {
+				"name": "ボイスチャットを有効化",
+				"itemDenomination": "ボイスチャット",
+				"description": "ボットがパーティーのボイスチャットを使えるようにします: 参加時サウンド、サウンドボード、SDK。オフにするとボットは無音になります。"
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "プレフィックスなしでコマンド実行",
 				"itemDenomination": "コマンド実行",
@@ -314,6 +319,11 @@
 				"itemDenomination": "エモート",
 				"description": "グループ参加時のエモート。"
 			},
+			"joinSound": {
+				"name": "参加時サウンド",
+				"itemDenomination": "サウンド",
+				"description": "パーティー参加時にボイスチャットで再生するサウンド。ランダムに1つ選ばれます。"
+			},
 			"joinShoes": {
 				"name": "参加時のシューズ",
 				"itemDenomination": "シューズ",
@@ -348,6 +358,11 @@
 				"name": "メンバー参加時のエモート",
 				"itemDenomination": "エモート",
 				"description": "メンバーが参加した時のエモート。"
+			},
+			"memberJoinSound": {
+				"name": "メンバー参加時サウンド",
+				"itemDenomination": "サウンド",
+				"description": "誰かがパーティーに参加したときにボイスチャットで再生するサウンド。ランダムに1つ選ばれます。"
 			},
 			"memberJoinShoes": {
 				"name": "メンバー参加時のシューズ",

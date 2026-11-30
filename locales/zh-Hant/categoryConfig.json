@@ -196,6 +196,11 @@
 				"itemDenomination": "加成員好友",
 				"description": "新成員加入組隊時發送好友請求。"
 			},
+			"enableVoiceChat": {
+				"name": "啟用語音聊天",
+				"itemDenomination": "語音聊天",
+				"description": "允許機器人使用派對語音聊天：加入音效、音效板和 SDK。關閉後機器人保持靜音。"
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "無前綴執行指令",
 				"itemDenomination": "執行指令",
@@ -314,6 +319,11 @@
 				"itemDenomination": "表情",
 				"description": "加入組隊時表演的表情。"
 			},
+			"joinSound": {
+				"name": "加入音效",
+				"itemDenomination": "音效",
+				"description": "加入派對時在語音聊天中播放的音效。隨機選擇一個。"
+			},
 			"joinShoes": {
 				"name": "加入鞋子",
 				"itemDenomination": "鞋子",
@@ -348,6 +358,11 @@
 				"name": "成員加入表情",
 				"itemDenomination": "表情",
 				"description": "成員加入組隊時設定的表情。"
+			},
+			"memberJoinSound": {
+				"name": "成員加入音效",
+				"itemDenomination": "音效",
+				"description": "有人加入派對時在語音聊天中播放的音效。隨機選擇一個。"
 			},
 			"memberJoinShoes": {
 				"name": "成員加入鞋子",

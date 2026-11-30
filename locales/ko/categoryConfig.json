@@ -196,6 +196,11 @@
 				"itemDenomination": "새 멤버 친구 요청 보내기",
 				"description": "새 멤버가 파티에 참가할 때 친구 요청을 보냅니다."
 			},
+			"enableVoiceChat": {
+				"name": "음성 채팅 사용",
+				"itemDenomination": "음성 채팅",
+				"description": "봇이 파티 음성 채팅을 사용하도록 허용합니다: 참가 사운드, 사운드보드, SDK. 끄면 봇이 조용히 있습니다."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "접두사 없이 명령 실행",
 				"itemDenomination": "명령 실행",
@@ -314,6 +319,11 @@
 				"itemDenomination": "이모트",
 				"description": "파티 참가 시 사용할 이모트입니다."
 			},
+			"joinSound": {
+				"name": "참가 사운드",
+				"itemDenomination": "사운드",
+				"description": "파티에 참가할 때 음성 채팅에서 재생할 사운드. 무작위로 하나가 선택됩니다."
+			},
 			"joinShoes": {
 				"name": "참가 신발",
 				"itemDenomination": "신발",
@@ -348,6 +358,11 @@
 				"name": "멤버 참가 시 이모트",
 				"itemDenomination": "이모트",
 				"description": "멤버가 참가할 때 설정할 이모트입니다."
+			},
+			"memberJoinSound": {
+				"name": "멤버 참가 사운드",
+				"itemDenomination": "사운드",
+				"description": "누군가 파티에 참가할 때 음성 채팅에서 재생할 사운드. 무작위로 하나가 선택됩니다."
 			},
 			"memberJoinShoes": {
 				"name": "멤버 참가 시 신발",

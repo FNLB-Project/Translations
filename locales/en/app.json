@@ -123,7 +123,8 @@
 		"settings": "Settings",
 		"login": "Login",
 		"register": "Register",
-		"vipTools": "VIP Tools"
+		"vipTools": "VIP Tools",
+		"mySounds": "My sounds"
 	},
 	"indexScreen": {
 		"availableBots_zero": "No available bots",
@@ -427,7 +428,8 @@
 		"botControl": "Bot Control",
 		"aboutThisBot": "About this bot",
 		"notApplicable": "n/a",
-		"unknownOutfit": "Unknown outfit"
+		"unknownOutfit": "Unknown outfit",
+		"soundboard": "Soundboard"
 	},
 	"partyMember": {
 		"leaveParty": "Leave party",
@@ -1002,7 +1004,9 @@
 		"discardChanges": "Discard changes",
 		"importSetting": "Import Setting From Category",
 		"importFromCategory": "Import",
-		"selectCategoryToImport": "Select Category to Import From"
+		"selectCategoryToImport": "Select Category to Import From",
+		"deletedSound": "Deleted sound",
+		"previewSound": "Preview sound"
 	},
 	"textInput": {
 		"isRequired": "{{label}} is required.",
@@ -1080,5 +1084,34 @@
 		"exportSuccess": "Export successful",
 		"exportedBots_other": "Exported {{count}} bots",
 		"exportedBots_one": "Exported {{count}} bot"
+	},
+	"soundModal": {
+		"selectSound": "Select a sound",
+		"soundboard": "Soundboard",
+		"mySounds": "My sounds",
+		"defaultSounds": "Default sounds",
+		"searchPlaceholder": "Search sounds",
+		"noSounds": "No sounds found",
+		"unnamed": "Unnamed sound",
+		"upload": "Upload",
+		"uploadHint": "Upload a sound (up to 30 seconds)",
+		"full": "Your sound gallery is full.",
+		"processing": "Processing...",
+		"preview": "Preview",
+		"rename": "Rename",
+		"delete": "Delete",
+		"defaultBadge": "Default",
+		"yoursBadge": "Yours",
+		"vipLimit": "VIP gets up to {{limit}} sounds",
+		"uploaded": "Sound added",
+		"uploadFailed": "Upload failed",
+		"errorLimit": "Your sound gallery is full.",
+		"errorType": "That file is not an audio file.",
+		"errorSize": "Sounds must be between 1KB and 10MB.",
+		"errorFailed": "The sound could not be processed. Make sure it is valid audio, 30 seconds or shorter.",
+		"renameTitle": "Rename sound",
+		"renameDescription": "Choose a new name for this sound.",
+		"deleteTitle": "Delete sound",
+		"deleteDescription": "Delete \"{{name}}\"? Categories that use it will skip it. This cannot be undone."
 	}
 }

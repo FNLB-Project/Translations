@@ -196,6 +196,11 @@
 				"itemDenomination": "yeni üyeye arkadaşlık isteği gönder",
 				"description": "Yeni üyeler gruba katıldığında arkadaşlık isteği gönder."
 			},
+			"enableVoiceChat": {
+				"name": "Sesli Sohbeti Etkinleştir",
+				"itemDenomination": "sesli sohbet",
+				"description": "Botların parti sesli sohbetini kullanmasına izin verir: katılma sesleri, ses panosu ve SDK. Botları sessiz tutmak için kapatın."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "Öneksiz Komutları Çalıştır",
 				"itemDenomination": "komutları çalıştır",
@@ -314,6 +319,11 @@
 				"itemDenomination": "emote",
 				"description": "Gruba katılınca yapılacak emote."
 			},
+			"joinSound": {
+				"name": "Katılma Sesi",
+				"itemDenomination": "ses",
+				"description": "Bir partiye katılırken sesli sohbette çalınacak ses(ler). Rastgele biri seçilir."
+			},
 			"joinShoes": {
 				"name": "Katılınca Ayakkabı",
 				"itemDenomination": "ayakkabı",
@@ -348,6 +358,11 @@
 				"name": "Üye Katılınca Emote",
 				"itemDenomination": "emote",
 				"description": "Bir üye katılınca ayarlanacak emote."
+			},
+			"memberJoinSound": {
+				"name": "Üye Katılma Sesi",
+				"itemDenomination": "ses",
+				"description": "Biri partiye katıldığında sesli sohbette çalınacak ses(ler). Rastgele biri seçilir."
 			},
 			"memberJoinShoes": {
 				"name": "Üye Katılınca Ayakkabı",
