@@ -319,7 +319,11 @@
 		"restartRequired": "Restart Required",
 		"discordRPCDesc": "Enables the RPC connection between Discord and FNLB.",
 		"discordRPC": "Enable Discord RPC",
-		"discordRPCWarning": "You will lose access to the <b>@USING FNLB</b> role when disabling this option."
+		"discordRPCWarning": "You will lose access to the <b>@USING FNLB</b> role when disabling this option.",
+		"toggleVoiceChat": "Join or leave voice chat",
+		"toggleVoiceChatDesc": "Joins or leaves voice chat on a bot page.",
+		"openSoundboard": "Open soundboard",
+		"openSoundboardDesc": "Opens or closes the soundboard on a bot page."
 	},
 	"menuDrawer": {
 		"publicBots": "Public bots",
@@ -429,7 +433,38 @@
 		"aboutThisBot": "About this bot",
 		"notApplicable": "n/a",
 		"unknownOutfit": "Unknown outfit",
-		"soundboard": "Soundboard"
+		"soundboard": "Soundboard",
+		"voice": {
+			"join": "Join voice chat",
+			"leave": "Leave voice chat",
+			"title": "Voice chat",
+			"connected": "Connected",
+			"joiningRoom": "Joining party voice...",
+			"roomError": "Not in voice",
+			"holdToTalk": "Hold to talk",
+			"talking": "Talking...",
+			"space": "Space",
+			"sounds": "Sounds",
+			"you": "You",
+			"sound": "Sound",
+			"bot": "Bot",
+			"hint": "Hold to talk. Pressing it also stops what the bot is saying.",
+			"talkingHint": "The party hears you through the bot.",
+			"failedTitle": "Voice chat",
+			"microphoneError": "Allow microphone access to talk through the bot.",
+			"networkError": "Could not connect to the bot. Try again.",
+			"closed": "Voice chat ended: {{reason}}",
+			"soundFailed": "Could not play the sound",
+			"settings": "Voice settings",
+			"microphone": "Microphone",
+			"speaker": "Speaker",
+			"defaultDevice": "System default",
+			"outputUnsupported": "This browser always plays voice on the system speaker.",
+			"selectMicrophone": "Select a microphone",
+			"selectSpeaker": "Select a speaker",
+			"allowMicrophone": "Allow microphone to talk",
+			"listenOnlyHint": "You can hear the party. Allow the microphone to talk."
+		}
 	},
 	"partyMember": {
 		"leaveParty": "Leave party",
@@ -1094,7 +1129,7 @@
 		"noSounds": "No sounds found",
 		"unnamed": "Unnamed sound",
 		"upload": "Upload",
-		"uploadHint": "Upload a sound (up to 30 seconds)",
+		"uploadHint": "Upload a sound and pick up to 30 seconds of it",
 		"full": "Your sound gallery is full.",
 		"processing": "Processing...",
 		"preview": "Preview",
@@ -1112,6 +1147,15 @@
 		"renameTitle": "Rename sound",
 		"renameDescription": "Choose a new name for this sound.",
 		"deleteTitle": "Delete sound",
-		"deleteDescription": "Delete \"{{name}}\"? Categories that use it will skip it. This cannot be undone."
+		"deleteDescription": "Delete \"{{name}}\"? Categories that use it will skip it. This cannot be undone.",
+		"trimTitle": "Trim sound",
+		"trimDescription": "Drag the handles to cut the start or the end.",
+		"trimDescriptionLong": "Sounds can be up to {{seconds}} seconds. Pick the part to keep.",
+		"trimStart": "Start",
+		"trimEnd": "End",
+		"name": "Name",
+		"stop": "Stop",
+		"errorDecode": "That file could not be read as audio.",
+		"errorSourceSize": "Pick an audio file smaller than 20MB."
 	}
 }
