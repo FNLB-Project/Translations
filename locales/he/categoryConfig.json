@@ -196,6 +196,11 @@
 				"itemDenomination": "שלח בקשת חבר לחבר",
 				"description": "שלח בקשת חברות לחברים חדשים כאשר הם מצטרפים למסיבה."
 			},
+			"enableVoiceChat": {
+				"name": "הפעלת צ'אט קולי",
+				"itemDenomination": "צ'אט קולי",
+				"description": "מאפשר לבוטים להשתמש בצ'אט הקולי של הקבוצה: צלילי הצטרפות, לוח הצלילים וה-SDK. כבו כדי שהבוטים יישארו שקטים."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "הפעל פקודות ללא קידומת",
 				"itemDenomination": "הפעל פקודות",
@@ -314,6 +319,11 @@
 				"itemDenomination": "emote",
 				"description": "אמורים (ים) להופיע בעת הצטרפות למסיבה."
 			},
+			"joinSound": {
+				"name": "צליל הצטרפות",
+				"itemDenomination": "צליל",
+				"description": "צליל(ים) שיושמעו בצ'אט הקולי בעת הצטרפות לקבוצה. אחד נבחר באקראי."
+			},
 			"joinShoes": {
 				"name": "הצטרף לנעליים",
 				"itemDenomination": "נעליים",
@@ -348,6 +358,11 @@
 				"name": "החבר מצטרף לאמוטה",
 				"itemDenomination": "emote",
 				"description": "אמורה (ים) לקבוע כאשר חבר מצטרף למסיבה."
+			},
+			"memberJoinSound": {
+				"name": "צליל הצטרפות חבר",
+				"itemDenomination": "צליל",
+				"description": "צליל(ים) שיושמעו בצ'אט הקולי כשמישהו מצטרף לקבוצה. אחד נבחר באקראי."
 			},
 			"memberJoinShoes": {
 				"name": "חבר להצטרף לנעליים",

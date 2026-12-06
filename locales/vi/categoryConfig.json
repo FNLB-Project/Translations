@@ -196,6 +196,11 @@
 				"itemDenomination": "gửi lời mời cho thành viên mới",
 				"description": "Gửi lời mời kết bạn cho thành viên mới khi họ tham gia nhóm."
 			},
+			"enableVoiceChat": {
+				"name": "Bật trò chuyện thoại",
+				"itemDenomination": "trò chuyện thoại",
+				"description": "Cho phép bot dùng trò chuyện thoại của nhóm: âm thanh khi tham gia, bảng âm thanh và SDK. Tắt để bot giữ im lặng."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "Chạy lệnh không cần tiền tố",
 				"itemDenomination": "chạy lệnh",
@@ -314,6 +319,11 @@
 				"itemDenomination": "emote",
 				"description": "Emote khi tham gia nhóm."
 			},
+			"joinSound": {
+				"name": "Âm thanh khi tham gia",
+				"itemDenomination": "âm thanh",
+				"description": "Âm thanh phát trong trò chuyện thoại khi tham gia nhóm. Chọn ngẫu nhiên một âm thanh."
+			},
 			"joinShoes": {
 				"name": "Giày khi tham gia",
 				"itemDenomination": "giày",
@@ -348,6 +358,11 @@
 				"name": "Emote khi thành viên mới tham gia",
 				"itemDenomination": "emote",
 				"description": "Emote khi thành viên mới tham gia nhóm."
+			},
+			"memberJoinSound": {
+				"name": "Âm thanh khi thành viên tham gia",
+				"itemDenomination": "âm thanh",
+				"description": "Âm thanh phát trong trò chuyện thoại khi có người tham gia nhóm. Chọn ngẫu nhiên một âm thanh."
 			},
 			"memberJoinShoes": {
 				"name": "Giày khi thành viên mới tham gia",

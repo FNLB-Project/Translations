@@ -196,6 +196,11 @@
 				"itemDenomination": "send member friend request",
 				"description": "Send a friend request to new members when they join the party."
 			},
+			"enableVoiceChat": {
+				"name": "Enable Voice Chat",
+				"itemDenomination": "voice chat",
+				"description": "Let bots use party voice chat: join sounds, the soundboard and the SDK. Turn off to keep bots silent."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "Run Commands Without Prefix",
 				"itemDenomination": "run commands",
@@ -319,6 +324,11 @@
 				"itemDenomination": "emote",
 				"description": "Emote(s) to perform when joining a party."
 			},
+			"joinSound": {
+				"name": "Join Sound",
+				"itemDenomination": "sound",
+				"description": "Sound(s) to play in party voice when joining a party. One is picked at random."
+			},
 			"joinShoes": {
 				"name": "Join Shoes",
 				"itemDenomination": "shoes",
@@ -358,6 +368,11 @@
 				"name": "Member Join Emote",
 				"itemDenomination": "emote",
 				"description": "Emote(s) to set when a member joins the party."
+			},
+			"memberJoinSound": {
+				"name": "Member Join Sound",
+				"itemDenomination": "sound",
+				"description": "Sound(s) to play in party voice when someone joins the party. One is picked at random."
 			},
 			"memberJoinShoes": {
 				"name": "Member Join Shoes",

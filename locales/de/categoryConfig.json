@@ -196,6 +196,11 @@
 				"itemDenomination": "Mitglied Freundschaftsanfrage senden",
 				"description": "Freundschaftsanfrage an neue Mitglieder beim Beitritt senden."
 			},
+			"enableVoiceChat": {
+				"name": "Sprachchat aktivieren",
+				"itemDenomination": "Sprachchat",
+				"description": "Erlaubt Bots den Party-Sprachchat: Beitrittssounds, das Soundboard und das SDK. Ausschalten, damit Bots stumm bleiben."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "Befehle ohne Präfix ausführen",
 				"itemDenomination": "Befehle ausführen",
@@ -314,6 +319,11 @@
 				"itemDenomination": "Emote",
 				"description": "Emote beim Beitritt zu einer Gruppe."
 			},
+			"joinSound": {
+				"name": "Beitrittssound",
+				"itemDenomination": "Sound",
+				"description": "Sound(s), die im Party-Sprachchat beim Beitreten zu einer Party abgespielt werden. Einer wird zufällig gewählt."
+			},
 			"joinShoes": {
 				"name": "Beitritts-Schuhe",
 				"itemDenomination": "Schuhe",
@@ -348,6 +358,11 @@
 				"name": "Mitgliedsbeitritt-Emote",
 				"itemDenomination": "Emote",
 				"description": "Emote, wenn ein Mitglied der Gruppe beitritt."
+			},
+			"memberJoinSound": {
+				"name": "Sound bei Mitgliederbeitritt",
+				"itemDenomination": "Sound",
+				"description": "Sound(s), die im Party-Sprachchat abgespielt werden, wenn jemand der Party beitritt. Einer wird zufällig gewählt."
 			},
 			"memberJoinShoes": {
 				"name": "Mitgliedsbeitritt-Schuhe",

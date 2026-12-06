@@ -196,6 +196,11 @@
 				"itemDenomination": "wyślij zaproszenie do członka",
 				"description": "Wyślij zaproszenie do znajomych nowym członkom po dołączeniu do grupy."
 			},
+			"enableVoiceChat": {
+				"name": "Włącz czat głosowy",
+				"itemDenomination": "czat głosowy",
+				"description": "Pozwala botom korzystać z czatu głosowego drużyny: dźwięki dołączenia, soundboard i SDK. Wyłącz, aby boty milczały."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "Wykonuj komendy bez prefiksu",
 				"itemDenomination": "wykonuj komendy",
@@ -314,6 +319,11 @@
 				"itemDenomination": "gest",
 				"description": "Gest do wykonania przy dołączeniu do grupy."
 			},
+			"joinSound": {
+				"name": "Dźwięk dołączenia",
+				"itemDenomination": "dźwięk",
+				"description": "Dźwięk(i) odtwarzane na czacie głosowym po dołączeniu do drużyny. Jeden jest wybierany losowo."
+			},
 			"joinShoes": {
 				"name": "Buty przy dołączeniu",
 				"itemDenomination": "buty",
@@ -348,6 +358,11 @@
 				"name": "Gest przy dołączeniu członka",
 				"itemDenomination": "gest",
 				"description": "Gest do ustawienia, gdy członek dołącza do grupy."
+			},
+			"memberJoinSound": {
+				"name": "Dźwięk dołączenia członka",
+				"itemDenomination": "dźwięk",
+				"description": "Dźwięk(i) odtwarzane na czacie głosowym, gdy ktoś dołącza do drużyny. Jeden jest wybierany losowo."
 			},
 			"memberJoinShoes": {
 				"name": "Buty przy dołączeniu członka",

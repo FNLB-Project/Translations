@@ -196,6 +196,11 @@
 				"itemDenomination": "enviar solicitação a membro",
 				"description": "Enviar solicitação de amizade para novos membros ao entrarem no grupo."
 			},
+			"enableVoiceChat": {
+				"name": "Ativar Chat de Voz",
+				"itemDenomination": "chat de voz",
+				"description": "Permite que os bots usem o chat de voz do grupo: sons ao entrar, a mesa de sons e o SDK. Desative para manter os bots em silêncio."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "Executar Comandos sem Prefixo",
 				"itemDenomination": "executar comandos",
@@ -314,6 +319,11 @@
 				"itemDenomination": "emote",
 				"description": "Emote ao entrar em um grupo."
 			},
+			"joinSound": {
+				"name": "Som ao Entrar",
+				"itemDenomination": "som",
+				"description": "Som(ns) reproduzido(s) no chat de voz ao entrar num grupo. É escolhido um ao acaso."
+			},
 			"joinShoes": {
 				"name": "Sapatos ao Entrar",
 				"itemDenomination": "sapatos",
@@ -348,6 +358,11 @@
 				"name": "Emote ao Novo Membro Entrar",
 				"itemDenomination": "emote",
 				"description": "Emote ao novo membro entrar no grupo."
+			},
+			"memberJoinSound": {
+				"name": "Som ao Entrar um Membro",
+				"itemDenomination": "som",
+				"description": "Som(ns) reproduzido(s) no chat de voz quando alguém entra no grupo. É escolhido um ao acaso."
 			},
 			"memberJoinShoes": {
 				"name": "Sapatos ao Novo Membro Entrar",

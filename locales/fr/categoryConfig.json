@@ -196,6 +196,11 @@
 				"itemDenomination": "envoyer une demande à un membre",
 				"description": "Envoyer une demande d'ami aux nouveaux membres lorsqu'ils rejoignent le groupe."
 			},
+			"enableVoiceChat": {
+				"name": "Activer le chat vocal",
+				"itemDenomination": "chat vocal",
+				"description": "Permet aux bots d'utiliser le chat vocal du groupe : sons d'arrivée, table de sons et SDK. Désactivez pour garder les bots silencieux."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "Exécuter les commandes sans préfixe",
 				"itemDenomination": "exécuter les commandes",
@@ -314,6 +319,11 @@
 				"itemDenomination": "emote",
 				"description": "Emote(s) à effectuer lors de la jonction d'un groupe."
 			},
+			"joinSound": {
+				"name": "Son d'arrivée",
+				"itemDenomination": "son",
+				"description": "Son(s) joué(s) dans le chat vocal en rejoignant un groupe. Un son est choisi au hasard."
+			},
 			"joinShoes": {
 				"name": "Chaussures à la jonction",
 				"itemDenomination": "chaussures",
@@ -348,6 +358,11 @@
 				"name": "Emote à l'arrivée d'un membre",
 				"itemDenomination": "emote",
 				"description": "Emote(s) à définir lorsqu'un membre rejoint le groupe."
+			},
+			"memberJoinSound": {
+				"name": "Son d'arrivée d'un membre",
+				"itemDenomination": "son",
+				"description": "Son(s) joué(s) dans le chat vocal quand quelqu'un rejoint le groupe. Un son est choisi au hasard."
 			},
 			"memberJoinShoes": {
 				"name": "Chaussures à l'arrivée d'un membre",

@@ -196,6 +196,11 @@
 				"itemDenomination": "kirim permintaan ke anggota",
 				"description": "Kirim permintaan teman ke anggota baru saat mereka bergabung ke grup."
 			},
+			"enableVoiceChat": {
+				"name": "Aktifkan Obrolan Suara",
+				"itemDenomination": "obrolan suara",
+				"description": "Izinkan bot memakai obrolan suara party: suara saat bergabung, soundboard, dan SDK. Matikan agar bot tetap diam."
+			},
 			"runCommandsWithoutPrefix": {
 				"name": "Jalankan Perintah Tanpa Prefix",
 				"itemDenomination": "jalankan perintah",
@@ -314,6 +319,11 @@
 				"itemDenomination": "emote",
 				"description": "Emote saat bergabung ke grup."
 			},
+			"joinSound": {
+				"name": "Suara Bergabung",
+				"itemDenomination": "suara",
+				"description": "Suara yang diputar di obrolan suara saat bergabung ke party. Satu dipilih secara acak."
+			},
 			"joinShoes": {
 				"name": "Sepatu Saat Gabung",
 				"itemDenomination": "sepatu",
@@ -348,6 +358,11 @@
 				"name": "Emote Saat Anggota Gabung",
 				"itemDenomination": "emote",
 				"description": "Emote saat anggota bergabung ke grup."
+			},
+			"memberJoinSound": {
+				"name": "Suara Anggota Bergabung",
+				"itemDenomination": "suara",
+				"description": "Suara yang diputar di obrolan suara saat seseorang bergabung ke party. Satu dipilih secara acak."
 			},
 			"memberJoinShoes": {
 				"name": "Sepatu Saat Anggota Gabung",

@@ -7,7 +7,8 @@
 			"only_for_owners": "This command is only available for bot owners.",
 			"only_for_admins": "This command is only available for bot administrators.",
 			"only_for_whitelist": "This command is only available for users on the whitelist of the bot.",
-			"requires_author_target": "Specify a user for this command (or link your Epic account to use yourself as the target)."
+			"requires_author_target": "Specify a user for this command (or link your Epic account to use yourself as the target).",
+			"command_loop": "This command cannot be sent or replayed because it could cause a loop."
 		},
 		"cosmetic_types": {
 			"outfit": "Outfit",
@@ -159,7 +160,8 @@
 						"emoji": "Emoji",
 						"emote": "Emote",
 						"pickaxe": "Pickaxe",
-						"shoes": "Shoes"
+						"shoes": "Shoes",
+						"sidekick": "Sidekick"
 					},
 					"description": "The filter to set when copying cosmetics."
 				},
@@ -174,7 +176,8 @@
 				"members_found": "Found multiple members:",
 				"member_not_found": "Member {{member}} not found!",
 				"member_not_at_party": "You are not a member of my party.",
-				"member_copied": "Copied {{member}}!"
+				"member_copied": "Copied {{member}}{{filter}}!",
+				"filter": " with filter {{filter}}"
 			}
 		}
 	},
@@ -261,7 +264,8 @@
 						"emojis": "Emojis",
 						"emotes": "Emotes",
 						"pickaxes": "Pickaxes",
-						"shoes": "Shoes"
+						"shoes": "Shoes",
+						"sidekicks": "Sidekick"
 					},
 					"description": "The filter to set when imitating cosmetics."
 				},
@@ -1279,6 +1283,26 @@
 					"name": "Message",
 					"description": "The message to be sent to the party."
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "Plays a sound in party voice: one of the owner's uploaded sounds or a default sound.",
+			"usage": {
+				"sound": {
+					"name": "Sound",
+					"description": "The sound id, or the name of a default sound."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "Voice chat is turned off for this bot.",
+				"party_empty": "There is no one in the party to hear it.",
+				"play_failed": "Could not play the sound: {{error}}",
+				"sound_not_found": "Sound {{query}} not found!",
+				"playing": "Playing sound ({{seconds}}s)!"
 			}
 		}
 	},
