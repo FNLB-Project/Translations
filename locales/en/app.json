@@ -124,7 +124,8 @@
 		"login": "Login",
 		"register": "Register",
 		"vipTools": "VIP Tools",
-		"mySounds": "My sounds"
+		"mySounds": "My sounds",
+		"vip": "VIP"
 	},
 	"indexScreen": {
 		"availableBots_zero": "No available bots",
@@ -338,7 +339,8 @@
 		"donate": "Donate",
 		"systemStatus": "System Status",
 		"privacyPolicy": "Privacy Policy",
-		"legalNotice": "Legal Notice"
+		"legalNotice": "Legal Notice",
+		"vip": "VIP"
 	},
 	"feedbackModal": {
 		"title": "Submit Feedback",
@@ -639,7 +641,13 @@
 		"createNewCategory": "Create a new category",
 		"categoryName": "{{displayName}} Category",
 		"searchEpicGamesAccount": "Search Epic Games Account",
-		"connectEpicGamesAccount": "Connect your Epic Games Account"
+		"connectEpicGamesAccount": "Connect your Epic Games Account",
+		"alreadyAddedTitle": "This Epic account is already a bot",
+		"alreadyAddedDesc": "It has already been added to FNLB. Use a different Epic account, or delete the existing bot first.",
+		"tempEmailStepDesc": "Use this temporary email to create your Epic Games account. The verification code will appear here automatically.",
+		"generatingTempEmail": "Generating temporary email…",
+		"openEpicRegister": "Open Epic Games registration",
+		"skipCategory": "Skip for now"
 	},
 	"settingsModal": {
 		"changelogNotAvailable": "Changelog not available.",
@@ -1084,7 +1092,19 @@
 		"conditionsApply": "* Conditions apply. Learn more on the Discord server.",
 		"vipLogoAlt": "VIP Logo",
 		"maybeLater": "Maybe Later",
-		"yourVipBenefits": "Your VIP Benefits:"
+		"yourVipBenefits": "Your VIP Benefits:",
+		"vipExclusive": "VIP Exclusive",
+		"alwaysOnlineTitle": "Always Online needs VIP",
+		"alwaysOnlineDescription": "FNLB hosts one of your categories 24/7, with up to 2 bots, so they stay online while your devices are off.",
+		"presetsTitle": "Custom presets need VIP",
+		"presetsDescription": "Save your own cosmetic loadouts and apply them to your bots in one tap.",
+		"customThemeTitle": "Custom themes need VIP",
+		"customThemeDescription": "Make FNLB look the way you want with your own colors.",
+		"vipBenefits": "VIP Benefits",
+		"vipExclusiveDescription": "This feature is reserved for VIP members. Unlock VIP to get exclusive content and enhanced functionality.",
+		"openPage": "VIP page",
+		"neverExpires": "Your VIP never expires.",
+		"active": "Your VIP is active."
 	},
 	"validators": {
 		"usernameTooLong": "Username cannot have more than 32 characters.",
@@ -1162,5 +1182,147 @@
 		"stop": "Stop",
 		"errorDecode": "That file could not be read as audio.",
 		"errorSourceSize": "Pick an audio file smaller than 20MB."
+	},
+	"limits": {
+		"verifyForBots": "Unverified accounts can have 1 bot. Verify your FNLB account by email to add more.",
+		"verifyForCategories": "Unverified accounts can have 1 category. Verify your FNLB account by email to add more.",
+		"vipRequired": "You need VIP to do this.",
+		"verifyTitle": "Verify your account first",
+		"managedInUseTitle": "Always Online is already in use",
+		"managedFullTitle": "24/7 category is full",
+		"botsTitle": "Bot limit reached",
+		"categoriesTitle": "Category limit reached",
+		"presetsTitle": "Preset limit reached",
+		"usage": "In use",
+		"askOnDiscord": "Ask on Discord",
+		"manageBots": "Manage my bots",
+		"managedInUse": "Only one category can be Always Online, and \"{{category}}\" already is. Turn it off there first.",
+		"managedFull": "An Always Online category holds up to {{limit}} bots. \"{{category}}\" has {{used}}. Use another category or move a bot out first.",
+		"bots": "You have {{used}} of {{limit}} bots, so {{adding}} more will not fit. Delete bots you no longer use, or ask on Discord for a higher limit.",
+		"categories": "You have {{used}} of {{limit}} categories. Delete one you no longer use, or ask on Discord for a higher limit.",
+		"presets": "You have {{used}} of {{limit}} custom presets. Delete one you no longer use first."
+	},
+	"apiErrors": {
+		"network": {
+			"title": "Can't reach FNLB"
+		},
+		"server": {
+			"title": "Something went wrong on our side",
+			"description": "Your request could not be completed. Please try again in a moment."
+		},
+		"session": {
+			"title": "Your session has expired",
+			"description": "Log in again to continue."
+		},
+		"rateLimit": {
+			"title": "Too many attempts",
+			"description": "You did that too many times in a row. Wait a few minutes and try again."
+		},
+		"limit": {
+			"title": "Limit reached",
+			"description": "Your account has no room for more of these. Delete one you no longer use and try again."
+		},
+		"maintenance": {
+			"title": "FNLB is under maintenance",
+			"description": "Please try again in a little while."
+		},
+		"update": {
+			"title": "Update required",
+			"description": "This version is no longer supported. Reload or update FNLB and try again."
+		},
+		"banned": {
+			"title": "Account suspended",
+			"description": "This account is suspended and cannot do that."
+		},
+		"forbidden": {
+			"title": "Not allowed",
+			"description": "Your account does not have access to this."
+		},
+		"captcha": {
+			"title": "Captcha failed",
+			"description": "The security check did not pass. Complete it again and retry."
+		},
+		"alreadyExists": {
+			"title": "Already added",
+			"description": "This already exists, so it was not added again."
+		},
+		"invalidRequest": {
+			"title": "Request rejected",
+			"description": "Something in this request was not accepted. Check what you entered and try again."
+		},
+		"save": {
+			"title": "Could not save",
+			"description": "Your changes were not saved. Check the fields and try again."
+		}
+	},
+	"reconnectBot": {
+		"wrongAccount": "That is a different Epic account. Sign in with the account this bot already uses.",
+		"failed": "Unable to reconnect the bot",
+		"done": "Bot reconnected",
+		"doneDescription": "You can start it again.",
+		"timedOut": "The Epic sign-in was not confirmed in time. Try again.",
+		"emailLabel": "Sign in with this bot's Epic email",
+		"title": "Reconnect {{name}}",
+		"description": "Sign in to this bot's Epic account again. Its name, category and settings stay as they are.",
+		"sameAccount": "Use the same Epic account this bot was created with.",
+		"finishTitle": "Finish reconnecting",
+		"confirm": "Reconnect {{name}} with the Epic account {{account}}?",
+		"action": "Reconnect",
+		"badge": "This bot's Epic login expired.",
+		"alertTitle": "Epic login expired",
+		"alertDescription": "Sign in again and this bot keeps its name and settings."
+	},
+	"vipStatus": {
+		"redeem": "Redeem a code",
+		"pageTitle": "VIP"
+	},
+	"vipPage": {
+		"lobbyTitle": "24/7 lobby bot*",
+		"lobbyAction": "Set up my bots",
+		"modesTitle": "More game modes*",
+		"themesTitle": "Custom themes",
+		"supportTitle": "Priority support",
+		"stepLinkAction": "Connect Discord",
+		"heroSubtitle": "Completely free, and your bot can stay in the lobby 24/7*",
+		"permanentTitle": "You're VIP for good",
+		"permanentSubtitle": "Every perk below is yours, with no end date.",
+		"activeTitle": "You're FNLB VIP",
+		"activeSubtitle": "Every perk below is yours.",
+		"keepForever": "Keep it forever",
+		"getFree": "Get VIP for free",
+		"createAccount": "Create your free account",
+		"howToKeep": "How to keep it",
+		"soundsTitle": "{{sounds}} custom sounds",
+		"daysTitle": "{{count}} days of VIP left",
+		"hoursTitle": "{{count}} hours of VIP left",
+		"temporarySubtitle": "It ends on {{date}}. Make it permanent and never lose your perks.",
+		"daysTitle_one": "{{count}} day of VIP left",
+		"daysTitle_other": "{{count}} days of VIP left",
+		"hoursTitle_one": "{{count}} hour of VIP left",
+		"hoursTitle_other": "{{count}} hours of VIP left",
+		"become": "Become",
+		"howTo": "How to get it",
+		"timedLine": "{{months}} months: {{invites}} Discord invites or a timed code.",
+		"foreverLine": "Forever: {{invites}} invites, chat level {{level}} or a permanent code.",
+		"modesDescription": "Take your bots into playlists that free accounts do not get.",
+		"presetsTitle": "Custom presets",
+		"themesDescription": "Pick your own colors and make the dashboard yours.",
+		"supportDescription": "Your questions get answered first.",
+		"stepJoinTitle": "Join the Discord",
+		"stepJoinDescription": "Everything happens in the FNLB Discord server.",
+		"stepLinkTitle": "Connect your account",
+		"stepLinkDone": "Your Discord account is already connected.",
+		"stepLinkDescription": "Link Discord to your FNLB account so VIP lands on it.",
+		"stepClaimTitle": "Earn it and claim it",
+		"stepClaimDescription": "Invite friends or chat to level up, then claim in the VIP claim channel. /vip shows your progress.",
+		"faqFreeQuestion": "Is VIP really free?",
+		"faqFreeAnswer": "Yes. You earn it on Discord or redeem a code. Some perks have conditions.",
+		"faqStackQuestion": "What if I redeem a code while I still have time?",
+		"faqStackAnswer": "A timed code adds its days on top of what you have left.",
+		"faqUnlinkQuestion": "What happens if I disconnect Discord?",
+		"faqUnlinkAnswer": "You lose VIP on your FNLB account, so keep it connected.",
+		"lobbyDescription": "Turn one category Always Online and FNLB hosts up to {{bots}} bots for you, even with your devices off.",
+		"presetsDescription": "Save up to {{presets}} full cosmetic loadouts and apply them in one tap.",
+		"soundsCompare": "For your soundboard and join sounds. Free accounts get {{free}}."
 	}
 }
