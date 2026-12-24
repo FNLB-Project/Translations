@@ -21,7 +21,10 @@ for await (const filePath of glob.scan('./locales')) {
 
 	console.log(`Uploading ${objectName} to MinIO`);
 
-	await client.putObject('locales', objectName, Buffer.from(await file.arrayBuffer()));
+	const data = Buffer.from(await file.arrayBuffer());
+
+	// Without the type, Cloudflare serves the file uncompressed.
+	await client.putObject('locales', objectName, data, data.length, { 'Content-Type': 'application/json' });
 
 	console.log(`Uploaded ${objectName} to MinIO`);
 }
