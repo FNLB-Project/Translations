@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "将两段文本合并为一段。",
 				"usage": {
-					"array1": {
-						"name": "第一个列表",
-						"description": "起始列表。"
-					},
-					"array2": {
-						"name": "第二个列表",
-						"description": "要添加到末尾的列表。"
-					},
 					"text1": {
 						"name": "第一段文本",
 						"description": "起始文本。"
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "添加了项目的新列表。"
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "将两个列表合并为一个。",
+				"usage": {
+					"array1": {
+						"name": "第一个列表",
+						"description": "起始列表。"
+					},
+					"array2": {
+						"name": "第二个列表",
+						"description": "要添加到末尾的列表。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "包含所有项目的新列表。"
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "抱歉，这个机器人不接受邀请。",
+		"busy": "我现在有点忙。忙完后我会接受你的邀请，你也可以试试其他机器人。",
+		"priority_user": "有优先用户正在使用这个机器人，所以我无法接受你的邀请。请试试其他机器人。",
+		"other_invite": "我正在接受另一个邀请。请稍后重试或使用其他机器人。",
+		"invite_failed": "我现在无法接受你的邀请。请重试或使用其他机器人。",
+		"too_many_bots": "抱歉，此大厅的活跃机器人数量已达上限（{{limit}}）。",
+		"found_several": "找到多个结果：",
+		"choose_number": "发送 1 到 {{count}} 之间的数字",
+		"choose_timeout": "时间到！你需要更快地发送 1 到 {{count}} 之间的数字。",
+		"choose_not_a_number": "这不是数字。请发送 1 到 {{count}} 之间的数字。",
+		"choose_out_of_range": "数字必须在 1 到 {{count}} 之间。",
+		"choose_region": "队长，我找不到你的匹配地区。请选择：",
+		"command_failed": "命令执行失败：{{error}}",
+		"command_not_found": "找不到命令。",
+		"not_in_party": "我不在队伍中。",
+		"no_send_commands": "会发送其他命令的命令不能在这里使用。",
+		"author_not_found": "我找不到发送此命令的用户。",
+		"trigger_loop": "触发器之间相互运行的次数过多，因此跳过了触发器“{{name}}”。",
+		"usage": "用法：{{usage}}",
+		"example": "示例：{{example}}",
+		"no_arguments": "此命令不需要参数。",
+		"extra_arguments": "此命令的参数过多。",
+		"required": "参数“{{name}}”为必填项。",
+		"required_option": "请为“{{name}}”选择一个选项：{{options}}",
+		"invalid_option": "“{{value}}”不是“{{name}}”的有效选项。请从以下选项中选择：{{options}}",
+		"not_a_number": "“{{name}}”必须是数字，而不是“{{value}}”。",
+		"not_a_boolean": "“{{name}}”必须是 true 或 false，而不是“{{value}}”。",
+		"not_an_object": "“{{name}}”必须是有效的 JSON 对象，而不是“{{value}}”。",
+		"choose_user": "请选择一个用户。",
+		"user": "用户 {{name}}",
+		"id": "ID：{{id}}",
+		"epic_account": "Epic Games 账户：{{answer}}",
+		"yes": "是",
+		"no": "否",
+		"unknown": "未知",
+		"party": "队伍信息",
+		"party_size": "队伍人数：{{size}}/{{max}}",
+		"playlist": "游戏模式：{{playlist}}",
+		"members": "成员：",
+		"help_commands": "可用命令",
+		"help_legend": "图例：<必填>、[可选]、$数字、| 多选一、...任意文本",
+		"help_not_found": "没有这个名称的命令。",
+		"help_command": "命令 {{name}} 的帮助",
+		"help_description": "说明：{{description}}",
+		"help_alias": "其他名称：{{names}}",
+		"help_private": "仅限私信",
+		"help_owners": "仅限所有者",
+		"help_admins": "仅限管理员",
+		"help_whitelist": "仅限白名单用户",
+		"sitting_out": "我这一场不参加，所以不会开始匹配。",
+		"matchmaking_off": "抱歉，这个机器人已关闭匹配。",
+		"not_ready": "我还不能开始匹配。请等待 10 秒后重试，或使用其他机器人。",
+		"mode_unsupported": "不支持游戏模式 {{mode}}。竞技模式和创意岛屿无法与这个机器人一起使用。",
+		"mode_not_allowed": "不支持游戏模式 {{mode}}。请选择双人、三人或四人小队，有无建造均可。",
+		"mode_checks": "要玩其他模式，请在分类设置中开启“关闭游戏模式检查”。只有默认模式完全支持机器人大厅。",
+		"mode_sitting_out": "我现在不参加。请选择支持的模式并重新准备。",
+		"squad_fill": "小队补位可能会让你匹配到真实玩家。建议将其关闭。",
+		"starting": "正在开始匹配...\n👀 祝你玩得开心！加入我们的 Discord：https://discord.fnlb.net",
+		"several_bots": "此队伍中有多个机器人，匹配可能会失败。请只保留一个机器人以避免错误。",
+		"match_started": "匹配完成。比赛中的真实玩家：{{players}}",
+		"match_cancelled": "匹配已取消。",
+		"match_failed": "匹配未能开始（{{mode}}）：{{error}}",
+		"no_party": "我不在队伍中。请重新邀请我。",
+		"invite_again": "我需要新的邀请才能开始匹配。请将我踢出后重新邀请。",
+		"party_too_small": "队伍中只有我一个人。请重新邀请我。",
+		"no_mode": "我无法读取当前的游戏模式。请切换到其他模式，再切换回来，然后重试。",
+		"cooldown": "抱歉，两场比赛之间我必须等待 20 分钟。请在 {{time}} 后重试，或使用其他机器人。",
+		"leader": "我是队长时无法开始匹配。请邀请我加入你的队伍，而不是加入我的队伍。",
+		"leader_kicked": "我是队长时无法开始匹配，所以把你踢出了队伍。请邀请我加入你的队伍，而不是加入我的队伍。",
+		"no_owner": "我找不到队长。请将我踢出后重新邀请。",
+		"no_region": "我找不到匹配地区。请稍后重试。",
+		"verify_failed": "无法验证比赛。请稍后重试。",
+		"banned": "抱歉，这个机器人已被禁止匹配。请重试或使用其他机器人。",
+		"timed_out": "匹配超过了 10 分钟的限制。请重试。",
+		"ticket_failed": "无法创建匹配票据。请稍后重试。",
+		"start_failed": "匹配未能开始。请重试。",
+		"epic_error": "Epic Games 停止了匹配：{{reason}}",
+		"real_players": "不允许与真实玩家匹配。请离开后重新邀请我。",
+		"owner_not_ready": "队长已不再处于准备状态。",
+		"members_loading": "部分队伍成员尚未完全加载。请稍等片刻后重试。"
 	}
 }

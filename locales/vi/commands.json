@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "Nối hai văn bản thành một.",
 				"usage": {
-					"array1": {
-						"name": "Danh sách thứ nhất",
-						"description": "Danh sách ban đầu."
-					},
-					"array2": {
-						"name": "Danh sách thứ hai",
-						"description": "Danh sách thêm vào cuối."
-					},
 					"text1": {
 						"name": "Văn bản thứ nhất",
 						"description": "Văn bản ban đầu."
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "Danh sách mới có mục đã thêm."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Gộp hai danh sách thành một.",
+				"usage": {
+					"array1": {
+						"name": "Danh sách thứ nhất",
+						"description": "Danh sách ban đầu."
+					},
+					"array2": {
+						"name": "Danh sách thứ hai",
+						"description": "Danh sách thêm vào cuối."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Danh sách mới có tất cả các mục."
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "Xin lỗi, bot này không nhận lời mời.",
+		"busy": "Tôi đang hơi bận. Tôi sẽ nhận lời mời của bạn khi xong việc, hoặc bạn có thể thử bot khác.",
+		"priority_user": "Một người dùng ưu tiên đang dùng bot này nên tôi không thể nhận lời mời của bạn. Hãy thử bot khác.",
+		"other_invite": "Tôi đang nhận một lời mời khác. Hãy thử lại sau hoặc dùng bot khác.",
+		"invite_failed": "Hiện tôi không thể nhận lời mời của bạn. Hãy thử lại hoặc dùng bot khác.",
+		"too_many_bots": "Xin lỗi, sảnh này đã có số bot hoạt động tối đa ({{limit}}).",
+		"found_several": "Tìm thấy nhiều kết quả:",
+		"choose_number": "Gửi một số từ 1 đến {{count}}",
+		"choose_timeout": "Hết giờ! Bạn cần gửi một số từ 1 đến {{count}} nhanh hơn.",
+		"choose_not_a_number": "Đó không phải là số. Hãy gửi một số từ 1 đến {{count}}.",
+		"choose_out_of_range": "Số phải từ 1 đến {{count}}.",
+		"choose_region": "Trưởng nhóm ơi, tôi không tìm thấy khu vực ghép trận của bạn. Hãy chọn:",
+		"command_failed": "Lệnh không thành công: {{error}}",
+		"command_not_found": "Không tìm thấy lệnh.",
+		"not_in_party": "Tôi không ở trong nhóm nào.",
+		"no_send_commands": "Không thể dùng ở đây các lệnh gửi lệnh khác.",
+		"author_not_found": "Tôi không tìm thấy người dùng đã gửi lệnh này.",
+		"trigger_loop": "Trình kích hoạt \"{{name}}\" bị bỏ qua vì các trình kích hoạt đã chạy lẫn nhau quá nhiều lần.",
+		"usage": "Cách dùng: {{usage}}",
+		"example": "Ví dụ: {{example}}",
+		"no_arguments": "Lệnh này không có đối số.",
+		"extra_arguments": "Có quá nhiều đối số cho lệnh này.",
+		"required": "Tham số \"{{name}}\" là bắt buộc.",
+		"required_option": "Chọn một tùy chọn cho \"{{name}}\": {{options}}",
+		"invalid_option": "\"{{value}}\" không phải là tùy chọn hợp lệ cho \"{{name}}\". Hãy chọn một trong số: {{options}}",
+		"not_a_number": "\"{{name}}\" phải là một số, không phải \"{{value}}\".",
+		"not_a_boolean": "\"{{name}}\" phải là true hoặc false, không phải \"{{value}}\".",
+		"not_an_object": "\"{{name}}\" phải là đối tượng JSON hợp lệ, không phải \"{{value}}\".",
+		"choose_user": "Hãy chọn một người dùng.",
+		"user": "Người dùng {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Tài khoản Epic Games: {{answer}}",
+		"yes": "Có",
+		"no": "Không",
+		"unknown": "Không rõ",
+		"party": "Thông tin nhóm",
+		"party_size": "Quy mô nhóm: {{size}}/{{max}}",
+		"playlist": "Chế độ chơi: {{playlist}}",
+		"members": "Thành viên:",
+		"help_commands": "Các lệnh có sẵn",
+		"help_legend": "Chú thích: <bắt buộc>, [tùy chọn], $số, | một trong số đó, ...văn bản tự do",
+		"help_not_found": "Không có lệnh nào tên như vậy.",
+		"help_command": "Trợ giúp cho lệnh {{name}}",
+		"help_description": "Mô tả: {{description}}",
+		"help_alias": "Tên khác: {{names}}",
+		"help_private": "Chỉ trong tin nhắn riêng",
+		"help_owners": "Chỉ dành cho chủ sở hữu",
+		"help_admins": "Chỉ dành cho quản trị viên",
+		"help_whitelist": "Chỉ dành cho người dùng trong danh sách trắng",
+		"sitting_out": "Tôi không tham gia trận này nên sẽ không bắt đầu ghép trận.",
+		"matchmaking_off": "Xin lỗi, tính năng ghép trận đang tắt trên bot này.",
+		"not_ready": "Tôi chưa thể bắt đầu ghép trận. Hãy đợi 10 giây rồi thử lại, hoặc dùng bot khác.",
+		"mode_unsupported": "Chế độ chơi {{mode}} không được hỗ trợ. Các chế độ thi đấu và đảo sáng tạo không hoạt động với bot này.",
+		"mode_not_allowed": "Chế độ chơi {{mode}} không được hỗ trợ. Hãy chọn Cặp Đôi, Bộ Ba hoặc Đội, có hoặc không có xây dựng.",
+		"mode_checks": "Để chơi các chế độ khác, hãy bật \"Tắt kiểm tra chế độ chơi\" trong cài đặt danh mục. Sảnh bot chỉ được hỗ trợ đầy đủ ở các chế độ mặc định.",
+		"mode_sitting_out": "Giờ tôi không tham gia. Hãy chọn một chế độ được hỗ trợ rồi sẵn sàng lại.",
+		"squad_fill": "Tính năng lấp đầy đội có thể ghép bạn với người chơi thật. Tôi khuyên bạn nên tắt đi.",
+		"starting": "Đang bắt đầu ghép trận...\n👀 Chúc vui vẻ! Tham gia Discord của chúng tôi: https://discord.fnlb.net",
+		"several_bots": "Nhóm này có nhiều bot nên ghép trận có thể thất bại. Hãy chỉ giữ lại một bot để tránh lỗi.",
+		"match_started": "Ghép trận xong. Số người chơi thật trong trận: {{players}}",
+		"match_cancelled": "Đã hủy ghép trận.",
+		"match_failed": "Ghép trận không bắt đầu được ({{mode}}): {{error}}",
+		"no_party": "Tôi không ở trong nhóm nào. Hãy mời lại tôi.",
+		"invite_again": "Tôi cần một lời mời mới để bắt đầu ghép trận. Hãy đuổi tôi ra rồi mời lại.",
+		"party_too_small": "Tôi đang ở một mình trong nhóm. Hãy mời lại tôi.",
+		"no_mode": "Tôi không đọc được chế độ chơi hiện tại. Hãy chuyển sang chế độ khác, quay lại chế độ này rồi thử lại.",
+		"cooldown": "Xin lỗi, tôi phải đợi 20 phút giữa các trận. Hãy thử lại sau {{time}} hoặc dùng bot khác.",
+		"leader": "Tôi không thể bắt đầu ghép trận khi là trưởng nhóm. Hãy mời tôi vào nhóm của bạn thay vì vào nhóm của tôi.",
+		"leader_kicked": "Tôi đã đuổi bạn vì tôi không thể bắt đầu ghép trận khi là trưởng nhóm. Hãy mời tôi vào nhóm của bạn thay vì vào nhóm của tôi.",
+		"no_owner": "Tôi không tìm thấy trưởng nhóm. Hãy đuổi tôi ra rồi mời lại.",
+		"no_region": "Tôi không tìm thấy khu vực ghép trận. Hãy thử lại sau.",
+		"verify_failed": "Không thể xác minh trận đấu. Hãy thử lại sau.",
+		"banned": "Xin lỗi, bot này đã bị cấm ghép trận. Hãy thử lại hoặc dùng bot khác.",
+		"timed_out": "Ghép trận đã vượt quá giới hạn 10 phút. Hãy thử lại.",
+		"ticket_failed": "Không thể tạo vé ghép trận. Hãy thử lại sau.",
+		"start_failed": "Ghép trận không bắt đầu được. Hãy thử lại.",
+		"epic_error": "Epic Games đã dừng ghép trận: {{reason}}",
+		"real_players": "Không được phép ghép trận với người chơi thật. Hãy rời đi rồi mời lại tôi.",
+		"owner_not_ready": "Trưởng nhóm không còn sẵn sàng nữa.",
+		"members_loading": "Một số thành viên trong nhóm chưa tải xong. Hãy đợi một chút rồi thử lại."
 	}
 }

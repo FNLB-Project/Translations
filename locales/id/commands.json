@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "Menggabungkan dua teks menjadi satu.",
 				"usage": {
-					"array1": {
-						"name": "Daftar pertama",
-						"description": "Daftar awal."
-					},
-					"array2": {
-						"name": "Daftar kedua",
-						"description": "Daftar yang ditambahkan di akhir."
-					},
 					"text1": {
 						"name": "Teks pertama",
 						"description": "Teks awal."
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "Daftar baru dengan item yang ditambahkan."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Menggabungkan dua daftar menjadi satu.",
+				"usage": {
+					"array1": {
+						"name": "Daftar pertama",
+						"description": "Daftar awal."
+					},
+					"array2": {
+						"name": "Daftar kedua",
+						"description": "Daftar yang ditambahkan di akhir."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Daftar baru berisi semua item."
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "Maaf, bot ini tidak menerima undangan.",
+		"busy": "Saya sedang agak sibuk. Saya akan menerima undangan Anda setelah selesai, atau Anda bisa mencoba bot lain.",
+		"priority_user": "Pengguna prioritas sedang memakai bot ini, jadi saya tidak bisa menerima undangan Anda. Coba bot lain.",
+		"other_invite": "Saya sedang menerima undangan lain. Coba lagi nanti atau gunakan bot lain.",
+		"invite_failed": "Saya tidak bisa menerima undangan Anda saat ini. Coba lagi atau gunakan bot lain.",
+		"too_many_bots": "Maaf, lobi ini sudah mencapai jumlah maksimum bot aktif ({{limit}}).",
+		"found_several": "Ditemukan beberapa hasil:",
+		"choose_number": "Kirim angka dari 1 sampai {{count}}",
+		"choose_timeout": "Waktu habis! Anda harus lebih cepat mengirim angka dari 1 sampai {{count}}.",
+		"choose_not_a_number": "Itu bukan angka. Kirim angka dari 1 sampai {{count}}.",
+		"choose_out_of_range": "Angkanya harus dari 1 sampai {{count}}.",
+		"choose_region": "Ketua party, saya tidak bisa menemukan wilayah matchmaking Anda. Silakan pilih:",
+		"command_failed": "Perintah gagal: {{error}}",
+		"command_not_found": "Perintah tidak ditemukan.",
+		"not_in_party": "Saya tidak berada di party.",
+		"no_send_commands": "Perintah yang mengirim perintah lain tidak bisa digunakan di sini.",
+		"author_not_found": "Saya tidak bisa menemukan pengguna yang mengirim perintah ini.",
+		"trigger_loop": "Pemicu \"{{name}}\" dilewati karena pemicu saling menjalankan terlalu banyak kali.",
+		"usage": "Penggunaan: {{usage}}",
+		"example": "Contoh: {{example}}",
+		"no_arguments": "Perintah ini tidak memerlukan argumen.",
+		"extra_arguments": "Terlalu banyak argumen untuk perintah ini.",
+		"required": "Parameter \"{{name}}\" wajib diisi.",
+		"required_option": "Pilih opsi untuk \"{{name}}\": {{options}}",
+		"invalid_option": "\"{{value}}\" bukan opsi yang valid untuk \"{{name}}\". Pilih salah satu: {{options}}",
+		"not_a_number": "\"{{name}}\" harus berupa angka, bukan \"{{value}}\".",
+		"not_a_boolean": "\"{{name}}\" harus true atau false, bukan \"{{value}}\".",
+		"not_an_object": "\"{{name}}\" harus berupa objek JSON yang valid, bukan \"{{value}}\".",
+		"choose_user": "Silakan pilih pengguna.",
+		"user": "Pengguna {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Akun Epic Games: {{answer}}",
+		"yes": "Ya",
+		"no": "Tidak",
+		"unknown": "Tidak diketahui",
+		"party": "Informasi party",
+		"party_size": "Ukuran party: {{size}}/{{max}}",
+		"playlist": "Mode game: {{playlist}}",
+		"members": "Anggota:",
+		"help_commands": "Perintah yang tersedia",
+		"help_legend": "Keterangan: <wajib>, [opsional], $angka, | salah satu, ...teks bebas",
+		"help_not_found": "Tidak ada perintah dengan nama itu.",
+		"help_command": "Bantuan untuk perintah {{name}}",
+		"help_description": "Deskripsi: {{description}}",
+		"help_alias": "Nama lain: {{names}}",
+		"help_private": "Hanya di pesan pribadi",
+		"help_owners": "Hanya untuk pemilik",
+		"help_admins": "Hanya untuk admin",
+		"help_whitelist": "Hanya untuk pengguna di daftar putih",
+		"sitting_out": "Saya tidak ikut bermain, jadi saya tidak akan memulai matchmaking.",
+		"matchmaking_off": "Maaf, matchmaking dimatikan di bot ini.",
+		"not_ready": "Saya belum bisa memulai matchmaking. Tunggu 10 detik lalu coba lagi, atau gunakan bot lain.",
+		"mode_unsupported": "Mode game {{mode}} tidak didukung. Mode kompetitif dan pulau kreatif tidak berfungsi dengan bot ini.",
+		"mode_not_allowed": "Mode game {{mode}} tidak didukung. Pilih Duo, Trio, atau Squad, dengan atau tanpa membangun.",
+		"mode_checks": "Untuk memainkan mode lain, aktifkan \"Matikan pemeriksaan mode game\" di pengaturan kategori. Lobi bot hanya didukung penuh di mode bawaan.",
+		"mode_sitting_out": "Sekarang saya tidak ikut bermain. Pilih mode yang didukung dan siap lagi.",
+		"squad_fill": "Pengisian squad bisa mempertemukan Anda dengan pemain sungguhan. Saya sarankan untuk mematikannya.",
+		"starting": "Memulai matchmaking...\n👀 Selamat bermain! Gabung ke Discord kami: https://discord.fnlb.net",
+		"several_bots": "Ada beberapa bot di party ini, jadi matchmaking bisa gagal. Sisakan satu bot saja untuk menghindari kesalahan.",
+		"match_started": "Matchmaking selesai. Pemain sungguhan dalam pertandingan: {{players}}",
+		"match_cancelled": "Matchmaking dibatalkan.",
+		"match_failed": "Matchmaking tidak dimulai ({{mode}}): {{error}}",
+		"no_party": "Saya tidak berada di party. Silakan undang saya lagi.",
+		"invite_again": "Saya perlu undangan baru untuk memulai matchmaking. Keluarkan saya lalu undang lagi.",
+		"party_too_small": "Saya sendirian di party. Silakan undang saya lagi.",
+		"no_mode": "Saya tidak bisa membaca mode game saat ini. Ganti ke mode lain, kembali ke mode ini, lalu coba lagi.",
+		"cooldown": "Maaf, saya harus menunggu 20 menit di antara pertandingan. Coba lagi dalam {{time}} atau gunakan bot lain.",
+		"leader": "Saya tidak bisa memulai matchmaking sebagai ketua party. Undang saya ke party Anda, jangan bergabung ke party saya.",
+		"leader_kicked": "Saya mengeluarkan Anda karena saya tidak bisa memulai matchmaking sebagai ketua party. Undang saya ke party Anda, jangan bergabung ke party saya.",
+		"no_owner": "Saya tidak bisa menemukan ketua party. Keluarkan saya lalu undang lagi.",
+		"no_region": "Saya tidak bisa menemukan wilayah matchmaking. Coba lagi nanti.",
+		"verify_failed": "Pertandingan tidak bisa diverifikasi. Coba lagi nanti.",
+		"banned": "Maaf, bot ini diblokir dari matchmaking. Coba lagi atau gunakan bot lain.",
+		"timed_out": "Matchmaking melewati batas 10 menit. Coba lagi.",
+		"ticket_failed": "Tiket matchmaking tidak bisa dibuat. Coba lagi nanti.",
+		"start_failed": "Matchmaking tidak dimulai. Coba lagi.",
+		"epic_error": "Epic Games menghentikan matchmaking: {{reason}}",
+		"real_players": "Matchmaking dengan pemain sungguhan tidak diizinkan. Keluar lalu undang saya lagi.",
+		"owner_not_ready": "Ketua party sudah tidak siap.",
+		"members_loading": "Beberapa anggota party belum selesai dimuat. Tunggu sebentar lalu coba lagi."
 	}
 }

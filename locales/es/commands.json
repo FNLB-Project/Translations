@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "Une dos textos en uno.",
 				"usage": {
-					"array1": {
-						"name": "Primera lista",
-						"description": "Lista inicial."
-					},
-					"array2": {
-						"name": "Segunda lista",
-						"description": "Lista que se añade al final."
-					},
 					"text1": {
 						"name": "Primer texto",
 						"description": "Texto inicial."
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "Lista nueva con el elemento añadido."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Une dos listas en una.",
+				"usage": {
+					"array1": {
+						"name": "Primera lista",
+						"description": "Lista inicial."
+					},
+					"array2": {
+						"name": "Segunda lista",
+						"description": "Lista que se añade al final."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Nueva lista con todos los elementos."
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "Lo siento, este bot no acepta invitaciones.",
+		"busy": "Estoy un poco ocupado ahora mismo. Aceptaré tu invitación cuando termine, o puedes probar con otro bot.",
+		"priority_user": "Un usuario con prioridad está usando este bot, así que no puedo aceptar tu invitación. Prueba con otro bot.",
+		"other_invite": "Estoy aceptando otra invitación ahora mismo. Inténtalo más tarde o usa otro bot.",
+		"invite_failed": "No puedo aceptar tu invitación ahora mismo. Inténtalo de nuevo o usa otro bot.",
+		"too_many_bots": "Lo siento, esta sala ya tiene el número máximo de bots activos ({{limit}}).",
+		"found_several": "Se encontraron varios resultados:",
+		"choose_number": "Envía un número del 1 al {{count}}",
+		"choose_timeout": "¡Se acabó el tiempo! Tienes que enviar antes un número del 1 al {{count}}.",
+		"choose_not_a_number": "Eso no es un número. Envía un número del 1 al {{count}}.",
+		"choose_out_of_range": "El número debe estar entre 1 y {{count}}.",
+		"choose_region": "Líder del grupo, no pude encontrar tu región de emparejamiento. Elígela:",
+		"command_failed": "El comando falló: {{error}}",
+		"command_not_found": "No se encontró el comando.",
+		"not_in_party": "No estoy en un grupo.",
+		"no_send_commands": "Los comandos que envían otros comandos no se pueden usar aquí.",
+		"author_not_found": "No pude encontrar al usuario que envió este comando.",
+		"trigger_loop": "El activador «{{name}}» se omitió porque los activadores se ejecutaron entre sí demasiadas veces.",
+		"usage": "Uso: {{usage}}",
+		"example": "Ejemplo: {{example}}",
+		"no_arguments": "Este comando no lleva argumentos.",
+		"extra_arguments": "Hay demasiados argumentos para este comando.",
+		"required": "El parámetro «{{name}}» es obligatorio.",
+		"required_option": "Elige una opción para «{{name}}»: {{options}}",
+		"invalid_option": "«{{value}}» no es una opción válida para «{{name}}». Elige una de estas: {{options}}",
+		"not_a_number": "«{{name}}» debe ser un número, no «{{value}}».",
+		"not_a_boolean": "«{{name}}» debe ser true o false, no «{{value}}».",
+		"not_an_object": "«{{name}}» debe ser un objeto JSON válido, no «{{value}}».",
+		"choose_user": "Elige un usuario.",
+		"user": "Usuario {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Cuenta de Epic Games: {{answer}}",
+		"yes": "Sí",
+		"no": "No",
+		"unknown": "Desconocido",
+		"party": "Información del grupo",
+		"party_size": "Tamaño del grupo: {{size}}/{{max}}",
+		"playlist": "Modo de juego: {{playlist}}",
+		"members": "Miembros:",
+		"help_commands": "Comandos disponibles",
+		"help_legend": "Leyenda: <obligatorio>, [opcional], $número, | uno de varios, ...texto libre",
+		"help_not_found": "No hay ningún comando con ese nombre.",
+		"help_command": "Ayuda del comando {{name}}",
+		"help_description": "Descripción: {{description}}",
+		"help_alias": "Otros nombres: {{names}}",
+		"help_private": "Solo en mensajes privados",
+		"help_owners": "Solo para propietarios",
+		"help_admins": "Solo para administradores",
+		"help_whitelist": "Solo para usuarios de la lista blanca",
+		"sitting_out": "No voy a jugar esta partida, así que no iniciaré el emparejamiento.",
+		"matchmaking_off": "Lo siento, el emparejamiento está desactivado en este bot.",
+		"not_ready": "Todavía no puedo iniciar el emparejamiento. Espera 10 segundos e inténtalo de nuevo, o usa otro bot.",
+		"mode_unsupported": "El modo de juego {{mode}} no es compatible. Los modos competitivos y las islas creativas no funcionan con este bot.",
+		"mode_not_allowed": "El modo de juego {{mode}} no es compatible. Elige Dúos, Tríos o Escuadrones, con o sin construcción.",
+		"mode_checks": "Para jugar a otros modos, activa «Desactivar la comprobación del modo de juego» en los ajustes de la categoría. Los lobbies de bots solo son totalmente compatibles con los modos predeterminados.",
+		"mode_sitting_out": "Ahora no voy a participar. Elige un modo compatible y vuelve a marcarte como listo.",
+		"squad_fill": "El relleno de escuadrón puede emparejarte con jugadores reales. Te recomiendo desactivarlo.",
+		"starting": "Iniciando el emparejamiento...\n👀 ¡Disfruta! Únete a nuestro Discord: https://discord.fnlb.net",
+		"several_bots": "Hay varios bots en este grupo, así que el emparejamiento puede fallar. Deja solo un bot para evitar errores.",
+		"match_started": "Emparejamiento terminado. Jugadores reales en la partida: {{players}}",
+		"match_cancelled": "Se canceló el emparejamiento.",
+		"match_failed": "El emparejamiento no se inició ({{mode}}): {{error}}",
+		"no_party": "No estoy en un grupo. Invítame de nuevo.",
+		"invite_again": "Necesito una nueva invitación para iniciar el emparejamiento. Expúlsame e invítame de nuevo.",
+		"party_too_small": "Estoy solo en el grupo. Invítame de nuevo.",
+		"no_mode": "No pude leer el modo de juego actual. Cambia a otro modo, vuelve a este e inténtalo de nuevo.",
+		"cooldown": "Lo siento, debo esperar 20 minutos entre partidas. Inténtalo de nuevo en {{time}} o usa otro bot.",
+		"leader": "No puedo iniciar el emparejamiento como líder del grupo. Invítame a tu grupo en vez de unirte al mío.",
+		"leader_kicked": "Te expulsé porque no puedo iniciar el emparejamiento como líder del grupo. Invítame a tu grupo en vez de unirte al mío.",
+		"no_owner": "No pude encontrar al líder del grupo. Expúlsame e invítame de nuevo.",
+		"no_region": "No pude encontrar la región de emparejamiento. Inténtalo más tarde.",
+		"verify_failed": "No se pudo verificar la partida. Inténtalo más tarde.",
+		"banned": "Lo siento, este bot tiene prohibido el emparejamiento. Inténtalo de nuevo o usa otro bot.",
+		"timed_out": "El emparejamiento superó el límite de 10 minutos. Inténtalo de nuevo.",
+		"ticket_failed": "No se pudo crear el ticket de emparejamiento. Inténtalo más tarde.",
+		"start_failed": "El emparejamiento no se inició. Inténtalo de nuevo.",
+		"epic_error": "Epic Games detuvo el emparejamiento: {{reason}}",
+		"real_players": "No se permite el emparejamiento con jugadores reales. Sal e invítame de nuevo.",
+		"owner_not_ready": "El líder del grupo ya no está listo.",
+		"members_loading": "Algunos miembros del grupo aún no han cargado del todo. Espera un momento e inténtalo de nuevo."
 	}
 }

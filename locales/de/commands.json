@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "Verbindet zwei Texte zu einem.",
 				"usage": {
-					"array1": {
-						"name": "Erste Liste",
-						"description": "Liste am Anfang."
-					},
-					"array2": {
-						"name": "Zweite Liste",
-						"description": "Liste, die am Ende angefügt wird."
-					},
 					"text1": {
 						"name": "Erster Text",
 						"description": "Text am Anfang."
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "Neue Liste mit dem angefügten Element."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Verbindet zwei Listen zu einer.",
+				"usage": {
+					"array1": {
+						"name": "Erste Liste",
+						"description": "Liste am Anfang."
+					},
+					"array2": {
+						"name": "Zweite Liste",
+						"description": "Liste, die am Ende angefügt wird."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Neue Liste mit allen Einträgen."
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "Dieser Bot nimmt leider keine Einladungen an.",
+		"busy": "Ich bin gerade beschäftigt. Ich nehme deine Einladung an, sobald ich fertig bin, oder du probierst einen anderen Bot.",
+		"priority_user": "Ein bevorzugter Benutzer verwendet diesen Bot gerade, deshalb kann ich deine Einladung nicht annehmen. Probiere einen anderen Bot.",
+		"other_invite": "Ich nehme gerade eine andere Einladung an. Versuche es später noch einmal oder nimm einen anderen Bot.",
+		"invite_failed": "Ich kann deine Einladung gerade nicht annehmen. Versuche es noch einmal oder nimm einen anderen Bot.",
+		"too_many_bots": "Diese Lobby hat leider schon die maximale Anzahl aktiver Bots ({{limit}}).",
+		"found_several": "Mehrere Ergebnisse gefunden:",
+		"choose_number": "Sende eine Zahl von 1 bis {{count}}",
+		"choose_timeout": "Die Zeit ist um! Du musst schneller eine Zahl von 1 bis {{count}} senden.",
+		"choose_not_a_number": "Das ist keine Zahl. Sende eine Zahl von 1 bis {{count}}.",
+		"choose_out_of_range": "Die Zahl muss zwischen 1 und {{count}} liegen.",
+		"choose_region": "Gruppenleiter, ich konnte deine Matchmaking-Region nicht finden. Wähle sie bitte aus:",
+		"command_failed": "Der Befehl ist fehlgeschlagen: {{error}}",
+		"command_not_found": "Befehl nicht gefunden.",
+		"not_in_party": "Ich bin in keiner Gruppe.",
+		"no_send_commands": "Befehle, die andere Befehle senden, können hier nicht benutzt werden.",
+		"author_not_found": "Ich konnte den Benutzer nicht finden, der diesen Befehl gesendet hat.",
+		"trigger_loop": "Der Auslöser „{{name}}“ wurde übersprungen, weil Auslöser sich gegenseitig zu oft gestartet haben.",
+		"usage": "Verwendung: {{usage}}",
+		"example": "Beispiel: {{example}}",
+		"no_arguments": "Dieser Befehl hat keine Argumente.",
+		"extra_arguments": "Das sind zu viele Argumente für diesen Befehl.",
+		"required": "Der Parameter „{{name}}“ ist erforderlich.",
+		"required_option": "Wähle eine Option für „{{name}}“: {{options}}",
+		"invalid_option": "„{{value}}“ ist keine gültige Option für „{{name}}“. Wähle eine davon: {{options}}",
+		"not_a_number": "„{{name}}“ muss eine Zahl sein, nicht „{{value}}“.",
+		"not_a_boolean": "„{{name}}“ muss true oder false sein, nicht „{{value}}“.",
+		"not_an_object": "„{{name}}“ muss ein gültiges JSON-Objekt sein, nicht „{{value}}“.",
+		"choose_user": "Bitte wähle einen Benutzer.",
+		"user": "Benutzer {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Epic-Games-Konto: {{answer}}",
+		"yes": "Ja",
+		"no": "Nein",
+		"unknown": "Unbekannt",
+		"party": "Gruppeninformationen",
+		"party_size": "Gruppengröße: {{size}}/{{max}}",
+		"playlist": "Spielmodus: {{playlist}}",
+		"members": "Mitglieder:",
+		"help_commands": "Verfügbare Befehle",
+		"help_legend": "Legende: <erforderlich>, [optional], $Zahl, | eins von mehreren, ...freier Text",
+		"help_not_found": "Es gibt keinen Befehl mit diesem Namen.",
+		"help_command": "Hilfe zum Befehl {{name}}",
+		"help_description": "Beschreibung: {{description}}",
+		"help_alias": "Andere Namen: {{names}}",
+		"help_private": "Nur in privaten Nachrichten",
+		"help_owners": "Nur für Besitzer",
+		"help_admins": "Nur für Admins",
+		"help_whitelist": "Nur für Benutzer auf der Whitelist",
+		"sitting_out": "Ich setze gerade aus, deshalb starte ich kein Matchmaking.",
+		"matchmaking_off": "Matchmaking ist bei diesem Bot leider ausgeschaltet.",
+		"not_ready": "Ich kann das Matchmaking noch nicht starten. Warte 10 Sekunden und versuche es noch einmal, oder nimm einen anderen Bot.",
+		"mode_unsupported": "Der Spielmodus {{mode}} wird nicht unterstützt. Wettkampfmodi und Kreativinseln funktionieren mit diesem Bot nicht.",
+		"mode_not_allowed": "Der Spielmodus {{mode}} wird nicht unterstützt. Wähle Duos, Trios oder Teams, mit oder ohne Bauen.",
+		"mode_checks": "Um andere Modi zu spielen, aktiviere „Spielmodus-Prüfung ausschalten“ in den Kategorie-Einstellungen. Bot-Lobbys werden nur in den Standardmodi vollständig unterstützt.",
+		"mode_sitting_out": "Ich setze jetzt aus. Wähle einen unterstützten Modus und mach dich wieder bereit.",
+		"squad_fill": "Durch das Auffüllen des Teams kannst du mit echten Spielern zusammenkommen. Ich empfehle, es auszuschalten.",
+		"starting": "Matchmaking wird gestartet...\n👀 Viel Spaß! Komm auf unseren Discord: https://discord.fnlb.net",
+		"several_bots": "In dieser Gruppe sind mehrere Bots, deshalb kann das Matchmaking fehlschlagen. Behalte nur einen Bot, um Fehler zu vermeiden.",
+		"match_started": "Matchmaking abgeschlossen. Echte Spieler im Match: {{players}}",
+		"match_cancelled": "Das Matchmaking wurde abgebrochen.",
+		"match_failed": "Das Matchmaking wurde nicht gestartet ({{mode}}): {{error}}",
+		"no_party": "Ich bin in keiner Gruppe. Bitte lade mich noch einmal ein.",
+		"invite_again": "Ich brauche eine neue Einladung, um das Matchmaking zu starten. Bitte wirf mich raus und lade mich noch einmal ein.",
+		"party_too_small": "Ich bin allein in der Gruppe. Bitte lade mich noch einmal ein.",
+		"no_mode": "Ich konnte den aktuellen Spielmodus nicht lesen. Wechsle zu einem anderen Modus, dann zurück zu diesem, und versuche es noch einmal.",
+		"cooldown": "Ich muss zwischen zwei Matches leider 20 Minuten warten. Versuche es in {{time}} noch einmal oder nimm einen anderen Bot.",
+		"leader": "Ich kann das Matchmaking nicht als Gruppenleiter starten. Bitte lade mich in deine Gruppe ein, statt meiner beizutreten.",
+		"leader_kicked": "Ich habe dich rausgeworfen, weil ich das Matchmaking nicht als Gruppenleiter starten kann. Bitte lade mich in deine Gruppe ein, statt meiner beizutreten.",
+		"no_owner": "Ich konnte den Gruppenleiter nicht finden. Bitte wirf mich raus und lade mich noch einmal ein.",
+		"no_region": "Ich konnte die Matchmaking-Region nicht finden. Bitte versuche es später noch einmal.",
+		"verify_failed": "Das Match konnte nicht überprüft werden. Bitte versuche es später noch einmal.",
+		"banned": "Dieser Bot ist leider vom Matchmaking gesperrt. Versuche es noch einmal oder nimm einen anderen Bot.",
+		"timed_out": "Das Matchmaking hat das Limit von 10 Minuten überschritten. Bitte versuche es noch einmal.",
+		"ticket_failed": "Das Matchmaking-Ticket konnte nicht erstellt werden. Bitte versuche es später noch einmal.",
+		"start_failed": "Das Matchmaking wurde nicht gestartet. Bitte versuche es noch einmal.",
+		"epic_error": "Epic Games hat das Matchmaking beendet: {{reason}}",
+		"real_players": "Matchmaking mit echten Spielern ist nicht erlaubt. Bitte verlass die Gruppe und lade mich noch einmal ein.",
+		"owner_not_ready": "Der Gruppenleiter ist nicht mehr bereit.",
+		"members_loading": "Einige Gruppenmitglieder sind noch nicht vollständig geladen. Warte einen Moment und versuche es noch einmal."
 	}
 }

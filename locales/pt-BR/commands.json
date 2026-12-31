@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "Junta dois textos em um.",
 				"usage": {
-					"array1": {
-						"name": "Primeira lista",
-						"description": "Lista inicial."
-					},
-					"array2": {
-						"name": "Segunda lista",
-						"description": "Lista adicionada no final."
-					},
 					"text1": {
 						"name": "Primeiro texto",
 						"description": "Texto inicial."
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "Nova lista com o item adicionado."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Junta duas listas em uma.",
+				"usage": {
+					"array1": {
+						"name": "Primeira lista",
+						"description": "Lista inicial."
+					},
+					"array2": {
+						"name": "Segunda lista",
+						"description": "Lista adicionada no final."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Nova lista com todos os itens."
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "Desculpe, este bot não aceita convites.",
+		"busy": "Estou um pouco ocupado agora. Vou aceitar seu convite quando terminar, ou você pode tentar outro bot.",
+		"priority_user": "Um usuário com prioridade está usando este bot, então não posso aceitar seu convite. Tente outro bot.",
+		"other_invite": "Estou aceitando outro convite agora. Tente mais tarde ou use outro bot.",
+		"invite_failed": "Não posso aceitar seu convite agora. Tente de novo ou use outro bot.",
+		"too_many_bots": "Desculpe, este lobby já tem o número máximo de bots ativos ({{limit}}).",
+		"found_several": "Vários resultados encontrados:",
+		"choose_number": "Envie um número de 1 a {{count}}",
+		"choose_timeout": "O tempo acabou! Você precisa enviar um número de 1 a {{count}} mais rápido.",
+		"choose_not_a_number": "Isso não é um número. Envie um número de 1 a {{count}}.",
+		"choose_out_of_range": "O número deve ser de 1 a {{count}}.",
+		"choose_region": "Líder do grupo, não encontrei sua região de busca de partida. Escolha uma:",
+		"command_failed": "O comando falhou: {{error}}",
+		"command_not_found": "Comando não encontrado.",
+		"not_in_party": "Não estou em um grupo.",
+		"no_send_commands": "Comandos que enviam outros comandos não podem ser usados aqui.",
+		"author_not_found": "Não encontrei o usuário que enviou este comando.",
+		"trigger_loop": "O gatilho \"{{name}}\" foi ignorado porque os gatilhos executaram uns aos outros vezes demais.",
+		"usage": "Uso: {{usage}}",
+		"example": "Exemplo: {{example}}",
+		"no_arguments": "Este comando não aceita argumentos.",
+		"extra_arguments": "Há argumentos demais para este comando.",
+		"required": "O parâmetro \"{{name}}\" é obrigatório.",
+		"required_option": "Escolha uma opção para \"{{name}}\": {{options}}",
+		"invalid_option": "\"{{value}}\" não é uma opção válida para \"{{name}}\". Escolha uma destas: {{options}}",
+		"not_a_number": "\"{{name}}\" deve ser um número, não \"{{value}}\".",
+		"not_a_boolean": "\"{{name}}\" deve ser true ou false, não \"{{value}}\".",
+		"not_an_object": "\"{{name}}\" deve ser um objeto JSON válido, não \"{{value}}\".",
+		"choose_user": "Escolha um usuário.",
+		"user": "Usuário {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Conta da Epic Games: {{answer}}",
+		"yes": "Sim",
+		"no": "Não",
+		"unknown": "Desconhecido",
+		"party": "Informações do grupo",
+		"party_size": "Tamanho do grupo: {{size}}/{{max}}",
+		"playlist": "Modo de jogo: {{playlist}}",
+		"members": "Membros:",
+		"help_commands": "Comandos disponíveis",
+		"help_legend": "Legenda: <obrigatório>, [opcional], $número, | um de vários, ...texto livre",
+		"help_not_found": "Não existe nenhum comando com esse nome.",
+		"help_command": "Ajuda do comando {{name}}",
+		"help_description": "Descrição: {{description}}",
+		"help_alias": "Outros nomes: {{names}}",
+		"help_private": "Só em mensagens privadas",
+		"help_owners": "Só para donos",
+		"help_admins": "Só para administradores",
+		"help_whitelist": "Só para usuários da lista de permissão",
+		"sitting_out": "Estou de fora da partida, então não vou iniciar a busca de partida.",
+		"matchmaking_off": "Desculpe, a busca de partida está desativada neste bot.",
+		"not_ready": "Ainda não posso iniciar a busca de partida. Espere 10 segundos e tente de novo, ou use outro bot.",
+		"mode_unsupported": "O modo de jogo {{mode}} não é compatível. Modos competitivos e ilhas criativas não funcionam com este bot.",
+		"mode_not_allowed": "O modo de jogo {{mode}} não é compatível. Escolha Duplas, Trios ou Esquadrões, com ou sem construção.",
+		"mode_checks": "Para jogar outros modos, ative \"Desativar a verificação do modo de jogo\" nas configurações da categoria. Os lobbies de bots só são totalmente compatíveis com os modos padrão.",
+		"mode_sitting_out": "Agora vou ficar de fora. Escolha um modo compatível e fique pronto de novo.",
+		"squad_fill": "O preenchimento de esquadrão pode colocar você com jogadores reais. Recomendo desativar.",
+		"starting": "Iniciando a busca de partida...\n👀 Aproveite! Entre no nosso Discord: https://discord.fnlb.net",
+		"several_bots": "Há vários bots neste grupo, então a busca de partida pode falhar. Deixe só um bot para evitar erros.",
+		"match_started": "Busca de partida concluída. Jogadores reais na partida: {{players}}",
+		"match_cancelled": "A busca de partida foi cancelada.",
+		"match_failed": "A busca de partida não começou ({{mode}}): {{error}}",
+		"no_party": "Não estou em um grupo. Me convide de novo.",
+		"invite_again": "Preciso de um novo convite para iniciar a busca de partida. Me expulse e me convide de novo.",
+		"party_too_small": "Estou sozinho no grupo. Me convide de novo.",
+		"no_mode": "Não consegui ler o modo de jogo atual. Mude para outro modo, volte para este e tente de novo.",
+		"cooldown": "Desculpe, preciso esperar 20 minutos entre partidas. Tente de novo em {{time}} ou use outro bot.",
+		"leader": "Não posso iniciar a busca de partida como líder do grupo. Me convide para o seu grupo em vez de entrar no meu.",
+		"leader_kicked": "Expulsei você porque não posso iniciar a busca de partida como líder do grupo. Me convide para o seu grupo em vez de entrar no meu.",
+		"no_owner": "Não encontrei o líder do grupo. Me expulse e me convide de novo.",
+		"no_region": "Não encontrei a região de busca de partida. Tente mais tarde.",
+		"verify_failed": "Não foi possível verificar a partida. Tente mais tarde.",
+		"banned": "Desculpe, este bot está banido da busca de partida. Tente de novo ou use outro bot.",
+		"timed_out": "A busca de partida passou do limite de 10 minutos. Tente de novo.",
+		"ticket_failed": "Não foi possível criar o tíquete de busca de partida. Tente mais tarde.",
+		"start_failed": "A busca de partida não começou. Tente de novo.",
+		"epic_error": "A Epic Games interrompeu a busca de partida: {{reason}}",
+		"real_players": "A busca de partida com jogadores reais não é permitida. Saia e me convide de novo.",
+		"owner_not_ready": "O líder do grupo não está mais pronto.",
+		"members_loading": "Alguns membros do grupo ainda não carregaram por completo. Espere um momento e tente de novo."
 	}
 }

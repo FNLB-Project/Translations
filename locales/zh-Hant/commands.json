@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "將兩段文字合併為一段。",
 				"usage": {
-					"array1": {
-						"name": "第一個清單",
-						"description": "起始清單。"
-					},
-					"array2": {
-						"name": "第二個清單",
-						"description": "要新增到末尾的清單。"
-					},
 					"text1": {
 						"name": "第一段文字",
 						"description": "起始文字。"
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "新增了項目的新清單。"
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "將兩個清單合併為一個。",
+				"usage": {
+					"array1": {
+						"name": "第一個清單",
+						"description": "起始清單。"
+					},
+					"array2": {
+						"name": "第二個清單",
+						"description": "要新增到末尾的清單。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "包含所有項目的新清單。"
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "抱歉，這個機器人不接受邀請。",
+		"busy": "我現在有點忙。忙完後我會接受你的邀請，你也可以試試其他機器人。",
+		"priority_user": "有優先使用者正在使用這個機器人，所以我無法接受你的邀請。請試試其他機器人。",
+		"other_invite": "我正在接受另一個邀請。請稍後重試或使用其他機器人。",
+		"invite_failed": "我現在無法接受你的邀請。請重試或使用其他機器人。",
+		"too_many_bots": "抱歉，此大廳的活躍機器人數量已達上限（{{limit}}）。",
+		"found_several": "找到多個結果：",
+		"choose_number": "傳送 1 到 {{count}} 之間的數字",
+		"choose_timeout": "時間到！你需要更快地傳送 1 到 {{count}} 之間的數字。",
+		"choose_not_a_number": "這不是數字。請傳送 1 到 {{count}} 之間的數字。",
+		"choose_out_of_range": "數字必須在 1 到 {{count}} 之間。",
+		"choose_region": "隊長，我找不到你的配對地區。請選擇：",
+		"command_failed": "指令執行失敗：{{error}}",
+		"command_not_found": "找不到指令。",
+		"not_in_party": "我不在隊伍中。",
+		"no_send_commands": "會傳送其他指令的指令不能在這裡使用。",
+		"author_not_found": "我找不到傳送此指令的使用者。",
+		"trigger_loop": "觸發器之間相互執行的次數過多，因此跳過了觸發器「{{name}}」。",
+		"usage": "用法：{{usage}}",
+		"example": "範例：{{example}}",
+		"no_arguments": "此指令不需要參數。",
+		"extra_arguments": "此指令的參數過多。",
+		"required": "參數「{{name}}」為必填項。",
+		"required_option": "請為「{{name}}」選擇一個選項：{{options}}",
+		"invalid_option": "「{{value}}」不是「{{name}}」的有效選項。請從以下選項中選擇：{{options}}",
+		"not_a_number": "「{{name}}」必須是數字，而不是「{{value}}」。",
+		"not_a_boolean": "「{{name}}」必須是 true 或 false，而不是「{{value}}」。",
+		"not_an_object": "「{{name}}」必須是有效的 JSON 物件，而不是「{{value}}」。",
+		"choose_user": "請選擇一個使用者。",
+		"user": "使用者 {{name}}",
+		"id": "ID：{{id}}",
+		"epic_account": "Epic Games 帳戶：{{answer}}",
+		"yes": "是",
+		"no": "否",
+		"unknown": "未知",
+		"party": "隊伍資訊",
+		"party_size": "隊伍人數：{{size}}/{{max}}",
+		"playlist": "遊戲模式：{{playlist}}",
+		"members": "成員：",
+		"help_commands": "可用指令",
+		"help_legend": "圖例：<必填>、[可選]、$數字、| 多選一、...任意文字",
+		"help_not_found": "沒有這個名稱的指令。",
+		"help_command": "指令 {{name}} 的幫助",
+		"help_description": "說明：{{description}}",
+		"help_alias": "其他名稱：{{names}}",
+		"help_private": "僅限私訊",
+		"help_owners": "僅限所有者",
+		"help_admins": "僅限管理員",
+		"help_whitelist": "僅限白名單使用者",
+		"sitting_out": "我這一場不參加，所以不會開始配對。",
+		"matchmaking_off": "抱歉，這個機器人已關閉配對。",
+		"not_ready": "我還不能開始配對。請等待 10 秒後重試，或使用其他機器人。",
+		"mode_unsupported": "不支援遊戲模式 {{mode}}。競技模式和創意島嶼無法與這個機器人一起使用。",
+		"mode_not_allowed": "不支援遊戲模式 {{mode}}。請選擇雙人、三人或四人小隊，有無建造均可。",
+		"mode_checks": "要玩其他模式，請在分類設定中開啟「關閉遊戲模式檢查」。只有預設模式完全支援機器人大廳。",
+		"mode_sitting_out": "我現在不參加。請選擇支援的模式並重新準備。",
+		"squad_fill": "小隊補位可能會讓你配對到真實玩家。建議將其關閉。",
+		"starting": "正在開始配對...\n👀 祝你玩得開心！加入我們的 Discord：https://discord.fnlb.net",
+		"several_bots": "此隊伍中有多個機器人，配對可能會失敗。請只保留一個機器人以避免錯誤。",
+		"match_started": "配對完成。比賽中的真實玩家：{{players}}",
+		"match_cancelled": "配對已取消。",
+		"match_failed": "配對未能開始（{{mode}}）：{{error}}",
+		"no_party": "我不在隊伍中。請重新邀請我。",
+		"invite_again": "我需要新的邀請才能開始配對。請將我踢出後重新邀請。",
+		"party_too_small": "隊伍中只有我一個人。請重新邀請我。",
+		"no_mode": "我無法讀取目前的遊戲模式。請切換到其他模式，再切換回來，然後重試。",
+		"cooldown": "抱歉，兩場比賽之間我必須等待 20 分鐘。請在 {{time}} 後重試，或使用其他機器人。",
+		"leader": "我是隊長時無法開始配對。請邀請我加入你的隊伍，而不是加入我的隊伍。",
+		"leader_kicked": "我是隊長時無法開始配對，所以把你踢出了隊伍。請邀請我加入你的隊伍，而不是加入我的隊伍。",
+		"no_owner": "我找不到隊長。請將我踢出後重新邀請。",
+		"no_region": "我找不到配對地區。請稍後重試。",
+		"verify_failed": "無法驗證比賽。請稍後重試。",
+		"banned": "抱歉，這個機器人已被禁止配對。請重試或使用其他機器人。",
+		"timed_out": "配對超過了 10 分鐘的限制。請重試。",
+		"ticket_failed": "無法建立配對票據。請稍後重試。",
+		"start_failed": "配對未能開始。請重試。",
+		"epic_error": "Epic Games 停止了配對：{{reason}}",
+		"real_players": "不允許與真實玩家配對。請離開後重新邀請我。",
+		"owner_not_ready": "隊長已不再處於準備狀態。",
+		"members_loading": "部分隊伍成員尚未完全載入。請稍等片刻後重試。"
 	}
 }

@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "İki metni birleştirir.",
 				"usage": {
-					"array1": {
-						"name": "Birinci liste",
-						"description": "Başlangıç listesi."
-					},
-					"array2": {
-						"name": "İkinci liste",
-						"description": "Sona eklenecek liste."
-					},
 					"text1": {
 						"name": "Birinci metin",
 						"description": "Başlangıç metni."
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "Öğenin eklendiği yeni liste."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "İki listeyi tek listede birleştirir.",
+				"usage": {
+					"array1": {
+						"name": "Birinci liste",
+						"description": "Başlangıç listesi."
+					},
+					"array2": {
+						"name": "İkinci liste",
+						"description": "Sona eklenecek liste."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Tüm öğeleri içeren yeni liste."
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "Üzgünüm, bu bot davet kabul etmiyor.",
+		"busy": "Şu anda biraz meşgulüm. İşim bitince davetini kabul edeceğim ya da başka bir bot deneyebilirsin.",
+		"priority_user": "Bu botu şu anda öncelikli bir kullanıcı kullanıyor, bu yüzden davetini kabul edemiyorum. Başka bir bot dene.",
+		"other_invite": "Şu anda başka bir daveti kabul ediyorum. Daha sonra tekrar dene veya başka bir bot kullan.",
+		"invite_failed": "Şu anda davetini kabul edemiyorum. Tekrar dene veya başka bir bot kullan.",
+		"too_many_bots": "Üzgünüm, bu lobide zaten en fazla sayıda etkin bot var ({{limit}}).",
+		"found_several": "Birden fazla sonuç bulundu:",
+		"choose_number": "1 ile {{count}} arasında bir sayı gönder",
+		"choose_timeout": "Süre doldu! 1 ile {{count}} arasında bir sayıyı daha hızlı göndermelisin.",
+		"choose_not_a_number": "Bu bir sayı değil. 1 ile {{count}} arasında bir sayı gönder.",
+		"choose_out_of_range": "Sayı 1 ile {{count}} arasında olmalı.",
+		"choose_region": "Grup lideri, eşleştirme bölgeni bulamadım. Lütfen seç:",
+		"command_failed": "Komut başarısız oldu: {{error}}",
+		"command_not_found": "Komut bulunamadı.",
+		"not_in_party": "Bir grupta değilim.",
+		"no_send_commands": "Başka komutlar gönderen komutlar burada kullanılamaz.",
+		"author_not_found": "Bu komutu gönderen kullanıcıyı bulamadım.",
+		"trigger_loop": "Tetikleyiciler birbirini çok fazla kez çalıştırdığı için \"{{name}}\" tetikleyicisi atlandı.",
+		"usage": "Kullanım: {{usage}}",
+		"example": "Örnek: {{example}}",
+		"no_arguments": "Bu komut argüman almaz.",
+		"extra_arguments": "Bu komut için çok fazla argüman var.",
+		"required": "\"{{name}}\" parametresi zorunlu.",
+		"required_option": "\"{{name}}\" için bir seçenek seç: {{options}}",
+		"invalid_option": "\"{{value}}\", \"{{name}}\" için geçerli bir seçenek değil. Şunlardan birini seç: {{options}}",
+		"not_a_number": "\"{{name}}\" bir sayı olmalı, \"{{value}}\" değil.",
+		"not_a_boolean": "\"{{name}}\" true veya false olmalı, \"{{value}}\" değil.",
+		"not_an_object": "\"{{name}}\" geçerli bir JSON nesnesi olmalı, \"{{value}}\" değil.",
+		"choose_user": "Lütfen bir kullanıcı seç.",
+		"user": "Kullanıcı: {{name}}",
+		"id": "Kimlik: {{id}}",
+		"epic_account": "Epic Games hesabı: {{answer}}",
+		"yes": "Evet",
+		"no": "Hayır",
+		"unknown": "Bilinmiyor",
+		"party": "Grup bilgileri",
+		"party_size": "Grup boyutu: {{size}}/{{max}}",
+		"playlist": "Oyun modu: {{playlist}}",
+		"members": "Üyeler:",
+		"help_commands": "Kullanılabilir komutlar",
+		"help_legend": "Açıklama: <zorunlu>, [isteğe bağlı], $sayı, | birkaçından biri, ...serbest metin",
+		"help_not_found": "Bu adda bir komut yok.",
+		"help_command": "{{name}} komutu için yardım",
+		"help_description": "Açıklama: {{description}}",
+		"help_alias": "Diğer adlar: {{names}}",
+		"help_private": "Yalnızca özel mesajlarda",
+		"help_owners": "Yalnızca sahipler için",
+		"help_admins": "Yalnızca yöneticiler için",
+		"help_whitelist": "Yalnızca beyaz listedeki kullanıcılar için",
+		"sitting_out": "Bu maçta yokum, bu yüzden eşleştirmeyi başlatmayacağım.",
+		"matchmaking_off": "Üzgünüm, bu botta eşleştirme kapalı.",
+		"not_ready": "Eşleştirmeyi henüz başlatamıyorum. 10 saniye bekleyip tekrar dene veya başka bir bot kullan.",
+		"mode_unsupported": "{{mode}} oyun modu desteklenmiyor. Rekabetçi modlar ve yaratıcı adalar bu botla çalışmaz.",
+		"mode_not_allowed": "{{mode}} oyun modu desteklenmiyor. İnşa olan veya olmayan İkili, Üçlü ya da Ekip modunu seç.",
+		"mode_checks": "Başka modlar oynamak için kategori ayarlarında \"Oyun modu kontrolünü kapat\" seçeneğini aç. Bot lobileri yalnızca varsayılan modlarda tam olarak desteklenir.",
+		"mode_sitting_out": "Şimdilik katılmıyorum. Desteklenen bir mod seç ve tekrar hazır ol.",
+		"squad_fill": "Ekip doldurma seni gerçek oyuncularla eşleştirebilir. Kapatmanı öneririm.",
+		"starting": "Eşleştirme başlatılıyor...\n👀 İyi eğlenceler! Discord sunucumuza katıl: https://discord.fnlb.net",
+		"several_bots": "Bu grupta birden fazla bot var, bu yüzden eşleştirme başarısız olabilir. Hataları önlemek için yalnızca bir bot bırak.",
+		"match_started": "Eşleştirme tamamlandı. Maçtaki gerçek oyuncular: {{players}}",
+		"match_cancelled": "Eşleştirme iptal edildi.",
+		"match_failed": "Eşleştirme başlamadı ({{mode}}): {{error}}",
+		"no_party": "Bir grupta değilim. Lütfen beni tekrar davet et.",
+		"invite_again": "Eşleştirmeyi başlatmak için yeni bir davete ihtiyacım var. Lütfen beni at ve tekrar davet et.",
+		"party_too_small": "Grupta tek başımayım. Lütfen beni tekrar davet et.",
+		"no_mode": "Geçerli oyun modunu okuyamadım. Başka bir moda geç, bu moda geri dön ve tekrar dene.",
+		"cooldown": "Üzgünüm, maçlar arasında 20 dakika beklemem gerekiyor. {{time}} sonra tekrar dene veya başka bir bot kullan.",
+		"leader": "Grup lideriyken eşleştirmeyi başlatamam. Lütfen benim grubuma katılmak yerine beni kendi grubuna davet et.",
+		"leader_kicked": "Grup lideriyken eşleştirmeyi başlatamadığım için seni attım. Lütfen benim grubuma katılmak yerine beni kendi grubuna davet et.",
+		"no_owner": "Grup liderini bulamadım. Lütfen beni at ve tekrar davet et.",
+		"no_region": "Eşleştirme bölgesini bulamadım. Lütfen daha sonra tekrar dene.",
+		"verify_failed": "Maç doğrulanamadı. Lütfen daha sonra tekrar dene.",
+		"banned": "Üzgünüm, bu botun eşleştirmesi yasaklandı. Tekrar dene veya başka bir bot kullan.",
+		"timed_out": "Eşleştirme 10 dakikalık sınırı aştı. Lütfen tekrar dene.",
+		"ticket_failed": "Eşleştirme bileti oluşturulamadı. Lütfen daha sonra tekrar dene.",
+		"start_failed": "Eşleştirme başlamadı. Lütfen tekrar dene.",
+		"epic_error": "Epic Games eşleştirmeyi durdurdu: {{reason}}",
+		"real_players": "Gerçek oyuncularla eşleştirmeye izin verilmiyor. Lütfen ayrıl ve beni tekrar davet et.",
+		"owner_not_ready": "Grup lideri artık hazır değil.",
+		"members_loading": "Bazı grup üyeleri henüz tam olarak yüklenmedi. Biraz bekleyip tekrar dene."
 	}
 }

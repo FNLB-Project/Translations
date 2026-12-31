@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "Joins two texts into one.",
 				"usage": {
-					"array1": {
-						"name": "First list",
-						"description": "List to start with."
-					},
-					"array2": {
-						"name": "Second list",
-						"description": "List to add at the end."
-					},
 					"text1": {
 						"name": "First text",
 						"description": "Text to start with."
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "New list with the item added."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Joins two lists into one.",
+				"usage": {
+					"array1": {
+						"name": "First list",
+						"description": "List to start with."
+					},
+					"array2": {
+						"name": "Second list",
+						"description": "List to add at the end."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "New list with all the items."
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "Sorry, this bot doesn't accept invites.",
+		"busy": "I'm a little busy right now. I'll accept your invite when I finish, or you can try another bot.",
+		"priority_user": "A priority user is using this bot right now, so I can't accept your invite. Please try another bot.",
+		"other_invite": "I'm accepting another invite right now. Please try again later or use another bot.",
+		"invite_failed": "I can't accept your invite right now. Please try again or use another bot.",
+		"too_many_bots": "Sorry, this lobby already has the maximum number of active bots ({{limit}}).",
+		"found_several": "Found several results:",
+		"choose_number": "Send a number from 1 to {{count}}",
+		"choose_timeout": "Time's up! You need to send a number from 1 to {{count}} sooner.",
+		"choose_not_a_number": "That isn't a number. Send a number from 1 to {{count}}.",
+		"choose_out_of_range": "The number must be from 1 to {{count}}.",
+		"choose_region": "Party leader, I couldn't find your matchmaking region. Please choose it:",
+		"command_failed": "The command failed: {{error}}",
+		"command_not_found": "Command not found.",
+		"not_in_party": "I'm not in a party.",
+		"no_send_commands": "Commands that send other commands can't be used here.",
+		"author_not_found": "I couldn't find the user who sent this command.",
+		"trigger_loop": "The trigger \"{{name}}\" was skipped because triggers ran each other too many times.",
+		"usage": "Usage: {{usage}}",
+		"example": "Example: {{example}}",
+		"no_arguments": "This command doesn't take any arguments.",
+		"extra_arguments": "There are too many arguments for this command.",
+		"required": "The parameter \"{{name}}\" is required.",
+		"required_option": "Choose an option for \"{{name}}\": {{options}}",
+		"invalid_option": "\"{{value}}\" isn't a valid option for \"{{name}}\". Choose one of: {{options}}",
+		"not_a_number": "\"{{name}}\" must be a number, not \"{{value}}\".",
+		"not_a_boolean": "\"{{name}}\" must be true or false, not \"{{value}}\".",
+		"not_an_object": "\"{{name}}\" must be a valid JSON object, not \"{{value}}\".",
+		"choose_user": "Please choose a user.",
+		"user": "User {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Epic Games account: {{answer}}",
+		"yes": "Yes",
+		"no": "No",
+		"unknown": "Unknown",
+		"party": "Party information",
+		"party_size": "Party size: {{size}}/{{max}}",
+		"playlist": "Playlist: {{playlist}}",
+		"members": "Members:",
+		"help_commands": "Available commands",
+		"help_legend": "Legend: <required>, [optional], $number, | one of several, ...free text",
+		"help_not_found": "There's no command with that name.",
+		"help_command": "Help for the command {{name}}",
+		"help_description": "Description: {{description}}",
+		"help_alias": "Other names: {{names}}",
+		"help_private": "Only in private messages",
+		"help_owners": "Only for owners",
+		"help_admins": "Only for admins",
+		"help_whitelist": "Only for users on the whitelist",
+		"sitting_out": "I'm sitting out, so I won't start matchmaking.",
+		"matchmaking_off": "Sorry, matchmaking is turned off on this bot.",
+		"not_ready": "I can't start matchmaking yet. Wait 10 seconds and try again, or use another bot.",
+		"mode_unsupported": "The game mode {{mode}} isn't supported. Competitive modes and creative islands don't work with this bot.",
+		"mode_not_allowed": "The game mode {{mode}} isn't supported. Choose Duos, Trios or Squads, with or without building.",
+		"mode_checks": "To play other modes, turn on \"Disable Game Mode Checks\" in the category settings. Bot lobbies are only fully supported in the default modes.",
+		"mode_sitting_out": "I'm sitting out now. Choose a supported mode and ready up again.",
+		"squad_fill": "Squad fill can match you with real players. I recommend turning it off.",
+		"starting": "Starting matchmaking...\n👀 Enjoy! Join our Discord: https://discord.fnlb.net",
+		"several_bots": "There are several bots in this party, so matchmaking may fail. Keep only one bot to avoid errors.",
+		"match_started": "Matchmaking finished. Real players in the match: {{players}}",
+		"match_cancelled": "Matchmaking was cancelled.",
+		"match_failed": "Matchmaking didn't start ({{mode}}): {{error}}",
+		"no_party": "I'm not in a party. Please invite me again.",
+		"invite_again": "I need a new invite to start matchmaking. Please kick me and invite me again.",
+		"party_too_small": "I'm alone in the party. Please invite me again.",
+		"no_mode": "I couldn't read the current game mode. Switch to another mode, come back to this one and try again.",
+		"cooldown": "Sorry, I must wait 20 minutes between matches. Try again in {{time}} or use another bot.",
+		"leader": "I can't start matchmaking as the party leader. Please invite me to your party instead of joining mine.",
+		"leader_kicked": "I kicked you because I can't start matchmaking as the party leader. Please invite me to your party instead of joining mine.",
+		"no_owner": "I couldn't find the party leader. Please kick me and invite me again.",
+		"no_region": "I couldn't find the matchmaking region. Please try again later.",
+		"verify_failed": "The match couldn't be verified. Please try again later.",
+		"banned": "Sorry, this bot is banned from matchmaking. Please try again or use another bot.",
+		"timed_out": "Matchmaking timed out after 10 minutes. Please try again.",
+		"ticket_failed": "The matchmaking ticket couldn't be created. Please try again later.",
+		"start_failed": "Matchmaking didn't start. Please try again.",
+		"epic_error": "Epic Games stopped the matchmaking: {{reason}}",
+		"real_players": "Matchmaking with real players isn't allowed. Please leave and invite me again.",
+		"owner_not_ready": "The party leader is no longer ready.",
+		"members_loading": "Some party members haven't fully loaded yet. Wait a moment and try again."
 	}
 }

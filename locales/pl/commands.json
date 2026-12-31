@@ -1746,14 +1746,6 @@
 			"config": {
 				"description": "Łączy dwa teksty w jeden.",
 				"usage": {
-					"array1": {
-						"name": "Pierwsza lista",
-						"description": "Lista początkowa."
-					},
-					"array2": {
-						"name": "Druga lista",
-						"description": "Lista do dodania na końcu."
-					},
 					"text1": {
 						"name": "Pierwszy tekst",
 						"description": "Tekst początkowy."
@@ -1838,6 +1830,26 @@
 				"outputs": {
 					"result": {
 						"description": "Nowa lista z dodanym elementem."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Łączy dwie listy w jedną.",
+				"usage": {
+					"array1": {
+						"name": "Pierwsza lista",
+						"description": "Lista początkowa."
+					},
+					"array2": {
+						"name": "Druga lista",
+						"description": "Lista do dodania na końcu."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Nowa lista ze wszystkimi elementami."
 					}
 				}
 			}
@@ -2505,5 +2517,87 @@
 				}
 			}
 		}
+	},
+	"chat": {
+		"invites_off": "Przepraszam, ten bot nie przyjmuje zaproszeń.",
+		"busy": "Jestem teraz trochę zajęty. Przyjmę twoje zaproszenie, gdy skończę. Możesz też spróbować z innym botem.",
+		"priority_user": "Z tego bota korzysta teraz użytkownik z pierwszeństwem, więc nie mogę przyjąć twojego zaproszenia. Spróbuj z innym botem.",
+		"other_invite": "Właśnie przyjmuję inne zaproszenie. Spróbuj później lub użyj innego bota.",
+		"invite_failed": "Nie mogę teraz przyjąć twojego zaproszenia. Spróbuj ponownie lub użyj innego bota.",
+		"too_many_bots": "Przepraszam, w tym lobby jest już maksymalna liczba aktywnych botów ({{limit}}).",
+		"found_several": "Znaleziono kilka wyników:",
+		"choose_number": "Wyślij liczbę od 1 do {{count}}",
+		"choose_timeout": "Czas minął! Musisz szybciej wysłać liczbę od 1 do {{count}}.",
+		"choose_not_a_number": "To nie jest liczba. Wyślij liczbę od 1 do {{count}}.",
+		"choose_out_of_range": "Liczba musi być od 1 do {{count}}.",
+		"choose_region": "Liderze grupy, nie udało mi się znaleźć twojego regionu dobierania graczy. Wybierz go:",
+		"command_failed": "Komenda nie powiodła się: {{error}}",
+		"command_not_found": "Nie znaleziono komendy.",
+		"not_in_party": "Nie jestem w grupie.",
+		"no_send_commands": "Komend, które wysyłają inne komendy, nie można tu używać.",
+		"author_not_found": "Nie udało mi się znaleźć użytkownika, który wysłał tę komendę.",
+		"trigger_loop": "Wyzwalacz „{{name}}” został pominięty, bo wyzwalacze uruchamiały się nawzajem zbyt wiele razy.",
+		"usage": "Użycie: {{usage}}",
+		"example": "Przykład: {{example}}",
+		"no_arguments": "Ta komenda nie przyjmuje argumentów.",
+		"extra_arguments": "Za dużo argumentów dla tej komendy.",
+		"required": "Parametr „{{name}}” jest wymagany.",
+		"required_option": "Wybierz opcję dla „{{name}}”: {{options}}",
+		"invalid_option": "„{{value}}” nie jest prawidłową opcją dla „{{name}}”. Wybierz jedną z: {{options}}",
+		"not_a_number": "„{{name}}” musi być liczbą, a nie „{{value}}”.",
+		"not_a_boolean": "„{{name}}” musi mieć wartość true lub false, a nie „{{value}}”.",
+		"not_an_object": "„{{name}}” musi być prawidłowym obiektem JSON, a nie „{{value}}”.",
+		"choose_user": "Wybierz użytkownika.",
+		"user": "Użytkownik {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Konto Epic Games: {{answer}}",
+		"yes": "Tak",
+		"no": "Nie",
+		"unknown": "Nieznane",
+		"party": "Informacje o grupie",
+		"party_size": "Wielkość grupy: {{size}}/{{max}}",
+		"playlist": "Tryb gry: {{playlist}}",
+		"members": "Członkowie:",
+		"help_commands": "Dostępne komendy",
+		"help_legend": "Legenda: <wymagane>, [opcjonalne], $liczba, | jedno z kilku, ...dowolny tekst",
+		"help_not_found": "Nie ma komendy o tej nazwie.",
+		"help_command": "Pomoc dotycząca komendy {{name}}",
+		"help_description": "Opis: {{description}}",
+		"help_alias": "Inne nazwy: {{names}}",
+		"help_private": "Tylko w wiadomościach prywatnych",
+		"help_owners": "Tylko dla właścicieli",
+		"help_admins": "Tylko dla administratorów",
+		"help_whitelist": "Tylko dla użytkowników z białej listy",
+		"sitting_out": "Nie gram w tym meczu, więc nie rozpocznę dobierania graczy.",
+		"matchmaking_off": "Przepraszam, dobieranie graczy jest wyłączone w tym bocie.",
+		"not_ready": "Nie mogę jeszcze rozpocząć dobierania graczy. Poczekaj 10 sekund i spróbuj ponownie lub użyj innego bota.",
+		"mode_unsupported": "Tryb gry {{mode}} nie jest obsługiwany. Tryby rankingowe i turniejowe oraz wyspy kreatywne nie działają z tym botem.",
+		"mode_not_allowed": "Tryb gry {{mode}} nie jest obsługiwany. Wybierz pary, trójki lub składy, z budowaniem lub bez.",
+		"mode_checks": "Aby grać w innych trybach, włącz „Wyłącz sprawdzanie trybu gry” w ustawieniach kategorii. Lobby z botami są w pełni obsługiwane tylko w trybach domyślnych.",
+		"mode_sitting_out": "Teraz nie biorę udziału. Wybierz obsługiwany tryb i ponownie oznacz gotowość.",
+		"squad_fill": "Uzupełnianie składu może połączyć cię z prawdziwymi graczami. Zalecam je wyłączyć.",
+		"starting": "Rozpoczynam dobieranie graczy...\n👀 Miłej gry! Dołącz do naszego Discorda: https://discord.fnlb.net",
+		"several_bots": "W tej grupie jest kilka botów, więc dobieranie graczy może się nie udać. Zostaw tylko jednego bota, aby uniknąć błędów.",
+		"match_started": "Dobieranie graczy zakończone. Prawdziwi gracze w meczu: {{players}}",
+		"match_cancelled": "Dobieranie graczy zostało anulowane.",
+		"match_failed": "Dobieranie graczy się nie rozpoczęło ({{mode}}): {{error}}",
+		"no_party": "Nie jestem w grupie. Zaproś mnie ponownie.",
+		"invite_again": "Potrzebuję nowego zaproszenia, aby rozpocząć dobieranie graczy. Wyrzuć mnie i zaproś ponownie.",
+		"party_too_small": "Jestem sam w grupie. Zaproś mnie ponownie.",
+		"no_mode": "Nie udało mi się odczytać obecnego trybu gry. Zmień tryb na inny, wróć do tego i spróbuj ponownie.",
+		"cooldown": "Przepraszam, muszę odczekać 20 minut między meczami. Spróbuj ponownie za {{time}} lub użyj innego bota.",
+		"leader": "Nie mogę rozpocząć dobierania graczy jako lider grupy. Zaproś mnie do swojej grupy, zamiast dołączać do mojej.",
+		"leader_kicked": "Wyrzuciłem cię, bo nie mogę rozpocząć dobierania graczy jako lider grupy. Zaproś mnie do swojej grupy, zamiast dołączać do mojej.",
+		"no_owner": "Nie udało mi się znaleźć lidera grupy. Wyrzuć mnie i zaproś ponownie.",
+		"no_region": "Nie udało mi się znaleźć regionu dobierania graczy. Spróbuj później.",
+		"verify_failed": "Nie udało się zweryfikować meczu. Spróbuj później.",
+		"banned": "Przepraszam, ten bot ma zablokowane dobieranie graczy. Spróbuj ponownie lub użyj innego bota.",
+		"timed_out": "Dobieranie graczy przekroczyło limit 10 minut. Spróbuj ponownie.",
+		"ticket_failed": "Nie udało się utworzyć zgłoszenia do dobierania graczy. Spróbuj później.",
+		"start_failed": "Dobieranie graczy się nie rozpoczęło. Spróbuj ponownie.",
+		"epic_error": "Epic Games przerwało dobieranie graczy: {{reason}}",
+		"real_players": "Dobieranie z prawdziwymi graczami jest niedozwolone. Wyjdź i zaproś mnie ponownie.",
+		"owner_not_ready": "Lider grupy nie jest już gotowy.",
+		"members_loading": "Niektórzy członkowie grupy jeszcze się nie wczytali. Poczekaj chwilę i spróbuj ponownie."
 	}
 }
