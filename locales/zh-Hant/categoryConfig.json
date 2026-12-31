@@ -1,398 +1,398 @@
 {
 	"general": {
-		"name": "通用設定",
+		"name": "常規設定",
 		"settings": {
 			"searchLangs": {
-				"name": "外觀搜尋語言",
+				"name": "裝飾品搜尋語言",
 				"itemDenomination": "語言",
-				"description": "可用於搜尋外觀的語言。"
+				"description": "搜尋裝飾品時可以使用的語言。"
 			},
 			"platform": {
-				"name": "平台圖示",
-				"itemDenomination": "平台圖示",
-				"description": "選擇機器人的平台圖示（如PC、主機）。"
+				"name": "平台圖標",
+				"itemDenomination": "平台圖標",
+				"description": "機器人旁邊顯示的平台，例如 PC 或主機。"
 			},
 			"privacy": {
-				"name": "組隊隱私",
-				"itemDenomination": "隱私",
-				"description": "組隊的預設隱私設定，如公開或私密。",
+				"name": "隊伍隱私",
+				"itemDenomination": "隊伍隱私",
+				"description": "預設情況下誰可以加入機器人的隊伍。",
 				"selectOptions": {
-					"private": "私人",
+					"private": "私密",
 					"public": "公開"
 				}
 			},
 			"prefixes": {
 				"name": "前綴",
 				"itemDenomination": "前綴",
-				"description": "允許觸發指令的前綴。"
-			},
-			"statusText": {
-				"name": "狀態訊息",
-				"itemDenomination": "狀態訊息",
-				"description": "機器人可顯示的自訂狀態訊息。",
-				"variables": {
-					"party_size": {
-						"name": "組隊人數",
-						"description": "目前組隊成員數量。"
-					},
-					"party_max_size": {
-						"name": "最大組隊人數",
-						"description": "允許的最大組隊成員數。"
-					},
-					"busy_status": {
-						"name": "忙碌狀態",
-						"description": "顯示機器人目前是否忙碌。"
-					},
-					"mms_status": {
-						"name": "配對狀態",
-						"description": "目前配對狀態。"
-					},
-					"friends_count": {
-						"name": "好友數量",
-						"description": "機器人擁有的好友總數。"
-					},
-					"pending_friends_count": {
-						"name": "待處理好友數",
-						"description": "待處理的好友請求數量。"
-					},
-					"blocked_users_count": {
-						"name": "已封鎖用戶數",
-						"description": "被機器人封鎖的用戶數量。"
-					}
-				}
-			},
-			"statusInterval": {
-				"name": "狀態訊息間隔",
-				"itemDenomination": "間隔（秒）",
-				"description": "狀態訊息切換的頻率，單位秒。"
-			},
-			"level": {
-				"name": "等級",
-				"itemDenomination": "等級",
-				"description": "機器人的外觀等級。"
-			},
-			"bpLevel": {
-				"name": "戰令等級",
-				"itemDenomination": "戰令等級",
-				"description": "機器人的外觀戰令等級。"
+				"description": "寫在指令前面的字元，例如「!」。"
 			},
 			"statusType": {
-				"name": "狀態類型",
-				"itemDenomination": "狀態類型",
-				"description": "機器人線上狀態的顯示方式。",
+				"name": "線上狀態",
+				"itemDenomination": "線上狀態",
+				"description": "好友看到的機器人狀態。",
 				"selectOptions": {
 					"auto": "自動",
 					"online": "線上",
 					"away": "離開"
 				}
+			},
+			"statusText": {
+				"name": "狀態訊息",
+				"itemDenomination": "狀態訊息",
+				"description": "機器人作為狀態顯示的訊息。",
+				"variables": {
+					"party_size": {
+						"name": "隊伍人數",
+						"description": "隊伍目前的成員人數。"
+					},
+					"party_max_size": {
+						"name": "隊伍人數上限",
+						"description": "隊伍最多可以有多少成員。"
+					},
+					"busy_status": {
+						"name": "忙碌狀態",
+						"description": "顯示機器人是否忙碌。"
+					},
+					"mms_status": {
+						"name": "配對狀態",
+						"description": "顯示目前的配對狀態。"
+					},
+					"friends_count": {
+						"name": "好友數量",
+						"description": "機器人有多少好友。"
+					},
+					"pending_friends_count": {
+						"name": "待處理的好友請求",
+						"description": "有多少好友請求待處理。"
+					},
+					"blocked_users_count": {
+						"name": "已封鎖的使用者",
+						"description": "機器人封鎖了多少使用者。"
+					}
+				}
+			},
+			"statusInterval": {
+				"name": "狀態訊息間隔",
+				"itemDenomination": "秒數",
+				"description": "每條狀態訊息顯示多少秒。"
+			},
+			"level": {
+				"name": "等級",
+				"itemDenomination": "等級",
+				"description": "機器人顯示的等級，僅影響外觀。"
+			},
+			"bpLevel": {
+				"name": "戰鬥通行證等級",
+				"itemDenomination": "戰鬥通行證等級",
+				"description": "機器人顯示的戰鬥通行證等級，僅影響外觀。"
 			}
 		}
 	},
 	"userManagement": {
-		"name": "用戶管理",
+		"name": "使用者管理",
 		"settings": {
 			"extraOwners": {
-				"name": "額外擁有者",
-				"itemDenomination": "擁有者",
-				"description": "擁有全部指令權限的其他用戶。"
+				"name": "其他所有者",
+				"itemDenomination": "所有者",
+				"description": "可以使用所有指令的其他人。"
 			},
 			"admins": {
 				"name": "管理員",
 				"itemDenomination": "管理員",
-				"description": "有受限指令權限的用戶。"
+				"description": "可以使用管理員指令的人。"
 			},
 			"whitelistUsers": {
-				"name": "白名單用戶",
-				"itemDenomination": "白名單用戶",
-				"description": "可執行部分受限指令的用戶。"
+				"name": "白名單",
+				"itemDenomination": "使用者",
+				"description": "可以使用白名單指令的人。"
 			},
 			"blacklistUsers": {
-				"name": "黑名單用戶",
-				"itemDenomination": "黑名單用戶",
-				"description": "被限制或禁止使用機器人的用戶。"
+				"name": "黑名單",
+				"itemDenomination": "使用者",
+				"description": "不能使用機器人的人。"
 			},
 			"excludedAutoAddFriends": {
-				"name": "排除自動加好友",
-				"itemDenomination": "排除好友",
-				"description": "不會被自動加為好友的用戶。"
+				"name": "從不新增為好友",
+				"itemDenomination": "使用者",
+				"description": "機器人不會自動將這些人新增為好友。"
 			},
 			"otherBots": {
 				"name": "其他機器人",
 				"itemDenomination": "機器人",
-				"description": "你不擁有且想忽略的機器人。"
+				"description": "不屬於你、並且你的機器人應忽略的機器人。"
 			}
 		}
 	},
 	"limitsAndBehavior": {
-		"name": "限制與行為",
+		"name": "限制和行為",
 		"settings": {
 			"inviteTimeout": {
-				"name": "邀請逾時",
-				"itemDenomination": "逾時（秒）",
-				"description": "機器人可再次被邀請前的冷卻時間，單位秒。"
+				"name": "邀請冷卻時間",
+				"itemDenomination": "秒數",
+				"description": "需要經過多少秒才能再次邀請機器人。"
 			},
 			"maxBotsPerLobby": {
-				"name": "每組最大機器人數",
-				"itemDenomination": "每組最大機器人數",
-				"description": "單一組隊允許的最大機器人數量。"
+				"name": "每個隊伍的機器人上限",
+				"itemDenomination": "每個隊伍的機器人上限",
+				"description": "一個隊伍中最多可以有多少機器人。"
 			},
 			"maxBotsPerLobbyWithOwner": {
-				"name": "擁有者在場最大機器人數",
-				"itemDenomination": "每組最大機器人數",
-				"description": "擁有者在場時單組允許的最大機器人數量。"
+				"name": "有所有者時每個隊伍的機器人上限",
+				"itemDenomination": "有所有者時每個隊伍的機器人上限",
+				"description": "隊伍中有所有者時，最多可以有多少機器人。"
 			},
 			"maxBotsPerLobbyWithAdmin": {
-				"name": "管理員在場最大機器人數",
-				"itemDenomination": "每組最大機器人數",
-				"description": "管理員在場時單組允許的最大機器人數量。"
+				"name": "有管理員時每個隊伍的機器人上限",
+				"itemDenomination": "有管理員時每個隊伍的機器人上限",
+				"description": "隊伍中有管理員時，最多可以有多少機器人。"
 			},
 			"maxBotsPerLobbyWithWhitelistUser": {
-				"name": "白名單用戶在場最大機器人數",
-				"itemDenomination": "白名單用戶最大機器人數",
-				"description": "白名單用戶在場時單組允許的最大機器人數量。"
+				"name": "有白名單使用者時每個隊伍的機器人上限",
+				"itemDenomination": "有白名單使用者時每個隊伍的機器人上限",
+				"description": "隊伍中有白名單使用者時，最多可以有多少機器人。"
 			},
 			"allowMatchmaking": {
 				"name": "允許配對",
 				"itemDenomination": "允許配對",
-				"description": "啟用或停用與機器人配對。"
+				"description": "允許機器人加入比賽。"
 			},
 			"leaveAfterMatchmaking": {
 				"name": "配對後離開",
 				"itemDenomination": "配對後離開",
-				"description": "配對開始後機器人離開組隊。"
+				"description": "配對開始後，機器人會離開隊伍。"
 			},
 			"disableMatchmakingChecks": {
-				"name": "停用配對檢查",
-				"itemDenomination": "停用配對檢查",
-				"description": "移除機器人大廳對局之間的20分鐘冷卻時間。"
+				"name": "關閉配對冷卻時間",
+				"itemDenomination": "關閉配對冷卻時間",
+				"description": "取消機器人大廳比賽之間的 20 分鐘等待。"
 			},
 			"disablePlaylistChecks": {
-				"name": "停用模式檢查",
-				"itemDenomination": "停用模式檢查",
-				"description": "允許機器人參與除排位外的任意模式，其他模式不保證有機器人房間。"
+				"name": "關閉遊戲模式檢查",
+				"itemDenomination": "關閉遊戲模式檢查",
+				"description": "允許機器人遊玩除排位以外的任何遊戲模式。其他模式不保證能進入機器人大廳。"
 			},
 			"disableJoinMessages": {
-				"name": "停用加入訊息",
-				"itemDenomination": "停用加入訊息",
-				"description": "關閉加入組隊時的訊息。"
+				"name": "關閉加入訊息",
+				"itemDenomination": "關閉加入訊息",
+				"description": "機器人加入隊伍時不傳送訊息。"
 			},
 			"disableAutomaticMessages": {
-				"name": "停用自動訊息",
-				"itemDenomination": "停用自動訊息",
-				"description": "關閉所有自動訊息。"
+				"name": "關閉自動訊息",
+				"itemDenomination": "關閉自動訊息",
+				"description": "機器人不傳送任何自動訊息。"
 			},
 			"acceptFriendRequests": {
-				"name": "自動接受好友請求",
-				"itemDenomination": "自動接受好友請求",
-				"description": "自動接受收到的好友請求。"
+				"name": "接受好友請求",
+				"itemDenomination": "接受好友請求",
+				"description": "機器人自動接受好友請求。"
 			},
 			"sendFriendRequestOnJoinParty": {
-				"name": "加入組隊時加好友",
-				"itemDenomination": "加好友",
-				"description": "機器人加入組隊時向所有成員發送好友請求。"
+				"name": "加入時新增成員",
+				"itemDenomination": "加入時新增成員",
+				"description": "機器人加入隊伍時，會向隊伍中的所有人傳送好友請求。"
 			},
 			"sendFriendRequestOnMemberJoinParty": {
-				"name": "成員加入時加好友",
-				"itemDenomination": "加成員好友",
-				"description": "新成員加入組隊時發送好友請求。"
+				"name": "新增新成員",
+				"itemDenomination": "新增新成員",
+				"description": "機器人會向每位加入隊伍的新成員傳送好友請求。"
 			},
 			"enableVoiceChat": {
-				"name": "啟用語音聊天",
+				"name": "語音聊天",
 				"itemDenomination": "語音聊天",
-				"description": "允許機器人使用派對語音聊天：加入音效、音效板和 SDK。關閉後機器人保持靜音。"
+				"description": "允許機器人使用隊伍語音聊天來播放加入音效、音效板和 SDK 的聲音。關閉後機器人不會發出聲音。"
 			},
 			"runCommandsWithoutPrefix": {
-				"name": "無前綴執行指令",
-				"itemDenomination": "執行指令",
-				"description": "允許不加前綴直接執行指令。"
+				"name": "無需前綴的指令",
+				"itemDenomination": "無需前綴的指令",
+				"description": "無需輸入前綴即可執行指令。"
 			},
 			"setCosmeticsWithoutCommands": {
-				"name": "無指令設置外觀",
-				"itemDenomination": "設置外觀",
-				"description": "在組隊聊天中直接輸入外觀名稱即可設置，無需指令。"
+				"name": "無需指令更換裝飾品",
+				"itemDenomination": "無需指令更換裝飾品",
+				"description": "在隊伍聊天中只輸入裝飾品的名稱，即可給機器人換上。"
 			},
 			"setCosmeticsWithPrefix": {
-				"name": "前綴設置外觀",
-				"itemDenomination": "設置外觀",
-				"description": "使用前綴設置外觀，如 !floss。"
+				"name": "使用前綴更換裝飾品",
+				"itemDenomination": "使用前綴更換裝飾品",
+				"description": "輸入前綴和裝飾品的名稱，即可給機器人換上，例如 !floss。"
 			},
 			"acceptInvites": {
-				"name": "自動接受邀請",
-				"itemDenomination": "自動接受邀請",
-				"description": "自動接受組隊邀請和加入請求。"
+				"name": "接受邀請",
+				"itemDenomination": "接受邀請",
+				"description": "機器人自動接受隊伍邀請和加入請求。"
 			},
 			"startBannedBots": {
-				"name": "啟動被禁機器人",
-				"itemDenomination": "啟動被禁機器人",
-				"description": "啟用後，即使機器人被禁止配對也會啟動。"
+				"name": "啟動被封禁的機器人",
+				"itemDenomination": "啟動被封禁的機器人",
+				"description": "即使機器人被禁止配對，也會啟動。"
 			}
 		}
 	},
 	"triggers": {
-		"name": "觸發與操作"
+		"name": "觸發器和操作"
 	},
 	"commandRestrictions": {
 		"name": "指令限制",
 		"settings": {
 			"onlyOwnerCommands": {
-				"name": "僅擁有者指令",
+				"name": "所有者指令",
 				"itemDenomination": "指令",
-				"description": "僅機器人擁有者可用的指令。"
+				"description": "只有所有者可以使用這些指令。"
 			},
 			"onlyAdminCommands": {
-				"name": "僅管理員指令",
+				"name": "管理員指令",
 				"itemDenomination": "指令",
-				"description": "僅管理員或擁有者可用的指令。"
+				"description": "只有管理員和所有者可以使用這些指令。"
 			},
 			"onlyWhitelistUsersCommands": {
-				"name": "僅白名單用戶指令",
+				"name": "白名單指令",
 				"itemDenomination": "指令",
-				"description": "僅白名單用戶、管理員或擁有者可用的指令。"
+				"description": "只有白名單使用者、管理員和所有者可以使用這些指令。"
 			},
 			"onlyFriendsCommands": {
-				"name": "僅好友指令",
+				"name": "好友指令",
 				"itemDenomination": "指令",
-				"description": "僅機器人好友可用的指令。"
+				"description": "只有機器人的好友可以使用這些指令。"
 			},
 			"onlyPartyMembersCommands": {
-				"name": "僅組隊成員指令",
+				"name": "隊伍成員指令",
 				"itemDenomination": "指令",
-				"description": "僅目前組隊成員可用的指令。"
+				"description": "只有機器人隊伍中的人可以使用這些指令。"
 			},
 			"onlyWhisperCommands": {
-				"name": "僅私訊指令",
+				"name": "私訊指令",
 				"itemDenomination": "指令",
-				"description": "必須通過私訊發送的指令。"
+				"description": "這些指令只能在發給機器人的私訊中使用。"
 			}
 		}
 	},
 	"cosmetics": {
-		"name": "外觀自訂",
+		"name": "裝飾品",
 		"settings": {
 			"startOutfit": {
-				"name": "初始服裝",
+				"name": "啟動時的服裝",
 				"itemDenomination": "服裝",
-				"description": "機器人啟動時的預設服裝。"
+				"description": "機器人啟動時使用。"
 			},
 			"startBackpack": {
-				"name": "初始背包",
-				"itemDenomination": "背包",
-				"description": "機器人啟動時的預設背包。"
+				"name": "啟動時的背飾",
+				"itemDenomination": "背飾",
+				"description": "機器人啟動時使用。"
 			},
 			"startPickaxe": {
-				"name": "初始鎬子",
-				"itemDenomination": "鎬子",
-				"description": "機器人啟動時的預設鎬子。"
+				"name": "啟動時的鎬",
+				"itemDenomination": "鎬",
+				"description": "機器人啟動時使用。"
 			},
 			"startShoes": {
-				"name": "初始鞋子",
+				"name": "啟動時的鞋子",
 				"itemDenomination": "鞋子",
-				"description": "機器人啟動時的預設鞋子。"
-			},
-			"startBanner": {
-				"name": "初始旗幟",
-				"itemDenomination": "旗幟",
-				"description": "機器人啟動時的預設旗幟。"
-			},
-			"startBannerColor": {
-				"name": "初始旗幟顏色",
-				"itemDenomination": "旗幟顏色",
-				"description": "機器人啟動時的預設旗幟顏色。"
-			},
-			"joinOutfit": {
-				"name": "加入服裝",
-				"itemDenomination": "服裝",
-				"description": "加入組隊時穿戴的服裝。"
-			},
-			"joinBackpack": {
-				"name": "加入背包",
-				"itemDenomination": "背包",
-				"description": "加入組隊時穿戴的背包。"
-			},
-			"joinPickaxe": {
-				"name": "加入鎬子",
-				"itemDenomination": "鎬子",
-				"description": "加入組隊時使用的鎬子。"
-			},
-			"joinEmote": {
-				"name": "加入表情",
-				"itemDenomination": "表情",
-				"description": "加入組隊時表演的表情。"
-			},
-			"joinSound": {
-				"name": "加入音效",
-				"itemDenomination": "音效",
-				"description": "加入派對時在語音聊天中播放的音效。隨機選擇一個。"
-			},
-			"joinShoes": {
-				"name": "加入鞋子",
-				"itemDenomination": "鞋子",
-				"description": "加入組隊時穿戴的鞋子。"
-			},
-			"joinBanner": {
-				"name": "加入旗幟",
-				"itemDenomination": "旗幟",
-				"description": "加入組隊時設定的旗幟。"
-			},
-			"joinBannerColor": {
-				"name": "加入旗幟顏色",
-				"itemDenomination": "旗幟顏色",
-				"description": "加入組隊時設定的旗幟顏色。"
-			},
-			"memberJoinOutfit": {
-				"name": "成員加入服裝",
-				"itemDenomination": "服裝",
-				"description": "成員加入組隊時設定的服裝。"
-			},
-			"memberJoinBackpack": {
-				"name": "成員加入背包",
-				"itemDenomination": "背包",
-				"description": "成員加入組隊時設定的背包。"
-			},
-			"memberJoinPickaxe": {
-				"name": "成員加入鎬子",
-				"itemDenomination": "鎬子",
-				"description": "成員加入組隊時設定的鎬子。"
-			},
-			"memberJoinEmote": {
-				"name": "成員加入表情",
-				"itemDenomination": "表情",
-				"description": "成員加入組隊時設定的表情。"
-			},
-			"memberJoinSound": {
-				"name": "成員加入音效",
-				"itemDenomination": "音效",
-				"description": "有人加入派對時在語音聊天中播放的音效。隨機選擇一個。"
-			},
-			"memberJoinShoes": {
-				"name": "成員加入鞋子",
-				"itemDenomination": "鞋子",
-				"description": "成員加入組隊時設定的鞋子。"
-			},
-			"memberJoinBanner": {
-				"name": "成員加入旗幟",
-				"itemDenomination": "旗幟",
-				"description": "成員加入組隊時設定的旗幟。"
-			},
-			"memberJoinBannerColor": {
-				"name": "成員加入旗幟顏色",
-				"itemDenomination": "旗幟顏色",
-				"description": "成員加入組隊時設定的旗幟顏色。"
+				"description": "機器人啟動時使用。"
 			},
 			"startSidekick": {
-				"name": "啟動搭檔",
-				"itemDenomination": "搭檔",
-				"description": "機器人啟動時的預設搭檔。"
+				"name": "啟動時的夥伴",
+				"itemDenomination": "夥伴",
+				"description": "機器人啟動時使用。"
+			},
+			"startBanner": {
+				"name": "啟動時的旗幟",
+				"itemDenomination": "旗幟",
+				"description": "機器人啟動時使用。"
+			},
+			"startBannerColor": {
+				"name": "啟動時的旗幟顏色",
+				"itemDenomination": "旗幟顏色",
+				"description": "機器人啟動時使用。"
+			},
+			"joinOutfit": {
+				"name": "加入隊伍時的服裝",
+				"itemDenomination": "服裝",
+				"description": "機器人加入隊伍時使用。"
+			},
+			"joinBackpack": {
+				"name": "加入隊伍時的背飾",
+				"itemDenomination": "背飾",
+				"description": "機器人加入隊伍時使用。"
+			},
+			"joinPickaxe": {
+				"name": "加入隊伍時的鎬",
+				"itemDenomination": "鎬",
+				"description": "機器人加入隊伍時使用。"
+			},
+			"joinEmote": {
+				"name": "加入隊伍時的動作",
+				"itemDenomination": "動作",
+				"description": "機器人加入隊伍時使用。"
+			},
+			"joinSound": {
+				"name": "加入隊伍時的音效",
+				"itemDenomination": "音效",
+				"description": "機器人加入隊伍時在語音聊天中播放。如果選擇多個，會隨機播放一個。"
+			},
+			"joinShoes": {
+				"name": "加入隊伍時的鞋子",
+				"itemDenomination": "鞋子",
+				"description": "機器人加入隊伍時使用。"
 			},
 			"joinSidekick": {
-				"name": "加入搭檔",
-				"itemDenomination": "搭檔",
-				"description": "加入派對時裝備的搭檔。"
+				"name": "加入隊伍時的夥伴",
+				"itemDenomination": "夥伴",
+				"description": "機器人加入隊伍時使用。"
+			},
+			"joinBanner": {
+				"name": "加入隊伍時的旗幟",
+				"itemDenomination": "旗幟",
+				"description": "機器人加入隊伍時使用。"
+			},
+			"joinBannerColor": {
+				"name": "加入隊伍時的旗幟顏色",
+				"itemDenomination": "旗幟顏色",
+				"description": "機器人加入隊伍時使用。"
+			},
+			"memberJoinOutfit": {
+				"name": "成員加入時的服裝",
+				"itemDenomination": "服裝",
+				"description": "有人加入隊伍時，機器人會使用。"
+			},
+			"memberJoinBackpack": {
+				"name": "成員加入時的背飾",
+				"itemDenomination": "背飾",
+				"description": "有人加入隊伍時，機器人會使用。"
+			},
+			"memberJoinPickaxe": {
+				"name": "成員加入時的鎬",
+				"itemDenomination": "鎬",
+				"description": "有人加入隊伍時，機器人會使用。"
+			},
+			"memberJoinEmote": {
+				"name": "成員加入時的動作",
+				"itemDenomination": "動作",
+				"description": "有人加入隊伍時，機器人會使用。"
+			},
+			"memberJoinSound": {
+				"name": "成員加入時的音效",
+				"itemDenomination": "音效",
+				"description": "有人加入隊伍時，機器人在語音聊天中播放。如果選擇多個，會隨機播放一個。"
+			},
+			"memberJoinShoes": {
+				"name": "成員加入時的鞋子",
+				"itemDenomination": "鞋子",
+				"description": "有人加入隊伍時，機器人會使用。"
 			},
 			"memberJoinSidekick": {
-				"name": "成員加入搭檔",
-				"itemDenomination": "搭檔",
-				"description": "成員加入派對時設定的搭檔。"
+				"name": "成員加入時的夥伴",
+				"itemDenomination": "夥伴",
+				"description": "有人加入隊伍時，機器人會使用。"
+			},
+			"memberJoinBanner": {
+				"name": "成員加入時的旗幟",
+				"itemDenomination": "旗幟",
+				"description": "有人加入隊伍時，機器人會使用。"
+			},
+			"memberJoinBannerColor": {
+				"name": "成員加入時的旗幟顏色",
+				"itemDenomination": "旗幟顏色",
+				"description": "有人加入隊伍時，機器人會使用。"
 			}
 		}
 	}

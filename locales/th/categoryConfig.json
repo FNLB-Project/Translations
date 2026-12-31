@@ -3,19 +3,19 @@
 		"name": "การตั้งค่าทั่วไป",
 		"settings": {
 			"searchLangs": {
-				"name": "ภาษาในการค้นหาเครื่องสำอาง",
+				"name": "ภาษาที่ใช้ค้นหาไอเทมตกแต่ง",
 				"itemDenomination": "ภาษา",
-				"description": "ภาษาที่คุณสามารถใช้ค้นหาเครื่องสำอางได้"
+				"description": "ภาษาที่คุณใช้ค้นหาไอเทมตกแต่งได้"
 			},
 			"platform": {
 				"name": "ไอคอนแพลตฟอร์ม",
 				"itemDenomination": "ไอคอนแพลตฟอร์ม",
-				"description": "เลือกไอคอนแพลตฟอร์มสำหรับบอท (เช่น PC, คอนโซล)"
+				"description": "แพลตฟอร์มที่แสดงข้างบอท เช่น PC หรือคอนโซล"
 			},
 			"privacy": {
 				"name": "ความเป็นส่วนตัวของปาร์ตี้",
-				"itemDenomination": "ความเป็นส่วนตัว",
-				"description": "การตั้งค่าความเป็นส่วนตัวเริ่มต้นของปาร์ตี้ เช่น สาธารณะหรือส่วนตัว",
+				"itemDenomination": "ความเป็นส่วนตัวของปาร์ตี้",
+				"description": "ใครเข้าร่วมปาร์ตี้ของบอทได้ตามค่าเริ่มต้น",
 				"selectOptions": {
 					"private": "ส่วนตัว",
 					"public": "สาธารณะ"
@@ -24,67 +24,67 @@
 			"prefixes": {
 				"name": "คำนำหน้า",
 				"itemDenomination": "คำนำหน้า",
-				"description": "คำนำหน้าที่อนุญาตให้ใช้เรียกคำสั่ง"
-			},
-			"statusText": {
-				"name": "ข้อความสถานะ",
-				"itemDenomination": "ข้อความสถานะ",
-				"description": "ข้อความสถานะแบบกำหนดเองที่บอทสามารถแสดงได้",
-				"variables": {
-					"party_size": {
-						"name": "ขนาดปาร์ตี้",
-						"description": "จำนวนสมาชิกในปาร์ตี้ปัจจุบัน"
-					},
-					"party_max_size": {
-						"name": "ขนาดปาร์ตี้สูงสุด",
-						"description": "จำนวนสมาชิกสูงสุดที่อนุญาตในปาร์ตี้"
-					},
-					"busy_status": {
-						"name": "สถานะไม่ว่าง",
-						"description": "แสดงว่าบอทกำลังไม่ว่างอยู่หรือไม่"
-					},
-					"mms_status": {
-						"name": "สถานะจับคู่",
-						"description": "สถานะการจับคู่ปัจจุบัน"
-					},
-					"friends_count": {
-						"name": "จำนวนเพื่อน",
-						"description": "จำนวนเพื่อนทั้งหมดของบอท"
-					},
-					"pending_friends_count": {
-						"name": "คำขอเป็นเพื่อนที่รอดำเนินการ",
-						"description": "จำนวนคำขอเป็นเพื่อนที่รอดำเนินการ"
-					},
-					"blocked_users_count": {
-						"name": "ผู้ใช้ที่ถูกบล็อก",
-						"description": "จำนวนผู้ใช้ที่ถูกบอทบล็อก"
-					}
-				}
-			},
-			"statusInterval": {
-				"name": "ช่วงข้อความสถานะ",
-				"itemDenomination": "ช่วงเวลา (วินาที)",
-				"description": "ความถี่ในการเปลี่ยนข้อความสถานะ หน่วยเป็นวินาที"
-			},
-			"level": {
-				"name": "เลเวล",
-				"itemDenomination": "เลเวล",
-				"description": "เลเวลเครื่องสำอางของบอท"
-			},
-			"bpLevel": {
-				"name": "เลเวล Battle Pass",
-				"itemDenomination": "เลเวล Battle Pass",
-				"description": "เลเวล Battle Pass เครื่องสำอางของบอท"
+				"description": "อักขระที่อยู่หน้าคำสั่ง เช่น \"!\""
 			},
 			"statusType": {
-				"name": "ประเภทสถานะ",
-				"itemDenomination": "ประเภทสถานะ",
-				"description": "วิธีแสดงสถานะออนไลน์ของบอท",
+				"name": "สถานะออนไลน์",
+				"itemDenomination": "สถานะออนไลน์",
+				"description": "เพื่อนเห็นบอทเป็นอย่างไร",
 				"selectOptions": {
 					"auto": "อัตโนมัติ",
 					"online": "ออนไลน์",
 					"away": "ไม่อยู่"
 				}
+			},
+			"statusText": {
+				"name": "ข้อความสถานะ",
+				"itemDenomination": "ข้อความสถานะ",
+				"description": "ข้อความที่บอทแสดงเป็นสถานะ",
+				"variables": {
+					"party_size": {
+						"name": "จำนวนสมาชิกปาร์ตี้",
+						"description": "จำนวนสมาชิกในปาร์ตี้ตอนนี้"
+					},
+					"party_max_size": {
+						"name": "จำนวนสมาชิกปาร์ตี้สูงสุด",
+						"description": "จำนวนสมาชิกมากที่สุดที่ปาร์ตี้มีได้"
+					},
+					"busy_status": {
+						"name": "สถานะไม่ว่าง",
+						"description": "แสดงว่าบอทไม่ว่างหรือไม่"
+					},
+					"mms_status": {
+						"name": "สถานะการจับคู่",
+						"description": "แสดงสถานะการจับคู่ปัจจุบัน"
+					},
+					"friends_count": {
+						"name": "จำนวนเพื่อน",
+						"description": "บอทมีเพื่อนกี่คน"
+					},
+					"pending_friends_count": {
+						"name": "คำขอเป็นเพื่อนที่รออยู่",
+						"description": "มีคำขอเป็นเพื่อนรออยู่กี่รายการ"
+					},
+					"blocked_users_count": {
+						"name": "ผู้ใช้ที่ถูกบล็อก",
+						"description": "บอทบล็อกผู้ใช้ไปกี่คน"
+					}
+				}
+			},
+			"statusInterval": {
+				"name": "ช่วงเวลาข้อความสถานะ",
+				"itemDenomination": "วินาที",
+				"description": "แสดงข้อความสถานะแต่ละข้อความกี่วินาที"
+			},
+			"level": {
+				"name": "เลเวล",
+				"itemDenomination": "เลเวล",
+				"description": "เลเวลที่บอทแสดง มีผลแค่การแสดงผล"
+			},
+			"bpLevel": {
+				"name": "เลเวล Battle Pass",
+				"itemDenomination": "เลเวล Battle Pass",
+				"description": "เลเวล Battle Pass ที่บอทแสดง มีผลแค่การแสดงผล"
 			}
 		}
 	},
@@ -94,32 +94,32 @@
 			"extraOwners": {
 				"name": "เจ้าของเพิ่มเติม",
 				"itemDenomination": "เจ้าของ",
-				"description": "ผู้ใช้เพิ่มเติมที่มีสิทธิ์เข้าถึงคำสั่งทั้งหมด"
+				"description": "คนอื่นที่ใช้ได้ทุกคำสั่ง"
 			},
 			"admins": {
-				"name": "ผู้ดูแลระบบ",
-				"itemDenomination": "ผู้ดูแลระบบ",
-				"description": "ผู้ใช้ที่มีสิทธิ์ผู้ดูแลสำหรับคำสั่งที่จำกัด"
+				"name": "แอดมิน",
+				"itemDenomination": "แอดมิน",
+				"description": "คนที่ใช้คำสั่งแอดมินได้"
 			},
 			"whitelistUsers": {
-				"name": "ผู้ใช้ในรายการขาว",
-				"itemDenomination": "ผู้ใช้ในรายการขาว",
-				"description": "ผู้ใช้ที่ได้รับอนุญาตให้ใช้คำสั่งที่จำกัดบางอย่าง"
+				"name": "ไวท์ลิสต์",
+				"itemDenomination": "ผู้ใช้",
+				"description": "คนที่ใช้คำสั่งไวท์ลิสต์ได้"
 			},
 			"blacklistUsers": {
-				"name": "ผู้ใช้ในบัญชีดำ",
-				"itemDenomination": "ผู้ใช้ในบัญชีดำ",
-				"description": "ผู้ใช้ที่ถูกจำกัดหรือบล็อกจากการใช้บอท"
+				"name": "แบล็กลิสต์",
+				"itemDenomination": "ผู้ใช้",
+				"description": "คนที่ใช้บอทไม่ได้"
 			},
 			"excludedAutoAddFriends": {
-				"name": "ยกเว้นจากการเพิ่มเพื่อนอัตโนมัติ",
-				"itemDenomination": "เพื่อนที่ยกเว้น",
-				"description": "ผู้ใช้ที่ถูกยกเว้นจากการเพิ่มเป็นเพื่อนอัตโนมัติ"
+				"name": "ไม่เพิ่มเป็นเพื่อน",
+				"itemDenomination": "ผู้ใช้",
+				"description": "บอทจะไม่เพิ่มคนเหล่านี้เป็นเพื่อนโดยอัตโนมัติ"
 			},
 			"otherBots": {
 				"name": "บอทอื่น ๆ",
 				"itemDenomination": "บอท",
-				"description": "บอทที่คุณไม่ได้เป็นเจ้าของและต้องการละเว้น"
+				"description": "บอทที่ไม่ใช่ของคุณและบอทของคุณควรละเว้น"
 			}
 		}
 	},
@@ -127,104 +127,104 @@
 		"name": "ขีดจำกัดและพฤติกรรม",
 		"settings": {
 			"inviteTimeout": {
-				"name": "เวลารอเชิญ",
-				"itemDenomination": "เวลารอ (วินาที)",
-				"description": "ระยะเวลารอก่อนจะเชิญบอทอีกครั้ง หน่วยเป็นวินาที"
+				"name": "เวลารอระหว่างคำเชิญ",
+				"itemDenomination": "วินาที",
+				"description": "ต้องผ่านไปกี่วินาทีจึงจะเชิญบอทได้อีกครั้ง"
 			},
 			"maxBotsPerLobby": {
-				"name": "จำนวนบอทสูงสุดต่อกลุ่ม",
-				"itemDenomination": "บอทสูงสุดต่อกลุ่ม",
-				"description": "จำนวนบอทสูงสุดที่อนุญาตในกลุ่มเดียว"
+				"name": "จำนวนบอทสูงสุดต่อปาร์ตี้",
+				"itemDenomination": "จำนวนบอทสูงสุดต่อปาร์ตี้",
+				"description": "จำนวนบอทมากที่สุดในหนึ่งปาร์ตี้"
 			},
 			"maxBotsPerLobbyWithOwner": {
-				"name": "จำนวนบอทสูงสุดเมื่อมีเจ้าของ",
-				"itemDenomination": "บอทสูงสุดต่อกลุ่ม",
-				"description": "จำนวนบอทสูงสุดเมื่อมีเจ้าของอยู่ในกลุ่ม"
+				"name": "จำนวนบอทสูงสุดต่อปาร์ตี้เมื่อมีเจ้าของ",
+				"itemDenomination": "จำนวนบอทสูงสุดต่อปาร์ตี้เมื่อมีเจ้าของ",
+				"description": "จำนวนบอทมากที่สุดในหนึ่งปาร์ตี้เมื่อมีเจ้าของอยู่ด้วย"
 			},
 			"maxBotsPerLobbyWithAdmin": {
-				"name": "จำนวนบอทสูงสุดเมื่อมีแอดมิน",
-				"itemDenomination": "บอทสูงสุดต่อกลุ่ม",
-				"description": "จำนวนบอทสูงสุดเมื่อมีแอดมินอยู่ในกลุ่ม"
+				"name": "จำนวนบอทสูงสุดต่อปาร์ตี้เมื่อมีแอดมิน",
+				"itemDenomination": "จำนวนบอทสูงสุดต่อปาร์ตี้เมื่อมีแอดมิน",
+				"description": "จำนวนบอทมากที่สุดในหนึ่งปาร์ตี้เมื่อมีแอดมินอยู่ด้วย"
 			},
 			"maxBotsPerLobbyWithWhitelistUser": {
-				"name": "จำนวนบอทสูงสุดเมื่อมีผู้ใช้ในรายการขาว",
-				"itemDenomination": "บอทสูงสุดกับผู้ใช้ในรายการขาว",
-				"description": "จำนวนบอทสูงสุดเมื่อมีผู้ใช้ในรายการขาวอยู่ในกลุ่ม"
+				"name": "จำนวนบอทสูงสุดต่อปาร์ตี้เมื่อมีผู้ใช้ไวท์ลิสต์",
+				"itemDenomination": "จำนวนบอทสูงสุดต่อปาร์ตี้เมื่อมีผู้ใช้ไวท์ลิสต์",
+				"description": "จำนวนบอทมากที่สุดในหนึ่งปาร์ตี้เมื่อมีผู้ใช้ไวท์ลิสต์อยู่ด้วย"
 			},
 			"allowMatchmaking": {
-				"name": "อนุญาตจับคู่",
-				"itemDenomination": "อนุญาตจับคู่",
-				"description": "เปิดหรือปิดการจับคู่กับบอท"
+				"name": "อนุญาตการจับคู่",
+				"itemDenomination": "อนุญาตการจับคู่",
+				"description": "ให้บอทเข้าร่วมแมตช์ได้"
 			},
 			"leaveAfterMatchmaking": {
-				"name": "ออกหลังจับคู่",
-				"itemDenomination": "ออกหลังจับคู่",
-				"description": "บอทจะออกจากกลุ่มหลังเริ่มจับคู่"
+				"name": "ออกหลังการจับคู่",
+				"itemDenomination": "ออกหลังการจับคู่",
+				"description": "บอทจะออกจากปาร์ตี้เมื่อเริ่มจับคู่"
 			},
 			"disableMatchmakingChecks": {
-				"name": "ปิดการตรวจสอบจับคู่",
-				"itemDenomination": "ปิดการตรวจสอบจับคู่",
-				"description": "ลบเวลารอ 20 นาทีระหว่างแมตช์ในล็อบบี้บอท"
+				"name": "ปิดเวลารอการจับคู่",
+				"itemDenomination": "ปิดเวลารอการจับคู่",
+				"description": "ยกเลิกการรอ 20 นาทีระหว่างแมตช์ล็อบบี้บอท"
 			},
 			"disablePlaylistChecks": {
 				"name": "ปิดการตรวจสอบโหมดเกม",
 				"itemDenomination": "ปิดการตรวจสอบโหมดเกม",
-				"description": "อนุญาตให้บอทเล่นได้ทุกโหมด ยกเว้นจัดอันดับ ล็อบบี้บอทในโหมดอื่นไม่รับประกัน"
+				"description": "ให้บอทเล่นได้ทุกโหมดเกมยกเว้นโหมดจัดอันดับ ไม่รับประกันล็อบบี้บอทในโหมดอื่น"
 			},
 			"disableJoinMessages": {
-				"name": "ปิดข้อความเข้าร่วม",
-				"itemDenomination": "ปิดข้อความเข้าร่วม",
-				"description": "ปิดข้อความเมื่อเข้าร่วมกลุ่ม"
+				"name": "ปิดข้อความเมื่อเข้าร่วม",
+				"itemDenomination": "ปิดข้อความเมื่อเข้าร่วม",
+				"description": "บอทจะไม่ส่งข้อความเมื่อเข้าร่วมปาร์ตี้"
 			},
 			"disableAutomaticMessages": {
 				"name": "ปิดข้อความอัตโนมัติ",
 				"itemDenomination": "ปิดข้อความอัตโนมัติ",
-				"description": "ปิดข้อความอัตโนมัติทั้งหมด"
+				"description": "บอทจะไม่ส่งข้อความอัตโนมัติใด ๆ"
 			},
 			"acceptFriendRequests": {
 				"name": "ยอมรับคำขอเป็นเพื่อน",
 				"itemDenomination": "ยอมรับคำขอเป็นเพื่อน",
-				"description": "ยอมรับคำขอเป็นเพื่อนที่เข้ามาโดยอัตโนมัติ"
+				"description": "บอทยอมรับคำขอเป็นเพื่อนโดยอัตโนมัติ"
 			},
 			"sendFriendRequestOnJoinParty": {
-				"name": "ส่งคำขอเป็นเพื่อนเมื่อเข้าร่วม",
-				"itemDenomination": "ส่งคำขอเป็นเพื่อน",
-				"description": "ส่งคำขอเป็นเพื่อนไปยังสมาชิกกลุ่มทุกคนเมื่อบอทเข้าร่วม"
+				"name": "เพิ่มสมาชิกเมื่อเข้าร่วม",
+				"itemDenomination": "เพิ่มสมาชิกเมื่อเข้าร่วม",
+				"description": "บอทส่งคำขอเป็นเพื่อนให้ทุกคนในปาร์ตี้เมื่อเข้าร่วม"
 			},
 			"sendFriendRequestOnMemberJoinParty": {
-				"name": "ส่งคำขอเป็นเพื่อนเมื่อมีสมาชิกใหม่",
-				"itemDenomination": "ส่งคำขอถึงสมาชิกใหม่",
-				"description": "ส่งคำขอเป็นเพื่อนถึงสมาชิกใหม่เมื่อเข้าร่วมกลุ่ม"
+				"name": "เพิ่มสมาชิกใหม่",
+				"itemDenomination": "เพิ่มสมาชิกใหม่",
+				"description": "บอทส่งคำขอเป็นเพื่อนให้สมาชิกใหม่ทุกคนที่เข้าร่วมปาร์ตี้"
 			},
 			"enableVoiceChat": {
-				"name": "เปิดแชทเสียง",
+				"name": "แชทเสียง",
 				"itemDenomination": "แชทเสียง",
-				"description": "อนุญาตให้บอทใช้แชทเสียงของปาร์ตี้: เสียงตอนเข้าร่วม ซาวด์บอร์ด และ SDK ปิดไว้เพื่อให้บอทเงียบ"
+				"description": "ให้บอทใช้แชทเสียงของปาร์ตี้สำหรับเสียงเมื่อเข้าร่วม ซาวด์บอร์ด และ SDK ปิดเพื่อให้บอทเงียบ"
 			},
 			"runCommandsWithoutPrefix": {
-				"name": "ใช้คำสั่งโดยไม่ต้องมีคำนำหน้า",
-				"itemDenomination": "ใช้คำสั่ง",
-				"description": "อนุญาตให้ใช้คำสั่งโดยไม่ต้องมีคำนำหน้า"
+				"name": "คำสั่งแบบไม่มีคำนำหน้า",
+				"itemDenomination": "คำสั่งแบบไม่มีคำนำหน้า",
+				"description": "ให้เรียกใช้คำสั่งได้โดยไม่ต้องพิมพ์คำนำหน้า"
 			},
 			"setCosmeticsWithoutCommands": {
-				"name": "ตั้งค่าเครื่องสำอางโดยไม่ใช้คำสั่ง",
-				"itemDenomination": "ตั้งค่าเครื่องสำอาง",
-				"description": "ตั้งค่าเครื่องสำอางโดยพิมพ์ชื่อในแชทกลุ่มโดยไม่ต้องใช้คำสั่ง"
+				"name": "ไอเทมตกแต่งแบบไม่ใช้คำสั่ง",
+				"itemDenomination": "ไอเทมตกแต่งแบบไม่ใช้คำสั่ง",
+				"description": "พิมพ์แค่ชื่อไอเทมตกแต่งในแชทปาร์ตี้เพื่อใส่ให้บอท"
 			},
 			"setCosmeticsWithPrefix": {
-				"name": "ตั้งค่าเครื่องสำอางด้วยคำนำหน้า",
-				"itemDenomination": "ตั้งค่าเครื่องสำอาง",
-				"description": "ตั้งค่าเครื่องสำอางโดยใช้คำนำหน้า เช่น !floss"
+				"name": "ไอเทมตกแต่งแบบใช้คำนำหน้า",
+				"itemDenomination": "ไอเทมตกแต่งแบบใช้คำนำหน้า",
+				"description": "พิมพ์คำนำหน้าและชื่อไอเทมตกแต่งเพื่อใส่ให้บอท เช่น !floss"
 			},
 			"acceptInvites": {
 				"name": "ยอมรับคำเชิญ",
 				"itemDenomination": "ยอมรับคำเชิญ",
-				"description": "ยอมรับคำเชิญและคำขอเข้าร่วมกลุ่มโดยอัตโนมัติ"
+				"description": "บอทยอมรับคำเชิญปาร์ตี้และคำขอเข้าร่วมโดยอัตโนมัติ"
 			},
 			"startBannedBots": {
 				"name": "เริ่มบอทที่ถูกแบน",
 				"itemDenomination": "เริ่มบอทที่ถูกแบน",
-				"description": "หากเปิดใช้งาน บอทจะเริ่มแม้ถูกแบนจากแมตช์เมกกิ้ง"
+				"description": "เริ่มบอทแม้จะถูกแบนจากการจับคู่"
 			}
 		}
 	},
@@ -232,167 +232,167 @@
 		"name": "ทริกเกอร์และการกระทำ"
 	},
 	"commandRestrictions": {
-		"name": "ข้อจำกัดคำสั่ง",
+		"name": "ข้อจำกัดของคำสั่ง",
 		"settings": {
 			"onlyOwnerCommands": {
-				"name": "คำสั่งสำหรับเจ้าของเท่านั้น",
+				"name": "คำสั่งของเจ้าของ",
 				"itemDenomination": "คำสั่ง",
-				"description": "คำสั่งที่ใช้ได้เฉพาะเจ้าของบอท"
+				"description": "เฉพาะเจ้าของเท่านั้นที่ใช้คำสั่งเหล่านี้ได้"
 			},
 			"onlyAdminCommands": {
-				"name": "คำสั่งสำหรับแอดมินเท่านั้น",
+				"name": "คำสั่งของแอดมิน",
 				"itemDenomination": "คำสั่ง",
-				"description": "คำสั่งที่ใช้ได้เฉพาะแอดมินหรือเจ้าของ"
+				"description": "เฉพาะแอดมินและเจ้าของเท่านั้นที่ใช้คำสั่งเหล่านี้ได้"
 			},
 			"onlyWhitelistUsersCommands": {
-				"name": "คำสั่งสำหรับผู้ใช้ในรายการขาว",
+				"name": "คำสั่งของไวท์ลิสต์",
 				"itemDenomination": "คำสั่ง",
-				"description": "คำสั่งสำหรับผู้ใช้ในรายการขาว แอดมิน หรือเจ้าของ"
+				"description": "เฉพาะผู้ใช้ไวท์ลิสต์ แอดมิน และเจ้าของเท่านั้นที่ใช้คำสั่งเหล่านี้ได้"
 			},
 			"onlyFriendsCommands": {
-				"name": "คำสั่งสำหรับเพื่อนเท่านั้น",
+				"name": "คำสั่งสำหรับเพื่อน",
 				"itemDenomination": "คำสั่ง",
-				"description": "คำสั่งที่ใช้ได้เฉพาะเพื่อนของบอท"
+				"description": "เฉพาะเพื่อนของบอทเท่านั้นที่ใช้คำสั่งเหล่านี้ได้"
 			},
 			"onlyPartyMembersCommands": {
-				"name": "คำสั่งสำหรับสมาชิกกลุ่มเท่านั้น",
+				"name": "คำสั่งสำหรับสมาชิกปาร์ตี้",
 				"itemDenomination": "คำสั่ง",
-				"description": "คำสั่งที่ใช้ได้เฉพาะสมาชิกกลุ่มปัจจุบัน"
+				"description": "เฉพาะคนในปาร์ตี้ของบอทเท่านั้นที่ใช้คำสั่งเหล่านี้ได้"
 			},
 			"onlyWhisperCommands": {
-				"name": "คำสั่งสำหรับ DM เท่านั้น",
+				"name": "คำสั่งในข้อความส่วนตัว",
 				"itemDenomination": "คำสั่ง",
-				"description": "คำสั่งที่ต้องส่งผ่านข้อความส่วนตัว/DM"
+				"description": "คำสั่งเหล่านี้ใช้ได้เฉพาะในข้อความส่วนตัวถึงบอท"
 			}
 		}
 	},
 	"cosmetics": {
-		"name": "การปรับแต่งเครื่องสำอาง",
+		"name": "ไอเทมตกแต่ง",
 		"settings": {
 			"startOutfit": {
-				"name": "ชุดเริ่มต้น",
+				"name": "ชุดเมื่อเริ่ม",
 				"itemDenomination": "ชุด",
-				"description": "ชุดเริ่มต้นเมื่อบอทเริ่มทำงาน"
+				"description": "บอทใช้สิ่งนี้เมื่อเริ่มทำงาน"
 			},
 			"startBackpack": {
-				"name": "กระเป๋าเริ่มต้น",
-				"itemDenomination": "กระเป๋า",
-				"description": "กระเป๋าเริ่มต้นเมื่อบอทเริ่มทำงาน"
+				"name": "เครื่องประดับหลังเมื่อเริ่ม",
+				"itemDenomination": "เครื่องประดับหลัง",
+				"description": "บอทใช้สิ่งนี้เมื่อเริ่มทำงาน"
 			},
 			"startPickaxe": {
-				"name": "ขวานเริ่มต้น",
-				"itemDenomination": "ขวาน",
-				"description": "ขวานเริ่มต้นเมื่อบอทเริ่มทำงาน"
+				"name": "อีเต้อเมื่อเริ่ม",
+				"itemDenomination": "อีเต้อ",
+				"description": "บอทใช้สิ่งนี้เมื่อเริ่มทำงาน"
 			},
 			"startShoes": {
-				"name": "รองเท้าเริ่มต้น",
+				"name": "รองเท้าเมื่อเริ่ม",
 				"itemDenomination": "รองเท้า",
-				"description": "รองเท้าเริ่มต้นเมื่อบอทเริ่มทำงาน"
-			},
-			"startBanner": {
-				"name": "แบนเนอร์เริ่มต้น",
-				"itemDenomination": "แบนเนอร์",
-				"description": "แบนเนอร์เริ่มต้นเมื่อบอทเริ่มทำงาน"
-			},
-			"startBannerColor": {
-				"name": "สีแบนเนอร์เริ่มต้น",
-				"itemDenomination": "สีแบนเนอร์",
-				"description": "สีแบนเนอร์เริ่มต้นเมื่อบอทเริ่มทำงาน"
-			},
-			"joinOutfit": {
-				"name": "ชุดเมื่อเข้าร่วม",
-				"itemDenomination": "ชุด",
-				"description": "ชุดเมื่อเข้าร่วมกลุ่ม"
-			},
-			"joinBackpack": {
-				"name": "กระเป๋าเมื่อเข้าร่วม",
-				"itemDenomination": "กระเป๋า",
-				"description": "กระเป๋าเมื่อเข้าร่วมกลุ่ม"
-			},
-			"joinPickaxe": {
-				"name": "ขวานเมื่อเข้าร่วม",
-				"itemDenomination": "ขวาน",
-				"description": "ขวานเมื่อเข้าร่วมกลุ่ม"
-			},
-			"joinEmote": {
-				"name": "อีโมตเมื่อเข้าร่วม",
-				"itemDenomination": "อีโมต",
-				"description": "อีโมตเมื่อเข้าร่วมกลุ่ม"
-			},
-			"joinSound": {
-				"name": "เสียงตอนเข้าร่วม",
-				"itemDenomination": "เสียง",
-				"description": "เสียงที่เล่นในแชทเสียงเมื่อเข้าร่วมปาร์ตี้ ระบบจะสุ่มเลือกหนึ่งเสียง"
-			},
-			"joinShoes": {
-				"name": "รองเท้าเมื่อเข้าร่วม",
-				"itemDenomination": "รองเท้า",
-				"description": "รองเท้าเมื่อเข้าร่วมกลุ่ม"
-			},
-			"joinBanner": {
-				"name": "แบนเนอร์เมื่อเข้าร่วม",
-				"itemDenomination": "แบนเนอร์",
-				"description": "แบนเนอร์เมื่อเข้าร่วมกลุ่ม"
-			},
-			"joinBannerColor": {
-				"name": "สีแบนเนอร์เมื่อเข้าร่วม",
-				"itemDenomination": "สีแบนเนอร์",
-				"description": "สีแบนเนอร์เมื่อเข้าร่วมกลุ่ม"
-			},
-			"memberJoinOutfit": {
-				"name": "ชุดเมื่อสมาชิกใหม่เข้าร่วม",
-				"itemDenomination": "ชุด",
-				"description": "ชุดเมื่อสมาชิกใหม่เข้าร่วมกลุ่ม"
-			},
-			"memberJoinBackpack": {
-				"name": "กระเป๋าเมื่อสมาชิกใหม่เข้าร่วม",
-				"itemDenomination": "กระเป๋า",
-				"description": "กระเป๋าเมื่อสมาชิกใหม่เข้าร่วมกลุ่ม"
-			},
-			"memberJoinPickaxe": {
-				"name": "ขวานเมื่อสมาชิกใหม่เข้าร่วม",
-				"itemDenomination": "ขวาน",
-				"description": "ขวานเมื่อสมาชิกใหม่เข้าร่วมกลุ่ม"
-			},
-			"memberJoinEmote": {
-				"name": "อีโมตเมื่อสมาชิกใหม่เข้าร่วม",
-				"itemDenomination": "อีโมต",
-				"description": "อีโมตเมื่อสมาชิกใหม่เข้าร่วมกลุ่ม"
-			},
-			"memberJoinSound": {
-				"name": "เสียงตอนสมาชิกเข้าร่วม",
-				"itemDenomination": "เสียง",
-				"description": "เสียงที่เล่นในแชทเสียงเมื่อมีคนเข้าร่วมปาร์ตี้ ระบบจะสุ่มเลือกหนึ่งเสียง"
-			},
-			"memberJoinShoes": {
-				"name": "รองเท้าเมื่อสมาชิกใหม่เข้าร่วม",
-				"itemDenomination": "รองเท้า",
-				"description": "รองเท้าเมื่อสมาชิกใหม่เข้าร่วมกลุ่ม"
-			},
-			"memberJoinBanner": {
-				"name": "แบนเนอร์เมื่อสมาชิกใหม่เข้าร่วม",
-				"itemDenomination": "แบนเนอร์",
-				"description": "แบนเนอร์เมื่อสมาชิกใหม่เข้าร่วมกลุ่ม"
-			},
-			"memberJoinBannerColor": {
-				"name": "สีแบนเนอร์เมื่อสมาชิกใหม่เข้าร่วม",
-				"itemDenomination": "สีแบนเนอร์",
-				"description": "สีแบนเนอร์เมื่อสมาชิกใหม่เข้าร่วมกลุ่ม"
+				"description": "บอทใช้สิ่งนี้เมื่อเริ่มทำงาน"
 			},
 			"startSidekick": {
-				"name": "Sidekick เริ่มต้น",
-				"itemDenomination": "sidekick",
-				"description": "Sidekick เริ่มต้นเมื่อบอทเริ่มทำงาน"
+				"name": "คู่หูเมื่อเริ่ม",
+				"itemDenomination": "คู่หู",
+				"description": "บอทใช้สิ่งนี้เมื่อเริ่มทำงาน"
+			},
+			"startBanner": {
+				"name": "แบนเนอร์เมื่อเริ่ม",
+				"itemDenomination": "แบนเนอร์",
+				"description": "บอทใช้สิ่งนี้เมื่อเริ่มทำงาน"
+			},
+			"startBannerColor": {
+				"name": "สีแบนเนอร์เมื่อเริ่ม",
+				"itemDenomination": "สีแบนเนอร์",
+				"description": "บอทใช้สิ่งนี้เมื่อเริ่มทำงาน"
+			},
+			"joinOutfit": {
+				"name": "ชุดเมื่อเข้าร่วมปาร์ตี้",
+				"itemDenomination": "ชุด",
+				"description": "บอทใช้สิ่งนี้เมื่อเข้าร่วมปาร์ตี้"
+			},
+			"joinBackpack": {
+				"name": "เครื่องประดับหลังเมื่อเข้าร่วมปาร์ตี้",
+				"itemDenomination": "เครื่องประดับหลัง",
+				"description": "บอทใช้สิ่งนี้เมื่อเข้าร่วมปาร์ตี้"
+			},
+			"joinPickaxe": {
+				"name": "อีเต้อเมื่อเข้าร่วมปาร์ตี้",
+				"itemDenomination": "อีเต้อ",
+				"description": "บอทใช้สิ่งนี้เมื่อเข้าร่วมปาร์ตี้"
+			},
+			"joinEmote": {
+				"name": "ท่าทางเมื่อเข้าร่วมปาร์ตี้",
+				"itemDenomination": "ท่าทาง",
+				"description": "บอทใช้สิ่งนี้เมื่อเข้าร่วมปาร์ตี้"
+			},
+			"joinSound": {
+				"name": "เสียงเมื่อเข้าร่วมปาร์ตี้",
+				"itemDenomination": "เสียง",
+				"description": "บอทเล่นเสียงนี้ในแชทเสียงเมื่อเข้าร่วมปาร์ตี้ หากเลือกหลายเสียง ระบบจะสุ่มหนึ่งเสียง"
+			},
+			"joinShoes": {
+				"name": "รองเท้าเมื่อเข้าร่วมปาร์ตี้",
+				"itemDenomination": "รองเท้า",
+				"description": "บอทใช้สิ่งนี้เมื่อเข้าร่วมปาร์ตี้"
 			},
 			"joinSidekick": {
-				"name": "Sidekick เมื่อเข้าร่วม",
-				"itemDenomination": "sidekick",
-				"description": "Sidekick เมื่อเข้าร่วมปาร์ตี้"
+				"name": "คู่หูเมื่อเข้าร่วมปาร์ตี้",
+				"itemDenomination": "คู่หู",
+				"description": "บอทใช้สิ่งนี้เมื่อเข้าร่วมปาร์ตี้"
+			},
+			"joinBanner": {
+				"name": "แบนเนอร์เมื่อเข้าร่วมปาร์ตี้",
+				"itemDenomination": "แบนเนอร์",
+				"description": "บอทใช้สิ่งนี้เมื่อเข้าร่วมปาร์ตี้"
+			},
+			"joinBannerColor": {
+				"name": "สีแบนเนอร์เมื่อเข้าร่วมปาร์ตี้",
+				"itemDenomination": "สีแบนเนอร์",
+				"description": "บอทใช้สิ่งนี้เมื่อเข้าร่วมปาร์ตี้"
+			},
+			"memberJoinOutfit": {
+				"name": "ชุดเมื่อมีสมาชิกเข้าร่วม",
+				"itemDenomination": "ชุด",
+				"description": "บอทใช้สิ่งนี้เมื่อมีคนเข้าร่วมปาร์ตี้"
+			},
+			"memberJoinBackpack": {
+				"name": "เครื่องประดับหลังเมื่อมีสมาชิกเข้าร่วม",
+				"itemDenomination": "เครื่องประดับหลัง",
+				"description": "บอทใช้สิ่งนี้เมื่อมีคนเข้าร่วมปาร์ตี้"
+			},
+			"memberJoinPickaxe": {
+				"name": "อีเต้อเมื่อมีสมาชิกเข้าร่วม",
+				"itemDenomination": "อีเต้อ",
+				"description": "บอทใช้สิ่งนี้เมื่อมีคนเข้าร่วมปาร์ตี้"
+			},
+			"memberJoinEmote": {
+				"name": "ท่าทางเมื่อมีสมาชิกเข้าร่วม",
+				"itemDenomination": "ท่าทาง",
+				"description": "บอทใช้สิ่งนี้เมื่อมีคนเข้าร่วมปาร์ตี้"
+			},
+			"memberJoinSound": {
+				"name": "เสียงเมื่อมีสมาชิกเข้าร่วม",
+				"itemDenomination": "เสียง",
+				"description": "บอทเล่นเสียงนี้ในแชทเสียงเมื่อมีคนเข้าร่วมปาร์ตี้ หากเลือกหลายเสียง ระบบจะสุ่มหนึ่งเสียง"
+			},
+			"memberJoinShoes": {
+				"name": "รองเท้าเมื่อมีสมาชิกเข้าร่วม",
+				"itemDenomination": "รองเท้า",
+				"description": "บอทใช้สิ่งนี้เมื่อมีคนเข้าร่วมปาร์ตี้"
 			},
 			"memberJoinSidekick": {
-				"name": "Sidekick เมื่อสมาชิกเข้าร่วม",
-				"itemDenomination": "sidekick",
-				"description": "Sidekick เมื่อสมาชิกเข้าร่วมปาร์ตี้"
+				"name": "คู่หูเมื่อมีสมาชิกเข้าร่วม",
+				"itemDenomination": "คู่หู",
+				"description": "บอทใช้สิ่งนี้เมื่อมีคนเข้าร่วมปาร์ตี้"
+			},
+			"memberJoinBanner": {
+				"name": "แบนเนอร์เมื่อมีสมาชิกเข้าร่วม",
+				"itemDenomination": "แบนเนอร์",
+				"description": "บอทใช้สิ่งนี้เมื่อมีคนเข้าร่วมปาร์ตี้"
+			},
+			"memberJoinBannerColor": {
+				"name": "สีแบนเนอร์เมื่อมีสมาชิกเข้าร่วม",
+				"itemDenomination": "สีแบนเนอร์",
+				"description": "บอทใช้สิ่งนี้เมื่อมีคนเข้าร่วมปาร์ตี้"
 			}
 		}
 	}

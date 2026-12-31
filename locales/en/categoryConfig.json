@@ -1,21 +1,21 @@
 {
 	"general": {
-		"name": "General Settings",
+		"name": "General settings",
 		"settings": {
 			"searchLangs": {
-				"name": "Cosmetic Search Language",
+				"name": "Cosmetic search languages",
 				"itemDenomination": "language",
-				"description": "Languages you can use to search for cosmetics."
+				"description": "The languages you can search cosmetics in."
 			},
 			"platform": {
-				"name": "Platform Icon",
+				"name": "Platform icon",
 				"itemDenomination": "platform icon",
-				"description": "Select the platform icon for the bot (e.g., PC, console)."
+				"description": "The platform shown next to the bot, such as PC or console."
 			},
 			"privacy": {
-				"name": "Party Privacy",
-				"itemDenomination": "privacy",
-				"description": "Default privacy setting for the party, such as public or private.",
+				"name": "Party privacy",
+				"itemDenomination": "party privacy",
+				"description": "Who can join the bot's party by default.",
 				"selectOptions": {
 					"private": "Private",
 					"public": "Public"
@@ -24,375 +24,375 @@
 			"prefixes": {
 				"name": "Prefixes",
 				"itemDenomination": "prefix",
-				"description": "Allowed prefixes to trigger commands."
+				"description": "The characters that go before a command, such as \"!\"."
 			},
 			"statusType": {
-				"name": "Status Type",
-				"itemDenomination": "status type",
-				"description": "How the bot's online presence is shown.",
+				"name": "Online status",
+				"itemDenomination": "online status",
+				"description": "How the bot appears to its friends.",
 				"selectOptions": {
-					"auto": "Auto",
+					"auto": "Automatic",
 					"online": "Online",
 					"away": "Away"
 				}
 			},
 			"statusText": {
-				"name": "Status Message",
+				"name": "Status messages",
 				"itemDenomination": "status message",
-				"description": "Custom status messages the bot can display.",
+				"description": "The messages the bot shows as its status.",
 				"variables": {
 					"party_size": {
-						"name": "Party Size",
-						"description": "Current number of party members."
+						"name": "Party size",
+						"description": "The number of members in the party now."
 					},
 					"party_max_size": {
-						"name": "Party Max Size",
-						"description": "Maximum allowed party members."
+						"name": "Maximum party size",
+						"description": "The most members the party can have."
 					},
 					"busy_status": {
-						"name": "Busy Status",
-						"description": "Shows if the bot is currently busy."
+						"name": "Busy status",
+						"description": "Shows if the bot is busy."
 					},
 					"mms_status": {
-						"name": "Matchmaking Status",
-						"description": "Current matchmaking status."
+						"name": "Matchmaking status",
+						"description": "Shows the current matchmaking status."
 					},
 					"friends_count": {
-						"name": "Friends Count",
-						"description": "Total number of friends the bot has."
+						"name": "Number of friends",
+						"description": "How many friends the bot has."
 					},
 					"pending_friends_count": {
-						"name": "Pending Friends Count",
-						"description": "Number of pending friend requests."
+						"name": "Pending friend requests",
+						"description": "How many friend requests are waiting."
 					},
 					"blocked_users_count": {
-						"name": "Blocked Users Count",
-						"description": "Number of users blocked by the bot."
+						"name": "Blocked users",
+						"description": "How many users the bot has blocked."
 					}
 				}
 			},
 			"statusInterval": {
-				"name": "Status Message Interval",
-				"itemDenomination": "interval (seconds)",
-				"description": "How often the status message changes, in seconds."
+				"name": "Status message interval",
+				"itemDenomination": "seconds",
+				"description": "How many seconds each status message is shown."
 			},
 			"level": {
 				"name": "Level",
 				"itemDenomination": "level",
-				"description": "The bot's cosmetic level."
+				"description": "The level the bot shows. It's only visual."
 			},
 			"bpLevel": {
-				"name": "Battle Pass Level",
-				"itemDenomination": "battle pass level",
-				"description": "The bot's cosmetic battle pass level."
+				"name": "Battle Pass level",
+				"itemDenomination": "battle Pass level",
+				"description": "The Battle Pass level the bot shows. It's only visual."
 			}
 		}
 	},
 	"userManagement": {
-		"name": "User Management",
+		"name": "User management",
 		"settings": {
 			"extraOwners": {
-				"name": "Extra Owners",
+				"name": "Extra owners",
 				"itemDenomination": "owner",
-				"description": "Additional users who have full command access."
+				"description": "Other people who can use every command."
 			},
 			"admins": {
 				"name": "Admins",
 				"itemDenomination": "admin",
-				"description": "Users with admin privileges for restricted commands."
+				"description": "People who can use admin commands."
 			},
 			"whitelistUsers": {
-				"name": "Whitelist Users",
-				"itemDenomination": "whitelist user",
-				"description": "Users allowed to run certain restricted commands."
+				"name": "Whitelist",
+				"itemDenomination": "user",
+				"description": "People who can use whitelist commands."
 			},
 			"blacklistUsers": {
-				"name": "Blacklist Users",
-				"itemDenomination": "blacklist user",
-				"description": "Users who are restricted or banned from using the bot."
+				"name": "Blacklist",
+				"itemDenomination": "user",
+				"description": "People who can't use the bot."
 			},
 			"excludedAutoAddFriends": {
-				"name": "Excluded Auto Add Friends",
-				"itemDenomination": "excluded friend",
-				"description": "Users excluded from being automatically added as friends."
+				"name": "Never add as friends",
+				"itemDenomination": "user",
+				"description": "The bot doesn't add these people as friends automatically."
 			},
 			"otherBots": {
-				"name": "Other Bots",
+				"name": "Other bots",
 				"itemDenomination": "bot",
-				"description": "Bots you don't own and want to ignore."
+				"description": "Bots that aren't yours and that your bot should ignore."
 			}
 		}
 	},
 	"limitsAndBehavior": {
-		"name": "Limits and Behavior",
+		"name": "Limits and behavior",
 		"settings": {
 			"inviteTimeout": {
-				"name": "Invite Timeout",
-				"itemDenomination": "timeout (seconds)",
-				"description": "Cooldown period before the bot can be re-invited, in seconds."
+				"name": "Invite cooldown",
+				"itemDenomination": "seconds",
+				"description": "How many seconds must pass before the bot can be invited again."
 			},
 			"maxBotsPerLobby": {
-				"name": "Max Bots Per Party",
-				"itemDenomination": "max bots per party",
-				"description": "Maximum number of bots allowed in a single party."
+				"name": "Maximum bots per party",
+				"itemDenomination": "maximum bots per party",
+				"description": "The most bots that can be in one party."
 			},
 			"maxBotsPerLobbyWithOwner": {
-				"name": "Max Bots Per Party With Owner",
-				"itemDenomination": "max bots per party",
-				"description": "Maximum bots allowed in a single party when an owner is present."
+				"name": "Maximum bots per party with an owner",
+				"itemDenomination": "maximum bots per party with an owner",
+				"description": "The most bots that can be in one party when an owner is in it."
 			},
 			"maxBotsPerLobbyWithAdmin": {
-				"name": "Max Bots Per Party With Admin",
-				"itemDenomination": "max bots per party",
-				"description": "Maximum bots allowed in a single party when an admin is present."
+				"name": "Maximum bots per party with an admin",
+				"itemDenomination": "maximum bots per party with an admin",
+				"description": "The most bots that can be in one party when an admin is in it."
 			},
 			"maxBotsPerLobbyWithWhitelistUser": {
-				"name": "Max Bots Per Party With Whitelist User",
-				"itemDenomination": "max bots with whitelist user",
-				"description": "Maximum bots allowed in a single party when a whitelisted user is present."
+				"name": "Maximum bots per party with a whitelisted user",
+				"itemDenomination": "maximum bots per party with a whitelisted user",
+				"description": "The most bots that can be in one party when a whitelisted user is in it."
 			},
 			"allowMatchmaking": {
-				"name": "Allow Matchmaking",
+				"name": "Allow matchmaking",
 				"itemDenomination": "allow matchmaking",
-				"description": "Enable or disable matchmaking with the bot."
+				"description": "Lets the bot join matches."
 			},
 			"leaveAfterMatchmaking": {
-				"name": "Leave After Matchmaking",
+				"name": "Leave after matchmaking",
 				"itemDenomination": "leave after matchmaking",
-				"description": "The bot leaves the party after matchmaking starts."
+				"description": "The bot leaves the party once matchmaking starts."
 			},
 			"disableMatchmakingChecks": {
-				"name": "Disable Matchmaking Cooldown",
-				"itemDenomination": "disable matchmaking cooldown",
-				"description": "Remove the 20-minute cooldown between bot lobby matches."
+				"name": "Turn off the matchmaking cooldown",
+				"itemDenomination": "turn off the matchmaking cooldown",
+				"description": "Removes the 20-minute wait between bot lobby matches."
 			},
 			"disablePlaylistChecks": {
-				"name": "Disable Game Mode Checks",
-				"itemDenomination": "disable game mode checks",
-				"description": "Allow the bot to play any game mode except ranked. Bot lobbies are not guaranteed in other modes."
+				"name": "Turn off game mode checks",
+				"itemDenomination": "turn off game mode checks",
+				"description": "Lets the bot play any game mode except ranked. Bot lobbies aren't guaranteed in other modes."
 			},
 			"disableJoinMessages": {
-				"name": "Disable Join Messages",
-				"itemDenomination": "disable join message",
-				"description": "Turn off messages when joining a party."
+				"name": "Turn off join messages",
+				"itemDenomination": "turn off join messages",
+				"description": "The bot doesn't send messages when it joins a party."
 			},
 			"disableAutomaticMessages": {
-				"name": "Disable Automatic Messages",
-				"itemDenomination": "disable automatic message",
-				"description": "Turn off all automatic messages."
+				"name": "Turn off automatic messages",
+				"itemDenomination": "turn off automatic messages",
+				"description": "The bot doesn't send any automatic messages."
 			},
 			"acceptFriendRequests": {
-				"name": "Accept Friend Requests",
+				"name": "Accept friend requests",
 				"itemDenomination": "accept friend requests",
-				"description": "Automatically accept incoming friend requests."
+				"description": "The bot accepts friend requests automatically."
 			},
 			"sendFriendRequestOnJoinParty": {
-				"name": "Send Friend Request On Join Party",
-				"itemDenomination": "send friend request",
-				"description": "Send friend requests to all party members when the bot joins a party."
+				"name": "Add party members when joining",
+				"itemDenomination": "add party members when joining",
+				"description": "The bot sends a friend request to everyone in the party when it joins."
 			},
 			"sendFriendRequestOnMemberJoinParty": {
-				"name": "Send Friend Request On Member Join Party",
-				"itemDenomination": "send member friend request",
-				"description": "Send a friend request to new members when they join the party."
+				"name": "Add new party members",
+				"itemDenomination": "add new party members",
+				"description": "The bot sends a friend request to each new member who joins the party."
 			},
 			"enableVoiceChat": {
-				"name": "Enable Voice Chat",
+				"name": "Voice chat",
 				"itemDenomination": "voice chat",
-				"description": "Let bots use party voice chat: join sounds, the soundboard and the SDK. Turn off to keep bots silent."
+				"description": "Lets bots use party voice chat for join sounds, the soundboard and the SDK. Turn it off to keep them silent."
 			},
 			"runCommandsWithoutPrefix": {
-				"name": "Run Commands Without Prefix",
-				"itemDenomination": "run commands",
-				"description": "Allow commands to be run without a prefix."
+				"name": "Commands without a prefix",
+				"itemDenomination": "commands without a prefix",
+				"description": "Lets people run commands without typing a prefix."
 			},
 			"setCosmeticsWithoutCommands": {
-				"name": "Set Cosmetics Without Commands",
-				"itemDenomination": "set cosmetics",
-				"description": "Set cosmetics by just typing their name in party chat, no command needed."
+				"name": "Cosmetics without commands",
+				"itemDenomination": "cosmetics without commands",
+				"description": "Type just the name of a cosmetic in the party chat to put it on the bot."
 			},
 			"setCosmeticsWithPrefix": {
-				"name": "Set Cosmetics With Prefix",
-				"itemDenomination": "set cosmetics",
-				"description": "Set cosmetics using a prefix, like !floss."
+				"name": "Cosmetics with a prefix",
+				"itemDenomination": "cosmetics with a prefix",
+				"description": "Type the prefix and the name of a cosmetic to put it on the bot, such as !floss."
 			},
 			"acceptInvites": {
-				"name": "Accept Invites",
+				"name": "Accept invites",
 				"itemDenomination": "accept invites",
-				"description": "Automatically accept party invites and join requests."
+				"description": "The bot accepts party invites and join requests automatically."
 			},
 			"startBannedBots": {
-				"name": "Start Banned Bots",
+				"name": "Start banned bots",
 				"itemDenomination": "start banned bots",
-				"description": "If enabled, bots will start even if they are banned from matchmaking."
+				"description": "Starts bots even if they're banned from matchmaking."
 			}
 		}
 	},
 	"triggers": {
-		"name": "Triggers and Actions"
+		"name": "Triggers and actions"
 	},
 	"commandRestrictions": {
-		"name": "Command Restrictions",
+		"name": "Command restrictions",
 		"settings": {
 			"onlyOwnerCommands": {
-				"name": "Owner Commands",
+				"name": "Owner commands",
 				"itemDenomination": "command",
-				"description": "Commands only bot owners can use."
+				"description": "Only owners can use these commands."
 			},
 			"onlyAdminCommands": {
-				"name": "Admin Commands",
+				"name": "Admin commands",
 				"itemDenomination": "command",
-				"description": "Commands only admins or owners can use."
+				"description": "Only admins and owners can use these commands."
 			},
 			"onlyWhitelistUsersCommands": {
-				"name": "Whitelist User Commands",
+				"name": "Whitelist commands",
 				"itemDenomination": "command",
-				"description": "Commands for whitelisted users, admins, or owners only."
+				"description": "Only whitelisted users, admins and owners can use these commands."
 			},
 			"onlyFriendsCommands": {
-				"name": "Friends-Only Commands",
+				"name": "Commands for friends",
 				"itemDenomination": "command",
-				"description": "Commands only available to the bot's friends."
+				"description": "Only the bot's friends can use these commands."
 			},
 			"onlyPartyMembersCommands": {
-				"name": "Party Members-Only Commands",
+				"name": "Commands for party members",
 				"itemDenomination": "command",
-				"description": "Commands only available to current party members."
+				"description": "Only people in the bot's party can use these commands."
 			},
 			"onlyWhisperCommands": {
-				"name": "DM-Only Commands",
+				"name": "Private message commands",
 				"itemDenomination": "command",
-				"description": "Commands that must be sent via whisper/DM."
+				"description": "These commands only work in a private message to the bot."
 			}
 		}
 	},
 	"cosmetics": {
-		"name": "Cosmetic Customization",
+		"name": "Cosmetics",
 		"settings": {
 			"startOutfit": {
-				"name": "Start Outfit",
+				"name": "Outfit at start",
 				"itemDenomination": "outfit",
-				"description": "Default outfit(s) when the bot starts."
+				"description": "The bot uses this when it starts."
 			},
 			"startBackpack": {
-				"name": "Start Backpack",
+				"name": "Backpack at start",
 				"itemDenomination": "backpack",
-				"description": "Default backpack(s) when the bot starts."
+				"description": "The bot uses this when it starts."
 			},
 			"startPickaxe": {
-				"name": "Start Pickaxe",
+				"name": "Pickaxe at start",
 				"itemDenomination": "pickaxe",
-				"description": "Default pickaxe(s) when the bot starts."
+				"description": "The bot uses this when it starts."
 			},
 			"startShoes": {
-				"name": "Start Shoes",
+				"name": "Shoes at start",
 				"itemDenomination": "shoes",
-				"description": "Default shoes when the bot starts."
+				"description": "The bot uses this when it starts."
 			},
 			"startSidekick": {
-				"name": "Start Sidekick",
+				"name": "Sidekick at start",
 				"itemDenomination": "sidekick",
-				"description": "Default sidekick(s) when the bot starts."
+				"description": "The bot uses this when it starts."
 			},
 			"startBanner": {
-				"name": "Start Banner",
+				"name": "Banner at start",
 				"itemDenomination": "banner",
-				"description": "Default banner(s) when the bot starts."
+				"description": "The bot uses this when it starts."
 			},
 			"startBannerColor": {
-				"name": "Start Banner Color",
+				"name": "Banner color at start",
 				"itemDenomination": "banner color",
-				"description": "Default banner color(s) when the bot starts."
+				"description": "The bot uses this when it starts."
 			},
 			"joinOutfit": {
-				"name": "Join Outfit",
+				"name": "Outfit when joining a party",
 				"itemDenomination": "outfit",
-				"description": "Outfit(s) to wear when joining a party."
+				"description": "The bot uses this when it joins a party."
 			},
 			"joinBackpack": {
-				"name": "Join Backpack",
+				"name": "Backpack when joining a party",
 				"itemDenomination": "backpack",
-				"description": "Backpack(s) to wear when joining a party."
+				"description": "The bot uses this when it joins a party."
 			},
 			"joinPickaxe": {
-				"name": "Join Pickaxe",
+				"name": "Pickaxe when joining a party",
 				"itemDenomination": "pickaxe",
-				"description": "Pickaxe(s) to use when joining a party."
+				"description": "The bot uses this when it joins a party."
 			},
 			"joinEmote": {
-				"name": "Join Emote",
+				"name": "Emote when joining a party",
 				"itemDenomination": "emote",
-				"description": "Emote(s) to perform when joining a party."
+				"description": "The bot uses this when it joins a party."
 			},
 			"joinSound": {
-				"name": "Join Sound",
+				"name": "Sound when joining a party",
 				"itemDenomination": "sound",
-				"description": "Sound(s) to play in party voice when joining a party. One is picked at random."
+				"description": "The bot plays this in voice chat when it joins a party. If you choose several, one is picked at random."
 			},
 			"joinShoes": {
-				"name": "Join Shoes",
+				"name": "Shoes when joining a party",
 				"itemDenomination": "shoes",
-				"description": "Shoes to wear when joining a party."
+				"description": "The bot uses this when it joins a party."
 			},
 			"joinSidekick": {
-				"name": "Join Sidekick",
+				"name": "Sidekick when joining a party",
 				"itemDenomination": "sidekick",
-				"description": "Sidekick(s) to equip when joining a party."
+				"description": "The bot uses this when it joins a party."
 			},
 			"joinBanner": {
-				"name": "Join Banner",
+				"name": "Banner when joining a party",
 				"itemDenomination": "banner",
-				"description": "Banner(s) to set when joining a party."
+				"description": "The bot uses this when it joins a party."
 			},
 			"joinBannerColor": {
-				"name": "Join Banner Color",
+				"name": "Banner color when joining a party",
 				"itemDenomination": "banner color",
-				"description": "Banner color(s) to set when joining a party."
+				"description": "The bot uses this when it joins a party."
 			},
 			"memberJoinOutfit": {
-				"name": "Member Join Outfit",
+				"name": "Outfit when a member joins",
 				"itemDenomination": "outfit",
-				"description": "Outfit(s) to set when a member joins the party."
+				"description": "The bot uses this when someone joins the party."
 			},
 			"memberJoinBackpack": {
-				"name": "Member Join Backpack",
+				"name": "Backpack when a member joins",
 				"itemDenomination": "backpack",
-				"description": "Backpack(s) to set when a member joins the party."
+				"description": "The bot uses this when someone joins the party."
 			},
 			"memberJoinPickaxe": {
-				"name": "Member Join Pickaxe",
+				"name": "Pickaxe when a member joins",
 				"itemDenomination": "pickaxe",
-				"description": "Pickaxe(s) to set when a member joins the party."
+				"description": "The bot uses this when someone joins the party."
 			},
 			"memberJoinEmote": {
-				"name": "Member Join Emote",
+				"name": "Emote when a member joins",
 				"itemDenomination": "emote",
-				"description": "Emote(s) to set when a member joins the party."
+				"description": "The bot uses this when someone joins the party."
 			},
 			"memberJoinSound": {
-				"name": "Member Join Sound",
+				"name": "Sound when a member joins",
 				"itemDenomination": "sound",
-				"description": "Sound(s) to play in party voice when someone joins the party. One is picked at random."
+				"description": "The bot plays this in voice chat when someone joins the party. If you choose several, one is picked at random."
 			},
 			"memberJoinShoes": {
-				"name": "Member Join Shoes",
+				"name": "Shoes when a member joins",
 				"itemDenomination": "shoes",
-				"description": "Shoes to set when a member joins the party."
+				"description": "The bot uses this when someone joins the party."
 			},
 			"memberJoinSidekick": {
-				"name": "Member Join Sidekick",
+				"name": "Sidekick when a member joins",
 				"itemDenomination": "sidekick",
-				"description": "Sidekick(s) to set when a member joins the party."
+				"description": "The bot uses this when someone joins the party."
 			},
 			"memberJoinBanner": {
-				"name": "Member Join Banner",
+				"name": "Banner when a member joins",
 				"itemDenomination": "banner",
-				"description": "Banner(s) to set when a member joins the party."
+				"description": "The bot uses this when someone joins the party."
 			},
 			"memberJoinBannerColor": {
-				"name": "Member Join Banner Color",
+				"name": "Banner color when a member joins",
 				"itemDenomination": "banner color",
-				"description": "Banner color(s) to set when a member joins the party."
+				"description": "The bot uses this when someone joins the party."
 			}
 		}
 	}

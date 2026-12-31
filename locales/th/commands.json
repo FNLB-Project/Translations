@@ -1,560 +1,683 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_party_members": "คำสั่งนี้ใช้ได้เฉพาะกับสมาชิกในปาร์ตี้ของฉัน",
-			"only_for_private_messages": "คำสั่งนี้มีเฉพาะในข้อความส่วนตัว",
-			"need_party_leader": "ฉันต้องเป็นหัวหน้าพรรคเพื่อดำเนินการตามคำสั่งนี้!",
-			"only_for_owners": "คำสั่งนี้ใช้ได้เฉพาะกับเจ้าของบอทเท่านั้น",
-			"only_for_admins": "คำสั่งนี้ใช้ได้เฉพาะสำหรับผู้ดูแลระบบบอทเท่านั้น",
-			"only_for_whitelist": "คำสั่งนี้ใช้ได้เฉพาะกับผู้ใช้ที่ได้รับการอนุญาตของบอท"
+			"only_for_party_members": "เฉพาะสมาชิกในปาร์ตี้ของฉันเท่านั้นที่ใช้คำสั่งนี้ได้",
+			"only_for_private_messages": "คำสั่งนี้ใช้ได้เฉพาะในข้อความส่วนตัว",
+			"need_party_leader": "ฉันต้องเป็นหัวหน้าปาร์ตี้ถึงจะทำได้",
+			"only_for_owners": "เฉพาะเจ้าของบอทเท่านั้นที่ใช้คำสั่งนี้ได้",
+			"only_for_admins": "เฉพาะแอดมินของบอทเท่านั้นที่ใช้คำสั่งนี้ได้",
+			"only_for_whitelist": "เฉพาะผู้ใช้ในไวท์ลิสต์ของบอทเท่านั้นที่ใช้คำสั่งนี้ได้",
+			"requires_author_target": "ระบุผู้ใช้ หรือเชื่อมต่อบัญชี Epic Games เพื่อเลือกตัวคุณเอง",
+			"command_loop": "หยุดคำสั่งนี้แล้ว เพราะจะทำซ้ำไม่รู้จบ"
 		},
 		"cosmetic_types": {
-			"outfit": "ชุดเสื้อผ้า",
-			"backpack": "กระเป๋าเป้สะพายหลัง",
+			"outfit": "ชุด",
+			"backpack": "เครื่องประดับหลัง",
+			"petcarrier": "กระเป๋าสัตว์เลี้ยง",
 			"emoji": "อีโมจิ",
-			"emote": "เปล่งเสียง",
-			"pickaxe": "รั้ว",
+			"emote": "ท่าทาง",
+			"track": "แทร็กเพลง",
+			"pickaxe": "อีเต้อ",
 			"shoe": "รองเท้า",
-			"sidekick": "Sidekick"
+			"sidekick": "คู่หู"
+		},
+		"track_instruments": {
+			"drum": "กลอง",
+			"vox": "เสียงร้อง",
+			"bass": "เบส",
+			"lead": "ลีด"
 		}
 	},
 	"all_items": {
 		"config": {
-			"description": "แสดงเครื่องสำอางทั้งหมดของเกมสามารถเพิ่มตัวกรองเสริมและคุณสามารถหยุดด้วยคำสั่ง \"stop\"",
+			"description": "แสดงไอเทมตกแต่งทั้งหมดในเกมบนบอททีละชิ้น ใช้ \"stop\" เพื่อจบ",
 			"usage": {
 				"filter": {
-					"name": "กรอง",
+					"name": "ตัวกรอง",
 					"options": {
 						"outfits": "ชุด",
-						"backpacks": "กระเป๋าเป้สะพายหลัง",
+						"backpacks": "เครื่องประดับหลัง",
 						"emojis": "อีโมจิ",
-						"emotes": "อารมณ์",
-						"pickaxes": "เพล็กซ์",
+						"emotes": "ท่าทาง",
+						"pickaxes": "อีเต้อ",
 						"shoes": "รองเท้า"
 					},
-					"description": "ตัวกรองที่จะตั้งค่าโดยแสดงรายการ"
+					"description": "แสดงไอเทมตกแต่งแค่ประเภทเดียว"
 				},
 				"random_order": {
-					"name": "คำสั่งซื้อแบบสุ่ม",
-					"description": "ใช้คำสั่งซื้อแบบสุ่มแทนการสั่งซื้อโดยใหม่ล่าสุดก่อน",
+					"name": "สุ่มลำดับ",
+					"description": "แสดงไอเทมตกแต่งแบบสุ่มลำดับ",
 					"options": {
 						"yes": "ใช่",
-						"no": "เลขที่"
+						"no": "ไม่"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"no_items": "ไม่สามารถดึงรายการได้",
-				"items_already_displaying": "เครื่องสำอางกำลังแสดงอยู่แล้วต้องหยุดด้วยคำสั่ง \"stop\" ก่อน",
-				"setting_items": "การตั้งค่ารายการเกมทั้งหมด ... {{filtered}}",
-				"filtered_by": "(กรองโดย {{filter}})",
-				"items_showed": "ฉันแสดงรายการทั้งหมดเสร็จแล้ว ..."
+				"no_items": "โหลดไอเทมตกแต่งไม่ได้ ลองใหม่ภายหลัง",
+				"items_already_displaying": "ฉันกำลังแสดงไอเทมตกแต่งอยู่แล้ว ใช้ \"stop\" ก่อน",
+				"setting_items": "กำลังแสดงไอเทมตกแต่งทั้งหมดในเกม... {{filtered}}",
+				"filtered_by": "(เฉพาะ {{filter}})",
+				"items_showed": "เสร็จแล้ว! นั่นคือชิ้นสุดท้าย"
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "ตั้งค่ากระเป๋าเป้สะพายหลังของบอท",
+			"description": "เปลี่ยนเครื่องประดับหลังของบอท",
 			"usage": {
 				"query": {
-					"name": "ชื่อกระเป๋าเป้สะพายหลังหรือ ID",
-					"description": "ชื่อหรือ ID ของกระเป๋าเป้สะพายหลังที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของเครื่องประดับหลัง",
+					"description": "ชื่อหรือ ID ของเครื่องประดับหลังที่ต้องการใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "ไม่พบกระเป๋าเป้สะพายหลัง {{item}}!",
-				"backpack_changed": "ตั้งค่ากระเป๋าเป้สะพายหลังเป็น {{name}}! ({{id}})"
+				"backpack_not_found": "ไม่พบเครื่องประดับหลังที่ตรงกับ \"{{item}}\"",
+				"backpack_changed": "เปลี่ยนเครื่องประดับหลังเป็น {{name}} แล้ว! ({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "ตั้งค่าตัวแปรของกระเป๋าเป้สะพายหลัง"
+			"description": "เปลี่ยนสไตล์เครื่องประดับหลังของบอท",
+			"usage": {
+				"variants": {
+					"name": "สไตล์",
+					"description": "หมายเลขของแต่ละสไตล์ที่ต้องการใช้ คั่นด้วยช่องว่าง"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "บอทไม่มีกระเป๋าเป้!",
-				"invalid_backpack": "กระเป๋าเป้สะพายหลังไม่ถูกต้อง!",
-				"variants_not_founded": "กระเป๋าเป้สะพายหลังนี้ไม่มีตัวแปร!",
-				"variants_select": "ส่งตัวแปรที่คุณต้องการเลือกสำหรับ {{type}}",
-				"variants_changed": "ตั้งค่าตัวแปรกระเป๋าเป้สะพายหลัง!"
+				"backpack_not_found": "บอทไม่ได้ใช้เครื่องประดับหลังอยู่",
+				"invalid_backpack": "ระบบไม่รู้จักเครื่องประดับหลังของบอท",
+				"variants_not_found": "เครื่องประดับหลังของบอทเปลี่ยนสไตล์ไม่ได้",
+				"variants_select": "เลือกสไตล์สำหรับ {{type}}:",
+				"changed": "เปลี่ยนสไตล์เครื่องประดับหลังแล้ว!"
 			}
 		}
 	},
 	"banner": {
 		"config": {
-			"description": "ตั้งธงบอท",
+			"description": "เปลี่ยนแบนเนอร์ของบอทและสีของแบนเนอร์",
 			"usage": {
 				"query": {
-					"name": "ชื่อแบนเนอร์หรือรหัส",
-					"description": "ชื่อหรือรหัสของแบนเนอร์ที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของแบนเนอร์",
+					"description": "ชื่อหรือ ID ของแบนเนอร์ที่ต้องการใช้"
 				},
 				"color": {
-					"name": "ชื่อสีหรือรหัส",
-					"description": "ชื่อหรือรหัสของสีที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของสี",
+					"description": "ชื่อหรือ ID ของสีที่ต้องการใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "แบนเนอร์ {{item}} ไม่พบ!",
-				"color_not_found": "ไม่พบสี {{item}}!",
-				"banner_changed": "ตั้งค่าแบนเนอร์เป็น {{name}}! ({{id}})"
+				"banner_not_found": "ไม่พบแบนเนอร์ที่ตรงกับ \"{{item}}\"",
+				"color_not_found": "ไม่พบสีที่ตรงกับ \"{{item}}\"",
+				"banner_changed": "เปลี่ยนแบนเนอร์เป็น {{name}} แล้ว! ({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "ลบกระเป๋าเป้สะพายหลังของบอท"
+			"description": "ถอดเครื่องประดับหลังของบอทออก"
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "เป้สะพายหลังล้าง!"
+				"backpack_cleared": "ถอดเครื่องประดับหลังออกแล้ว!"
 			}
 		}
 	},
 	"clear_emote": {
 		"config": {
-			"description": "หยุดการเต้นรำของบอท"
+			"description": "หยุดท่าทางที่บอทกำลังทำ"
 		},
 		"run": {
 			"msg": {
-				"emote_cleared": "เคลียร์ Emote!"
+				"emote_cleared": "หยุดท่าทางแล้ว!"
 			}
 		}
 	},
 	"clear_shoes": {
 		"config": {
-			"description": "ลบรองเท้าของบอท"
+			"description": "ถอดรองเท้าของบอทออก"
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "เคลียร์รองเท้า!"
+				"shoes_cleared": "ถอดรองเท้าออกแล้ว!"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "ถอดคู่หูของบอทออก"
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "ถอดคู่หูออกแล้ว!"
 			}
 		}
 	},
 	"copy": {
 		"config": {
-			"description": "คัดลอกเครื่องสำอางของผู้ใช้หรือคัดลอกเครื่องสำอางให้คุณหากไม่ได้ระบุอาร์กิวเมนต์",
+			"description": "คัดลอกไอเทมตกแต่งของสมาชิกปาร์ตี้ เว้นชื่อว่างไว้เพื่อคัดลอกของคุณ",
 			"usage": {
 				"filter": {
-					"name": "กรอง",
+					"name": "ตัวกรอง",
 					"options": {
 						"all": "ทั้งหมด",
-						"outfit": "ชุดเสื้อผ้า",
-						"backpack": "กระเป๋าเป้สะพายหลัง",
+						"outfit": "ชุด",
+						"backpack": "เครื่องประดับหลัง",
 						"emoji": "อีโมจิ",
-						"emote": "เปล่งเสียง",
-						"pickaxe": "รั้ว",
+						"emote": "ท่าทาง",
+						"pickaxe": "อีเต้อ",
 						"shoes": "รองเท้า",
-						"sidekick": "Sidekick"
+						"sidekick": "คู่หู"
 					},
-					"description": "ตัวกรองที่จะตั้งค่าเมื่อคัดลอกเครื่องสำอาง"
+					"description": "สิ่งที่ต้องการคัดลอก"
 				},
 				"query": {
-					"name": "ชื่อสมาชิกหรือรหัส",
-					"description": "ชื่อสมาชิกหรือรหัสของสมาชิกเพื่อคัดลอกเครื่องสำอาง"
+					"name": "ชื่อหรือ ID ของสมาชิกปาร์ตี้",
+					"description": "สมาชิกปาร์ตี้ที่ต้องการคัดลอก"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "พบสมาชิกหลายคน:",
-				"member_not_found": "สมาชิก {{member}} ไม่พบ!",
-				"member_not_at_party": "คุณไม่ได้เป็นสมาชิกของปาร์ตี้ของฉัน",
-				"member_copied": "คัดลอก {{member}}{{filter}}!",
-				"filter": "ด้วยตัวกรอง {{filter}}"
+				"members_found": "มีสมาชิกที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"member_not_found": "ไม่พบสมาชิกปาร์ตี้ที่ตรงกับ \"{{member}}\"",
+				"member_not_at_party": "คุณไม่ได้อยู่ในปาร์ตี้ของฉัน",
+				"member_copied": "คัดลอก {{member}} แล้ว! {{filter}}",
+				"filter": "(ตัวกรอง: {{filter}})"
 			}
 		}
 	},
 	"cosmetic": {
 		"config": {
-			"description": "ตั้งค่าเครื่องสำอางของบอท",
+			"description": "ใช้ไอเทมตกแต่งอะไรก็ได้: ชุด ท่าทาง เครื่องประดับหลัง อีเต้อ และอื่น ๆ",
 			"usage": {
 				"query": {
-					"name": "ชื่อเครื่องสำอางหรือรหัส",
-					"description": "ชื่อหรือ ID ของเครื่องสำอางที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของไอเทมตกแต่ง",
+					"description": "ชื่อหรือ ID ของไอเทมตกแต่งที่ต้องการใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "ไม่พบเครื่องสำอาง {{query}}!",
-				"cosmetic_changed": "ตั้งค่า {{type}} เป็น {{name}}! ({{id}})"
+				"cosmetic_not_found": "ไม่พบไอเทมตกแต่งที่ตรงกับ \"{{query}}\"",
+				"cosmetic_changed": "เปลี่ยน{{type}}เป็น {{name}} แล้ว! ({{id}})",
+				"instrument_select": "เลือกเครื่องดนตรีสำหรับ {{name}}:",
+				"instrument_not_found": "ไม่พบเครื่องดนตรีที่ตรงกับ \"{{query}}\""
 			}
 		}
 	},
 	"cosmetic_info": {
 		"config": {
-			"description": "แสดงข้อมูลเกี่ยวกับเครื่องสำอาง",
+			"description": "แสดง ID ประเภท และจำนวนสไตล์ของไอเทมตกแต่ง",
 			"usage": {
 				"query": {
-					"name": "ชื่อเครื่องสำอางหรือรหัส",
-					"description": "ชื่อหรือ ID ของเครื่องสำอางที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของไอเทมตกแต่ง",
+					"description": "ชื่อหรือ ID ของไอเทมตกแต่งที่ต้องการค้นหา"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "ไม่พบเครื่องสำอาง {{query}}!"
+				"cosmetic_not_found": "ไม่พบไอเทมตกแต่งที่ตรงกับ \"{{query}}\""
 			}
 		}
 	},
 	"emoji": {
 		"config": {
-			"description": "ตั้งอีโมจิของบอท",
+			"description": "เปลี่ยนอีโมจิของบอท",
 			"usage": {
 				"query": {
-					"name": "ชื่ออีโมจิชื่อหรือรหัส",
-					"description": "ชื่อหรือรหัสของอิโมจิที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของอีโมจิ",
+					"description": "ชื่อหรือ ID ของอีโมจิที่ต้องการใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emoji_not_found": "ไม่พบอิโมจิ {{query}}!",
-				"emoji_changed": "ตั้งค่าอิโมจิเป็น {{name}}! ({{id}})"
+				"emoji_not_found": "ไม่พบอีโมจิที่ตรงกับ \"{{query}}\"",
+				"emoji_changed": "เปลี่ยนอีโมจิเป็น {{name}} แล้ว! ({{id}})"
 			}
 		}
 	},
 	"emote": {
 		"config": {
-			"description": "ตั้งค่า Emote ของบอท",
+			"description": "เปลี่ยนท่าทางของบอท",
 			"usage": {
 				"query": {
-					"name": "ชื่อหรือรหัส",
-					"description": "ชื่อหรือ ID ของ EMOTE ที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของท่าทาง",
+					"description": "ชื่อหรือ ID ของท่าทางที่ต้องการใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emote_not_found": "ไม่พบ emote {{query}}!",
-				"emote_changed": "ตั้งค่า emot emoji เป็น {{name}}! ({{id}})"
+				"emote_not_found": "ไม่พบท่าทางที่ตรงกับ \"{{query}}\"",
+				"emote_changed": "เปลี่ยนท่าทางเป็น {{name}} แล้ว! ({{id}})"
 			}
 		}
 	},
 	"mimic": {
 		"config": {
-			"description": "ทำเช่นเดียวกับผู้ใช้หรือเหมือนกับคุณหากไม่ได้ระบุอาร์กิวเมนต์ ใช้ \"stop\" เพื่อหยุดคำสั่ง",
+			"description": "คัดลอกสมาชิกปาร์ตี้ทุกครั้งที่เปลี่ยนไอเทมตกแต่ง เว้นชื่อว่างไว้เพื่อคัดลอกคุณ ใช้ \"stop\" เพื่อจบ",
 			"usage": {
 				"filter": {
-					"name": "กรอง",
+					"name": "ตัวกรอง",
 					"options": {
 						"all": "ทั้งหมด",
-						"changes": "การเปลี่ยนแปลง",
+						"changes": "เฉพาะการเปลี่ยนใหม่",
 						"outfits": "ชุด",
-						"backpacks": "กระเป๋าเป้สะพายหลัง",
+						"backpacks": "เครื่องประดับหลัง",
 						"emojis": "อีโมจิ",
-						"emotes": "อารมณ์",
-						"pickaxes": "เพล็กซ์",
+						"emotes": "ท่าทาง",
+						"pickaxes": "อีเต้อ",
 						"shoes": "รองเท้า",
-						"sidekicks": "Sidekick"
+						"sidekicks": "คู่หู"
 					},
-					"description": "ตัวกรองที่จะตั้งค่าเมื่อเลียนแบบเครื่องสำอาง"
+					"description": "สิ่งที่ต้องการคัดลอก"
 				},
 				"query": {
-					"name": "ชื่อสมาชิกหรือรหัส",
-					"description": "ชื่อหรือรหัสสมาชิกเพื่อเลียนแบบเครื่องสำอาง"
+					"name": "ชื่อหรือ ID ของสมาชิกปาร์ตี้",
+					"description": "สมาชิกปาร์ตี้ที่ต้องการเลียนแบบ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "พบสมาชิกหลายคน:",
-				"member_not_found": "สมาชิก {{query}} ไม่พบ!",
-				"member_not_at_party": "คุณไม่ได้เป็นสมาชิกของปาร์ตี้ของฉัน",
-				"mimic_enabled": "เปิดใช้งาน MIMIC สำหรับ {{member}} {{filter}}!",
-				"filter": "ด้วยตัวกรอง {{filter}}"
+				"members_found": "มีสมาชิกที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"member_not_found": "ไม่พบสมาชิกปาร์ตี้ที่ตรงกับ \"{{query}}\"",
+				"member_not_at_party": "คุณไม่ได้อยู่ในปาร์ตี้ของฉัน",
+				"mimic_enabled": "กำลังเลียนแบบ {{member}}! {{filter}}",
+				"filter": "(ตัวกรอง: {{filter}})"
 			}
 		}
 	},
 	"new_items": {
 		"config": {
-			"description": "แสดงเครื่องสำอางล่าสุดที่เพิ่มเข้ามาในเกมสามารถเพิ่มตัวกรองเสริมและคุณสามารถหยุดด้วยคำสั่ง \"stop\"",
+			"description": "แสดงไอเทมตกแต่งล่าสุดบนบอททีละชิ้น ใช้ \"stop\" เพื่อจบ",
 			"usage": {
 				"filter": {
-					"name": "กรอง",
+					"name": "ตัวกรอง",
 					"options": {
 						"outfits": "ชุด",
-						"backpacks": "กระเป๋าเป้สะพายหลัง",
+						"backpacks": "เครื่องประดับหลัง",
 						"emojis": "อีโมจิ",
-						"emotes": "อารมณ์",
-						"pickaxes": "เพล็กซ์",
+						"emotes": "ท่าทาง",
+						"pickaxes": "อีเต้อ",
 						"shoes": "รองเท้า"
 					},
-					"description": "ตัวกรองที่จะตั้งค่าโดยแสดงรายการ"
+					"description": "แสดงไอเทมตกแต่งแค่ประเภทเดียว"
 				},
 				"random_order": {
-					"name": "คำสั่งซื้อแบบสุ่ม",
-					"description": "ใช้คำสั่งซื้อแบบสุ่มแทนการสั่งซื้อโดยใหม่ล่าสุดก่อน",
+					"name": "สุ่มลำดับ",
+					"description": "แสดงไอเทมตกแต่งแบบสุ่มลำดับ",
 					"options": {
 						"yes": "ใช่",
-						"no": "เลขที่"
+						"no": "ไม่"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"type_error": "หากคุณต้องการตัวกรองตรวจสอบให้แน่ใจว่าถูกต้องมีเพียงชุดเป้สะพายหลังอีโมจิอิม็อต pickaxes หรือรองเท้า",
-				"cosmetic_fetch_error": "ไม่สามารถดึงเครื่องสำอางได้เมื่อเร็ว ๆ นี้",
-				"already_showing": "เครื่องสำอางกำลังแสดงอยู่แล้วต้องหยุดด้วยคำสั่ง \"stop\" ก่อน",
-				"showing_cosmetics": "การตั้งค่ารายการที่เพิ่มขึ้นทั้งหมด ... {{filter}}",
-				"filter": "(กรองโดย {{filter}})",
-				"ended": "เสร็จสิ้นการแสดงรายการที่เพิ่มเมื่อเร็ว ๆ นี้ทั้งหมด ..."
+				"type_error": "ไม่มีตัวกรองนั้น ใช้ outfits, backpacks, emojis, emotes, pickaxes หรือ shoes",
+				"cosmetic_fetch_error": "โหลดไอเทมตกแต่งไม่ได้ ลองใหม่ภายหลัง",
+				"already_showing": "ฉันกำลังแสดงไอเทมตกแต่งอยู่แล้ว ใช้ \"stop\" ก่อน",
+				"showing_cosmetics": "กำลังแสดงไอเทมตกแต่งล่าสุด... {{filter}}",
+				"filter": "(เฉพาะ {{filter}})",
+				"ended": "เสร็จแล้ว! นั่นคือชิ้นสุดท้าย"
 			}
 		}
 	},
 	"outfit": {
 		"config": {
-			"description": "ตั้งค่าชุดบอท",
+			"description": "เปลี่ยนชุดของบอท",
 			"usage": {
 				"query": {
-					"name": "ชื่อชุดหรือรหัส",
-					"description": "ชื่อหรือรหัสของชุดที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของชุด",
+					"description": "ชื่อหรือ ID ของชุดที่ต้องการใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "ไม่พบชุด {{query}}!",
-				"outfit_changed": "ตั้งค่าชุดเป็น {{name}}! ({{id}})"
+				"outfit_not_found": "ไม่พบชุดที่ตรงกับ \"{{query}}\"",
+				"outfit_changed": "เปลี่ยนชุดเป็น {{name}} แล้ว! ({{id}})"
 			}
 		}
 	},
 	"outfit_variants": {
 		"config": {
-			"description": "ตั้งค่าตัวแปรของชุด"
+			"description": "เปลี่ยนสไตล์ชุดของบอท",
+			"usage": {
+				"variants": {
+					"name": "สไตล์",
+					"description": "หมายเลขของแต่ละสไตล์ที่ต้องการใช้ คั่นด้วยช่องว่าง"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "บอทไม่มีชุด!",
-				"invalid_outfit": "ชุดที่ไม่ถูกต้อง!",
-				"variants_not_found": "ชุดนี้ไม่มีตัวแปร!",
-				"variants_select": "ส่งตัวแปรที่คุณต้องการเลือกสำหรับ {{type}}",
-				"changed": "ตั้งค่าชุดเครื่องแต่งกาย!"
+				"outfit_not_found": "บอทไม่ได้ใช้ชุดอยู่",
+				"invalid_outfit": "ระบบไม่รู้จักชุดของบอท",
+				"variants_not_found": "ชุดของบอทเปลี่ยนสไตล์ไม่ได้",
+				"variants_select": "เลือกสไตล์สำหรับ {{type}}:",
+				"changed": "เปลี่ยนสไตล์ชุดแล้ว!"
 			}
 		}
 	},
 	"perfect_timing": {
 		"config": {
-			"description": "ตั้งค่าเครื่องสำอางของบอทซิงโครไนซ์",
+			"description": "ใช้ไอเทมตกแต่งในจังหวะที่แน่นอน (ทุก 5 วินาที) เพื่อให้บอทหลายตัวทำพร้อมกันได้",
 			"usage": {
 				"query": {
-					"name": "ชื่อเครื่องสำอางหรือรหัส",
-					"description": "ชื่อหรือ ID ของเครื่องสำอางที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของไอเทมตกแต่ง",
+					"description": "ชื่อหรือ ID ของไอเทมตกแต่งที่ต้องการใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "ไม่พบเครื่องสำอาง {{query}}!",
-				"perfect_timing_success": "การซิงโครไนซ์เพื่อทำช่วงเวลาที่สมบูรณ์แบบ ...",
-				"perfect_timing_done": "ซิงโครไนซ์ {{value}} ถึง {{name}}! ({{id}})"
+				"cosmetic_not_found": "ไม่พบไอเทมตกแต่งที่ตรงกับ \"{{query}}\"",
+				"perfect_timing_success": "กำลังรอจังหวะที่แน่นอน...",
+				"perfect_timing_done": "ทำพร้อมกันแล้ว: {{name}}! ({{id}})"
 			}
 		}
 	},
 	"pickaxe": {
 		"config": {
-			"description": "ตั้งค่า pickaxe ของบอท",
+			"description": "เปลี่ยนอีเต้อของบอท",
 			"usage": {
 				"query": {
-					"name": "ชื่อ Pickaxe หรือ id",
-					"description": "ชื่อหรือรหัสของ pickaxe ที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของอีเต้อ",
+					"description": "ชื่อหรือ ID ของอีเต้อที่ต้องการใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "ไม่พบ pickaxe {{query}}!",
-				"pickaxe_changed": "ตั้งค่า pickaxe เป็น {{name}}! ({{id}})"
+				"pickaxe_not_found": "ไม่พบอีเต้อที่ตรงกับ \"{{query}}\"",
+				"pickaxe_changed": "เปลี่ยนอีเต้อเป็น {{name}} แล้ว! ({{id}})"
 			}
 		}
 	},
 	"pickaxe_variants": {
 		"config": {
-			"description": "ตั้งค่าตัวแปรของ Pickaxe"
+			"description": "เปลี่ยนสไตล์อีเต้อของบอท",
+			"usage": {
+				"variants": {
+					"name": "สไตล์",
+					"description": "หมายเลขของแต่ละสไตล์ที่ต้องการใช้ คั่นด้วยช่องว่าง"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "บอทไม่มี pickaxe!",
-				"invalid_pickaxe": "Pickaxe ไม่ถูกต้อง!",
-				"variants_not_found": "pickaxe นี้ไม่มีตัวแปร!",
-				"variants_select": "ส่งตัวแปรที่คุณต้องการเลือกสำหรับ {{type}}",
-				"changed": "ตั้งค่าตัวแปร pickaxe!"
+				"pickaxe_not_found": "บอทไม่ได้ใช้อีเต้ออยู่",
+				"invalid_pickaxe": "ระบบไม่รู้จักอีเต้อของบอท",
+				"variants_not_found": "อีเต้อของบอทเปลี่ยนสไตล์ไม่ได้",
+				"variants_select": "เลือกสไตล์สำหรับ {{type}}:",
+				"changed": "เปลี่ยนสไตล์อีเต้อแล้ว!"
+			}
+		}
+	},
+	"petcarrier": {
+		"config": {
+			"description": "เปลี่ยนกระเป๋าสัตว์เลี้ยงของบอท",
+			"usage": {
+				"query": {
+					"name": "ชื่อหรือ ID ของกระเป๋าสัตว์เลี้ยง",
+					"description": "ชื่อหรือ ID ของกระเป๋าสัตว์เลี้ยงที่ต้องการใช้"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"petcarrier_not_found": "ไม่พบกระเป๋าสัตว์เลี้ยงที่ตรงกับ \"{{query}}\"",
+				"petcarrier_changed": "เปลี่ยนกระเป๋าสัตว์เลี้ยงเป็น {{name}} แล้ว! ({{id}})"
 			}
 		}
 	},
 	"preset": {
 		"config": {
-			"description": "ตั้งค่าที่ตั้งไว้ล่วงหน้าของบอท ใช้ \"none\" เพื่อถอดเครื่องสำอาง",
+			"description": "ใช้ไอเทมตกแต่งทั้งเซ็ตในครั้งเดียว ใส่ \"none\" ในชิ้นที่ไม่ต้องการ",
 			"usage": {
 				"outfit": {
-					"name": "รหัสเครื่องแต่งกาย",
-					"description": "ID ของชุด"
+					"name": "ID ของชุด",
+					"description": "ID ของชุดที่ต้องการใช้ หรือ \"none\""
 				},
 				"backpack": {
-					"name": "Backpack ID",
-					"description": "ID ของกระเป๋าเป้สะพายหลัง"
+					"name": "ID ของเครื่องประดับหลัง",
+					"description": "ID ของเครื่องประดับหลังที่ต้องการใช้ หรือ \"none\""
 				},
 				"pickaxe": {
-					"name": "Pickaxe ID",
-					"description": "ID ของ pickaxe"
+					"name": "ID ของอีเต้อ",
+					"description": "ID ของอีเต้อที่ต้องการใช้ หรือ \"none\""
 				},
 				"emote": {
-					"name": "Emote ID",
-					"description": "ID ของ Emote"
+					"name": "ID ของท่าทาง",
+					"description": "ID ของท่าทางที่ต้องการใช้ หรือ \"none\""
 				},
 				"shoes": {
-					"name": "รหัสรองเท้า",
-					"description": "ID ของรองเท้า"
+					"name": "ID ของรองเท้า",
+					"description": "ID ของรองเท้าที่ต้องการใช้ หรือ \"none\""
 				},
 				"sidekick": {
-					"name": "รหัส Sidekick",
-					"description": "ID ของ Sidekick"
+					"name": "ID ของคู่หู",
+					"description": "ID ของคู่หูที่ต้องการใช้ หรือ \"none\""
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"preset_changed": "ตั้งค่าล่วงหน้า!"
+				"preset_changed": "ใช้พรีเซ็ตแล้ว!"
 			}
 		}
 	},
 	"shoes": {
 		"config": {
-			"description": "ตั้งรองเท้าของบอท",
+			"description": "เปลี่ยนรองเท้าของบอท",
 			"usage": {
 				"query": {
-					"name": "ชื่อรองเท้าหรือรหัส",
-					"description": "ชื่อหรือรหัสของรองเท้าที่จะตั้งค่า"
+					"name": "ชื่อหรือ ID ของรองเท้า",
+					"description": "ชื่อหรือ ID ของรองเท้าที่ต้องการใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "ไม่พบรองเท้า {{query}}!",
-				"shoes_changed": "ตั้งค่ารองเท้าเป็น {{name}}! ({{id}})"
+				"shoes_not_found": "ไม่พบรองเท้าที่ตรงกับ \"{{query}}\"",
+				"shoes_changed": "เปลี่ยนรองเท้าเป็น {{name}} แล้ว! ({{id}})"
 			}
 		}
 	},
 	"shoe_variants": {
 		"config": {
-			"description": "ตั้งค่าตัวแปรรองเท้า"
+			"description": "เปลี่ยนสไตล์รองเท้าของบอท",
+			"usage": {
+				"variants": {
+					"name": "สไตล์",
+					"description": "หมายเลขของแต่ละสไตล์ที่ต้องการใช้ คั่นด้วยช่องว่าง"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "บอทไม่มีรองเท้า!",
-				"invalid_shoes": "รองเท้าไม่ถูกต้อง!",
-				"variants_not_found": "รองเท้านี้ไม่มีสายพันธุ์!",
-				"variants_select": "ส่งตัวแปรที่คุณต้องการเลือกสำหรับ {{type}}",
-				"changed": "ตั้งค่าชุดรองเท้า!"
+				"shoes_not_found": "บอทไม่ได้ใช้รองเท้าอยู่",
+				"invalid_shoes": "ระบบไม่รู้จักรองเท้าของบอท",
+				"variants_not_found": "รองเท้าของบอทเปลี่ยนสไตล์ไม่ได้",
+				"variants_select": "เลือกสไตล์สำหรับ {{type}}:",
+				"changed": "เปลี่ยนสไตล์รองเท้าแล้ว!"
 			}
 		}
 	},
 	"shop_items": {
 		"config": {
-			"description": "แสดงเครื่องสำอางจากร้านค้าสามารถเพิ่มตัวกรองเสริมและคุณสามารถหยุดด้วยคำสั่ง \"stop\"",
+			"description": "แสดงร้านไอเทมวันนี้บนบอททีละชิ้น ใช้ \"stop\" เพื่อจบ",
 			"usage": {
 				"filter": {
-					"name": "กรอง",
+					"name": "ตัวกรอง",
 					"options": {
 						"outfits": "ชุด",
-						"backpacks": "กระเป๋าเป้สะพายหลัง",
+						"backpacks": "เครื่องประดับหลัง",
 						"emojis": "อีโมจิ",
-						"emotes": "อารมณ์",
-						"pickaxes": "เพล็กซ์",
+						"emotes": "ท่าทาง",
+						"pickaxes": "อีเต้อ",
 						"shoes": "รองเท้า"
 					},
-					"description": "ตัวกรองที่จะตั้งค่าโดยแสดงรายการ"
+					"description": "แสดงไอเทมตกแต่งแค่ประเภทเดียว"
 				},
 				"random_order": {
-					"name": "คำสั่งซื้อแบบสุ่ม",
-					"description": "ใช้คำสั่งซื้อแบบสุ่มแทนการสั่งซื้อโดยใหม่ล่าสุดก่อน",
+					"name": "สุ่มลำดับ",
+					"description": "แสดงไอเทมตกแต่งแบบสุ่มลำดับ",
 					"options": {
 						"yes": "ใช่",
-						"no": "เลขที่"
+						"no": "ไม่"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "หากคุณต้องการตัวกรองตรวจสอบให้แน่ใจว่าถูกต้องมีเพียงชุดเป้สะพายหลังอีโมจิอิม็อต pickaxes หรือรองเท้า",
-				"fetch_failed": "ไม่สามารถดึงรายการร้านค้าได้",
-				"already_displaying": "เครื่องสำอางกำลังแสดงอยู่แล้วต้องหยุดด้วยคำสั่ง \"stop\" ก่อน",
-				"showing_items": "การตั้งค่ารายการทั้งหมดในร้าน ... {{filter}}",
-				"filter": "(กรองโดย {{query}})",
-				"ended": "ฉันแสดงรายการทั้งหมดในร้านเสร็จแล้ว ..."
+				"invalid_type": "ไม่มีตัวกรองนั้น ใช้ outfits, backpacks, emojis, emotes, pickaxes หรือ shoes",
+				"fetch_failed": "โหลดไอเทมตกแต่งไม่ได้ ลองใหม่ภายหลัง",
+				"already_displaying": "ฉันกำลังแสดงไอเทมตกแต่งอยู่แล้ว ใช้ \"stop\" ก่อน",
+				"showing_items": "กำลังแสดงร้านไอเทมวันนี้... {{filter}}",
+				"filter": "(ใช้ตัวกรอง)",
+				"ended": "เสร็จแล้ว! นั่นคือชิ้นสุดท้าย"
+			}
+		}
+	},
+	"track": {
+		"config": {
+			"description": "เปลี่ยนแทร็กเพลงของบอท",
+			"usage": {
+				"query": {
+					"name": "ชื่อหรือ ID ของแทร็กเพลง",
+					"description": "ชื่อหรือ ID ของแทร็กเพลงที่ต้องการใช้"
+				},
+				"instrument": {
+					"name": "เครื่องดนตรี",
+					"description": "ส่วนที่จะเล่น: Drum, Vox, Bass หรือ Lead"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"track_not_found": "ไม่พบแทร็กเพลงที่ตรงกับ \"{{query}}\"",
+				"track_changed": "เปลี่ยนแทร็กเพลงเป็น {{name}} ({{instrument}}) แล้ว! ({{id}})",
+				"instrument_select": "เลือกเครื่องดนตรีสำหรับ {{name}}:",
+				"instrument_not_found": "ไม่พบเครื่องดนตรีที่ตรงกับ \"{{query}}\""
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "เปลี่ยนคู่หูของบอท",
+			"usage": {
+				"query": {
+					"name": "ชื่อหรือ ID ของคู่หู",
+					"description": "ชื่อหรือ ID ของคู่หูที่ต้องการใช้"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "ไม่พบคู่หูที่ตรงกับ \"{{query}}\"",
+				"sidekick_changed": "เปลี่ยนคู่หูเป็น {{name}} แล้ว! ({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "เปลี่ยนสไตล์คู่หูของบอท",
+			"usage": {
+				"variants": {
+					"name": "สไตล์",
+					"description": "หมายเลขของแต่ละสไตล์ที่ต้องการใช้ คั่นด้วยช่องว่าง"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "บอทไม่ได้ใช้คู่หูอยู่",
+				"invalid_sidekick": "ระบบไม่รู้จักคู่หูของบอท",
+				"variants_not_found": "คู่หูของบอทเปลี่ยนสไตล์ไม่ได้",
+				"variants_select": "เลือกสไตล์สำหรับ {{type}}:",
+				"changed": "เปลี่ยนสไตล์คู่หูแล้ว!"
 			}
 		}
 	},
 	"stop": {
 		"config": {
-			"description": "หยุดการดำเนินงานที่รอดำเนินการ"
+			"description": "หยุดสิ่งที่บอทกำลังทำ: แสดงไอเทมตกแต่ง เลียนแบบใครสักคน หรือท่าทาง"
 		},
 		"run": {
 			"msg": {
-				"stopped_items": "หยุดแสดงรายการ!",
-				"stopped_mimic": "หยุดเลียนแบบ!",
-				"stopped_emote": "หยุด emote!",
-				"nothing_to_stop": "ไม่มีอะไรจะหยุด!"
+				"stopped_items": "หยุดแสดงไอเทมตกแต่งแล้ว!",
+				"stopped_mimic": "หยุดเลียนแบบแล้ว!",
+				"stopped_emote": "หยุดท่าทางแล้ว!",
+				"nothing_to_stop": "ไม่มีอะไรให้หยุด"
 			}
 		}
 	},
 	"accept_all_friends": {
 		"config": {
-			"description": "ยอมรับเพื่อนที่ค้างอยู่ทั้งหมดของบอท"
+			"description": "ยอมรับคำขอเป็นเพื่อนทั้งหมดที่บอทได้รับ"
 		},
 		"run": {
 			"msg": {
-				"accepting_friends": "ยอมรับเพื่อนที่รอดำเนินการทั้งหมด!",
-				"accepted_friends": "ยอมรับ {{count}} เพื่อน!"
+				"accepting_friends": "กำลังยอมรับคำขอเป็นเพื่อนทั้งหมด...",
+				"accepted_friends": "คำขอเป็นเพื่อนที่ยอมรับ: {{count}}"
 			}
 		}
 	},
 	"accept_friend": {
 		"config": {
-			"description": "ยอมรับคำขอเป็นเพื่อน",
+			"description": "ยอมรับคำขอเป็นเพื่อนที่บอทได้รับ",
 			"usage": {
 				"query": {
-					"name": "ชื่อเพื่อนหรือรหัสที่รอดำเนินการ",
-					"description": "ชื่อหรือรหัสของเพื่อนที่รอการยอมรับ"
+					"name": "ชื่อผู้ใช้หรือ ID",
+					"description": "ผู้ใช้ที่ส่งคำขอ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"friends_not_found": "ไม่พบเพื่อน {{query}}!",
-				"self_request": "คำขอเป็นเพื่อนที่รอดำเนินการเป็นของฉัน!",
-				"error": "เพื่อนรอดำเนินการไม่ได้รับการยอมรับ!",
-				"request_accepted": "รอเพื่อน {{name}} ยอมรับได้สำเร็จ!"
+				"multiple_friends_found": "มีผู้ใช้ที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"friends_not_found": "ไม่พบคำขอเป็นเพื่อนของ \"{{query}}\"",
+				"self_request": "ฉันเป็นคนส่งคำขอนั้น อีกฝ่ายจึงต้องเป็นคนยอมรับ",
+				"error": "ยอมรับคำขอเป็นเพื่อนไม่ได้",
+				"request_accepted": "ตอนนี้ฉันกับ {{name}} เป็นเพื่อนกันแล้ว!"
 			}
 		}
 	},
 	"add_friend": {
 		"config": {
-			"description": "ส่งคำขอเป็นเพื่อนไปยังผู้ใช้หรือยอมรับคำขอเป็นเพื่อน",
+			"description": "ส่งคำขอเป็นเพื่อนให้ผู้ใช้ หรือยอมรับคำขอที่เขาส่งมา",
 			"usage": {
 				"query": {
-					"name": "ชื่อผู้ใช้หรือรหัส",
-					"description": "ชื่อหรือรหัสของผู้ใช้ที่จะเพิ่ม"
+					"name": "ชื่อผู้ใช้หรือ ID",
+					"description": "ผู้ใช้ที่ต้องการเพิ่มเป็นเพื่อน"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"friends_not_found": "ไม่พบเพื่อน {{query}}!",
-				"already_friends": "เพื่อนอยู่แล้ว!",
-				"error": "ไม่สามารถเพิ่มผู้ใช้ได้!",
-				"request_sent": "คำขอเป็นเพื่อนส่งไปยัง {{name}}"
+				"multiple_friends_found": "มีผู้ใช้ที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"friends_not_found": "ไม่พบผู้ใช้ที่ตรงกับ \"{{query}}\"",
+				"already_friends": "เราเป็นเพื่อนกันอยู่แล้ว!",
+				"error": "เพิ่มผู้ใช้นั้นไม่ได้",
+				"request_sent": "ส่งคำขอเป็นเพื่อนให้ {{name}} แล้ว!"
 			}
 		}
 	},
@@ -563,161 +686,161 @@
 			"description": "บล็อกผู้ใช้",
 			"usage": {
 				"query": {
-					"name": "ชื่อผู้ใช้หรือรหัส",
-					"description": "ชื่อหรือ ID ของผู้ใช้ในการบล็อก"
+					"name": "ชื่อผู้ใช้หรือ ID",
+					"description": "ผู้ใช้ที่ต้องการบล็อก"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "พบผู้ใช้หลายคน:",
-				"user_not_found": "ไม่พบผู้ใช้ {{query}}!",
-				"error": "ไม่สามารถบล็อก {{name}}!",
-				"user_blocked": "ผู้ใช้ {{name}} ถูกบล็อกสำเร็จ!"
+				"multiple_users_found": "มีผู้ใช้ที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"user_not_found": "ไม่พบผู้ใช้ที่ตรงกับ \"{{query}}\"",
+				"error": "บล็อก {{name}} ไม่ได้",
+				"user_blocked": "บล็อก {{name}} แล้ว"
 			}
 		}
 	},
 	"decline_all_friends": {
 		"config": {
-			"description": "ปฏิเสธเพื่อนที่ค้างอยู่ทั้งหมดของบอท"
+			"description": "ปฏิเสธคำขอเป็นเพื่อนทั้งหมดที่บอทได้รับ และยกเลิกคำขอที่บอทส่งไป"
 		},
 		"run": {
 			"msg": {
-				"declining_friends": "ปฏิเสธเพื่อนที่ค้างอยู่ทั้งหมด!",
-				"declined_friends": "ปฏิเสธ {{count}} เพื่อน!"
+				"declining_friends": "กำลังลบคำขอเป็นเพื่อนทั้งหมด...",
+				"declined_friends": "คำขอเป็นเพื่อนที่ลบ: {{count}}"
 			}
 		}
 	},
 	"decline_friend": {
 		"config": {
-			"description": "ปฏิเสธหรือยกเลิกคำขอเป็นเพื่อน",
+			"description": "ปฏิเสธคำขอเป็นเพื่อน หรือยกเลิกคำขอที่บอทส่งไป",
 			"usage": {
 				"query": {
-					"name": "ชื่อเพื่อนหรือรหัสที่รอดำเนินการ",
-					"description": "ชื่อหรือรหัสของเพื่อนที่รอการปฏิเสธหรือยกเลิก"
+					"name": "ชื่อผู้ใช้หรือ ID",
+					"description": "ผู้ใช้ที่ต้องการปฏิเสธหรือยกเลิกคำขอ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"friends_not_found": "ไม่พบเพื่อน {{query}}!",
-				"error": "เพื่อนรอดำเนินการไม่ได้ลบออก!",
-				"request_sent": "รอเพื่อน {{name}} ลบออกสำเร็จ!"
+				"multiple_friends_found": "มีผู้ใช้ที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"friends_not_found": "ไม่พบคำขอเป็นเพื่อนของ \"{{query}}\"",
+				"error": "ลบคำขอเป็นเพื่อนไม่ได้",
+				"request_sent": "ลบคำขอเป็นเพื่อนกับ {{name}} แล้ว"
 			}
 		}
 	},
 	"friend_count": {
 		"config": {
-			"description": "แสดงจำนวนเพื่อนของบอท"
+			"description": "แสดงจำนวนเพื่อน คำขอเป็นเพื่อน และผู้ใช้ที่บอทบล็อก"
 		},
 		"run": {
 			"msg": {
-				"info": "ฉันมีเพื่อน {{friends}} {{pending}} รอดำเนินการ ({{incoming}} ขาเข้า {{outgoing}} ขาออก) และ {{blocked}} บล็อก!"
+				"info": "เพื่อน: {{friends}} คำขอ: {{pending}} (ได้รับ {{incoming}} ส่งไป {{outgoing}}) บล็อก: {{blocked}}"
 			}
 		}
 	},
 	"invite": {
 		"config": {
-			"description": "เชิญเพื่อนหรือคุณไปงานปาร์ตี้",
+			"description": "เชิญคุณหรือเพื่อนเข้าปาร์ตี้ของบอท",
 			"usage": {
 				"query": {
-					"name": "ชื่อหรือรหัสของเพื่อน",
-					"description": "ชื่อหรือรหัสของเพื่อนที่จะเชิญ"
+					"name": "ชื่อหรือ ID ของเพื่อน",
+					"description": "เพื่อนที่ต้องการเชิญ เว้นว่างไว้เพื่อเชิญตัวคุณเอง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"alone": "ในปาร์ตี้กับฉันผู้ใช้จะต้องเชิญ",
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"friends_not_found": "ไม่พบเพื่อน {{query}}!",
+				"alone": "บอกฉันว่าจะให้เชิญเพื่อนคนไหน",
+				"multiple_friends_found": "มีเพื่อนที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"friends_not_found": "ไม่พบเพื่อนที่ตรงกับ \"{{query}}\"",
 				"already_on_party": "{{name}} อยู่ในปาร์ตี้ของฉันแล้ว!",
-				"invite_error": "ไม่สามารถส่งคำเชิญไปที่ {{name}}!",
-				"invite_sent": "คำเชิญที่ส่งไปยัง {{name}}!"
+				"invite_error": "เชิญ {{name}} ไม่ได้",
+				"invite_sent": "ส่งคำเชิญให้ {{name}} แล้ว!"
 			}
 		}
 	},
 	"join": {
 		"config": {
-			"description": "เข้าร่วมปาร์ตี้ของคุณหรือปาร์ตี้ของผู้ใช้",
+			"description": "ให้บอทเข้าปาร์ตี้ของคุณหรือของเพื่อน",
 			"usage": {
 				"query": {
-					"name": "ชื่อหรือรหัสของเพื่อน",
-					"description": "ชื่อหรือรหัสของเพื่อนที่จะเข้าร่วม"
+					"name": "ชื่อหรือ ID ของเพื่อน",
+					"description": "เพื่อนที่ต้องการให้บอทไปหา เว้นว่างไว้เพื่อให้มาหาคุณ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_param": "คุณต้องเป็นเพื่อนของฉันหรือระบุเพื่อน!",
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"friend_not_found": "ไม่พบเพื่อน {{query}}!",
-				"already_on_party": "เพื่อนอยู่ในปาร์ตี้ของฉันแล้ว!",
-				"party_error": "{{name}} ไม่มีปาร์ตี้!",
-				"join_request_error": "ไม่สามารถส่งคำขอเข้าร่วมไปที่ {{name}}!",
-				"joined": "เข้าร่วมกับ {{name}}!",
-				"join_request_sent": "เข้าร่วมคำขอที่ส่งไปยัง {{name}}!"
+				"invalid_param": "เพิ่มฉันเป็นเพื่อนก่อน หรือบอกฉันว่าจะให้ไปหาเพื่อนคนไหน",
+				"multiple_friends_found": "มีเพื่อนที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"friend_not_found": "ไม่พบเพื่อนที่ตรงกับ \"{{query}}\"",
+				"already_on_party": "เราอยู่ในปาร์ตี้เดียวกันแล้ว!",
+				"party_error": "{{name}} ไม่ได้อยู่ในปาร์ตี้",
+				"join_request_error": "ส่งคำขอเข้าปาร์ตี้ให้ {{name}} ไม่ได้",
+				"joined": "เข้าปาร์ตี้ของ {{name}} แล้ว!",
+				"join_request_sent": "ส่งคำขอเข้าปาร์ตี้ให้ {{name}} แล้ว!"
 			}
 		}
 	},
 	"promote": {
 		"config": {
-			"description": "ส่งเสริมสมาชิกหรือทำให้คุณเป็นผู้นำหากคุณไม่ได้ระบุข้อโต้แย้ง",
+			"description": "ตั้งคุณหรือสมาชิกคนอื่นเป็นหัวหน้าปาร์ตี้",
 			"usage": {
 				"query": {
-					"name": "ชื่อสมาชิกหรือรหัส",
-					"description": "ชื่อหรือ ID ของปาร์ตี้ที่จะขึ้น"
+					"name": "ชื่อหรือ ID ของสมาชิกปาร์ตี้",
+					"description": "สมาชิกที่จะเป็นหัวหน้า เว้นว่างไว้เพื่อเลือกตัวคุณเอง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"member_not_found": "สมาชิก {{query}} ไม่พบ!",
-				"member_not_at_party": "คุณไม่ได้เป็นสมาชิกของปาร์ตี้ของฉัน",
-				"member_promoted": "โปรโมต {{name}}!"
+				"multiple_friends_found": "มีสมาชิกที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"member_not_found": "ไม่พบสมาชิกปาร์ตี้ที่ตรงกับ \"{{query}}\"",
+				"member_not_at_party": "คุณไม่ได้อยู่ในปาร์ตี้ของฉัน",
+				"member_promoted": "ตอนนี้ {{name}} เป็นหัวหน้าปาร์ตี้แล้ว!",
+				"error": "ตั้ง {{name}} เป็นหัวหน้าไม่ได้"
 			}
 		}
 	},
 	"remove_all_friends": {
 		"config": {
-			"description": "ลบเพื่อนทั้งหมดของบอท ผู้ดูแลระบบและเจ้าของได้รับการยกเว้น"
+			"description": "ลบเพื่อนทั้งหมดของบอท ยกเว้นเจ้าของและแอดมิน"
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "ลบเพื่อนทั้งหมด!",
-				"removed_friends": "ลบ {{count}} เพื่อน!"
+				"removing_friends": "กำลังลบเพื่อนทั้งหมด...",
+				"removed_friends": "เพื่อนที่ลบ: {{count}}"
 			}
 		}
 	},
 	"remove_friend": {
 		"config": {
-			"description": "ลบเพื่อนของบอท",
+			"description": "ลบเพื่อนของบอทหนึ่งคน",
 			"usage": {
 				"query": {
-					"name": "ชื่อหรือรหัสของเพื่อน",
-					"description": "ชื่อหรือรหัสของเพื่อนที่จะลบ"
+					"name": "ชื่อหรือ ID ของเพื่อน",
+					"description": "เพื่อนที่ต้องการลบ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"friend_not_found": "ไม่พบเพื่อน {{query}}!",
-				"error": "ไม่สามารถลบ {{name}} ได้!",
-				"friend_removed": "เพื่อน {{name}} ลบออกสำเร็จ!"
+				"multiple_friends_found": "มีเพื่อนที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"friend_not_found": "ไม่พบเพื่อนที่ตรงกับ \"{{query}}\"",
+				"error": "ลบ {{name}} ไม่ได้",
+				"friend_removed": "ฉันกับ {{name}} ไม่ได้เป็นเพื่อนกันแล้ว"
 			}
 		}
 	},
 	"unblock_all_users": {
 		"config": {
-			"description": "ปลดบล็อกผู้ใช้ที่ถูกบล็อกทั้งหมดของบอท"
+			"description": "ปลดบล็อกทุกคนที่บอทบล็อกไว้"
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "ยกเลิกการบล็อกผู้ใช้ที่ถูกบล็อกทั้งหมด!",
-				"removed_friends": "unblocked {{count}} ผู้ใช้ที่ถูกบล็อก!"
+				"unblocking_friends": "กำลังปลดบล็อกผู้ใช้... {{count}}"
 			}
 		}
 	},
@@ -726,458 +849,464 @@
 			"description": "ปลดบล็อกผู้ใช้",
 			"usage": {
 				"query": {
-					"name": "ชื่อผู้ใช้หรือรหัส",
-					"description": "ชื่อหรือ ID ของผู้ใช้เพื่อปลดบล็อก"
+					"name": "ชื่อผู้ใช้หรือ ID",
+					"description": "ผู้ใช้ที่ต้องการปลดบล็อก"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "พบผู้ใช้หลายคน:",
-				"user_not_found": "ไม่พบผู้ใช้ {{query}}!",
-				"error": "ไม่สามารถปลดบล็อก {{name}}!",
-				"user_unblocked": "ผู้ใช้ {{name}} ไม่ถูกบล็อกสำเร็จ!"
+				"multiple_users_found": "มีผู้ใช้ที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"user_not_found": "ไม่พบผู้ใช้ที่ตรงกับ \"{{query}}\"",
+				"error": "ปลดบล็อก {{name}} ไม่ได้",
+				"user_unblocked": "ปลดบล็อก {{name}} แล้ว"
 			}
 		}
 	},
 	"user_info": {
 		"config": {
-			"description": "แสดงข้อมูลของผู้ใช้ที่ระบุ",
+			"description": "แสดง ID Epic Games และบัญชีที่เชื่อมต่อของผู้ใช้",
 			"usage": {
 				"query": {
-					"name": "ชื่อผู้ใช้หรือรหัส",
-					"description": "ชื่อหรือรหัสของผู้ใช้"
+					"name": "ชื่อผู้ใช้หรือ ID",
+					"description": "ผู้ใช้ที่ต้องการค้นหา เว้นว่างไว้เพื่อดูข้อมูลของคุณ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "พบผู้ใช้หลายคน:",
-				"user_not_found": "ไม่พบผู้ใช้ {{query}}!"
+				"multiple_users_found": "มีผู้ใช้ที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"user_not_found": "ไม่พบผู้ใช้ที่ตรงกับ \"{{query}}\""
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "เฉพาะ tnfangel เท่านั้นที่สามารถเข้าถึงคำสั่งนี้ได้"
+				"unauthorized_error": "เฉพาะ tnfAngel เท่านั้นที่ใช้คำสั่งนี้ได้"
 			}
 		}
 	},
 	"help": {
 		"config": {
-			"description": "แสดงความช่วยเหลือและแผงควบคุม",
+			"description": "แสดงคำสั่งทั้งหมด หรือวิธีใช้คำสั่งใดคำสั่งหนึ่ง",
 			"usage": {
 				"query": {
-					"name": "ชื่อหรือรหัสของคำสั่ง",
-					"description": "ชื่อหรือ ID ของคำสั่งเพื่อรับความช่วยเหลืออย่างละเอียด"
+					"name": "คำสั่ง",
+					"description": "คำสั่งที่ต้องการความช่วยเหลือ"
 				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "ส่งข้อความไปยังปาร์ตี้",
+			"description": "ส่งข้อความไปที่แชทปาร์ตี้",
 			"usage": {
 				"message": {
 					"name": "ข้อความ",
-					"description": "ข้อความที่จะส่งไปยังปาร์ตี้"
+					"description": "ข้อความที่ต้องการส่ง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "ส่งข้อความถึงปาร์ตี้"
+				"success": "ส่งข้อความแล้ว!"
 			}
 		}
 	},
 	"ping": {
 		"config": {
-			"description": "แสดงเวลาแฝงของบอท"
+			"description": "แสดงเวลาที่บอทใช้ในการตอบกลับ"
 		},
 		"run": {
 			"msg": {
-				"measuring": "วัด ...",
-				"info": "ป่อง {{time}} ms"
+				"measuring": "กำลังวัด...",
+				"info": "Pong! {{time}}ms"
 			}
 		}
 	},
 	"prev": {
 		"config": {
-			"description": "ดำเนินการคำสั่งก่อนหน้า"
+			"description": "เรียกใช้คำสั่งล่าสุดอีกครั้ง"
 		},
 		"run": {
 			"msg": {
-				"not_found": "คำสั่งก่อนหน้านี้ยังไม่ถูกดำเนินการ!"
+				"not_found": "ไม่มีคำสั่งก่อนหน้าให้ทำซ้ำ"
 			}
 		}
 	},
 	"restart_bot": {
 		"config": {
-			"description": "รีสตาร์ทบอทปัจจุบัน"
+			"description": "รีสตาร์ทบอทนี้"
 		},
 		"run": {
 			"msg": {
-				"success": "บอทกำลังรีสตาร์ทแล้ว!"
+				"success": "กำลังรีสตาร์ทบอท..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "รีสตาร์ทหมวดหมู่ปัจจุบัน"
+			"description": "รีสตาร์ทบอททั้งหมดในหมวดหมู่ของบอทนี้"
 		},
 		"run": {
 			"msg": {
-				"success": "หมวดหมู่กำลังเริ่มต้นใหม่แล้ว!"
+				"success": "กำลังรีสตาร์ทหมวดหมู่...",
+				"error": "รีสตาร์ทหมวดหมู่จากที่นี่ไม่ได้"
 			}
 		}
 	},
 	"restart_shard": {
 		"config": {
-			"description": "รีสตาร์ท Shard ปัจจุบัน"
+			"description": "รีสตาร์ท shard ของบอทนี้ ซึ่งคือกลุ่มบอทที่ทำงานด้วยกัน"
 		},
 		"run": {
 			"msg": {
-				"success": "ชาร์ดกำลังเริ่มต้นใหม่แล้ว!",
-				"error": "ขออภัยบอทตัวนี้ไม่ได้ทำงานอยู่ในเศษซาก"
+				"success": "กำลังรีสตาร์ท shard...",
+				"error": "บอทนี้ไม่ได้ทำงานใน shard"
 			}
 		}
 	},
 	"send": {
 		"config": {
-			"description": "ส่งคำสั่งไปยัง Bot ระบุ",
+			"description": "เรียกใช้คำสั่งบนบอทตัวอื่นของคุณ",
 			"usage": {
 				"bot": {
-					"name": "BOT ID",
-					"description": "BOT ID เพื่อส่งคำสั่ง"
+					"name": "ID บอท",
+					"description": "ID ของบอทที่จะเรียกใช้คำสั่ง"
 				},
 				"command": {
-					"name": "สั่งการ",
-					"description": "คำสั่งที่จะดำเนินการในบอท"
+					"name": "คำสั่ง",
+					"description": "คำสั่งที่ต้องการเรียกใช้"
 				},
 				"args": {
-					"name": "ข้อโต้แย้ง",
-					"description": "ต้องมีข้อโต้แย้งของคำสั่ง"
+					"name": "อาร์กิวเมนต์",
+					"description": "สิ่งที่คุณจะพิมพ์ต่อจากคำสั่ง ถ้าคำสั่งต้องการ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "การส่งคำสั่งไปยังบอท {{user}}"
+				"sending_command": "กำลังส่งคำสั่งไปที่บอท {{user}}..."
 			}
 		}
 	},
 	"send_all": {
 		"config": {
-			"description": "ส่งคำสั่งไปยังบอททั้งหมด",
+			"description": "เรียกใช้คำสั่งบนบอททั้งหมดของคุณ",
 			"usage": {
 				"command": {
-					"name": "สั่งการ",
-					"description": "คำสั่งที่จะดำเนินการในบอท"
+					"name": "คำสั่ง",
+					"description": "คำสั่งที่ต้องการเรียกใช้"
 				},
 				"args": {
-					"name": "ข้อโต้แย้ง",
-					"description": "ต้องมีข้อโต้แย้งของคำสั่ง"
+					"name": "อาร์กิวเมนต์",
+					"description": "สิ่งที่คุณจะพิมพ์ต่อจากคำสั่ง ถ้าคำสั่งต้องการ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "ส่งคำสั่งไปยังบอททั้งหมด ..."
+				"sending_command": "กำลังส่งคำสั่งไปที่บอททั้งหมดของคุณ..."
 			}
 		}
 	},
 	"send_category": {
 		"config": {
-			"description": "ส่งคำสั่งไปยังหมวดหมู่ของบอท",
+			"description": "เรียกใช้คำสั่งบนบอททุกตัวในหมวดหมู่ของบอทนี้",
 			"usage": {
 				"command": {
-					"name": "สั่งการ",
-					"description": "คำสั่งที่จะดำเนินการในบอท"
+					"name": "คำสั่ง",
+					"description": "คำสั่งที่ต้องการเรียกใช้"
 				},
 				"args": {
-					"name": "ข้อโต้แย้ง",
-					"description": "ต้องมีข้อโต้แย้งของคำสั่ง"
+					"name": "อาร์กิวเมนต์",
+					"description": "สิ่งที่คุณจะพิมพ์ต่อจากคำสั่ง ถ้าคำสั่งต้องการ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "ส่งคำสั่งไปยังบอททั้งหมดในเศษของฉัน ...",
-				"error": "ขออภัยบอทนี้ไม่ทำงานในหมวดหมู่"
+				"sending_command": "กำลังส่งคำสั่งไปที่บอททุกตัวในหมวดหมู่ของฉัน...",
+				"error": "บอทนี้ไม่ได้อยู่ในหมวดหมู่ใด"
 			}
 		}
 	},
 	"send_number": {
 		"config": {
-			"description": "ส่งคำสั่งไปยังจำนวนบอทที่ระบุ",
+			"description": "เรียกใช้คำสั่งบนบอทของคุณตามจำนวนที่เลือก",
 			"usage": {
 				"number": {
 					"name": "จำนวนบอท",
-					"description": "จำนวนบอทที่จะส่งคำสั่ง"
+					"description": "จำนวนบอทที่จะเรียกใช้คำสั่ง"
 				},
 				"command": {
-					"name": "สั่งการ",
-					"description": "คำสั่งที่จะดำเนินการในบอท"
+					"name": "คำสั่ง",
+					"description": "คำสั่งที่ต้องการเรียกใช้"
 				},
 				"args": {
-					"name": "ข้อโต้แย้ง",
-					"description": "ต้องมีข้อโต้แย้งของคำสั่ง"
+					"name": "อาร์กิวเมนต์",
+					"description": "สิ่งที่คุณจะพิมพ์ต่อจากคำสั่ง ถ้าคำสั่งต้องการ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"count_negative": "จำนวนต้องมากกว่า 0!",
-				"sending_command": "การส่งคำสั่งไปยัง {{number}} บอท ..."
+				"count_negative": "ตัวเลขต้องเป็น 1 ขึ้นไป",
+				"sending_command": "กำลังส่งคำสั่งไปที่บอทของคุณ... ({{number}})"
 			}
 		}
 	},
 	"send_party": {
 		"config": {
-			"description": "ส่งคำสั่งไปยังบอททั้งหมดที่แบ่งปันบุคคลเดียวกัน",
+			"description": "เรียกใช้คำสั่งบนบอททั้งหมดของคุณในปาร์ตี้นี้",
 			"usage": {
 				"command": {
-					"name": "สั่งการ",
-					"description": "คำสั่งที่จะดำเนินการในบอท"
+					"name": "คำสั่ง",
+					"description": "คำสั่งที่ต้องการเรียกใช้"
 				},
 				"args": {
-					"name": "ข้อโต้แย้ง",
-					"description": "ต้องมีข้อโต้แย้งของคำสั่ง"
+					"name": "อาร์กิวเมนต์",
+					"description": "สิ่งที่คุณจะพิมพ์ต่อจากคำสั่ง ถ้าคำสั่งต้องการ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "ส่งคำสั่งไปยังบอททั้งหมดในปาร์ตี้ของฉัน ..."
+				"sending_command": "กำลังส่งคำสั่งไปที่บอททั้งหมดในปาร์ตี้ของฉัน..."
 			}
 		}
 	},
 	"send_shard": {
 		"config": {
-			"description": "ส่งคำสั่งไปยังเศษของบอท",
+			"description": "เรียกใช้คำสั่งบนบอททุกตัวใน shard ของบอทนี้",
 			"usage": {
 				"command": {
-					"name": "สั่งการ",
-					"description": "คำสั่งที่จะดำเนินการในบอท"
+					"name": "คำสั่ง",
+					"description": "คำสั่งที่ต้องการเรียกใช้"
 				},
 				"args": {
-					"name": "ข้อโต้แย้ง",
-					"description": "ต้องมีข้อโต้แย้งของคำสั่ง"
+					"name": "อาร์กิวเมนต์",
+					"description": "สิ่งที่คุณจะพิมพ์ต่อจากคำสั่ง ถ้าคำสั่งต้องการ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "ส่งคำสั่งไปยังบอททั้งหมดในเศษของฉัน ..."
+				"sending_command": "กำลังส่งคำสั่งไปที่บอททุกตัวใน shard ของฉัน..."
 			}
 		}
 	},
 	"set_status": {
 		"config": {
-			"description": "ตั้งค่าสถานะบอท",
+			"description": "เปลี่ยนข้อความสถานะที่เพื่อนเห็นใต้ชื่อบอท",
 			"usage": {
 				"status": {
 					"name": "สถานะ",
-					"description": "สถานะใหม่ของบอท"
+					"description": "ข้อความสถานะใหม่"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "ตั้งสถานะให้สำเร็จ!"
+				"success": "เปลี่ยนสถานะแล้ว!"
 			}
 		}
 	},
 	"whisper": {
 		"config": {
-			"description": "ส่งข้อความส่วนตัวถึงเพื่อน",
+			"description": "ส่งข้อความส่วนตัวให้เพื่อนของบอท",
 			"usage": {
 				"query": {
-					"name": "ชื่อหรือรหัสของเพื่อน",
-					"description": "ชื่อหรือรหัสของเพื่อนเพื่อส่งข้อความส่วนตัว"
+					"name": "ชื่อหรือ ID ของเพื่อน",
+					"description": "เพื่อนที่จะได้รับข้อความ"
 				},
 				"message": {
 					"name": "ข้อความ",
-					"description": "ข้อความที่จะส่งถึงเพื่อน"
+					"description": "ข้อความที่ต้องการส่ง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"friend_not_found": "ไม่พบเพื่อน {{query}}!",
-				"whisper_sent": "ส่งไปยัง {{name}}!"
+				"multiple_friends_found": "มีเพื่อนที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"friend_not_found": "ไม่พบเพื่อนที่ตรงกับ \"{{query}}\"",
+				"whisper_sent": "ส่งข้อความให้ {{name}} แล้ว!"
 			}
 		}
 	},
 	"bp_level": {
 		"config": {
-			"description": "ตั้งค่าระดับการต่อสู้ของบอท",
+			"description": "เปลี่ยนเลเวลแบทเทิลพาสที่บอทแสดง",
 			"usage": {
 				"level": {
-					"name": "ระดับ",
-					"description": "ระดับของการต่อสู้ผ่านที่จะตั้งค่า"
+					"name": "เลเวล",
+					"description": "เลเวลที่ต้องการแสดง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"bp_level_set": "ตั้งค่าระดับ Battle Pass เป็น {{level}}!"
+				"bp_level_set": "เปลี่ยนเลเวลแบทเทิลพาสเป็น {{level}} แล้ว!",
+				"error": "เปลี่ยนเลเวลแบทเทิลพาสไม่ได้"
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "ล้างคีย์การจับคู่แบบกำหนดเอง"
+			"description": "ลบคีย์จับคู่ที่กำหนดเอง"
 		},
 		"run": {
 			"msg": {
-				"success": "ล้างกุญแจการจับคู่แบบกำหนดเอง!"
+				"success": "ลบคีย์จับคู่ที่กำหนดเองแล้ว!"
 			}
 		}
 	},
 	"crowns": {
 		"config": {
-			"description": "ตั้งมงกุฎบอท",
+			"description": "เปลี่ยนจำนวนมงกุฎแห่งชัยชนะที่บอทแสดง",
 			"usage": {
 				"crowns": {
 					"name": "มงกุฎ",
-					"description": "มงกุฎที่จะตั้งค่า"
+					"description": "จำนวนมงกุฎที่ต้องการแสดง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "ตั้งมงกุฎเป็น {{crowns}}!"
+				"success": "เปลี่ยนจำนวนมงกุฎเป็น {{crowns}} แล้ว!"
 			}
 		}
 	},
 	"hide": {
 		"config": {
-			"description": "ซ่อนผู้เล่นจากปาร์ตี้หรือซ่อนคุณหากคุณไม่ได้ระบุข้อโต้แย้ง",
+			"description": "ซ่อนคุณหรือสมาชิกปาร์ตี้คนอื่นในล็อบบี้",
 			"usage": {
 				"query": {
-					"name": "ชื่อสมาชิกหรือรหัส",
-					"description": "ชื่อหรือรหัสของสมาชิกของพรรคเพื่อซ่อน"
+					"name": "ชื่อหรือ ID ของสมาชิกปาร์ตี้",
+					"description": "สมาชิกที่ต้องการซ่อน เว้นว่างไว้เพื่อซ่อนตัวคุณเอง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"member_not_found": "สมาชิก {{query}} ไม่พบ!",
-				"member_not_at_party": "คุณไม่ได้เป็นสมาชิกของปาร์ตี้ของฉัน",
-				"success": "ซ่อน {{name}}!"
+				"multiple_friends_found": "มีสมาชิกที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"member_not_found": "ไม่พบสมาชิกปาร์ตี้ที่ตรงกับ \"{{query}}\"",
+				"member_not_at_party": "คุณไม่ได้อยู่ในปาร์ตี้ของฉัน",
+				"success": "ซ่อน {{name}} แล้ว!",
+				"error": "ซ่อน {{name}} ไม่ได้"
 			}
 		}
 	},
 	"hide_all": {
 		"config": {
-			"description": "ซ่อนผู้เล่นทุกคนในงานปาร์ตี้"
+			"description": "ซ่อนทุกคนในปาร์ตี้"
 		},
 		"run": {
 			"msg": {
-				"success": "ซ่อนสมาชิกทุกคน!"
+				"success": "ซ่อนทุกคนแล้ว!",
+				"error": "ซ่อนสมาชิกปาร์ตี้ไม่ได้"
 			}
 		}
 	},
 	"kick": {
 		"config": {
-			"description": "Kick เป็นผู้เล่นจากปาร์ตี้",
+			"description": "เตะสมาชิกออกจากปาร์ตี้",
 			"usage": {
 				"query": {
-					"name": "ชื่อสมาชิกหรือรหัส",
-					"description": "ชื่อหรือรหัสของสมาชิกของพรรคที่จะเตะ"
+					"name": "ชื่อหรือ ID ของสมาชิกปาร์ตี้",
+					"description": "สมาชิกที่ต้องการเตะ"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"member_not_found": "สมาชิก {{query}} ไม่พบ!",
-				"success": "เตะ {{name}}!"
+				"multiple_friends_found": "มีสมาชิกที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"member_not_found": "ไม่พบสมาชิกปาร์ตี้ที่ตรงกับ \"{{query}}\"",
+				"success": "เตะ {{name}} แล้ว!",
+				"error": "เตะ {{name}} ไม่ได้"
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "เตะผู้เล่นทุกคนในงานปาร์ตี้"
+			"description": "เตะทุกคนออกจากปาร์ตี้ ยกเว้นคุณ ไวท์ลิสต์ และบอทของคุณ"
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "เตะ {{name}}!",
-				"success": "เตะสมาชิกทุกคนเสร็จแล้ว!"
+				"user_kicked": "เตะ {{name}} แล้ว!",
+				"success": "เสร็จแล้ว! เตะคนอื่นออกหมดแล้ว",
+				"error": "เตะ {{name}} ไม่ได้"
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "บอทออกจากงานปาร์ตี้"
+			"description": "ให้บอทออกจากปาร์ตี้"
 		},
 		"run": {
 			"msg": {
-				"success": "ลาก่อน!"
+				"success": "บาย!"
 			}
 		}
 	},
 	"level": {
 		"config": {
-			"description": "ตั้งค่าระดับบอท",
+			"description": "เปลี่ยนเลเวลที่บอทแสดง",
 			"usage": {
 				"level": {
-					"name": "ระดับ",
-					"description": "ระดับที่จะตั้งค่า"
+					"name": "เลเวล",
+					"description": "เลเวลที่ต้องการแสดง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "ตั้งค่าระดับเป็น {{level}}!"
+				"success": "เปลี่ยนเลเวลเป็น {{level}} แล้ว!"
 			}
 		}
 	},
 	"match": {
 		"config": {
-			"description": "กำหนดสถานะให้เล่นเกม",
+			"description": "ทำให้บอทดูเหมือนกำลังอยู่ในแมตช์",
 			"usage": {
 				"number": {
-					"name": "จำนวนผู้เล่น",
-					"description": "จำนวนผู้เล่นในเกม"
+					"name": "ผู้เล่นที่เหลือ",
+					"description": "จำนวนผู้เล่นที่เหลือที่ต้องการแสดง เว้นว่างไว้เพื่อสุ่ม"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "ตั้งค่าให้เล่นสถานะ!"
+				"success": "ตอนนี้ฉันดูเหมือนอยู่ในแมตช์แล้ว!"
 			}
 		}
 	},
 	"party_info": {
 		"config": {
-			"description": "แสดงข้อมูลเกี่ยวกับพรรค"
+			"description": "แสดง ID ขนาด โหมดเกม และสมาชิกของปาร์ตี้"
 		}
 	},
 	"playlist": {
 		"config": {
-			"description": "ตั้งค่าเพลย์ลิสต์ของปาร์ตี้",
+			"description": "เปลี่ยนโหมดเกมของปาร์ตี้",
 			"usage": {
 				"query": {
-					"name": "ชื่อหรือรหัสของเพลย์ลิสต์",
-					"description": "ชื่อหรือรหัสของเพลย์ลิสต์ที่จะตั้งค่า"
+					"name": "โหมดเกมหรือรหัสเกาะ",
+					"description": "ชื่อ ID หรือรหัสเกาะของโหมดเกม"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "การตั้งค่าเพลย์ลิสต์ข้อผิดพลาด!",
-				"success": "ตั้งค่าเพลย์ลิสต์เป็น {{query}}!"
+				"error": "ตั้งโหมดเกมนั้นไม่ได้",
+				"success": "เปลี่ยนโหมดเกมเป็น {{query}} แล้ว!"
 			}
 		}
 	},
 	"privacy": {
 		"config": {
-			"description": "ตั้งค่าความเป็นส่วนตัวของพรรค",
+			"description": "ตั้งปาร์ตี้เป็นสาธารณะหรือส่วนตัว",
 			"usage": {
 				"privacy": {
 					"name": "ความเป็นส่วนตัว",
@@ -1185,137 +1314,1195 @@
 						"public": "สาธารณะ",
 						"private": "ส่วนตัว"
 					},
-					"description": "ความเป็นส่วนตัวของพรรคที่จะตั้งค่า"
+					"description": "ใครเข้าปาร์ตี้ได้บ้าง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "ตั้งค่าความเป็นส่วนตัวของปาร์ตี้เป็น {{privacy}}!",
-				"error": "ความเป็นส่วนตัวที่ไม่ถูกต้องจะต้องเป็นสาธารณะหรือเป็นส่วนตัว!"
+				"success": "ความเป็นส่วนตัวของปาร์ตี้: {{privacy}}",
+				"error": "ใช้ public หรือ private"
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "ตั้งค่าบอท",
+			"description": "เปลี่ยนแรงก์ที่บอทแสดง",
 			"usage": {
 				"rank": {
-					"name": "จัดอันดับ",
-					"description": "อันดับที่จะตั้งค่า"
+					"name": "แรงก์",
+					"description": "หมายเลขแรงก์ที่ต้องการแสดง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "ตั้งค่าให้เป็น {{rank}}!"
+				"success": "เปลี่ยนแรงก์เป็น {{rank}} แล้ว!"
 			}
 		}
 	},
 	"ready": {
 		"config": {
-			"description": "กำหนดสถานะให้พร้อม"
+			"description": "ตั้งบอทเป็นพร้อม"
 		},
 		"run": {
 			"msg": {
-				"warning": "คำเตือน: หากคุณกำลังพยายามเริ่มต้นการจับคู่อย่าใช้คำสั่งนี้! เพียงแค่เตรียมพร้อมตัวเองและฉันจะไปพร้อมโดยอัตโนมัติ",
-				"success": "พร้อม!"
+				"warning": "คุณไม่ต้องใช้คำสั่งนี้เพื่อเล่น: แค่กดพร้อม แล้วฉันจะกดพร้อมตาม",
+				"success": "พร้อมแล้ว!"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "ส่งข้อความถึงการแชทปาร์ตี้",
+			"description": "ส่งข้อความไปที่แชทปาร์ตี้",
 			"usage": {
 				"message": {
 					"name": "ข้อความ",
-					"description": "ข้อความที่จะส่งไปยังปาร์ตี้"
+					"description": "ข้อความที่ต้องการส่ง"
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "เล่นเสียงในแชทเสียงของปาร์ตี้",
+			"usage": {
+				"sound": {
+					"name": "เสียง",
+					"description": "ชื่อเสียงเริ่มต้น หรือ ID ของเสียงของคุณ"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "แชทเสียงของบอทนี้ปิดอยู่",
+				"party_empty": "ไม่มีใครในปาร์ตี้ที่จะได้ยิน",
+				"play_failed": "เล่นเสียงไม่ได้: {{error}}",
+				"sound_not_found": "ไม่พบเสียงที่ตรงกับ \"{{query}}\"",
+				"playing": "กำลังเล่นเสียง! ({{seconds}} วินาที)"
 			}
 		}
 	},
 	"set_custom_key": {
 		"config": {
-			"description": "ตั้งค่าคีย์การจับคู่แบบกำหนดเอง",
+			"description": "ตั้งคีย์จับคู่ที่กำหนดเอง",
 			"usage": {
 				"key": {
 					"name": "คีย์ที่กำหนดเอง",
-					"description": "คีย์การจับคู่แบบกำหนดเองที่จะตั้งค่า"
+					"description": "คีย์จับคู่ที่กำหนดเองที่จะใช้"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "ตั้งคีย์การจับคู่แบบกำหนดเอง!"
+				"success": "ตั้งคีย์จับคู่ที่กำหนดเองแล้ว!"
 			}
 		}
 	},
 	"show": {
 		"config": {
-			"description": "แสดงผู้เล่นที่ซ่อนอยู่จากปาร์ตี้หรือแสดงให้คุณเห็นหากคุณไม่ได้ระบุอาร์กิวเมนต์",
+			"description": "แสดงคุณหรือสมาชิกปาร์ตี้คนอื่นที่ถูกซ่อนอีกครั้ง",
 			"usage": {
 				"query": {
-					"name": "ชื่อสมาชิกหรือรหัส",
-					"description": "ชื่อหรือรหัสของสมาชิกของพรรคที่จะแสดง"
+					"name": "ชื่อหรือ ID ของสมาชิกปาร์ตี้",
+					"description": "สมาชิกที่ต้องการแสดง เว้นว่างไว้เพื่อแสดงตัวคุณเอง"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "พบเพื่อนหลายคน:",
-				"member_not_found": "สมาชิก {{query}} ไม่พบ!",
-				"member_not_at_party": "คุณไม่ได้เป็นสมาชิกของปาร์ตี้ของฉัน",
-				"success": "แสดง {{name}}!"
+				"multiple_friends_found": "มีสมาชิกที่ตรงกันหลายคน เลือกหนึ่งคน:",
+				"member_not_found": "ไม่พบสมาชิกปาร์ตี้ที่ตรงกับ \"{{query}}\"",
+				"member_not_at_party": "คุณไม่ได้อยู่ในปาร์ตี้ของฉัน",
+				"success": "มองเห็น {{name}} อีกครั้งแล้ว!"
 			}
 		}
 	},
 	"show_all": {
 		"config": {
-			"description": "แสดงผู้เล่นที่ซ่อนอยู่ทั้งหมดในงานปาร์ตี้"
+			"description": "แสดงสมาชิกปาร์ตี้ที่ถูกซ่อนทั้งหมดอีกครั้ง"
 		},
 		"run": {
 			"msg": {
-				"success": "แสดงสมาชิกทุกคน!"
+				"success": "มองเห็นทุกคนอีกครั้งแล้ว!"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "กำหนดสถานะให้เข้าร่วม"
+			"description": "ให้บอทเข้าร่วมแมตช์ถัดไป"
 		},
 		"run": {
 			"msg": {
-				"success": "นั่งใน ..."
+				"success": "ฉันจะเข้าร่วมแมตช์ถัดไป!"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "กำหนดสถานะให้ไม่เข้าร่วม"
+			"description": "ให้บอทไม่เข้าร่วมแมตช์ถัดไป"
 		},
 		"run": {
 			"msg": {
-				"success": "นั่งอยู่ ..."
+				"success": "แมตช์นี้ฉันขอพัก!"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "กำหนดสถานะให้ไม่เล่นเกม"
+			"description": "ทำให้บอทไม่ดูเหมือนอยู่ในแมตช์อีก"
 		},
 		"run": {
 			"msg": {
-				"success": "ลบสถานะการเล่น!"
+				"success": "ฉันไม่ดูเหมือนอยู่ในแมตช์แล้ว!"
 			}
 		}
 	},
 	"unready": {
 		"config": {
-			"description": "กำหนดสถานะให้ไม่พร้อม"
+			"description": "ตั้งบอทเป็นไม่พร้อม"
 		},
 		"run": {
 			"msg": {
-				"success": "ไม่พร้อม!"
+				"success": "ยังไม่พร้อม!"
+			}
+		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "เรียกใช้หนึ่งในสองเส้นทางตามเงื่อนไข",
+				"usage": {
+					"condition": {
+						"name": "เงื่อนไข",
+						"description": "เงื่อนไขที่จะตรวจสอบ (จริงหรือเท็จ)"
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "ทำงานเมื่อเงื่อนไขเป็นจริง"
+					},
+					"false": {
+						"description": "ทำงานเมื่อเงื่อนไขเป็นเท็จ"
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "เรียกใช้หนึ่งในสองเส้นทางแบบสุ่ม",
+				"usage": {
+					"percentage": {
+						"name": "โอกาส",
+						"description": "โอกาสสำเร็จ ตั้งแต่ 0 ถึง 100"
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "ทำงานเมื่อสำเร็จ"
+					},
+					"failure": {
+						"description": "ทำงานเมื่อไม่สำเร็จ"
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "เรียกใช้ทั้งสองเส้นทางพร้อมกัน",
+				"outputs": {
+					"out1": {
+						"description": "เส้นทางแรก"
+					},
+					"out2": {
+						"description": "เส้นทางที่สอง"
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "เรียกใช้เส้นทางทีละเส้นทางตามลำดับ",
+				"outputs": {
+					"seq1": {
+						"description": "เส้นทางแรก"
+					},
+					"seq2": {
+						"description": "เส้นทางที่สอง"
+					},
+					"seq3": {
+						"description": "เส้นทางที่สาม"
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "เรียกใช้เส้นทางของกรณีที่ตรงกับค่า",
+				"usage": {
+					"value": {
+						"name": "ค่า",
+						"description": "ค่าที่จะตรวจสอบ"
+					},
+					"case1": {
+						"name": "กรณีที่ 1",
+						"description": "ค่าของกรณีที่ 1"
+					},
+					"case2": {
+						"name": "กรณีที่ 2",
+						"description": "ค่าของกรณีที่ 2"
+					},
+					"case3": {
+						"name": "กรณีที่ 3",
+						"description": "ค่าของกรณีที่ 3"
+					},
+					"case4": {
+						"name": "กรณีที่ 4",
+						"description": "ค่าของกรณีที่ 4"
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "ทำงานเมื่อค่าตรงกับกรณีที่ 1"
+					},
+					"out2": {
+						"description": "ทำงานเมื่อค่าตรงกับกรณีที่ 2"
+					},
+					"out3": {
+						"description": "ทำงานเมื่อค่าตรงกับกรณีที่ 3"
+					},
+					"out4": {
+						"description": "ทำงานเมื่อค่าตรงกับกรณีที่ 4"
+					},
+					"default": {
+						"description": "ทำงานเมื่อไม่มีกรณีใดตรงกัน"
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "ทำงานหนึ่งครั้ง แล้วทำซ้ำตราบที่ตรงตามเงื่อนไข",
+				"usage": {
+					"variable": {
+						"name": "ชื่อตัวแปร",
+						"description": "ตัวแปรที่จะตรวจสอบ"
+					},
+					"operator": {
+						"name": "ตัวดำเนินการ",
+						"description": "วิธีเปรียบเทียบสองค่า"
+					},
+					"value": {
+						"name": "ค่าที่คาดไว้",
+						"description": "ค่าที่ใช้เปรียบเทียบ"
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "ขั้นตอนที่จะทำซ้ำ"
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "เรียกใช้เส้นทางสำหรับแต่ละรายการในลิสต์",
+				"usage": {
+					"items": {
+						"name": "รายการ",
+						"description": "ลิสต์ที่จะใช้"
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "รายการปัจจุบัน"
+					},
+					"index": {
+						"description": "ตำแหน่งของรายการปัจจุบัน"
+					},
+					"loop": {
+						"description": "ทำงานสำหรับแต่ละรายการ"
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "เรียกใช้เส้นทางสำหรับแต่ละตัวเลขในช่วง",
+				"usage": {
+					"start": {
+						"name": "เริ่ม",
+						"description": "ตัวเลขแรกของช่วง"
+					},
+					"end": {
+						"name": "สิ้นสุด",
+						"description": "ตัวเลขสุดท้ายของช่วง"
+					},
+					"step": {
+						"name": "เพิ่มทีละ",
+						"description": "จำนวนที่บวกเพิ่มในแต่ละครั้ง"
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "ตัวเลขปัจจุบัน"
+					},
+					"loop": {
+						"description": "ทำงานสำหรับแต่ละตัวเลข"
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "ทำเส้นทางซ้ำหลายครั้ง",
+				"usage": {
+					"times": {
+						"name": "จำนวนครั้ง",
+						"description": "จะทำซ้ำกี่ครั้ง"
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "ลำดับของการทำซ้ำปัจจุบัน"
+					},
+					"loop": {
+						"description": "ทำงานในแต่ละรอบ"
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "ทำซ้ำจนกว่าตัวแปรจะตรงตามเงื่อนไข",
+				"usage": {
+					"variable": {
+						"name": "ชื่อตัวแปร",
+						"description": "ตัวแปรที่จะตรวจสอบ"
+					},
+					"operator": {
+						"name": "ตัวดำเนินการ",
+						"description": "วิธีเปรียบเทียบสองค่า"
+					},
+					"value": {
+						"name": "ค่าที่คาดไว้",
+						"description": "ค่าที่ใช้เปรียบเทียบ"
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "ทำงานเมื่อเงื่อนไขเป็นเท็จ"
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "ทำซ้ำตราบที่ตัวแปรตรงตามเงื่อนไข",
+				"usage": {
+					"variable": {
+						"name": "ชื่อตัวแปร",
+						"description": "ตัวแปรที่จะตรวจสอบ"
+					},
+					"operator": {
+						"name": "ตัวดำเนินการ",
+						"description": "วิธีเปรียบเทียบสองค่า"
+					},
+					"value": {
+						"name": "ค่าที่คาดไว้",
+						"description": "ค่าที่ใช้เปรียบเทียบ"
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "ทำงานตราบที่เงื่อนไขเป็นจริง"
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "ดึงรายการที่ตำแหน่งหนึ่งในลิสต์",
+				"usage": {
+					"items": {
+						"name": "รายการ",
+						"description": "ลิสต์ที่จะใช้"
+					},
+					"index": {
+						"name": "ตำแหน่ง",
+						"description": "ตำแหน่งของรายการ เริ่มจาก 0"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "รายการที่ตำแหน่งนั้น"
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "รวมสองข้อความเป็นหนึ่งเดียว",
+				"usage": {
+					"array1": {
+						"name": "ลิสต์แรก",
+						"description": "ลิสต์เริ่มต้น"
+					},
+					"array2": {
+						"name": "ลิสต์ที่สอง",
+						"description": "ลิสต์ที่จะเพิ่มต่อท้าย"
+					},
+					"text1": {
+						"name": "ข้อความแรก",
+						"description": "ข้อความเริ่มต้น"
+					},
+					"text2": {
+						"name": "ข้อความที่สอง",
+						"description": "ข้อความที่จะเพิ่มต่อท้าย (ไม่บังคับ)"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความที่รวมแล้ว"
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "รวมรายการในลิสต์เป็นข้อความเดียว",
+				"usage": {
+					"delimiter": {
+						"name": "ตัวคั่น",
+						"description": "ข้อความที่อยู่ระหว่างรายการ"
+					},
+					"items": {
+						"name": "รายการ",
+						"description": "รายการที่จะรวม"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความที่รวมแล้ว"
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "นับรายการในลิสต์",
+				"usage": {
+					"items": {
+						"name": "รายการ",
+						"description": "ลิสต์ที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "จำนวนรายการ"
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "สุ่มเลือกรายการจากลิสต์",
+				"usage": {
+					"list": {
+						"name": "ลิสต์",
+						"description": "ลิสต์ที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "รายการที่เลือก"
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "เพิ่มรายการต่อท้ายลิสต์",
+				"usage": {
+					"items": {
+						"name": "รายการ",
+						"description": "ลิสต์ที่จะใช้"
+					},
+					"item": {
+						"name": "รายการ",
+						"description": "รายการที่จะเพิ่ม"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ลิสต์ใหม่ที่เพิ่มรายการแล้ว"
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "เพิ่มผู้ใช้ลงในลิสต์ของบอท: แบล็กลิสต์ ไวท์ลิสต์ แอดมิน เจ้าของ หรือเพื่อนที่จะไม่ถูกเพิ่มอัตโนมัติ",
+				"usage": {
+					"list": {
+						"name": "ลิสต์",
+						"description": "ลิสต์ที่จะเพิ่มผู้ใช้"
+					},
+					"user": {
+						"name": "ผู้ใช้",
+						"description": "ชื่อผู้ใช้หรือ ID Epic Games"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ผู้ใช้ถูกเพิ่มหรือไม่"
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "เพิ่มผู้ใช้ลงในลิสต์ของบอท: แบล็กลิสต์ ไวท์ลิสต์ แอดมิน เจ้าของ หรือเพื่อนที่จะไม่ถูกเพิ่มอัตโนมัติ",
+				"usage": {
+					"list": {
+						"name": "ลิสต์",
+						"description": "ลิสต์ที่จะเพิ่มผู้ใช้"
+					},
+					"user": {
+						"name": "ผู้ใช้",
+						"description": "ชื่อผู้ใช้หรือ ID Epic Games"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ผู้ใช้ถูกเพิ่มหรือไม่"
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "ดึง ID Epic Games ของผู้ใช้ที่บอทบล็อก",
+				"outputs": {
+					"result": {
+						"description": "ลิสต์ผู้ใช้ที่ถูกบล็อก"
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "ค้นหาสมาชิกปาร์ตี้",
+				"usage": {
+					"query": {
+						"name": "สมาชิกปาร์ตี้",
+						"description": "ชื่อผู้ใช้หรือ ID Epic Games"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "สมาชิกปาร์ตี้ที่พบ"
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "ดึง ID Epic Games ของเพื่อนบอท",
+				"outputs": {
+					"result": {
+						"description": "ลิสต์เพื่อน"
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "ดึง ID Epic Games จากลิสต์ของบอท เช่น ไวท์ลิสต์",
+				"usage": {
+					"list": {
+						"name": "ลิสต์",
+						"description": "ลิสต์ที่จะดึง"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ลิสต์ผู้ใช้"
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "ดึงสมาชิกในปาร์ตี้ของบอท",
+				"outputs": {
+					"result": {
+						"description": "ลิสต์สมาชิกปาร์ตี้"
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "ดึง ID Epic Games ของคำขอเป็นเพื่อนที่รออยู่ของบอท",
+				"usage": {
+					"direction": {
+						"name": "ทิศทาง",
+						"description": "คำขอที่ได้รับหรือที่ส่งไป"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ลิสต์คำขอเป็นเพื่อน"
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "ดึงคุณสมบัติหนึ่งของออบเจกต์",
+				"usage": {
+					"object": {
+						"name": "ออบเจกต์",
+						"description": "ออบเจกต์ที่จะใช้"
+					},
+					"key": {
+						"name": "คุณสมบัติ",
+						"description": "ชื่อคุณสมบัติ"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ค่าของคุณสมบัติ"
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "ดึงชื่อคุณสมบัติทั้งหมดของออบเจกต์",
+				"usage": {
+					"object": {
+						"name": "ออบเจกต์",
+						"description": "ออบเจกต์ที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ลิสต์ชื่อ"
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "เปลี่ยนคุณสมบัติของออบเจกต์ หรือเพิ่มใหม่",
+				"usage": {
+					"object": {
+						"name": "ออบเจกต์",
+						"description": "ออบเจกต์ที่จะใช้"
+					},
+					"key": {
+						"name": "คุณสมบัติ",
+						"description": "ชื่อคุณสมบัติ"
+					},
+					"value": {
+						"name": "ค่า",
+						"description": "ค่าใหม่"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ออบเจกต์ที่อัปเดตแล้ว"
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "ดึงค่าของคุณสมบัติทั้งหมดของออบเจกต์",
+				"usage": {
+					"object": {
+						"name": "ออบเจกต์",
+						"description": "ออบเจกต์ที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ลิสต์ค่า"
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "ทำให้ตัวอักษรแรกของแต่ละคำเป็นตัวพิมพ์ใหญ่",
+				"usage": {
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความผลลัพธ์"
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "ตรวจสอบว่าข้อความลงท้ายด้วยอีกข้อความหรือไม่",
+				"usage": {
+					"search": {
+						"name": "ข้อความที่ค้นหา",
+						"description": "ข้อความที่ต้องการหา"
+					},
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "พบหรือไม่"
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "ตรวจสอบว่าข้อความมีอีกข้อความอยู่หรือไม่",
+				"usage": {
+					"search": {
+						"name": "ข้อความที่ค้นหา",
+						"description": "ข้อความที่ต้องการหา"
+					},
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "พบหรือไม่"
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "นับตัวอักษรในข้อความ",
+				"usage": {
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "จำนวนตัวอักษร"
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "เปลี่ยนข้อความเป็นตัวพิมพ์เล็ก",
+				"usage": {
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความผลลัพธ์"
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "เพิ่มตัวอักษรต่อท้ายข้อความจนได้ความยาวที่กำหนด",
+				"usage": {
+					"length": {
+						"name": "ความยาว",
+						"description": "ความยาวที่ต้องการ"
+					},
+					"fill": {
+						"name": "ตัวเติม",
+						"description": "ตัวอักษรที่จะเพิ่ม"
+					},
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความผลลัพธ์"
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "เพิ่มตัวอักษรไว้หน้าข้อความจนได้ความยาวที่กำหนด",
+				"usage": {
+					"length": {
+						"name": "ความยาว",
+						"description": "ความยาวที่ต้องการ"
+					},
+					"fill": {
+						"name": "ตัวเติม",
+						"description": "ตัวอักษรที่จะเพิ่ม"
+					},
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความผลลัพธ์"
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "ทำซ้ำข้อความหลายครั้ง",
+				"usage": {
+					"count": {
+						"name": "จำนวนครั้ง",
+						"description": "จะทำซ้ำกี่ครั้ง"
+					},
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความผลลัพธ์"
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "แทนที่บางส่วนของข้อความด้วยข้อความอื่น",
+				"usage": {
+					"search": {
+						"name": "ข้อความที่ค้นหา",
+						"description": "ข้อความที่ต้องการหา"
+					},
+					"replacement": {
+						"name": "ข้อความแทนที่",
+						"description": "ข้อความที่จะใส่แทน"
+					},
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความผลลัพธ์"
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "กลับลำดับข้อความ",
+				"usage": {
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความผลลัพธ์"
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "แบ่งข้อความแล้วส่งกลับหนึ่งส่วน หรือทุกส่วนถ้าไม่ได้ระบุตำแหน่ง",
+				"usage": {
+					"delimiter": {
+						"name": "ตัวคั่น",
+						"description": "ตัวอักษรที่ใช้แบ่ง"
+					},
+					"index": {
+						"name": "ตำแหน่ง",
+						"description": "ตำแหน่งของส่วน เริ่มจาก 0"
+					},
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ส่วนนั้น หรือลิสต์ของทุกส่วน"
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "ตรวจสอบว่าข้อความขึ้นต้นด้วยอีกข้อความหรือไม่",
+				"usage": {
+					"search": {
+						"name": "ข้อความที่ค้นหา",
+						"description": "ข้อความที่ต้องการหา"
+					},
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "พบหรือไม่"
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "ตัดเอาบางส่วนของข้อความ",
+				"usage": {
+					"start": {
+						"name": "เริ่ม",
+						"description": "ตำแหน่งที่ส่วนเริ่มต้น"
+					},
+					"end": {
+						"name": "สิ้นสุด",
+						"description": "ตำแหน่งที่ส่วนสิ้นสุด"
+					},
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ส่วนหนึ่งของข้อความ"
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "ลบช่องว่างที่หน้าและท้ายข้อความ",
+				"usage": {
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความผลลัพธ์"
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "เปลี่ยนข้อความเป็นตัวพิมพ์ใหญ่",
+				"usage": {
+					"text": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะใช้"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ข้อความผลลัพธ์"
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "เปรียบเทียบสองค่าแล้วส่งกลับจริงหรือเท็จ",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "ค่าแรก"
+					},
+					"operator": {
+						"name": "ตัวดำเนินการ",
+						"description": "วิธีเปรียบเทียบสองค่า"
+					},
+					"b": {
+						"name": "B",
+						"description": "ค่าที่สอง"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ผลการเปรียบเทียบเป็นจริงหรือไม่"
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "ตรวจสอบว่าค่ามีอยู่และไม่ว่าง",
+				"usage": {
+					"value": {
+						"name": "ค่า",
+						"description": "ค่าที่จะตรวจสอบ"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "เป็นจริงถ้ามีอยู่และไม่ว่าง"
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "เขียนข้อความลงในคอนโซล",
+				"usage": {
+					"message": {
+						"name": "ข้อความ",
+						"description": "ข้อความที่จะเขียน"
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "คำนวณแบบง่าย",
+				"usage": {
+					"operation": {
+						"name": "การคำนวณ",
+						"description": "การคำนวณที่จะทำ: +, -, *, / หรือ %"
+					},
+					"a": {
+						"name": "A",
+						"description": "ตัวเลขแรก"
+					},
+					"b": {
+						"name": "B",
+						"description": "ตัวเลขที่สอง"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ผลการคำนวณ"
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "สุ่มตัวเลขระหว่างสองตัวเลข",
+				"usage": {
+					"min": {
+						"name": "ต่ำสุด",
+						"description": "ตัวเลขที่น้อยที่สุด"
+					},
+					"max": {
+						"name": "สูงสุด",
+						"description": "ตัวเลขที่มากที่สุด"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ตัวเลขที่สุ่มได้"
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "ตอบกลับผู้ใช้",
+				"usage": {
+					"message": {
+						"name": "ข้อความ",
+						"description": "คำตอบที่จะส่ง"
+					},
+					"format": {
+						"name": "รูปแบบ",
+						"description": "รูปแบบของคำตอบ"
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "ข้อความที่ส่งไป"
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "รอก่อนทำต่อ (สูงสุด 24 ชั่วโมง)",
+				"usage": {
+					"delay": {
+						"name": "เวลารอ",
+						"description": "เวลาที่จะรอ เช่น 10s, 5m หรือ 2h (สูงสุด 24h)"
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "ลบตัวแปร \"Previous Result\" และ \"Previous Success\" จะไม่เปลี่ยน",
+				"usage": {
+					"name": {
+						"name": "ชื่อ",
+						"description": "ตัวแปรที่จะลบ"
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "ตรวจสอบว่าตัวแปรมีอยู่และมีค่าหรือไม่",
+				"usage": {
+					"name": {
+						"name": "ชื่อ",
+						"description": "ตัวแปรที่จะตรวจสอบ"
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "เป็นจริงถ้ามีอยู่และไม่ว่าง"
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "สร้างหรือเปลี่ยนตัวแปร \"Previous Result\" และ \"Previous Success\" จะไม่เปลี่ยน",
+				"usage": {
+					"name": {
+						"name": "ชื่อ",
+						"description": "ตัวแปรที่จะสร้างหรือเปลี่ยน"
+					},
+					"value": {
+						"name": "ค่า",
+						"description": "ค่าที่จะบันทึก"
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "ค่าที่บันทึกแล้ว"
+					}
+				}
 			}
 		}
 	}

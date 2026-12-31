@@ -1,42 +1,52 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_party_members": "هذا الأمر متاح فقط لأعضاء حزبي.",
-			"only_for_private_messages": "هذا الأمر متاح فقط في الرسائل الخاصة.",
-			"need_party_leader": "أحتاج إلى أن أكون قائد الحزب لتنفيذ هذا الأمر!",
-			"only_for_owners": "هذا الأمر متاح فقط لأصحاب الروبوت.",
-			"only_for_admins": "هذا الأمر متاح فقط لمسؤولي BOT.",
-			"only_for_whitelist": "هذا الأمر متاح فقط للمستخدمين على القائمة البيضاء في الروبوت."
+			"only_for_party_members": "هذا الأمر متاح لأعضاء مجموعتي فقط.",
+			"only_for_private_messages": "هذا الأمر يعمل في الرسائل الخاصة فقط.",
+			"need_party_leader": "يجب أن أكون قائد المجموعة لأفعل ذلك.",
+			"only_for_owners": "هذا الأمر متاح لمالكي البوت فقط.",
+			"only_for_admins": "هذا الأمر متاح لمشرفي البوت فقط.",
+			"only_for_whitelist": "هذا الأمر متاح فقط للمستخدمين في القائمة البيضاء للبوت.",
+			"requires_author_target": "حدّد مستخدمًا، أو اربط حسابك على Epic Games لاختيار نفسك.",
+			"command_loop": "أوقفت هذا الأمر لأنه سيتكرر بلا نهاية."
 		},
 		"cosmetic_types": {
-			"outfit": "زيّ",
-			"backpack": "حقيبة ظهر",
-			"emoji": "الرموز التعبيرية",
-			"emote": "emote",
-			"pickaxe": "معول",
-			"shoe": "أحذية",
-			"sidekick": "رفيق"
+			"outfit": "الزي",
+			"backpack": "زينة الظهر",
+			"petcarrier": "حقيبة الحيوان الأليف",
+			"emoji": "الإيموجي",
+			"emote": "الرقصة",
+			"track": "المقطوعة",
+			"pickaxe": "الفأس",
+			"shoe": "الحذاء",
+			"sidekick": "الرفيق"
+		},
+		"track_instruments": {
+			"drum": "الطبول",
+			"vox": "الغناء",
+			"bass": "الباص",
+			"lead": "الجيتار الرئيسي"
 		}
 	},
 	"all_items": {
 		"config": {
-			"description": "يعرض جميع مستحضرات التجميل للعبة ، ويمكن إضافة مرشح اختياري ويمكنك التوقف مع أمر \"stop\".",
+			"description": "يعرض على البوت كل عناصر الزينة في اللعبة واحدًا تلو الآخر. استخدم \"stop\" للإنهاء.",
 			"usage": {
 				"filter": {
-					"name": "فلتر",
+					"name": "التصفية",
 					"options": {
-						"outfits": "ملابس",
-						"backpacks": "حقائب الظهر",
-						"emojis": "الرموز التعبيرية",
-						"emotes": "العواطف",
-						"pickaxes": "Pickaxes",
-						"shoes": "أحذية"
+						"outfits": "الأزياء",
+						"backpacks": "زينة الظهر",
+						"emojis": "الإيموجي",
+						"emotes": "الرقصات",
+						"pickaxes": "الفؤوس",
+						"shoes": "الأحذية"
 					},
-					"description": "المرشح ليتم تعيينه من خلال عرض العناصر."
+					"description": "عرض نوع واحد فقط من عناصر الزينة."
 				},
 				"random_order": {
 					"name": "ترتيب عشوائي",
-					"description": "استخدم ترتيبًا عشوائيًا بدلاً من الطلب حسب الأحدث أولاً.",
+					"description": "عرض عناصر الزينة بترتيب عشوائي.",
 					"options": {
 						"yes": "نعم",
 						"no": "لا"
@@ -46,252 +56,270 @@
 		},
 		"run": {
 			"msg": {
-				"no_items": "غير قادر على جلب العناصر.",
-				"items_already_displaying": "يتم عرض مستحضرات التجميل بالفعل ، يجب أولاً إيقافها مع أمر \"stop\".",
-				"setting_items": "تعيين جميع عناصر اللعبة ... {{filtered}}",
-				"filtered_by": "(تم ترشيحه بواسطة {{filter}})",
-				"items_showed": "لقد انتهيت من عرض جميع العناصر ..."
+				"no_items": "تعذّر تحميل عناصر الزينة. حاول لاحقًا.",
+				"items_already_displaying": "أنا أعرض عناصر الزينة بالفعل. استخدم \"stop\" أولًا.",
+				"setting_items": "أعرض كل عناصر الزينة في اللعبة... {{filtered}}",
+				"filtered_by": "({{filter}} فقط)",
+				"items_showed": "انتهيت! كان هذا الأخير."
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "يحدد حقيبة الظهر الروبوت.",
+			"description": "يغيّر زينة الظهر لدى البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم حقيبة الظهر أو معرف",
-					"description": "اسم أو معرف حقيبة الظهر ليتم تعيينه."
+					"name": "اسم أو معرّف زينة الظهر",
+					"description": "اسم أو معرّف زينة الظهر المطلوب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "حقيبة الظهر {{item}} لم يتم العثور عليها!",
-				"backpack_changed": "اضبط حقيبة الظهر على {{name}}! ({{id}})"
+				"backpack_not_found": "لم يتم العثور على زينة ظهر باسم \"{{item}}\".",
+				"backpack_changed": "زينة الظهر: {{name}} ({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "يضع متغيرات حقيبة الظهر."
+			"description": "يغيّر نمط زينة الظهر لدى البوت.",
+			"usage": {
+				"variants": {
+					"name": "الأنماط",
+					"description": "رقم كل نمط تريد تطبيقه، مع مسافة بين الأرقام."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "الروبوت ليس لديه حقيبة ظهر!",
-				"invalid_backpack": "حقيبة ظهر غير صالحة!",
-				"variants_not_founded": "هذه حقيبة الظهر لا تحتوي على متغيرات!",
-				"variants_select": "أرسل المتغير الذي تريد تحديده لـ {{type}}",
-				"variants_changed": "اضبط متغيرات الظهر!"
+				"backpack_not_found": "ليس لدى البوت زينة ظهر.",
+				"invalid_backpack": "تعذّر التعرّف على زينة الظهر لدى البوت.",
+				"variants_not_found": "لا يمكن تغيير نمط زينة الظهر لدى البوت.",
+				"variants_select": "اختر نمطًا لـ {{type}}:",
+				"changed": "تم تغيير نمط زينة الظهر!"
 			}
 		}
 	},
 	"banner": {
 		"config": {
-			"description": "يضع لافتة الروبوت.",
+			"description": "يغيّر راية البوت ولونها.",
 			"usage": {
 				"query": {
-					"name": "اسم الشعار أو الهوية",
-					"description": "اسم أو معرف اللافتة لتعيين."
+					"name": "اسم أو معرّف الراية",
+					"description": "اسم أو معرّف الراية المطلوب."
 				},
 				"color": {
-					"name": "اسم اللون أو معرف",
-					"description": "اسم أو معرف اللون لتعيينه."
+					"name": "اسم أو معرّف اللون",
+					"description": "اسم أو معرّف اللون المطلوب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "لافتة {{item}} لم يتم العثور عليها!",
-				"color_not_found": "اللون {{item}} لم يتم العثور عليه!",
-				"banner_changed": "اضبط اللافتة على {{name}}! ({{id}})"
+				"banner_not_found": "لم يتم العثور على راية باسم \"{{item}}\".",
+				"color_not_found": "لم يتم العثور على لون باسم \"{{item}}\".",
+				"banner_changed": "الراية: {{name}} ({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "يزيل حقيبة الظهر من الروبوت."
+			"description": "يزيل زينة الظهر من البوت."
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "تم مسح حقيبة الظهر!"
+				"backpack_cleared": "تمت إزالة زينة الظهر!"
 			}
 		}
 	},
 	"clear_emote": {
 		"config": {
-			"description": "توقف رقصة الروبوت."
+			"description": "يوقف الرقصة التي يؤديها البوت."
 		},
 		"run": {
 			"msg": {
-				"emote_cleared": "تطهير emote!"
+				"emote_cleared": "توقفت الرقصة!"
 			}
 		}
 	},
 	"clear_shoes": {
 		"config": {
-			"description": "يزيل أحذية الروبوت."
+			"description": "يزيل الحذاء من البوت."
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "أحذية مسح!"
+				"shoes_cleared": "تمت إزالة الحذاء!"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "يزيل الرفيق من البوت."
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "تمت إزالة الرفيق!"
 			}
 		}
 	},
 	"copy": {
 		"config": {
-			"description": "انسخ مستحضرات التجميل للمستخدم أو انسخ مستحضرات التجميل لك إن لم يكن تحديد الوسائط.",
+			"description": "ينسخ عناصر الزينة لدى أحد أعضاء المجموعة. اترك الاسم فارغًا لنسخ عناصرك.",
 			"usage": {
 				"filter": {
-					"name": "فلتر",
+					"name": "التصفية",
 					"options": {
-						"all": "الجميع",
-						"outfit": "زيّ",
-						"backpack": "حقيبة ظهر",
-						"emoji": "الرموز التعبيرية",
-						"emote": "emote",
-						"pickaxe": "معول",
-						"shoes": "أحذية",
-						"sidekick": "رفيق"
+						"all": "الكل",
+						"outfit": "الزي",
+						"backpack": "زينة الظهر",
+						"emoji": "الإيموجي",
+						"emote": "الرقصة",
+						"pickaxe": "الفأس",
+						"shoes": "الحذاء",
+						"sidekick": "الرفيق"
 					},
-					"description": "المرشح لتعيين عند نسخ مستحضرات التجميل."
+					"description": "ما تريد نسخه."
 				},
 				"query": {
-					"name": "اسم العضو أو الهوية",
-					"description": "اسم العضو أو معرفه لنسخ مستحضرات التجميل."
+					"name": "اسم أو معرّف عضو المجموعة",
+					"description": "عضو المجموعة المطلوب نسخه."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "تم العثور على أعضاء متعددين:",
-				"member_not_found": "عضو {{member}} لم يتم العثور عليه!",
-				"member_not_at_party": "أنت لست عضوًا في حزبي.",
-				"member_copied": "نسخ {{member}}{{filter}}!",
-				"filter": "مع Filter {{filter}}"
+				"members_found": "هناك عدة أعضاء مطابقين. اختر واحدًا:",
+				"member_not_found": "لم يتم العثور على عضو في المجموعة باسم \"{{member}}\".",
+				"member_not_at_party": "أنت لست في مجموعتي.",
+				"member_copied": "تم نسخ {{member}}! {{filter}}",
+				"filter": "(التصفية: {{filter}})"
 			}
 		}
 	},
 	"cosmetic": {
 		"config": {
-			"description": "يحدد مستحضرات التجميل الروبوت.",
+			"description": "يستخدم أي عنصر زينة: الأزياء والرقصات وزينة الظهر والفؤوس وغيرها.",
 			"usage": {
 				"query": {
-					"name": "اسم مستحضرات التجميل أو الهوية",
-					"description": "اسم أو معرف التجميل لتعيين."
+					"name": "اسم أو معرّف عنصر الزينة",
+					"description": "اسم أو معرّف عنصر الزينة المطلوب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "مستحضرات التجميل {{query}} لم يتم العثور عليها!",
-				"cosmetic_changed": "اضبط {{type}} على {{name}}! ({{id}})"
+				"cosmetic_not_found": "لم يتم العثور على عنصر زينة باسم \"{{query}}\".",
+				"cosmetic_changed": "{{type}}: {{name}} ({{id}})",
+				"instrument_select": "اختر آلة لـ {{name}}:",
+				"instrument_not_found": "لم يتم العثور على آلة باسم \"{{query}}\"."
 			}
 		}
 	},
 	"cosmetic_info": {
 		"config": {
-			"description": "يظهر معلومات حول مستحضرات التجميل.",
+			"description": "يعرض معرّف عنصر الزينة ونوعه وعدد أنماطه.",
 			"usage": {
 				"query": {
-					"name": "اسم مستحضرات التجميل أو الهوية",
-					"description": "اسم أو معرف التجميل لتعيين."
+					"name": "اسم أو معرّف عنصر الزينة",
+					"description": "اسم أو معرّف عنصر الزينة الذي تبحث عنه."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "مستحضرات التجميل {{query}} لم يتم العثور عليها!"
+				"cosmetic_not_found": "لم يتم العثور على عنصر زينة باسم \"{{query}}\"."
 			}
 		}
 	},
 	"emoji": {
 		"config": {
-			"description": "يضع الروبوت الروبوت.",
+			"description": "يغيّر الإيموجي لدى البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم الرموز التعبيرية أو الهوية",
-					"description": "اسم أو معرف الرموز التعبيرية لتعيين."
+					"name": "اسم أو معرّف الإيموجي",
+					"description": "اسم أو معرّف الإيموجي المطلوب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emoji_not_found": "الرموز التعبيرية {{query}} لم يتم العثور عليها!",
-				"emoji_changed": "اضبط الرموز التعبيرية على {{name}}! ({{id}})"
+				"emoji_not_found": "لم يتم العثور على إيموجي باسم \"{{query}}\".",
+				"emoji_changed": "الإيموجي: {{name}} ({{id}})"
 			}
 		}
 	},
 	"emote": {
 		"config": {
-			"description": "يضع emote الروبوت.",
+			"description": "يغيّر الرقصة لدى البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم emote أو معرف",
-					"description": "اسم أو معرف emote لتعيين."
+					"name": "اسم أو معرّف الرقصة",
+					"description": "اسم أو معرّف الرقصة المطلوب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emote_not_found": "emote {{query}} لم يتم العثور عليها!",
-				"emote_changed": "اضبط Emote على {{name}}! ({{id}})"
+				"emote_not_found": "لم يتم العثور على رقصة باسم \"{{query}}\".",
+				"emote_changed": "الرقصة: {{name}} ({{id}})"
 			}
 		}
 	},
 	"mimic": {
 		"config": {
-			"description": "هل نفس الشيء مثل المستخدم أو نفسك إذا لم تحدد الوسائط. استخدم \"stop\" لإيقاف الأمر.",
+			"description": "ينسخ أحد أعضاء المجموعة كلما غيّر عناصر زينته. اترك الاسم فارغًا لنسخك أنت. استخدم \"stop\" للإنهاء.",
 			"usage": {
 				"filter": {
-					"name": "فلتر",
+					"name": "التصفية",
 					"options": {
-						"all": "الجميع",
-						"changes": "التغييرات",
-						"outfits": "ملابس",
-						"backpacks": "حقائب الظهر",
-						"emojis": "الرموز التعبيرية",
-						"emotes": "العواطف",
-						"pickaxes": "Pickaxes",
-						"shoes": "أحذية",
-						"sidekicks": "رفيق"
+						"all": "الكل",
+						"changes": "التغييرات الجديدة فقط",
+						"outfits": "الأزياء",
+						"backpacks": "زينة الظهر",
+						"emojis": "الإيموجي",
+						"emotes": "الرقصات",
+						"pickaxes": "الفؤوس",
+						"shoes": "الأحذية",
+						"sidekicks": "الرفاق"
 					},
-					"description": "المرشح لضبطه عند تقليد مستحضرات التجميل."
+					"description": "ما تريد نسخه."
 				},
 				"query": {
-					"name": "اسم العضو أو الهوية",
-					"description": "اسم العضو أو معرفه لتقليد مستحضرات التجميل."
+					"name": "اسم أو معرّف عضو المجموعة",
+					"description": "عضو المجموعة المطلوب تقليده."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "تم العثور على أعضاء متعددين:",
-				"member_not_found": "العضو {{query}} لم يتم العثور عليه!",
-				"member_not_at_party": "أنت لست عضوًا في حزبي.",
-				"mimic_enabled": "تمكين تقليد لـ {{member}} {{filter}}!",
-				"filter": "مع Filter {{filter}}"
+				"members_found": "هناك عدة أعضاء مطابقين. اختر واحدًا:",
+				"member_not_found": "لم يتم العثور على عضو في المجموعة باسم \"{{query}}\".",
+				"member_not_at_party": "أنت لست في مجموعتي.",
+				"mimic_enabled": "أقلّد الآن {{member}}! {{filter}}",
+				"filter": "(التصفية: {{filter}})"
 			}
 		}
 	},
 	"new_items": {
 		"config": {
-			"description": "يعرض أحدث مستحضرات التجميل التي تمت إضافتها إلى اللعبة ، ويمكن إضافة مرشح اختياري ويمكنك التوقف مع أمر \"stop\".",
+			"description": "يعرض على البوت أحدث عناصر الزينة واحدًا تلو الآخر. استخدم \"stop\" للإنهاء.",
 			"usage": {
 				"filter": {
-					"name": "فلتر",
+					"name": "التصفية",
 					"options": {
-						"outfits": "ملابس",
-						"backpacks": "حقائب الظهر",
-						"emojis": "الرموز التعبيرية",
-						"emotes": "العواطف",
-						"pickaxes": "Pickaxes",
-						"shoes": "أحذية"
+						"outfits": "الأزياء",
+						"backpacks": "زينة الظهر",
+						"emojis": "الإيموجي",
+						"emotes": "الرقصات",
+						"pickaxes": "الفؤوس",
+						"shoes": "الأحذية"
 					},
-					"description": "المرشح ليتم تعيينه من خلال عرض العناصر."
+					"description": "عرض نوع واحد فقط من عناصر الزينة."
 				},
 				"random_order": {
 					"name": "ترتيب عشوائي",
-					"description": "استخدم ترتيبًا عشوائيًا بدلاً من الطلب حسب الأحدث أولاً.",
+					"description": "عرض عناصر الزينة بترتيب عشوائي.",
 					"options": {
 						"yes": "نعم",
 						"no": "لا"
@@ -301,181 +329,216 @@
 		},
 		"run": {
 			"msg": {
-				"type_error": "إذا كنت تريد مرشحًا ، فتأكد من أنه صالح ، فقط الملابس أو حقائب الظهر أو الرموز التعبيرية أو العواطف أو الاختيار أو الأحذية.",
-				"cosmetic_fetch_error": "غير قادر على جلب مستحضرات التجميل المضافة مؤخرًا.",
-				"already_showing": "يتم عرض مستحضرات التجميل بالفعل ، يجب أولاً إيقافها مع أمر \"stop\".",
-				"showing_cosmetics": "تعيين جميع العناصر المضافة مؤخرًا ... {{filter}}",
-				"filter": "(تم ترشيحه بواسطة {{filter}})",
-				"ended": "انتهى من عرض جميع العناصر المضافة مؤخرًا ..."
+				"type_error": "هذه التصفية غير موجودة. استخدم outfits أو backpacks أو emojis أو emotes أو pickaxes أو shoes.",
+				"cosmetic_fetch_error": "تعذّر تحميل عناصر الزينة. حاول لاحقًا.",
+				"already_showing": "أنا أعرض عناصر الزينة بالفعل. استخدم \"stop\" أولًا.",
+				"showing_cosmetics": "أعرض أحدث عناصر الزينة... {{filter}}",
+				"filter": "({{filter}} فقط)",
+				"ended": "انتهيت! كان هذا الأخير."
 			}
 		}
 	},
 	"outfit": {
 		"config": {
-			"description": "يضع ملابس الروبوت.",
+			"description": "يغيّر الزي لدى البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم الزي أو معرف",
-					"description": "اسم أو معرف الزي المراد تعيينه."
+					"name": "اسم أو معرّف الزي",
+					"description": "اسم أو معرّف الزي المطلوب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "الزي {{query}} لم يتم العثور عليه!",
-				"outfit_changed": "اضبط الزي على {{name}}! ({{id}})"
+				"outfit_not_found": "لم يتم العثور على زي باسم \"{{query}}\".",
+				"outfit_changed": "الزي: {{name}} ({{id}})"
 			}
 		}
 	},
 	"outfit_variants": {
 		"config": {
-			"description": "يضع متغيرات الزي."
+			"description": "يغيّر نمط الزي لدى البوت.",
+			"usage": {
+				"variants": {
+					"name": "الأنماط",
+					"description": "رقم كل نمط تريد تطبيقه، مع مسافة بين الأرقام."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "الروبوت ليس لديه الزي!",
-				"invalid_outfit": "ملابس غير صالحة!",
-				"variants_not_found": "هذا الزي ليس لديه متغيرات!",
-				"variants_select": "أرسل المتغير الذي تريد تحديده لـ {{type}}",
-				"changed": "تعيين المتغيرات الزي!"
+				"outfit_not_found": "ليس لدى البوت زي.",
+				"invalid_outfit": "تعذّر التعرّف على الزي لدى البوت.",
+				"variants_not_found": "لا يمكن تغيير نمط الزي لدى البوت.",
+				"variants_select": "اختر نمطًا لـ {{type}}:",
+				"changed": "تم تغيير نمط الزي!"
 			}
 		}
 	},
 	"perfect_timing": {
 		"config": {
-			"description": "يضبط مستحضرات التجميل في الروبوت.",
+			"description": "يستخدم عنصر زينة في لحظة محددة (كل 5 ثوانٍ)، حتى تفعل ذلك عدة بوتات في الوقت نفسه.",
 			"usage": {
 				"query": {
-					"name": "اسم مستحضرات التجميل أو الهوية",
-					"description": "اسم أو معرف التجميل لتعيين."
+					"name": "اسم أو معرّف عنصر الزينة",
+					"description": "اسم أو معرّف عنصر الزينة المطلوب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "مستحضرات التجميل {{query}} لم يتم العثور عليها!",
-				"perfect_timing_success": "المزامنة لأداء توقيت مثالي ...",
-				"perfect_timing_done": "مزامنة {{value}} إلى {{name}}! ({{id}})"
+				"cosmetic_not_found": "لم يتم العثور على عنصر زينة باسم \"{{query}}\".",
+				"perfect_timing_success": "أنتظر اللحظة المحددة...",
+				"perfect_timing_done": "تم في الوقت نفسه: {{name}}! ({{id}})"
 			}
 		}
 	},
 	"pickaxe": {
 		"config": {
-			"description": "يضبط اختيار الروبوت.",
+			"description": "يغيّر الفأس لدى البوت.",
 			"usage": {
 				"query": {
-					"name": "Pickaxe اسم أو معرف",
-					"description": "اسم أو معرف pickaxe ليتم تعيينه."
+					"name": "اسم أو معرّف الفأس",
+					"description": "اسم أو معرّف الفأس المطلوب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Pickaxe {{query}} لم يتم العثور عليه!",
-				"pickaxe_changed": "اضبط Pickaxe على {{name}}! ({{id}})"
+				"pickaxe_not_found": "لم يتم العثور على فأس باسم \"{{query}}\".",
+				"pickaxe_changed": "الفأس: {{name}} ({{id}})"
 			}
 		}
 	},
 	"pickaxe_variants": {
 		"config": {
-			"description": "يضبط متغيرات Pickaxe."
+			"description": "يغيّر نمط الفأس لدى البوت.",
+			"usage": {
+				"variants": {
+					"name": "الأنماط",
+					"description": "رقم كل نمط تريد تطبيقه، مع مسافة بين الأرقام."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "الروبوت ليس لديه pickaxe!",
-				"invalid_pickaxe": "Pickaxe غير صالح!",
-				"variants_not_found": "هذا pickaxe ليس لديه متغيرات!",
-				"variants_select": "أرسل المتغير الذي تريد تحديده لـ {{type}}",
-				"changed": "اضبط متغيرات Pickaxe!"
+				"pickaxe_not_found": "ليس لدى البوت فأس.",
+				"invalid_pickaxe": "تعذّر التعرّف على الفأس لدى البوت.",
+				"variants_not_found": "لا يمكن تغيير نمط الفأس لدى البوت.",
+				"variants_select": "اختر نمطًا لـ {{type}}:",
+				"changed": "تم تغيير نمط الفأس!"
+			}
+		}
+	},
+	"petcarrier": {
+		"config": {
+			"description": "يغيّر حقيبة الحيوان الأليف لدى البوت.",
+			"usage": {
+				"query": {
+					"name": "اسم أو معرّف حقيبة الحيوان الأليف",
+					"description": "اسم أو معرّف حقيبة الحيوان الأليف المطلوب."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"petcarrier_not_found": "لم يتم العثور على حقيبة حيوان أليف باسم \"{{query}}\".",
+				"petcarrier_changed": "حقيبة الحيوان الأليف: {{name}} ({{id}})"
 			}
 		}
 	},
 	"preset": {
 		"config": {
-			"description": "يضع مسبقًا الروبوت. استخدم \"none\" لإزالة مستحضرات التجميل.",
+			"description": "يستخدم مجموعة كاملة من عناصر الزينة دفعة واحدة. اكتب \"none\" لما لا تريده.",
 			"usage": {
 				"outfit": {
-					"name": "معرف الزي",
-					"description": "معرف الزي."
+					"name": "معرّف الزي",
+					"description": "معرّف الزي المطلوب، أو \"none\"."
 				},
 				"backpack": {
-					"name": "معرف الظهر",
-					"description": "معرف حقيبة الظهر."
+					"name": "معرّف زينة الظهر",
+					"description": "معرّف زينة الظهر المطلوب، أو \"none\"."
 				},
 				"pickaxe": {
-					"name": "معرف Pickaxe",
-					"description": "معرف pickaxe."
+					"name": "معرّف الفأس",
+					"description": "معرّف الفأس المطلوب، أو \"none\"."
 				},
 				"emote": {
-					"name": "emote id",
-					"description": "معرف emote."
+					"name": "معرّف الرقصة",
+					"description": "معرّف الرقصة المطلوب، أو \"none\"."
 				},
 				"shoes": {
-					"name": "معرف الأحذية",
-					"description": "معرف الأحذية."
+					"name": "معرّف الحذاء",
+					"description": "معرّف الحذاء المطلوب، أو \"none\"."
 				},
 				"sidekick": {
-					"name": "معرف الرفيق",
-					"description": "معرف الرفيق."
+					"name": "معرّف الرفيق",
+					"description": "معرّف الرفيق المطلوب، أو \"none\"."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"preset_changed": "تعيين الإعداد المسبق!"
+				"preset_changed": "تم تطبيق المجموعة!"
 			}
 		}
 	},
 	"shoes": {
 		"config": {
-			"description": "يضع أحذية الروبوت.",
+			"description": "يغيّر الحذاء لدى البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم الأحذية أو الهوية",
-					"description": "اسم أو معرف الأحذية المراد تعيينها."
+					"name": "اسم أو معرّف الحذاء",
+					"description": "اسم أو معرّف الحذاء المطلوب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "الأحذية {{query}} لم يتم العثور عليها!",
-				"shoes_changed": "اضبط الأحذية على {{name}}! ({{id}})"
+				"shoes_not_found": "لم يتم العثور على حذاء باسم \"{{query}}\".",
+				"shoes_changed": "الحذاء: {{name}} ({{id}})"
 			}
 		}
 	},
 	"shoe_variants": {
 		"config": {
-			"description": "يضع متغيرات الأحذية."
+			"description": "يغيّر نمط الحذاء لدى البوت.",
+			"usage": {
+				"variants": {
+					"name": "الأنماط",
+					"description": "رقم كل نمط تريد تطبيقه، مع مسافة بين الأرقام."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "الروبوت ليس لديه أحذية!",
-				"invalid_shoes": "أحذية غير صالحة!",
-				"variants_not_found": "هذه الأحذية لا تحتوي على متغيرات!",
-				"variants_select": "أرسل المتغير الذي تريد تحديده لـ {{type}}",
-				"changed": "اضبط متغيرات الأحذية!"
+				"shoes_not_found": "ليس لدى البوت حذاء.",
+				"invalid_shoes": "تعذّر التعرّف على الحذاء لدى البوت.",
+				"variants_not_found": "لا يمكن تغيير نمط الحذاء لدى البوت.",
+				"variants_select": "اختر نمطًا لـ {{type}}:",
+				"changed": "تم تغيير نمط الحذاء!"
 			}
 		}
 	},
 	"shop_items": {
 		"config": {
-			"description": "يعرض مستحضرات التجميل من متجر العناصر ، ويمكن إضافة مرشح اختياري ويمكنك التوقف مع أمر \"stop\".",
+			"description": "يعرض على البوت متجر اليوم عنصرًا تلو الآخر. استخدم \"stop\" للإنهاء.",
 			"usage": {
 				"filter": {
-					"name": "فلتر",
+					"name": "التصفية",
 					"options": {
-						"outfits": "ملابس",
-						"backpacks": "حقائب الظهر",
-						"emojis": "الرموز التعبيرية",
-						"emotes": "العواطف",
-						"pickaxes": "Pickaxes",
-						"shoes": "أحذية"
+						"outfits": "الأزياء",
+						"backpacks": "زينة الظهر",
+						"emojis": "الإيموجي",
+						"emotes": "الرقصات",
+						"pickaxes": "الفؤوس",
+						"shoes": "الأحذية"
 					},
-					"description": "المرشح ليتم تعيينه من خلال عرض العناصر."
+					"description": "عرض نوع واحد فقط من عناصر الزينة."
 				},
 				"random_order": {
 					"name": "ترتيب عشوائي",
-					"description": "استخدم ترتيبًا عشوائيًا بدلاً من الطلب حسب الأحدث أولاً.",
+					"description": "عرض عناصر الزينة بترتيب عشوائي.",
 					"options": {
 						"yes": "نعم",
 						"no": "لا"
@@ -485,837 +548,1961 @@
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "إذا كنت تريد مرشحًا ، فتأكد من أنه صالح ، فقط الملابس أو حقائب الظهر أو الرموز التعبيرية أو العواطف أو الاختيار أو الأحذية.",
-				"fetch_failed": "غير قادر على جلب عناصر المتجر.",
-				"already_displaying": "يتم عرض مستحضرات التجميل بالفعل ، يجب أولاً إيقافها مع أمر \"stop\".",
-				"showing_items": "تعيين جميع العناصر في المتجر ... {{filter}}",
-				"filter": "(تم ترشيحه بواسطة {{query}})",
-				"ended": "لقد انتهيت من عرض جميع العناصر الموجودة في المتجر ..."
+				"invalid_type": "هذه التصفية غير موجودة. استخدم outfits أو backpacks أو emojis أو emotes أو pickaxes أو shoes.",
+				"fetch_failed": "تعذّر تحميل عناصر الزينة. حاول لاحقًا.",
+				"already_displaying": "أنا أعرض عناصر الزينة بالفعل. استخدم \"stop\" أولًا.",
+				"showing_items": "أعرض متجر اليوم... {{filter}}",
+				"filter": "(مع تصفية)",
+				"ended": "انتهيت! كان هذا الأخير."
+			}
+		}
+	},
+	"track": {
+		"config": {
+			"description": "يغيّر المقطوعة لدى البوت.",
+			"usage": {
+				"query": {
+					"name": "اسم أو معرّف المقطوعة",
+					"description": "اسم أو معرّف المقطوعة المطلوب."
+				},
+				"instrument": {
+					"name": "الآلة",
+					"description": "الجزء المطلوب عزفه: Drum أو Vox أو Bass أو Lead."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"track_not_found": "لم يتم العثور على مقطوعة باسم \"{{query}}\".",
+				"track_changed": "المقطوعة: {{name}}، {{instrument}} ({{id}})",
+				"instrument_select": "اختر آلة لـ {{name}}:",
+				"instrument_not_found": "لم يتم العثور على آلة باسم \"{{query}}\"."
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "يغيّر الرفيق لدى البوت.",
+			"usage": {
+				"query": {
+					"name": "اسم أو معرّف الرفيق",
+					"description": "اسم أو معرّف الرفيق المطلوب."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "لم يتم العثور على رفيق باسم \"{{query}}\".",
+				"sidekick_changed": "الرفيق: {{name}} ({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "يغيّر نمط الرفيق لدى البوت.",
+			"usage": {
+				"variants": {
+					"name": "الأنماط",
+					"description": "رقم كل نمط تريد تطبيقه، مع مسافة بين الأرقام."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "ليس لدى البوت رفيق.",
+				"invalid_sidekick": "تعذّر التعرّف على الرفيق لدى البوت.",
+				"variants_not_found": "لا يمكن تغيير نمط الرفيق لدى البوت.",
+				"variants_select": "اختر نمطًا لـ {{type}}:",
+				"changed": "تم تغيير نمط الرفيق!"
 			}
 		}
 	},
 	"stop": {
 		"config": {
-			"description": "توقف العمليات المعلقة."
+			"description": "يوقف ما يفعله البوت: عرض عناصر الزينة أو تقليد شخص أو رقصة."
 		},
 		"run": {
 			"msg": {
-				"stopped_items": "توقف عن إظهار العناصر!",
-				"stopped_mimic": "توقف التقليد!",
-				"stopped_emote": "توقف emote!",
-				"nothing_to_stop": "لا شيء يتوقف!"
+				"stopped_items": "توقفت عن عرض عناصر الزينة!",
+				"stopped_mimic": "توقفت عن التقليد!",
+				"stopped_emote": "توقفت الرقصة!",
+				"nothing_to_stop": "لا يوجد شيء لإيقافه."
 			}
 		}
 	},
 	"accept_all_friends": {
 		"config": {
-			"description": "يقبل جميع الأصدقاء المعلقين في الروبوت."
+			"description": "يقبل كل طلبات الصداقة التي تلقاها البوت."
 		},
 		"run": {
 			"msg": {
-				"accepting_friends": "قبول جميع الأصدقاء المعلقين!",
-				"accepted_friends": "مقبول {{count}} أصدقاء!"
+				"accepting_friends": "أقبل كل طلبات الصداقة...",
+				"accepted_friends": "طلبات الصداقة المقبولة: {{count}}"
 			}
 		}
 	},
 	"accept_friend": {
 		"config": {
-			"description": "اقبل طلب صداقة.",
+			"description": "يقبل طلب صداقة تلقاه البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم الصديق المعلق أو الهوية",
-					"description": "اسم أو معرف الصديق المعلق لقبوله."
+					"name": "اسم المستخدم أو المعرّف",
+					"description": "المستخدم الذي أرسل الطلب."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"friends_not_found": "صديق {{query}} لم يتم العثور عليه!",
-				"self_request": "طلب الصداقة المعلق هو لي!",
-				"error": "صديق معلق غير مقبول!",
-				"request_accepted": "صديق معلق {{name}} قبول بنجاح!"
+				"multiple_friends_found": "هناك عدة مستخدمين مطابقين. اختر واحدًا:",
+				"friends_not_found": "لم يتم العثور على طلب صداقة من \"{{query}}\".",
+				"self_request": "أنا من أرسل هذا الطلب، لذلك يجب أن يقبله الطرف الآخر.",
+				"error": "تعذّر قبول طلب الصداقة.",
+				"request_accepted": "أنا و{{name}} أصدقاء الآن!"
 			}
 		}
 	},
 	"add_friend": {
 		"config": {
-			"description": "أرسل طلب صداقة إلى مستخدم أو قبول طلب صداقة.",
+			"description": "يرسل طلب صداقة إلى مستخدم، أو يقبل الطلب الذي أرسله.",
 			"usage": {
 				"query": {
-					"name": "اسم المستخدم أو الهوية",
-					"description": "اسم المستخدم أو معرفه لإضافته."
+					"name": "اسم المستخدم أو المعرّف",
+					"description": "المستخدم الذي تريد إضافته كصديق."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"friends_not_found": "صديق {{query}} لم يتم العثور عليه!",
-				"already_friends": "بالفعل صديق!",
-				"error": "لا يمكن إضافة المستخدم!",
-				"request_sent": "تم إرسال طلب الصداقة إلى {{name}}"
+				"multiple_friends_found": "هناك عدة مستخدمين مطابقين. اختر واحدًا:",
+				"friends_not_found": "لم يتم العثور على مستخدم باسم \"{{query}}\".",
+				"already_friends": "نحن أصدقاء بالفعل!",
+				"error": "تعذّرت إضافة هذا المستخدم.",
+				"request_sent": "تم إرسال طلب صداقة إلى {{name}}!"
 			}
 		}
 	},
 	"block_user": {
 		"config": {
-			"description": "يمنع المستخدم.",
+			"description": "يحظر مستخدمًا.",
 			"usage": {
 				"query": {
-					"name": "اسم المستخدم أو الهوية",
-					"description": "اسم المستخدم أو معرفه لحظره."
+					"name": "اسم المستخدم أو المعرّف",
+					"description": "المستخدم الذي تريد حظره."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "تم العثور على عدة مستخدمين:",
-				"user_not_found": "المستخدم {{query}} لم يتم العثور عليه!",
-				"error": "لا يمكن منع {{name}}!",
-				"user_blocked": "المستخدم {{name}} تم حظره بنجاح!"
+				"multiple_users_found": "هناك عدة مستخدمين مطابقين. اختر واحدًا:",
+				"user_not_found": "لم يتم العثور على مستخدم باسم \"{{query}}\".",
+				"error": "تعذّر حظر {{name}}.",
+				"user_blocked": "تم حظر {{name}}."
 			}
 		}
 	},
 	"decline_all_friends": {
 		"config": {
-			"description": "يرفض جميع أصدقاء البوت المعلق."
+			"description": "يرفض كل طلبات الصداقة التي تلقاها البوت ويلغي التي أرسلها."
 		},
 		"run": {
 			"msg": {
-				"declining_friends": "انخفاض جميع الأصدقاء المعلقين!",
-				"declined_friends": "رفض {{count}} أصدقاء!"
+				"declining_friends": "أزيل كل طلبات الصداقة...",
+				"declined_friends": "طلبات الصداقة المزالة: {{count}}"
 			}
 		}
 	},
 	"decline_friend": {
 		"config": {
-			"description": "رفض أو إحباط طلب صداقة.",
+			"description": "يرفض طلب صداقة، أو يلغي طلبًا أرسله البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم الصديق المعلق أو الهوية",
-					"description": "اسم أو معرف الصديق المعلق لرفض أو إحباط."
+					"name": "اسم المستخدم أو المعرّف",
+					"description": "المستخدم الذي تريد رفض طلبه أو إلغاءه."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"friends_not_found": "صديق {{query}} لم يتم العثور عليه!",
-				"error": "صديق معلق لم تتم إزالته!",
-				"request_sent": "معلق صديق {{name}} تم إزالته بنجاح!"
+				"multiple_friends_found": "هناك عدة مستخدمين مطابقين. اختر واحدًا:",
+				"friends_not_found": "لم يتم العثور على طلب صداقة من \"{{query}}\".",
+				"error": "تعذّرت إزالة طلب الصداقة.",
+				"request_sent": "تمت إزالة طلب الصداقة مع {{name}}."
 			}
 		}
 	},
 	"friend_count": {
 		"config": {
-			"description": "يظهر عدد أصدقاء الروبوت."
+			"description": "يعرض عدد أصدقاء البوت وطلبات الصداقة والمستخدمين المحظورين."
 		},
 		"run": {
 			"msg": {
-				"info": "لدي {{friends}} أصدقاء ، {{pending}} المعلق ({{incoming}} الواردة ، {{outgoing}} صادر) و {{blocked}} محظور!"
+				"info": "الأصدقاء: {{friends}}. الطلبات: {{pending}} (الواردة {{incoming}}، المرسلة {{outgoing}}). المحظورون: {{blocked}}."
 			}
 		}
 	},
 	"invite": {
 		"config": {
-			"description": "يدعو صديق أو أنت إلى الحفلة.",
+			"description": "يدعوك أنت أو أحد الأصدقاء إلى مجموعة البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم الصديق أو معرفه",
-					"description": "اسم الصديق أو معرفه للدعوة."
+					"name": "اسم أو معرّف الصديق",
+					"description": "الصديق الذي تريد دعوته. اتركه فارغًا لدعوة نفسك."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"alone": "على طرف معي ، مطلوب المستخدم للدعوة.",
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"friends_not_found": "صديق {{query}} لم يتم العثور عليه!",
-				"already_on_party": "{{name}} موجود بالفعل في حزبي!",
-				"invite_error": "لا يمكن إرسال الدعوة إلى {{name}}!",
+				"alone": "أخبرني أي صديق تريد دعوته.",
+				"multiple_friends_found": "هناك عدة أصدقاء مطابقين. اختر واحدًا:",
+				"friends_not_found": "لم يتم العثور على صديق باسم \"{{query}}\".",
+				"already_on_party": "{{name}} في مجموعتي بالفعل!",
+				"invite_error": "تعذّرت دعوة {{name}}.",
 				"invite_sent": "تم إرسال دعوة إلى {{name}}!"
 			}
 		}
 	},
 	"join": {
 		"config": {
-			"description": "ينضم إلى حزبك أو حفلة المستخدم.",
+			"description": "يجعل البوت ينضم إلى مجموعتك أو مجموعة أحد الأصدقاء.",
 			"usage": {
 				"query": {
-					"name": "اسم الصديق أو معرفه",
-					"description": "اسم الصديق أو معرفه للانضمام."
+					"name": "اسم أو معرّف الصديق",
+					"description": "الصديق الذي سينضم إليه البوت. اتركه فارغًا لينضم إليك."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_param": "يجب أن تكون صديقي أو تحديد صديق!",
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"friend_not_found": "صديق {{query}} لم يتم العثور عليه!",
-				"already_on_party": "صديق بالفعل في حزبي!",
-				"party_error": "{{name}} ليس لديه حفلة!",
-				"join_request_error": "لا يمكن إرسال طلب الانضمام إلى {{name}}!",
-				"joined": "انضم إلى {{name}}!",
-				"join_request_sent": "انضم إلى الطلب المرسل إلى {{name}}!"
+				"invalid_param": "أضفني كصديق أولًا، أو أخبرني إلى أي صديق أنضم.",
+				"multiple_friends_found": "هناك عدة أصدقاء مطابقين. اختر واحدًا:",
+				"friend_not_found": "لم يتم العثور على صديق باسم \"{{query}}\".",
+				"already_on_party": "نحن في المجموعة نفسها بالفعل!",
+				"party_error": "{{name}} ليس في أي مجموعة.",
+				"join_request_error": "تعذّر إرسال طلب انضمام إلى {{name}}.",
+				"joined": "انضممت إلى {{name}}!",
+				"join_request_sent": "تم إرسال طلب انضمام إلى {{name}}!"
 			}
 		}
 	},
 	"promote": {
 		"config": {
-			"description": "يعزز عضوًا أو يجعلك قائدًا إذا لم تحدد الوسائط.",
+			"description": "يمنح قيادة المجموعة لك أو لعضو آخر.",
 			"usage": {
 				"query": {
-					"name": "اسم العضو أو الهوية",
-					"description": "اسم أو معرف الطرف إلى الصعود."
+					"name": "اسم أو معرّف عضو المجموعة",
+					"description": "العضو الذي سيصبح القائد. اتركه فارغًا لتكون أنت القائد."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"member_not_found": "العضو {{query}} لم يتم العثور عليه!",
-				"member_not_at_party": "أنت لست عضوًا في حزبي.",
-				"member_promoted": "تمت ترقيته {{name}}!"
+				"multiple_friends_found": "هناك عدة أعضاء مطابقين. اختر واحدًا:",
+				"member_not_found": "لم يتم العثور على عضو في المجموعة باسم \"{{query}}\".",
+				"member_not_at_party": "أنت لست في مجموعتي.",
+				"member_promoted": "{{name}} يقود المجموعة الآن!",
+				"error": "تعذّر منح القيادة إلى {{name}}."
 			}
 		}
 	},
 	"remove_all_friends": {
 		"config": {
-			"description": "يزيل جميع أصدقاء الروبوت. يتم استبعاد المسؤولين والمالكين."
+			"description": "يزيل كل أصدقاء البوت ما عدا المالكين والمشرفين."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "إزالة جميع الأصدقاء!",
-				"removed_friends": "أزال {{count}} أصدقاء!"
+				"removing_friends": "أزيل كل الأصدقاء...",
+				"removed_friends": "الأصدقاء المزالون: {{count}}"
 			}
 		}
 	},
 	"remove_friend": {
 		"config": {
-			"description": "يزيل صديق الروبوت.",
+			"description": "يزيل أحد أصدقاء البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم الصديق أو معرفه",
-					"description": "اسم الصديق أو معرفه لإزالته."
+					"name": "اسم أو معرّف الصديق",
+					"description": "الصديق الذي تريد إزالته."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"friend_not_found": "صديق {{query}} لم يتم العثور عليه!",
-				"error": "لا يمكن إزالة {{name}}!",
-				"friend_removed": "صديق {{name}} تمت إزالته بنجاح!"
+				"multiple_friends_found": "هناك عدة أصدقاء مطابقين. اختر واحدًا:",
+				"friend_not_found": "لم يتم العثور على صديق باسم \"{{query}}\".",
+				"error": "تعذّرت إزالة {{name}}.",
+				"friend_removed": "لم نعد أنا و{{name}} أصدقاء."
 			}
 		}
 	},
 	"unblock_all_users": {
 		"config": {
-			"description": "قم بإلغاء حظر جميع المستخدمين المحظورين على الروبوت."
+			"description": "يلغي حظر كل من حظرهم البوت."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "إلغاء حظر جميع المستخدمين المحظورة!",
-				"removed_friends": "إلغاء الحظر {{count}} المستخدمين!"
+				"unblocking_friends": "جارٍ إلغاء حظر المستخدمين... {{count}}"
 			}
 		}
 	},
 	"unblock_user": {
 		"config": {
-			"description": "إلغاء حظر المستخدم.",
+			"description": "يلغي حظر مستخدم.",
 			"usage": {
 				"query": {
-					"name": "اسم المستخدم أو الهوية",
-					"description": "اسم المستخدم أو معرفه لإلغاء الحظر."
+					"name": "اسم المستخدم أو المعرّف",
+					"description": "المستخدم الذي تريد إلغاء حظره."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "تم العثور على عدة مستخدمين:",
-				"user_not_found": "المستخدم {{query}} لم يتم العثور عليه!",
-				"error": "لا يمكن إلغاء حظر {{name}}!",
-				"user_unblocked": "المستخدم {{name}} غير محظور بنجاح!"
+				"multiple_users_found": "هناك عدة مستخدمين مطابقين. اختر واحدًا:",
+				"user_not_found": "لم يتم العثور على مستخدم باسم \"{{query}}\".",
+				"error": "تعذّر إلغاء حظر {{name}}.",
+				"user_unblocked": "تم إلغاء حظر {{name}}."
 			}
 		}
 	},
 	"user_info": {
 		"config": {
-			"description": "يعرض معلومات مستخدم محدد.",
+			"description": "يعرض معرّف Epic Games للمستخدم وحساباته المرتبطة.",
 			"usage": {
 				"query": {
-					"name": "اسم المستخدم أو الهوية",
-					"description": "اسم المستخدم أو معرفه."
+					"name": "اسم المستخدم أو المعرّف",
+					"description": "المستخدم الذي تبحث عنه. اتركه فارغًا لعرض بياناتك."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "تم العثور على عدة مستخدمين:",
-				"user_not_found": "المستخدم {{query}} لم يتم العثور عليه!"
+				"multiple_users_found": "هناك عدة مستخدمين مطابقين. اختر واحدًا:",
+				"user_not_found": "لم يتم العثور على مستخدم باسم \"{{query}}\"."
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "فقط Tnfangel يمكنه الوصول إلى هذا الأمر."
+				"unauthorized_error": "هذا الأمر متاح لـ tnfAngel فقط."
 			}
 		}
 	},
 	"help": {
 		"config": {
-			"description": "يعرض لوحة المساعدة ولوحة الأوامر.",
+			"description": "يعرض كل الأوامر، أو طريقة استخدام أحدها.",
 			"usage": {
 				"query": {
-					"name": "اسم أو معرف الأمر",
-					"description": "اسم أو معرف الأمر للحصول على مساعدة مفصلة."
+					"name": "الأمر",
+					"description": "الأمر الذي تحتاج إلى مساعدة بشأنه."
 				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "يرسل رسالة إلى الحفلة.",
+			"description": "يرسل رسالة إلى دردشة المجموعة.",
 			"usage": {
 				"message": {
-					"name": "رسالة",
-					"description": "الرسالة التي سيتم إرسالها إلى الحزب."
+					"name": "الرسالة",
+					"description": "الرسالة التي تريد إرسالها."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "أرسل رسالة إلى الحفلة"
+				"success": "تم إرسال الرسالة!"
 			}
 		}
 	},
 	"ping": {
 		"config": {
-			"description": "يظهر زمن انتقال الروبوت."
+			"description": "يعرض الوقت الذي يحتاجه البوت للرد."
 		},
 		"run": {
 			"msg": {
-				"measuring": "قياس ...",
-				"info": "بونج! {{time}} MS"
+				"measuring": "جارٍ القياس...",
+				"info": "Pong! {{time}}ms"
 			}
 		}
 	},
 	"prev": {
 		"config": {
-			"description": "ينفذ الأمر السابق."
+			"description": "يكرر آخر أمر."
 		},
 		"run": {
 			"msg": {
-				"not_found": "لم يتم تنفيذ أمر سابق!"
+				"not_found": "لا يوجد أمر سابق لتكراره."
 			}
 		}
 	},
 	"restart_bot": {
 		"config": {
-			"description": "إعادة تشغيل الروبوت الحالي."
+			"description": "يعيد تشغيل هذا البوت."
 		},
 		"run": {
 			"msg": {
-				"success": "الروبوت يعيد تشغيله الآن!"
+				"success": "جارٍ إعادة تشغيل البوت..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "إعادة تشغيل الفئة الحالية."
+			"description": "يعيد تشغيل كل البوتات في فئة هذا البوت."
 		},
 		"run": {
 			"msg": {
-				"success": "الفئة هي إعادة تشغيل الآن!"
+				"success": "جارٍ إعادة تشغيل الفئة...",
+				"error": "لا يمكن إعادة تشغيل الفئة من هنا."
 			}
 		}
 	},
 	"restart_shard": {
 		"config": {
-			"description": "إعادة تشغيل Shard الحالي."
+			"description": "يعيد تشغيل الـ shard الخاص بهذا البوت، أي البوتات التي تعمل معًا."
 		},
 		"run": {
 			"msg": {
-				"success": "Shard يعيد تشغيله الآن!",
-				"error": "آسف ، هذا الروبوت لا يركض داخل قشرة."
+				"success": "جارٍ إعادة تشغيل الـ shard...",
+				"error": "هذا البوت لا يعمل ضمن shard."
 			}
 		}
 	},
 	"send": {
 		"config": {
-			"description": "يرسل أمرًا إلى BOT.",
+			"description": "ينفّذ أمرًا على بوت آخر من بوتاتك.",
 			"usage": {
 				"bot": {
-					"name": "معرف بوت",
-					"description": "معرف الروبوت لإرسال الأمر."
+					"name": "معرّف البوت",
+					"description": "معرّف البوت الذي سينفّذه."
 				},
 				"command": {
-					"name": "يأمر",
-					"description": "يتم تنفيذ الأمر في الروبوت."
+					"name": "الأمر",
+					"description": "الأمر المطلوب تنفيذه."
 				},
 				"args": {
-					"name": "الحجج",
-					"description": "حجج الأمر مطلوب."
+					"name": "المعطيات",
+					"description": "ما تكتبه بعد الأمر، إذا كان يحتاج إلى شيء."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "إرسال الأمر إلى bot {{user}}"
+				"sending_command": "جارٍ إرسال الأمر إلى البوت {{user}}..."
 			}
 		}
 	},
 	"send_all": {
 		"config": {
-			"description": "يرسل الأمر إلى جميع الروبوتات.",
+			"description": "ينفّذ أمرًا على كل بوتاتك.",
 			"usage": {
 				"command": {
-					"name": "يأمر",
-					"description": "أمر ليتم تنفيذه في الروبوتات."
+					"name": "الأمر",
+					"description": "الأمر المطلوب تنفيذه."
 				},
 				"args": {
-					"name": "الحجج",
-					"description": "حجج الأمر مطلوب."
+					"name": "المعطيات",
+					"description": "ما تكتبه بعد الأمر، إذا كان يحتاج إلى شيء."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "إرسال الأمر إلى جميع الروبوتات ..."
+				"sending_command": "جارٍ إرسال الأمر إلى كل بوتاتك..."
 			}
 		}
 	},
 	"send_category": {
 		"config": {
-			"description": "يرسل أمرًا إلى فئة الروبوت.",
+			"description": "ينفّذ أمرًا على كل البوتات في فئة هذا البوت.",
 			"usage": {
 				"command": {
-					"name": "يأمر",
-					"description": "أمر ليتم تنفيذه في الروبوتات."
+					"name": "الأمر",
+					"description": "الأمر المطلوب تنفيذه."
 				},
 				"args": {
-					"name": "الحجج",
-					"description": "حجج الأمر مطلوب."
+					"name": "المعطيات",
+					"description": "ما تكتبه بعد الأمر، إذا كان يحتاج إلى شيء."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "إرسال الأمر إلى جميع الروبوتات في قطة بلدي ...",
-				"error": "آسف ، هذا الروبوت لا يعمل داخل فئة."
+				"sending_command": "جارٍ إرسال الأمر إلى كل البوتات في فئتي...",
+				"error": "هذا البوت ليس في أي فئة."
 			}
 		}
 	},
 	"send_number": {
 		"config": {
-			"description": "يرسل أمرًا إلى عدد من الروبوتات.",
+			"description": "ينفّذ أمرًا على العدد الذي تختاره من بوتاتك.",
 			"usage": {
 				"number": {
-					"name": "عدد الروبوتات",
-					"description": "عدد الروبوتات لإرسال الأمر."
+					"name": "عدد البوتات",
+					"description": "عدد البوتات التي ستنفّذه."
 				},
 				"command": {
-					"name": "يأمر",
-					"description": "أمر ليتم تنفيذه في الروبوتات."
+					"name": "الأمر",
+					"description": "الأمر المطلوب تنفيذه."
 				},
 				"args": {
-					"name": "الحجج",
-					"description": "حجج الأمر مطلوب."
+					"name": "المعطيات",
+					"description": "ما تكتبه بعد الأمر، إذا كان يحتاج إلى شيء."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"count_negative": "يجب أن يكون الرقم أكبر من 0!",
-				"sending_command": "إرسال الأمر إلى {{number}} bots ..."
+				"count_negative": "يجب أن يكون العدد 1 على الأقل.",
+				"sending_command": "جارٍ إرسال الأمر إلى بوتاتك... ({{number}})"
 			}
 		}
 	},
 	"send_party": {
 		"config": {
-			"description": "يرسل أمرًا إلى جميع الروبوتات التي تشترك في نفس الطرف.",
+			"description": "ينفّذ أمرًا على كل بوتاتك في هذه المجموعة.",
 			"usage": {
 				"command": {
-					"name": "يأمر",
-					"description": "أمر ليتم تنفيذه في الروبوتات."
+					"name": "الأمر",
+					"description": "الأمر المطلوب تنفيذه."
 				},
 				"args": {
-					"name": "الحجج",
-					"description": "حجج الأمر مطلوب."
+					"name": "المعطيات",
+					"description": "ما تكتبه بعد الأمر، إذا كان يحتاج إلى شيء."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "إرسال الأمر إلى جميع الروبوتات في حزبي ..."
+				"sending_command": "جارٍ إرسال الأمر إلى كل البوتات في مجموعتي..."
 			}
 		}
 	},
 	"send_shard": {
 		"config": {
-			"description": "يرسل أمرًا إلى قشرة الروبوت.",
+			"description": "ينفّذ أمرًا على كل البوتات في shard هذا البوت.",
 			"usage": {
 				"command": {
-					"name": "يأمر",
-					"description": "أمر ليتم تنفيذه في الروبوتات."
+					"name": "الأمر",
+					"description": "الأمر المطلوب تنفيذه."
 				},
 				"args": {
-					"name": "الحجج",
-					"description": "حجج الأمر مطلوب."
+					"name": "المعطيات",
+					"description": "ما تكتبه بعد الأمر، إذا كان يحتاج إلى شيء."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "إرسال الأمر إلى جميع الروبوتات في قطة بلدي ..."
+				"sending_command": "جارٍ إرسال الأمر إلى كل البوتات في الـ shard الخاص بي..."
 			}
 		}
 	},
 	"set_status": {
 		"config": {
-			"description": "يحدد حالة الروبوت",
+			"description": "يغيّر رسالة الحالة التي يراها الأصدقاء تحت اسم البوت.",
 			"usage": {
 				"status": {
-					"name": "حالة",
-					"description": "الوضع الجديد للروبوت."
+					"name": "الحالة",
+					"description": "رسالة الحالة الجديدة."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "مجموعة الحالة بنجاح!"
+				"success": "تم تغيير الحالة!"
 			}
 		}
 	},
 	"whisper": {
 		"config": {
-			"description": "يرسل رسالة خاصة إلى صديق.",
+			"description": "يرسل رسالة خاصة إلى أحد أصدقاء البوت.",
 			"usage": {
 				"query": {
-					"name": "اسم الصديق أو معرفه",
-					"description": "اسم الصديق أو معرفه لإرسال الرسالة الخاصة."
+					"name": "اسم أو معرّف الصديق",
+					"description": "الصديق الذي سيتلقى الرسالة."
 				},
 				"message": {
-					"name": "رسالة",
-					"description": "رسالة لإرسالها إلى الصديق."
+					"name": "الرسالة",
+					"description": "الرسالة التي تريد إرسالها."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"friend_not_found": "صديق {{query}} لم يتم العثور عليه!",
-				"whisper_sent": "أرسل إلى {{name}}!"
+				"multiple_friends_found": "هناك عدة أصدقاء مطابقين. اختر واحدًا:",
+				"friend_not_found": "لم يتم العثور على صديق باسم \"{{query}}\".",
+				"whisper_sent": "تم إرسال رسالة إلى {{name}}!"
 			}
 		}
 	},
 	"bp_level": {
 		"config": {
-			"description": "يضع مستوى تمريرة المعركة من الروبوت.",
+			"description": "يغيّر مستوى بطاقة المعركة الذي يعرضه البوت.",
 			"usage": {
 				"level": {
-					"name": "مستوى",
-					"description": "مستوى ممر المعركة ليتم تعيينه."
+					"name": "المستوى",
+					"description": "المستوى المطلوب عرضه."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"bp_level_set": "تعيين مستوى تمرير المعركة إلى {{level}}!"
+				"bp_level_set": "تم تغيير مستوى بطاقة المعركة إلى {{level}}!",
+				"error": "تعذّر تغيير مستوى بطاقة المعركة."
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "يمسح مفتاح التوفيق المخصص."
+			"description": "يزيل مفتاح المطابقة المخصص."
 		},
 		"run": {
 			"msg": {
-				"success": "مسح مفتاح التوفيق المخصص!"
+				"success": "تمت إزالة مفتاح المطابقة المخصص!"
 			}
 		}
 	},
 	"crowns": {
 		"config": {
-			"description": "يضع تيجان الروبوت.",
+			"description": "يغيّر عدد تيجان النصر التي يعرضها البوت.",
 			"usage": {
 				"crowns": {
 					"name": "التيجان",
-					"description": "التيجان لتعيين."
+					"description": "عدد التيجان المطلوب عرضه."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "اضبط التيجان على {{crowns}}!"
+				"success": "تم تغيير عدد التيجان إلى {{crowns}}!"
 			}
 		}
 	},
 	"hide": {
 		"config": {
-			"description": "يخفي اللاعب من الحفلة أو يخفيك إذا لم تحدد الوسائط.",
+			"description": "يخفيك أنت أو عضوًا آخر في اللوبي.",
 			"usage": {
 				"query": {
-					"name": "اسم العضو أو الهوية",
-					"description": "اسم أو معرف عضو الحزب للاختباء."
+					"name": "اسم أو معرّف عضو المجموعة",
+					"description": "العضو الذي تريد إخفاءه. اتركه فارغًا لإخفاء نفسك."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"member_not_found": "العضو {{query}} لم يتم العثور عليه!",
-				"member_not_at_party": "أنت لست عضوًا في حزبي.",
-				"success": "مخفي {{name}}!"
+				"multiple_friends_found": "هناك عدة أعضاء مطابقين. اختر واحدًا:",
+				"member_not_found": "لم يتم العثور على عضو في المجموعة باسم \"{{query}}\".",
+				"member_not_at_party": "أنت لست في مجموعتي.",
+				"success": "تم إخفاء {{name}}!",
+				"error": "تعذّر إخفاء {{name}}."
 			}
 		}
 	},
 	"hide_all": {
 		"config": {
-			"description": "يخفي جميع اللاعبين في الحفلة."
+			"description": "يخفي كل من في المجموعة."
 		},
 		"run": {
 			"msg": {
-				"success": "مخبأ جميع الأعضاء!"
+				"success": "تم إخفاء الجميع!",
+				"error": "تعذّر إخفاء أعضاء المجموعة."
 			}
 		}
 	},
 	"kick": {
 		"config": {
-			"description": "ركلة لاعب من الحفلة.",
+			"description": "يطرد عضوًا من المجموعة.",
 			"usage": {
 				"query": {
-					"name": "اسم العضو أو الهوية",
-					"description": "اسم أو معرف عضو الحزب للركل."
+					"name": "اسم أو معرّف عضو المجموعة",
+					"description": "العضو الذي تريد طرده."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"member_not_found": "العضو {{query}} لم يتم العثور عليه!",
-				"success": "ركل {{name}}!"
+				"multiple_friends_found": "هناك عدة أعضاء مطابقين. اختر واحدًا:",
+				"member_not_found": "لم يتم العثور على عضو في المجموعة باسم \"{{query}}\".",
+				"success": "تم طرد {{name}}!",
+				"error": "تعذّر طرد {{name}}."
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "يركل جميع اللاعبين في الحفلة."
+			"description": "يطرد الجميع من المجموعة ما عداك والقائمة البيضاء وبوتاتك."
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "ركل {{name}}!",
-				"success": "أنهى ركل جميع الأعضاء!"
+				"user_kicked": "تم طرد {{name}}!",
+				"success": "انتهيت! تم طرد الباقين.",
+				"error": "تعذّر طرد {{name}}."
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "الروبوت يغادر الحفلة."
+			"description": "يجعل البوت يغادر المجموعة."
 		},
 		"run": {
 			"msg": {
-				"success": "الوداع!"
+				"success": "وداعًا!"
 			}
 		}
 	},
 	"level": {
 		"config": {
-			"description": "يحدد مستوى الروبوت.",
+			"description": "يغيّر المستوى الذي يعرضه البوت.",
 			"usage": {
 				"level": {
-					"name": "مستوى",
-					"description": "المستوى المراد تعيينه."
+					"name": "المستوى",
+					"description": "المستوى المطلوب عرضه."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "ضبط المستوى على {{level}}!"
+				"success": "تم تغيير المستوى إلى {{level}}!"
 			}
 		}
 	},
 	"match": {
 		"config": {
-			"description": "يضع الدولة للعب لعبة.",
+			"description": "يجعل البوت يبدو كأنه في مباراة.",
 			"usage": {
 				"number": {
-					"name": "عدد اللاعبين",
-					"description": "عدد اللاعبين في اللعبة."
+					"name": "اللاعبون المتبقون",
+					"description": "عدد اللاعبين المتبقين المطلوب عرضه. اتركه فارغًا لعدد عشوائي."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "تعيين للعب دولة!"
+				"success": "أبدو الآن كأنني في مباراة!"
 			}
 		}
 	},
 	"party_info": {
 		"config": {
-			"description": "يظهر معلومات حول الحزب."
+			"description": "يعرض معرّف المجموعة وحجمها ووضع اللعب وأعضاءها."
 		}
 	},
 	"playlist": {
 		"config": {
-			"description": "يضع قائمة تشغيل الحفلة.",
+			"description": "يغيّر وضع اللعب للمجموعة.",
 			"usage": {
 				"query": {
-					"name": "اسم أو معرف قائمة التشغيل",
-					"description": "اسم أو معرف قائمة التشغيل المراد تعيينها."
+					"name": "وضع اللعب أو رمز الجزيرة",
+					"description": "اسم وضع اللعب أو معرّفه أو رمز الجزيرة."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "خطأ في إعداد قائمة التشغيل!",
-				"success": "اضبط قائمة التشغيل على {{query}}!"
+				"error": "تعذّر تعيين وضع اللعب هذا.",
+				"success": "تم تغيير وضع اللعب إلى {{query}}!"
 			}
 		}
 	},
 	"privacy": {
 		"config": {
-			"description": "يحدد خصوصية الحزب.",
+			"description": "يجعل المجموعة عامة أو خاصة.",
 			"usage": {
 				"privacy": {
-					"name": "خصوصية",
+					"name": "الخصوصية",
 					"options": {
-						"public": "عام",
-						"private": "خاص"
+						"public": "عامة",
+						"private": "خاصة"
 					},
-					"description": "خصوصية الحزب لضبط."
+					"description": "من يمكنه الانضمام إلى المجموعة."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "تعيين خصوصية الطرف على {{privacy}}!",
-				"error": "خصوصية غير صالحة ، يجب أن تكون عامة أو خاصة!"
+				"success": "خصوصية المجموعة: {{privacy}}",
+				"error": "استخدم public أو private."
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "يحدد رتبة الروبوت.",
+			"description": "يغيّر الرتبة التي يعرضها البوت.",
 			"usage": {
 				"rank": {
-					"name": "رتبة",
-					"description": "رتبة لتعيين."
+					"name": "الرتبة",
+					"description": "رقم الرتبة المطلوب عرضها."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "اضبط الرتبة على {{rank}}!"
+				"success": "تم تغيير الرتبة إلى {{rank}}!"
 			}
 		}
 	},
 	"ready": {
 		"config": {
-			"description": "يضع الدولة جاهزة."
+			"description": "يحدد البوت كجاهز."
 		},
 		"run": {
 			"msg": {
-				"warning": "تحذير: إذا كنت تحاول بدء التوفيق ، فلا تستخدم هذا الأمر! فقط اضغط على استعداد نفسك وسأضرب جاهزًا تلقائيًا.",
-				"success": "مستعد!"
+				"warning": "لا تحتاج إلى هذا الأمر للعب: اضغط جاهز وسأفعل مثلك.",
+				"success": "جاهز!"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "أرسل رسالة إلى الدردشة الحزبية.",
+			"description": "يرسل رسالة إلى دردشة المجموعة.",
 			"usage": {
 				"message": {
-					"name": "رسالة",
-					"description": "الرسالة التي سيتم إرسالها إلى الحزب."
+					"name": "الرسالة",
+					"description": "الرسالة التي تريد إرسالها."
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "يشغّل صوتًا في الدردشة الصوتية للمجموعة.",
+			"usage": {
+				"sound": {
+					"name": "الصوت",
+					"description": "اسم صوت افتراضي، أو معرّف أحد أصواتك."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "الدردشة الصوتية معطّلة لهذا البوت.",
+				"party_empty": "لا يوجد أحد في المجموعة ليسمعه.",
+				"play_failed": "تعذّر تشغيل الصوت: {{error}}",
+				"sound_not_found": "لم يتم العثور على صوت باسم \"{{query}}\".",
+				"playing": "جارٍ تشغيل الصوت! ({{seconds}} ث)"
 			}
 		}
 	},
 	"set_custom_key": {
 		"config": {
-			"description": "يضبط مفتاح التوفيق المخصص.",
+			"description": "يعيّن مفتاح مطابقة مخصصًا.",
 			"usage": {
 				"key": {
 					"name": "مفتاح مخصص",
-					"description": "مفتاح التوفيق المخصص لتعيين."
+					"description": "مفتاح المطابقة المخصص المطلوب استخدامه."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "تعيين مفتاح التوفيق المخصص!"
+				"success": "تم تعيين مفتاح المطابقة المخصص!"
 			}
 		}
 	},
 	"show": {
 		"config": {
-			"description": "يعرض لاعب مخفي من الحفلة أو يظهر لك إذا لم تحدد الوسائط.",
+			"description": "يُظهرك من جديد أنت أو عضوًا مخفيًا آخر.",
 			"usage": {
 				"query": {
-					"name": "اسم العضو أو الهوية",
-					"description": "اسم أو معرف عضو الحزب لإظهاره."
+					"name": "اسم أو معرّف عضو المجموعة",
+					"description": "العضو الذي تريد إظهاره. اتركه فارغًا لإظهار نفسك."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "وجدت العديد من الأصدقاء:",
-				"member_not_found": "العضو {{query}} لم يتم العثور عليه!",
-				"member_not_at_party": "أنت لست عضوًا في حزبي.",
-				"success": "يظهر {{name}}!"
+				"multiple_friends_found": "هناك عدة أعضاء مطابقين. اختر واحدًا:",
+				"member_not_found": "لم يتم العثور على عضو في المجموعة باسم \"{{query}}\".",
+				"member_not_at_party": "أنت لست في مجموعتي.",
+				"success": "عاد {{name}} إلى الظهور!"
 			}
 		}
 	},
 	"show_all": {
 		"config": {
-			"description": "يظهر جميع اللاعبين المخفيين في الحفلة."
+			"description": "يُظهر من جديد كل أعضاء المجموعة المخفيين."
 		},
 		"run": {
 			"msg": {
-				"success": "أظهر جميع الأعضاء!"
+				"success": "عاد الجميع إلى الظهور!"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "يضع الدولة على المشاركة."
+			"description": "يجعل البوت يشارك في المباراة التالية."
 		},
 		"run": {
 			"msg": {
-				"success": "يجلس في ..."
+				"success": "سأشارك في المباراة التالية!"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "يضع الدولة على عدم المشاركة."
+			"description": "يجعل البوت لا يشارك في المباراة التالية."
 		},
 		"run": {
 			"msg": {
-				"success": "يجلس ..."
+				"success": "لن ألعب هذه المباراة!"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "يضع الدولة لعدم لعب لعبة."
+			"description": "يتوقف البوت عن الظهور كأنه في مباراة."
 		},
 		"run": {
 			"msg": {
-				"success": "إزالة دولة اللعب!"
+				"success": "لم أعد أبدو كأنني في مباراة!"
 			}
 		}
 	},
 	"unready": {
 		"config": {
-			"description": "يضع الدولة على عدم استعداد."
+			"description": "يحدد البوت كغير جاهز."
 		},
 		"run": {
 			"msg": {
-				"success": "ليس جاهزا!"
+				"success": "لست جاهزًا!"
+			}
+		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "ينفّذ أحد فرعين حسب شرط.",
+				"usage": {
+					"condition": {
+						"name": "الشرط",
+						"description": "الشرط المطلوب فحصه (صحيح أو خاطئ)."
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "يعمل عندما يكون الشرط صحيحًا."
+					},
+					"false": {
+						"description": "يعمل عندما يكون الشرط خاطئًا."
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "ينفّذ أحد فرعين عشوائيًا.",
+				"usage": {
+					"percentage": {
+						"name": "الاحتمال",
+						"description": "احتمال النجاح من 0 إلى 100."
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "يعمل عند النجاح."
+					},
+					"failure": {
+						"description": "يعمل عند الفشل."
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "ينفّذ الفرعين في الوقت نفسه.",
+				"outputs": {
+					"out1": {
+						"description": "الفرع الأول."
+					},
+					"out2": {
+						"description": "الفرع الثاني."
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "ينفّذ الفروع واحدًا تلو الآخر.",
+				"outputs": {
+					"seq1": {
+						"description": "الفرع الأول."
+					},
+					"seq2": {
+						"description": "الفرع الثاني."
+					},
+					"seq3": {
+						"description": "الفرع الثالث."
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "ينفّذ الفرع الذي تطابق حالته قيمة معينة.",
+				"usage": {
+					"value": {
+						"name": "القيمة",
+						"description": "القيمة المطلوب فحصها."
+					},
+					"case1": {
+						"name": "الحالة 1",
+						"description": "قيمة الحالة 1."
+					},
+					"case2": {
+						"name": "الحالة 2",
+						"description": "قيمة الحالة 2."
+					},
+					"case3": {
+						"name": "الحالة 3",
+						"description": "قيمة الحالة 3."
+					},
+					"case4": {
+						"name": "الحالة 4",
+						"description": "قيمة الحالة 4."
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "يعمل عندما تطابق القيمة الحالة 1."
+					},
+					"out2": {
+						"description": "يعمل عندما تطابق القيمة الحالة 2."
+					},
+					"out3": {
+						"description": "يعمل عندما تطابق القيمة الحالة 3."
+					},
+					"out4": {
+						"description": "يعمل عندما تطابق القيمة الحالة 4."
+					},
+					"default": {
+						"description": "يعمل عندما لا تتطابق أي حالة."
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "يعمل مرة واحدة، ثم يتكرر ما دام الشرط متحققًا.",
+				"usage": {
+					"variable": {
+						"name": "اسم المتغير",
+						"description": "المتغير المطلوب فحصه."
+					},
+					"operator": {
+						"name": "المعامل",
+						"description": "طريقة مقارنة القيمتين."
+					},
+					"value": {
+						"name": "القيمة المتوقعة",
+						"description": "القيمة التي تتم المقارنة بها."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "الخطوات التي تتكرر."
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "ينفّذ فرعًا لكل عنصر في قائمة.",
+				"usage": {
+					"items": {
+						"name": "العناصر",
+						"description": "القائمة المستخدمة."
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "العنصر الحالي."
+					},
+					"index": {
+						"description": "موضع العنصر الحالي."
+					},
+					"loop": {
+						"description": "يعمل لكل عنصر."
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "ينفّذ فرعًا لكل رقم في نطاق.",
+				"usage": {
+					"start": {
+						"name": "البداية",
+						"description": "أول رقم في النطاق."
+					},
+					"end": {
+						"name": "النهاية",
+						"description": "آخر رقم في النطاق."
+					},
+					"step": {
+						"name": "الزيادة",
+						"description": "المقدار الذي يضاف كل مرة."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "الرقم الحالي."
+					},
+					"loop": {
+						"description": "يعمل لكل رقم."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "يكرر فرعًا عدة مرات.",
+				"usage": {
+					"times": {
+						"name": "عدد المرات",
+						"description": "كم مرة يتكرر."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "رقم التكرار الحالي."
+					},
+					"loop": {
+						"description": "يعمل في كل تكرار."
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "يتكرر حتى يحقق متغير شرطًا.",
+				"usage": {
+					"variable": {
+						"name": "اسم المتغير",
+						"description": "المتغير المطلوب فحصه."
+					},
+					"operator": {
+						"name": "المعامل",
+						"description": "طريقة مقارنة القيمتين."
+					},
+					"value": {
+						"name": "القيمة المتوقعة",
+						"description": "القيمة التي تتم المقارنة بها."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "يعمل عندما يكون الشرط خاطئًا."
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "يتكرر ما دام متغير يحقق شرطًا.",
+				"usage": {
+					"variable": {
+						"name": "اسم المتغير",
+						"description": "المتغير المطلوب فحصه."
+					},
+					"operator": {
+						"name": "المعامل",
+						"description": "طريقة مقارنة القيمتين."
+					},
+					"value": {
+						"name": "القيمة المتوقعة",
+						"description": "القيمة التي تتم المقارنة بها."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "يعمل ما دام الشرط صحيحًا."
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "يأخذ العنصر الموجود في موضع من القائمة.",
+				"usage": {
+					"items": {
+						"name": "العناصر",
+						"description": "القائمة المستخدمة."
+					},
+					"index": {
+						"name": "الموضع",
+						"description": "موضع العنصر، بدءًا من 0."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "العنصر في ذلك الموضع."
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "يجمع نصين في نص واحد.",
+				"usage": {
+					"array1": {
+						"name": "القائمة الأولى",
+						"description": "القائمة في البداية."
+					},
+					"array2": {
+						"name": "القائمة الثانية",
+						"description": "القائمة التي تضاف في النهاية."
+					},
+					"text1": {
+						"name": "النص الأول",
+						"description": "النص في البداية."
+					},
+					"text2": {
+						"name": "النص الثاني",
+						"description": "النص الذي يضاف في النهاية (اختياري)."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص المجمّع."
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "يجمع عناصر القائمة في نص واحد.",
+				"usage": {
+					"delimiter": {
+						"name": "الفاصل",
+						"description": "النص الذي يوضع بين العناصر."
+					},
+					"items": {
+						"name": "العناصر",
+						"description": "العناصر المطلوب جمعها."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص المجمّع."
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "يعدّ عناصر القائمة.",
+				"usage": {
+					"items": {
+						"name": "العناصر",
+						"description": "القائمة المستخدمة."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "عدد العناصر."
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "يختار عنصرًا عشوائيًا من القائمة.",
+				"usage": {
+					"list": {
+						"name": "القائمة",
+						"description": "القائمة المستخدمة."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "العنصر المختار."
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "يضيف عنصرًا إلى نهاية القائمة.",
+				"usage": {
+					"items": {
+						"name": "العناصر",
+						"description": "القائمة المستخدمة."
+					},
+					"item": {
+						"name": "العنصر",
+						"description": "العنصر المطلوب إضافته."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "القائمة الجديدة بعد إضافة العنصر."
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "يضيف مستخدمًا إلى إحدى قوائم البوت: القائمة السوداء أو القائمة البيضاء أو المشرفين أو المالكين أو الأصدقاء الذين لا تتم إضافتهم تلقائيًا أبدًا.",
+				"usage": {
+					"list": {
+						"name": "القائمة",
+						"description": "القائمة التي يضاف إليها المستخدم."
+					},
+					"user": {
+						"name": "المستخدم",
+						"description": "اسم المستخدم أو معرّف Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "هل تمت إضافة المستخدم."
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "يضيف مستخدمًا إلى إحدى قوائم البوت: القائمة السوداء أو القائمة البيضاء أو المشرفين أو المالكين أو الأصدقاء الذين لا تتم إضافتهم تلقائيًا أبدًا.",
+				"usage": {
+					"list": {
+						"name": "القائمة",
+						"description": "القائمة التي يضاف إليها المستخدم."
+					},
+					"user": {
+						"name": "المستخدم",
+						"description": "اسم المستخدم أو معرّف Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "هل تمت إضافة المستخدم."
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "يجلب معرّفات Epic Games للمستخدمين الذين حظرهم البوت.",
+				"outputs": {
+					"result": {
+						"description": "قائمة المستخدمين المحظورين."
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "يبحث عن عضو في المجموعة.",
+				"usage": {
+					"query": {
+						"name": "عضو المجموعة",
+						"description": "اسم المستخدم أو معرّف Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "عضو المجموعة الذي تم العثور عليه."
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "يجلب معرّفات Epic Games لأصدقاء البوت.",
+				"outputs": {
+					"result": {
+						"description": "قائمة الأصدقاء."
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "يجلب معرّفات Epic Games من إحدى قوائم البوت، مثل القائمة البيضاء.",
+				"usage": {
+					"list": {
+						"name": "القائمة",
+						"description": "القائمة المطلوبة."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "قائمة المستخدمين."
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "يجلب أعضاء مجموعة البوت.",
+				"outputs": {
+					"result": {
+						"description": "قائمة أعضاء المجموعة."
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "يجلب معرّفات Epic Games لطلبات الصداقة المعلّقة لدى البوت.",
+				"usage": {
+					"direction": {
+						"name": "الاتجاه",
+						"description": "الطلبات الواردة أو المرسلة."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "قائمة طلبات الصداقة."
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "يجلب خاصية واحدة من كائن.",
+				"usage": {
+					"object": {
+						"name": "الكائن",
+						"description": "الكائن المستخدم."
+					},
+					"key": {
+						"name": "الخاصية",
+						"description": "اسم الخاصية."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "قيمة الخاصية."
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "يجلب أسماء كل خصائص الكائن.",
+				"usage": {
+					"object": {
+						"name": "الكائن",
+						"description": "الكائن المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "قائمة الأسماء."
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "يغيّر خاصية في كائن أو يضيفها.",
+				"usage": {
+					"object": {
+						"name": "الكائن",
+						"description": "الكائن المستخدم."
+					},
+					"key": {
+						"name": "الخاصية",
+						"description": "اسم الخاصية."
+					},
+					"value": {
+						"name": "القيمة",
+						"description": "القيمة الجديدة."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "الكائن بعد التحديث."
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "يجلب قيم كل خصائص الكائن.",
+				"usage": {
+					"object": {
+						"name": "الكائن",
+						"description": "الكائن المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "قائمة القيم."
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "يجعل الحرف الأول من كل كلمة كبيرًا.",
+				"usage": {
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص الناتج."
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "يتحقق مما إذا كان النص ينتهي بنص آخر.",
+				"usage": {
+					"search": {
+						"name": "النص المطلوب",
+						"description": "النص الذي يتم البحث عنه."
+					},
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "هل تم العثور عليه."
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "يتحقق مما إذا كان النص يحتوي على نص آخر.",
+				"usage": {
+					"search": {
+						"name": "النص المطلوب",
+						"description": "النص الذي يتم البحث عنه."
+					},
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "هل تم العثور عليه."
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "يعدّ أحرف النص.",
+				"usage": {
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "عدد الأحرف."
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "يحوّل النص إلى أحرف صغيرة.",
+				"usage": {
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص الناتج."
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "يضيف أحرفًا إلى نهاية النص حتى يبلغ طولًا معينًا.",
+				"usage": {
+					"length": {
+						"name": "الطول",
+						"description": "الطول المطلوب."
+					},
+					"fill": {
+						"name": "الحشو",
+						"description": "الأحرف المطلوب إضافتها."
+					},
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص الناتج."
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "يضيف أحرفًا إلى بداية النص حتى يبلغ طولًا معينًا.",
+				"usage": {
+					"length": {
+						"name": "الطول",
+						"description": "الطول المطلوب."
+					},
+					"fill": {
+						"name": "الحشو",
+						"description": "الأحرف المطلوب إضافتها."
+					},
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص الناتج."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "يكرر نصًا عدة مرات.",
+				"usage": {
+					"count": {
+						"name": "عدد المرات",
+						"description": "كم مرة يتكرر."
+					},
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص الناتج."
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "يستبدل جزءًا من النص بنص آخر.",
+				"usage": {
+					"search": {
+						"name": "النص المطلوب",
+						"description": "النص الذي يتم البحث عنه."
+					},
+					"replacement": {
+						"name": "البديل",
+						"description": "النص الذي يوضع مكانه."
+					},
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص الناتج."
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "يعكس النص.",
+				"usage": {
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص الناتج."
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "يقسّم النص ويعيد جزءًا منه، أو كل الأجزاء إذا لم يُحدَّد موضع.",
+				"usage": {
+					"delimiter": {
+						"name": "الفاصل",
+						"description": "الحرف الذي يُقسَّم النص عنده."
+					},
+					"index": {
+						"name": "الموضع",
+						"description": "موضع الجزء، بدءًا من 0."
+					},
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "الجزء، أو قائمة بكل الأجزاء."
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "يتحقق مما إذا كان النص يبدأ بنص آخر.",
+				"usage": {
+					"search": {
+						"name": "النص المطلوب",
+						"description": "النص الذي يتم البحث عنه."
+					},
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "هل تم العثور عليه."
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "يأخذ جزءًا من النص.",
+				"usage": {
+					"start": {
+						"name": "البداية",
+						"description": "الموضع الذي يبدأ عنده الجزء."
+					},
+					"end": {
+						"name": "النهاية",
+						"description": "الموضع الذي ينتهي عنده الجزء."
+					},
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "جزء من النص."
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "يزيل المسافات من بداية النص ونهايته.",
+				"usage": {
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص الناتج."
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "يحوّل النص إلى أحرف كبيرة.",
+				"usage": {
+					"text": {
+						"name": "النص",
+						"description": "النص المستخدم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "النص الناتج."
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "يقارن قيمتين ويعيد صحيح أو خاطئ.",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "القيمة الأولى."
+					},
+					"operator": {
+						"name": "المعامل",
+						"description": "طريقة مقارنة القيمتين."
+					},
+					"b": {
+						"name": "B",
+						"description": "القيمة الثانية."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "هل المقارنة صحيحة."
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "يتحقق من أن القيمة موجودة وليست فارغة.",
+				"usage": {
+					"value": {
+						"name": "القيمة",
+						"description": "القيمة المطلوب فحصها."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "صحيح إذا كانت موجودة وليست فارغة."
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "يكتب رسالة في وحدة التحكم.",
+				"usage": {
+					"message": {
+						"name": "الرسالة",
+						"description": "الرسالة المطلوب كتابتها."
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "يجري عملية حسابية بسيطة.",
+				"usage": {
+					"operation": {
+						"name": "العملية",
+						"description": "العملية المطلوبة: + أو - أو * أو / أو %."
+					},
+					"a": {
+						"name": "A",
+						"description": "الرقم الأول."
+					},
+					"b": {
+						"name": "B",
+						"description": "الرقم الثاني."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "نتيجة الحساب."
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "يختار رقمًا عشوائيًا بين رقمين.",
+				"usage": {
+					"min": {
+						"name": "الحد الأدنى",
+						"description": "أصغر رقم."
+					},
+					"max": {
+						"name": "الحد الأقصى",
+						"description": "أكبر رقم."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "الرقم العشوائي."
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "يرد على المستخدم.",
+				"usage": {
+					"message": {
+						"name": "الرسالة",
+						"description": "الرد المطلوب إرساله."
+					},
+					"format": {
+						"name": "التنسيق",
+						"description": "تنسيق الرد."
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "الرسالة التي تم إرسالها."
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "ينتظر قبل المتابعة (24 ساعة كحد أقصى).",
+				"usage": {
+					"delay": {
+						"name": "وقت الانتظار",
+						"description": "وقت الانتظار، مثل 10s أو 5m أو 2h (بحد أقصى 24h)."
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "يحذف متغيرًا. لا يتغير \"Previous Result\" ولا \"Previous Success\".",
+				"usage": {
+					"name": {
+						"name": "الاسم",
+						"description": "المتغير المطلوب حذفه."
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "يتحقق من أن المتغير موجود وله قيمة.",
+				"usage": {
+					"name": {
+						"name": "الاسم",
+						"description": "المتغير المطلوب فحصه."
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "صحيح إذا كانت موجودة وليست فارغة."
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "ينشئ متغيرًا أو يغيّره. لا يتغير \"Previous Result\" ولا \"Previous Success\".",
+				"usage": {
+					"name": {
+						"name": "الاسم",
+						"description": "المتغير المطلوب إنشاؤه أو تغييره."
+					},
+					"value": {
+						"name": "القيمة",
+						"description": "القيمة المطلوب حفظها."
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "القيمة التي تم حفظها."
+					}
+				}
 			}
 		}
 	}

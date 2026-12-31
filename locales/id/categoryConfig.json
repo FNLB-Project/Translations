@@ -1,398 +1,398 @@
 {
 	"general": {
-		"name": "Pengaturan Umum",
+		"name": "Pengaturan umum",
 		"settings": {
 			"searchLangs": {
-				"name": "Bahasa Pencarian Kosmetik",
+				"name": "Bahasa pencarian kosmetik",
 				"itemDenomination": "bahasa",
-				"description": "Bahasa yang dapat digunakan untuk mencari kosmetik."
+				"description": "Bahasa yang bisa Anda pakai untuk mencari kosmetik."
 			},
 			"platform": {
-				"name": "Ikon Platform",
+				"name": "Ikon platform",
 				"itemDenomination": "ikon platform",
-				"description": "Pilih ikon platform untuk bot (misal, PC, konsol)."
+				"description": "Platform yang ditampilkan di samping bot, misalnya PC atau konsol."
 			},
 			"privacy": {
-				"name": "Privasi Grup",
-				"itemDenomination": "privasi",
-				"description": "Pengaturan privasi grup default, seperti publik atau privat.",
+				"name": "Privasi party",
+				"itemDenomination": "privasi party",
+				"description": "Siapa yang bisa bergabung ke party bot secara bawaan.",
 				"selectOptions": {
 					"private": "Pribadi",
 					"public": "Publik"
 				}
 			},
 			"prefixes": {
-				"name": "Prefix",
-				"itemDenomination": "prefix",
-				"description": "Prefix yang diizinkan untuk memicu perintah."
+				"name": "Prefiks",
+				"itemDenomination": "prefiks",
+				"description": "Karakter yang ditulis sebelum perintah, misalnya \"!\"."
+			},
+			"statusType": {
+				"name": "Status online",
+				"itemDenomination": "status online",
+				"description": "Bagaimana bot terlihat oleh temannya.",
+				"selectOptions": {
+					"auto": "Otomatis",
+					"online": "Daring",
+					"away": "Tidak di tempat"
+				}
 			},
 			"statusText": {
-				"name": "Pesan Status",
+				"name": "Pesan status",
 				"itemDenomination": "pesan status",
-				"description": "Pesan status khusus yang dapat ditampilkan bot.",
+				"description": "Pesan yang ditampilkan bot sebagai statusnya.",
 				"variables": {
 					"party_size": {
-						"name": "Ukuran Grup",
-						"description": "Jumlah anggota grup saat ini."
+						"name": "Ukuran party",
+						"description": "Jumlah anggota di party saat ini."
 					},
 					"party_max_size": {
-						"name": "Ukuran Maks Grup",
-						"description": "Jumlah maksimum anggota grup."
+						"name": "Ukuran party maksimum",
+						"description": "Jumlah anggota terbanyak yang bisa ada di party."
 					},
 					"busy_status": {
-						"name": "Status Sibuk",
-						"description": "Menunjukkan jika bot sedang sibuk."
+						"name": "Status sibuk",
+						"description": "Menunjukkan apakah bot sedang sibuk."
 					},
 					"mms_status": {
-						"name": "Status Matchmaking",
-						"description": "Status matchmaking saat ini."
+						"name": "Status matchmaking",
+						"description": "Menunjukkan status matchmaking saat ini."
 					},
 					"friends_count": {
-						"name": "Jumlah Teman",
-						"description": "Jumlah total teman yang dimiliki bot."
+						"name": "Jumlah teman",
+						"description": "Berapa banyak teman yang dimiliki bot."
 					},
 					"pending_friends_count": {
-						"name": "Permintaan Teman Tertunda",
-						"description": "Jumlah permintaan teman yang tertunda."
+						"name": "Permintaan pertemanan tertunda",
+						"description": "Berapa banyak permintaan pertemanan yang menunggu."
 					},
 					"blocked_users_count": {
-						"name": "Pengguna Diblokir",
-						"description": "Jumlah pengguna yang diblokir oleh bot."
+						"name": "Pengguna diblokir",
+						"description": "Berapa banyak pengguna yang diblokir bot."
 					}
 				}
 			},
 			"statusInterval": {
-				"name": "Interval Pesan Status",
-				"itemDenomination": "interval (detik)",
-				"description": "Seberapa sering pesan status berubah, dalam detik."
+				"name": "Interval pesan status",
+				"itemDenomination": "detik",
+				"description": "Berapa detik setiap pesan status ditampilkan."
 			},
 			"level": {
 				"name": "Level",
 				"itemDenomination": "level",
-				"description": "Level kosmetik bot."
+				"description": "Level yang ditampilkan bot. Hanya tampilan."
 			},
 			"bpLevel": {
 				"name": "Level Battle Pass",
-				"itemDenomination": "level battle pass",
-				"description": "Level battle pass kosmetik bot."
-			},
-			"statusType": {
-				"name": "Jenis Status",
-				"itemDenomination": "jenis status",
-				"description": "Cara kehadiran online bot ditampilkan.",
-				"selectOptions": {
-					"auto": "Otomatis",
-					"online": "Online",
-					"away": "Away"
-				}
+				"itemDenomination": "level Battle Pass",
+				"description": "Level Battle Pass yang ditampilkan bot. Hanya tampilan."
 			}
 		}
 	},
 	"userManagement": {
-		"name": "Manajemen Pengguna",
+		"name": "Pengelolaan pengguna",
 		"settings": {
 			"extraOwners": {
-				"name": "Pemilik Tambahan",
+				"name": "Pemilik tambahan",
 				"itemDenomination": "pemilik",
-				"description": "Pengguna tambahan yang memiliki akses penuh ke perintah."
+				"description": "Orang lain yang bisa memakai semua perintah."
 			},
 			"admins": {
 				"name": "Admin",
 				"itemDenomination": "admin",
-				"description": "Pengguna dengan hak admin untuk perintah terbatas."
+				"description": "Orang yang bisa memakai perintah admin."
 			},
 			"whitelistUsers": {
-				"name": "Pengguna Whitelist",
-				"itemDenomination": "pengguna whitelist",
-				"description": "Pengguna yang diizinkan menjalankan perintah terbatas tertentu."
+				"name": "Daftar putih",
+				"itemDenomination": "pengguna",
+				"description": "Orang yang bisa memakai perintah daftar putih."
 			},
 			"blacklistUsers": {
-				"name": "Pengguna Blacklist",
-				"itemDenomination": "pengguna blacklist",
-				"description": "Pengguna yang dibatasi atau dilarang menggunakan bot."
+				"name": "Daftar hitam",
+				"itemDenomination": "pengguna",
+				"description": "Orang yang tidak bisa memakai bot."
 			},
 			"excludedAutoAddFriends": {
-				"name": "Dikecualikan dari Auto Tambah Teman",
-				"itemDenomination": "teman dikecualikan",
-				"description": "Pengguna yang dikecualikan dari penambahan teman otomatis."
+				"name": "Jangan pernah tambahkan sebagai teman",
+				"itemDenomination": "pengguna",
+				"description": "Bot tidak menambahkan orang-orang ini sebagai teman secara otomatis."
 			},
 			"otherBots": {
-				"name": "Bot Lainnya",
-				"itemDenomination": "bot",
-				"description": "Bot yang tidak kamu miliki dan ingin diabaikan."
+				"name": "Bot lain",
+				"itemDenomination": "bot lain",
+				"description": "Bot yang bukan milik Anda dan harus diabaikan bot Anda."
 			}
 		}
 	},
 	"limitsAndBehavior": {
-		"name": "Batas & Perilaku",
+		"name": "Batas dan perilaku",
 		"settings": {
 			"inviteTimeout": {
-				"name": "Waktu Tunggu Undangan",
-				"itemDenomination": "waktu tunggu (detik)",
-				"description": "Periode cooldown sebelum bot dapat diundang lagi, dalam detik."
+				"name": "Jeda undangan",
+				"itemDenomination": "detik",
+				"description": "Berapa detik yang harus berlalu sebelum bot bisa diundang lagi."
 			},
 			"maxBotsPerLobby": {
-				"name": "Maks Bot per Grup",
-				"itemDenomination": "maks bot per grup",
-				"description": "Jumlah maksimum bot yang diizinkan dalam satu grup."
+				"name": "Maksimum bot per party",
+				"itemDenomination": "maksimum bot per party",
+				"description": "Jumlah bot terbanyak dalam satu party."
 			},
 			"maxBotsPerLobbyWithOwner": {
-				"name": "Maks Bot dengan Pemilik",
-				"itemDenomination": "maks bot per grup",
-				"description": "Maksimum bot jika ada pemilik di grup."
+				"name": "Maksimum bot per party dengan pemilik",
+				"itemDenomination": "maksimum bot per party dengan pemilik",
+				"description": "Jumlah bot terbanyak dalam satu party saat ada pemilik di dalamnya."
 			},
 			"maxBotsPerLobbyWithAdmin": {
-				"name": "Maks Bot dengan Admin",
-				"itemDenomination": "maks bot per grup",
-				"description": "Maksimum bot jika ada admin di grup."
+				"name": "Maksimum bot per party dengan admin",
+				"itemDenomination": "maksimum bot per party dengan admin",
+				"description": "Jumlah bot terbanyak dalam satu party saat ada admin di dalamnya."
 			},
 			"maxBotsPerLobbyWithWhitelistUser": {
-				"name": "Maks Bot dengan Pengguna Whitelist",
-				"itemDenomination": "maks bot dengan pengguna whitelist",
-				"description": "Maksimum bot jika ada pengguna whitelist di grup."
+				"name": "Maksimum bot per party dengan pengguna daftar putih",
+				"itemDenomination": "maksimum bot per party dengan pengguna daftar putih",
+				"description": "Jumlah bot terbanyak dalam satu party saat ada pengguna daftar putih di dalamnya."
 			},
 			"allowMatchmaking": {
-				"name": "Izinkan Matchmaking",
+				"name": "Izinkan matchmaking",
 				"itemDenomination": "izinkan matchmaking",
-				"description": "Aktifkan atau nonaktifkan matchmaking dengan bot."
+				"description": "Memungkinkan bot ikut pertandingan."
 			},
 			"leaveAfterMatchmaking": {
-				"name": "Keluar Setelah Matchmaking",
+				"name": "Keluar setelah matchmaking",
 				"itemDenomination": "keluar setelah matchmaking",
-				"description": "Bot keluar dari grup setelah matchmaking dimulai."
+				"description": "Bot meninggalkan party setelah matchmaking dimulai."
 			},
 			"disableMatchmakingChecks": {
-				"name": "Nonaktifkan Cek Matchmaking",
-				"itemDenomination": "nonaktifkan cek matchmaking",
-				"description": "Menghapus jeda 20 menit antar pertandingan di lobby bot."
+				"name": "Matikan jeda matchmaking",
+				"itemDenomination": "matikan jeda matchmaking",
+				"description": "Menghapus jeda 20 menit antara pertandingan lobi bot."
 			},
 			"disablePlaylistChecks": {
-				"name": "Nonaktifkan Cek Mode Permainan",
-				"itemDenomination": "nonaktifkan cek mode permainan",
-				"description": "Izinkan bot bermain mode apa saja kecuali ranked. Lobby bot tidak dijamin di mode lain."
+				"name": "Matikan pemeriksaan mode game",
+				"itemDenomination": "matikan pemeriksaan mode game",
+				"description": "Memungkinkan bot memainkan mode game apa pun kecuali ranked. Lobi bot tidak dijamin di mode lain."
 			},
 			"disableJoinMessages": {
-				"name": "Nonaktifkan Pesan Gabung",
-				"itemDenomination": "nonaktifkan pesan gabung",
-				"description": "Matikan pesan saat bergabung ke grup."
+				"name": "Matikan pesan saat bergabung",
+				"itemDenomination": "matikan pesan saat bergabung",
+				"description": "Bot tidak mengirim pesan saat bergabung ke party."
 			},
 			"disableAutomaticMessages": {
-				"name": "Nonaktifkan Pesan Otomatis",
-				"itemDenomination": "nonaktifkan pesan otomatis",
-				"description": "Matikan semua pesan otomatis."
+				"name": "Matikan pesan otomatis",
+				"itemDenomination": "matikan pesan otomatis",
+				"description": "Bot tidak mengirim pesan otomatis apa pun."
 			},
 			"acceptFriendRequests": {
-				"name": "Terima Permintaan Teman",
-				"itemDenomination": "terima permintaan teman",
-				"description": "Otomatis menerima permintaan teman masuk."
+				"name": "Terima permintaan pertemanan",
+				"itemDenomination": "terima permintaan pertemanan",
+				"description": "Bot menerima permintaan pertemanan secara otomatis."
 			},
 			"sendFriendRequestOnJoinParty": {
-				"name": "Kirim Permintaan Teman Saat Gabung Grup",
-				"itemDenomination": "kirim permintaan teman",
-				"description": "Kirim permintaan teman ke semua anggota grup saat bot bergabung."
+				"name": "Tambahkan anggota saat bergabung",
+				"itemDenomination": "tambahkan anggota saat bergabung",
+				"description": "Bot mengirim permintaan pertemanan ke semua orang di party saat bergabung."
 			},
 			"sendFriendRequestOnMemberJoinParty": {
-				"name": "Kirim Permintaan Teman Saat Anggota Gabung",
-				"itemDenomination": "kirim permintaan ke anggota",
-				"description": "Kirim permintaan teman ke anggota baru saat mereka bergabung ke grup."
+				"name": "Tambahkan anggota baru",
+				"itemDenomination": "tambahkan anggota baru",
+				"description": "Bot mengirim permintaan pertemanan ke setiap anggota baru yang bergabung ke party."
 			},
 			"enableVoiceChat": {
-				"name": "Aktifkan Obrolan Suara",
+				"name": "Obrolan suara",
 				"itemDenomination": "obrolan suara",
-				"description": "Izinkan bot memakai obrolan suara party: suara saat bergabung, soundboard, dan SDK. Matikan agar bot tetap diam."
+				"description": "Memungkinkan bot memakai obrolan suara party untuk suara saat bergabung, papan suara, dan SDK. Matikan agar bot tetap diam."
 			},
 			"runCommandsWithoutPrefix": {
-				"name": "Jalankan Perintah Tanpa Prefix",
-				"itemDenomination": "jalankan perintah",
-				"description": "Izinkan menjalankan perintah tanpa prefix."
+				"name": "Perintah tanpa prefiks",
+				"itemDenomination": "perintah tanpa prefiks",
+				"description": "Memungkinkan perintah dijalankan tanpa mengetik prefiks."
 			},
 			"setCosmeticsWithoutCommands": {
-				"name": "Atur Kosmetik Tanpa Perintah",
-				"itemDenomination": "atur kosmetik",
-				"description": "Atur kosmetik hanya dengan mengetik namanya di chat grup, tanpa perintah."
+				"name": "Kosmetik tanpa perintah",
+				"itemDenomination": "kosmetik tanpa perintah",
+				"description": "Ketik nama kosmetik saja di chat party untuk memasangnya ke bot."
 			},
 			"setCosmeticsWithPrefix": {
-				"name": "Atur Kosmetik Dengan Prefix",
-				"itemDenomination": "atur kosmetik",
-				"description": "Atur kosmetik menggunakan prefix, seperti !floss."
+				"name": "Kosmetik dengan prefiks",
+				"itemDenomination": "kosmetik dengan prefiks",
+				"description": "Ketik prefiks dan nama kosmetik untuk memasangnya ke bot, misalnya !floss."
 			},
 			"acceptInvites": {
-				"name": "Terima Undangan",
+				"name": "Terima undangan",
 				"itemDenomination": "terima undangan",
-				"description": "Otomatis menerima undangan dan permintaan gabung grup."
+				"description": "Bot menerima undangan party dan permintaan bergabung secara otomatis."
 			},
 			"startBannedBots": {
-				"name": "Mulai Bot yang Diblokir",
+				"name": "Mulai bot yang diblokir",
 				"itemDenomination": "mulai bot yang diblokir",
-				"description": "Jika diaktifkan, bot akan tetap mulai meskipun diblokir dari matchmaking."
+				"description": "Memulai bot meskipun diblokir dari matchmaking."
 			}
 		}
 	},
 	"triggers": {
-		"name": "Pemicu dan Aksi"
+		"name": "Pemicu dan tindakan"
 	},
 	"commandRestrictions": {
-		"name": "Pembatasan Perintah",
+		"name": "Pembatasan perintah",
 		"settings": {
 			"onlyOwnerCommands": {
-				"name": "Perintah Khusus Pemilik",
+				"name": "Perintah pemilik",
 				"itemDenomination": "perintah",
-				"description": "Perintah yang hanya bisa digunakan pemilik bot."
+				"description": "Hanya pemilik yang bisa memakai perintah ini."
 			},
 			"onlyAdminCommands": {
-				"name": "Perintah Khusus Admin",
+				"name": "Perintah admin",
 				"itemDenomination": "perintah",
-				"description": "Perintah yang hanya bisa digunakan admin atau pemilik."
+				"description": "Hanya admin dan pemilik yang bisa memakai perintah ini."
 			},
 			"onlyWhitelistUsersCommands": {
-				"name": "Perintah Pengguna Whitelist",
+				"name": "Perintah daftar putih",
 				"itemDenomination": "perintah",
-				"description": "Perintah hanya untuk pengguna whitelist, admin, atau pemilik."
+				"description": "Hanya pengguna daftar putih, admin, dan pemilik yang bisa memakai perintah ini."
 			},
 			"onlyFriendsCommands": {
-				"name": "Perintah Khusus Teman",
+				"name": "Perintah untuk teman",
 				"itemDenomination": "perintah",
-				"description": "Perintah hanya tersedia untuk teman bot."
+				"description": "Hanya teman bot yang bisa memakai perintah ini."
 			},
 			"onlyPartyMembersCommands": {
-				"name": "Perintah Khusus Anggota Grup",
+				"name": "Perintah untuk anggota party",
 				"itemDenomination": "perintah",
-				"description": "Perintah hanya tersedia untuk anggota grup saat ini."
+				"description": "Hanya orang di party bot yang bisa memakai perintah ini."
 			},
 			"onlyWhisperCommands": {
-				"name": "Perintah Khusus DM",
+				"name": "Perintah pesan pribadi",
 				"itemDenomination": "perintah",
-				"description": "Perintah yang harus dikirim melalui pesan langsung/DM."
+				"description": "Perintah ini hanya berfungsi dalam pesan pribadi ke bot."
 			}
 		}
 	},
 	"cosmetics": {
-		"name": "Kustomisasi Kosmetik",
+		"name": "Kosmetik",
 		"settings": {
 			"startOutfit": {
-				"name": "Outfit Awal",
+				"name": "Outfit saat mulai",
 				"itemDenomination": "outfit",
-				"description": "Outfit default saat bot mulai."
+				"description": "Bot memakai ini saat dimulai."
 			},
 			"startBackpack": {
-				"name": "Backpack Awal",
-				"itemDenomination": "backpack",
-				"description": "Backpack default saat bot mulai."
+				"name": "Aksesori punggung saat mulai",
+				"itemDenomination": "aksesori punggung",
+				"description": "Bot memakai ini saat dimulai."
 			},
 			"startPickaxe": {
-				"name": "Pickaxe Awal",
-				"itemDenomination": "pickaxe",
-				"description": "Pickaxe default saat bot mulai."
+				"name": "Beliung saat mulai",
+				"itemDenomination": "beliung",
+				"description": "Bot memakai ini saat dimulai."
 			},
 			"startShoes": {
-				"name": "Sepatu Awal",
+				"name": "Sepatu saat mulai",
 				"itemDenomination": "sepatu",
-				"description": "Sepatu default saat bot mulai."
-			},
-			"startBanner": {
-				"name": "Banner Awal",
-				"itemDenomination": "banner",
-				"description": "Banner default saat bot mulai."
-			},
-			"startBannerColor": {
-				"name": "Warna Banner Awal",
-				"itemDenomination": "warna banner",
-				"description": "Warna banner default saat bot mulai."
-			},
-			"joinOutfit": {
-				"name": "Outfit Saat Gabung",
-				"itemDenomination": "outfit",
-				"description": "Outfit saat bergabung ke grup."
-			},
-			"joinBackpack": {
-				"name": "Backpack Saat Gabung",
-				"itemDenomination": "backpack",
-				"description": "Backpack saat bergabung ke grup."
-			},
-			"joinPickaxe": {
-				"name": "Pickaxe Saat Gabung",
-				"itemDenomination": "pickaxe",
-				"description": "Pickaxe saat bergabung ke grup."
-			},
-			"joinEmote": {
-				"name": "Emote Saat Gabung",
-				"itemDenomination": "emote",
-				"description": "Emote saat bergabung ke grup."
-			},
-			"joinSound": {
-				"name": "Suara Bergabung",
-				"itemDenomination": "suara",
-				"description": "Suara yang diputar di obrolan suara saat bergabung ke party. Satu dipilih secara acak."
-			},
-			"joinShoes": {
-				"name": "Sepatu Saat Gabung",
-				"itemDenomination": "sepatu",
-				"description": "Sepatu saat bergabung ke grup."
-			},
-			"joinBanner": {
-				"name": "Banner Saat Gabung",
-				"itemDenomination": "banner",
-				"description": "Banner saat bergabung ke grup."
-			},
-			"joinBannerColor": {
-				"name": "Warna Banner Saat Gabung",
-				"itemDenomination": "warna banner",
-				"description": "Warna banner saat bergabung ke grup."
-			},
-			"memberJoinOutfit": {
-				"name": "Outfit Saat Anggota Gabung",
-				"itemDenomination": "outfit",
-				"description": "Outfit saat anggota bergabung ke grup."
-			},
-			"memberJoinBackpack": {
-				"name": "Backpack Saat Anggota Gabung",
-				"itemDenomination": "backpack",
-				"description": "Backpack saat anggota bergabung ke grup."
-			},
-			"memberJoinPickaxe": {
-				"name": "Pickaxe Saat Anggota Gabung",
-				"itemDenomination": "pickaxe",
-				"description": "Pickaxe saat anggota bergabung ke grup."
-			},
-			"memberJoinEmote": {
-				"name": "Emote Saat Anggota Gabung",
-				"itemDenomination": "emote",
-				"description": "Emote saat anggota bergabung ke grup."
-			},
-			"memberJoinSound": {
-				"name": "Suara Anggota Bergabung",
-				"itemDenomination": "suara",
-				"description": "Suara yang diputar di obrolan suara saat seseorang bergabung ke party. Satu dipilih secara acak."
-			},
-			"memberJoinShoes": {
-				"name": "Sepatu Saat Anggota Gabung",
-				"itemDenomination": "sepatu",
-				"description": "Sepatu saat anggota bergabung ke grup."
-			},
-			"memberJoinBanner": {
-				"name": "Banner Saat Anggota Gabung",
-				"itemDenomination": "banner",
-				"description": "Banner saat anggota bergabung ke grup."
-			},
-			"memberJoinBannerColor": {
-				"name": "Warna Banner Saat Anggota Gabung",
-				"itemDenomination": "warna banner",
-				"description": "Warna banner saat anggota bergabung ke grup."
+				"description": "Bot memakai ini saat dimulai."
 			},
 			"startSidekick": {
-				"name": "Sidekick Mulai",
+				"name": "Sidekick saat mulai",
 				"itemDenomination": "sidekick",
-				"description": "Sidekick default saat bot dimulai."
+				"description": "Bot memakai ini saat dimulai."
+			},
+			"startBanner": {
+				"name": "Panji saat mulai",
+				"itemDenomination": "panji",
+				"description": "Bot memakai ini saat dimulai."
+			},
+			"startBannerColor": {
+				"name": "Warna panji saat mulai",
+				"itemDenomination": "warna panji",
+				"description": "Bot memakai ini saat dimulai."
+			},
+			"joinOutfit": {
+				"name": "Outfit saat bergabung ke party",
+				"itemDenomination": "outfit",
+				"description": "Bot memakai ini saat bergabung ke party."
+			},
+			"joinBackpack": {
+				"name": "Aksesori punggung saat bergabung ke party",
+				"itemDenomination": "aksesori punggung",
+				"description": "Bot memakai ini saat bergabung ke party."
+			},
+			"joinPickaxe": {
+				"name": "Beliung saat bergabung ke party",
+				"itemDenomination": "beliung",
+				"description": "Bot memakai ini saat bergabung ke party."
+			},
+			"joinEmote": {
+				"name": "Emote saat bergabung ke party",
+				"itemDenomination": "emote",
+				"description": "Bot memakai ini saat bergabung ke party."
+			},
+			"joinSound": {
+				"name": "Suara saat bergabung ke party",
+				"itemDenomination": "suara",
+				"description": "Bot memutar ini di obrolan suara saat bergabung ke party. Jika Anda memilih beberapa, satu dipilih secara acak."
+			},
+			"joinShoes": {
+				"name": "Sepatu saat bergabung ke party",
+				"itemDenomination": "sepatu",
+				"description": "Bot memakai ini saat bergabung ke party."
 			},
 			"joinSidekick": {
-				"name": "Sidekick Bergabung",
+				"name": "Sidekick saat bergabung ke party",
 				"itemDenomination": "sidekick",
-				"description": "Sidekick saat bergabung ke pesta."
+				"description": "Bot memakai ini saat bergabung ke party."
+			},
+			"joinBanner": {
+				"name": "Panji saat bergabung ke party",
+				"itemDenomination": "panji",
+				"description": "Bot memakai ini saat bergabung ke party."
+			},
+			"joinBannerColor": {
+				"name": "Warna panji saat bergabung ke party",
+				"itemDenomination": "warna panji",
+				"description": "Bot memakai ini saat bergabung ke party."
+			},
+			"memberJoinOutfit": {
+				"name": "Outfit saat anggota bergabung",
+				"itemDenomination": "outfit",
+				"description": "Bot memakai ini saat seseorang bergabung ke party."
+			},
+			"memberJoinBackpack": {
+				"name": "Aksesori punggung saat anggota bergabung",
+				"itemDenomination": "aksesori punggung",
+				"description": "Bot memakai ini saat seseorang bergabung ke party."
+			},
+			"memberJoinPickaxe": {
+				"name": "Beliung saat anggota bergabung",
+				"itemDenomination": "beliung",
+				"description": "Bot memakai ini saat seseorang bergabung ke party."
+			},
+			"memberJoinEmote": {
+				"name": "Emote saat anggota bergabung",
+				"itemDenomination": "emote",
+				"description": "Bot memakai ini saat seseorang bergabung ke party."
+			},
+			"memberJoinSound": {
+				"name": "Suara saat anggota bergabung",
+				"itemDenomination": "suara",
+				"description": "Bot memutar ini di obrolan suara saat seseorang bergabung ke party. Jika Anda memilih beberapa, satu dipilih secara acak."
+			},
+			"memberJoinShoes": {
+				"name": "Sepatu saat anggota bergabung",
+				"itemDenomination": "sepatu",
+				"description": "Bot memakai ini saat seseorang bergabung ke party."
 			},
 			"memberJoinSidekick": {
-				"name": "Sidekick Anggota Bergabung",
+				"name": "Sidekick saat anggota bergabung",
 				"itemDenomination": "sidekick",
-				"description": "Sidekick saat anggota bergabung ke pesta."
+				"description": "Bot memakai ini saat seseorang bergabung ke party."
+			},
+			"memberJoinBanner": {
+				"name": "Panji saat anggota bergabung",
+				"itemDenomination": "panji",
+				"description": "Bot memakai ini saat seseorang bergabung ke party."
+			},
+			"memberJoinBannerColor": {
+				"name": "Warna panji saat anggota bergabung",
+				"itemDenomination": "warna panji",
+				"description": "Bot memakai ini saat seseorang bergabung ke party."
 			}
 		}
 	}

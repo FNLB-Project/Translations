@@ -1,129 +1,145 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_party_members": "此命令僅適用於我的聚會成員。",
-			"only_for_private_messages": "此命令僅在私人消息中可用。",
-			"need_party_leader": "我需要成為黨的負責人來執行此命令！",
-			"only_for_owners": "此命令僅適用於機器人所有者。",
-			"only_for_admins": "此命令僅適用於機器人管理員。",
-			"only_for_whitelist": "此命令僅適用於機器人白名單上的用戶。"
+			"only_for_party_members": "只有我隊伍中的成員才能使用此指令。",
+			"only_for_private_messages": "此指令只能在私訊中使用。",
+			"need_party_leader": "我需要成為隊長才能這樣做。",
+			"only_for_owners": "只有機器人的所有者才能使用此指令。",
+			"only_for_admins": "只有機器人的管理員才能使用此指令。",
+			"only_for_whitelist": "只有機器人白名單中的使用者才能使用此指令。",
+			"requires_author_target": "請指定一名使用者，或關聯你的 Epic Games 帳號以選擇自己。",
+			"command_loop": "此指令會無限重複，因此已被停止。"
 		},
 		"cosmetic_types": {
-			"outfit": "全套服裝",
-			"backpack": "背包",
+			"outfit": "服裝",
+			"backpack": "背飾",
+			"petcarrier": "寵物背包",
 			"emoji": "表情符號",
-			"emote": "表情",
-			"pickaxe": "Pickaxe",
-			"shoe": "鞋",
-			"sidekick": "搭檔"
+			"emote": "動作",
+			"track": "即興曲目",
+			"pickaxe": "鎬",
+			"shoe": "鞋子",
+			"sidekick": "夥伴"
+		},
+		"track_instruments": {
+			"drum": "鼓",
+			"vox": "人聲",
+			"bass": "貝斯",
+			"lead": "主音"
 		}
 	},
 	"all_items": {
 		"config": {
-			"description": "顯示遊戲的所有化妝品，可以添加一個可選的過濾器，您可以使用“ stop”命令停止。",
+			"description": "在機器人身上逐一展示遊戲中的所有裝飾品。使用 \"stop\" 結束。",
 			"usage": {
 				"filter": {
 					"name": "篩選",
 					"options": {
 						"outfits": "服裝",
-						"backpacks": "背包",
+						"backpacks": "背飾",
 						"emojis": "表情符號",
-						"emotes": "情緒",
-						"pickaxes": "採摘",
-						"shoes": "鞋"
+						"emotes": "動作",
+						"pickaxes": "鎬",
+						"shoes": "鞋子"
 					},
-					"description": "通過顯示項目來設置的過濾器。"
+					"description": "只展示一種裝飾品。"
 				},
 				"random_order": {
 					"name": "隨機順序",
-					"description": "使用隨機訂單而不是按最新訂購。",
+					"description": "以隨機順序展示裝飾品。",
 					"options": {
-						"yes": "是的",
-						"no": "不"
+						"yes": "是",
+						"no": "否"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"no_items": "無法獲取物品。",
-				"items_already_displaying": "化妝品已經在顯示，必須首先使用“停止”命令停止。",
-				"setting_items": "設置所有遊戲項目... {{filtered}}",
-				"filtered_by": "（由{{filter}}過濾）",
-				"items_showed": "我已經完成了所有項目..."
+				"no_items": "無法載入裝飾品。請稍後再試。",
+				"items_already_displaying": "我已經在展示裝飾品了。請先使用 \"stop\"。",
+				"setting_items": "正在展示遊戲中的所有裝飾品... {{filtered}}",
+				"filtered_by": "（僅 {{filter}}）",
+				"items_showed": "完成！這是最後一件。"
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "設置機器人的背包。",
+			"description": "更換機器人的背飾。",
 			"usage": {
 				"query": {
-					"name": "背包名稱或ID",
-					"description": "要設置的背包的名稱或ID。"
+					"name": "背飾名稱或 ID",
+					"description": "要裝備的背飾的名稱或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "背包{{item}}找不到！",
-				"backpack_changed": "將背包設置為{{name}}！ （{{id}}）"
+				"backpack_not_found": "找不到與「{{item}}」相符的背飾。",
+				"backpack_changed": "背飾已更換為 {{name}}！({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "設置背包的變體。"
-		},
-		"run": {
-			"msg": {
-				"backpack_not_found": "機器人沒有背包！",
-				"invalid_backpack": "背包無效！",
-				"variants_not_founded": "這個背包沒有變體！",
-				"variants_select": "發送您要選擇{{type}}的變體",
-				"variants_changed": "設置背包變體！"
-			}
-		}
-	},
-	"banner": {
-		"config": {
-			"description": "設置了機器人的橫幅。",
+			"description": "更換機器人背飾的樣式。",
 			"usage": {
-				"query": {
-					"name": "橫幅名稱或ID",
-					"description": "橫幅的名稱或ID設置。"
-				},
-				"color": {
-					"name": "顏色名稱或ID",
-					"description": "要設置的顏色的名稱或ID。"
+				"variants": {
+					"name": "樣式",
+					"description": "要套用的各個樣式的編號，用空格分隔。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "橫幅{{item}}找不到！",
-				"color_not_found": "顏色{{item}}找不到！",
-				"banner_changed": "將橫幅設置為{{name}}！ （{{id}}）"
+				"backpack_not_found": "機器人沒有裝備背飾。",
+				"invalid_backpack": "無法識別機器人的背飾。",
+				"variants_not_found": "機器人的背飾不能更換樣式。",
+				"variants_select": "為 {{type}} 選擇一個樣式：",
+				"changed": "背飾樣式已更換！"
+			}
+		}
+	},
+	"banner": {
+		"config": {
+			"description": "更換機器人的旗幟及其顏色。",
+			"usage": {
+				"query": {
+					"name": "旗幟名稱或 ID",
+					"description": "要裝備的旗幟的名稱或 ID。"
+				},
+				"color": {
+					"name": "顏色名稱或 ID",
+					"description": "要裝備的顏色的名稱或 ID。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"banner_not_found": "找不到與「{{item}}」相符的旗幟。",
+				"color_not_found": "找不到與「{{item}}」相符的顏色。",
+				"banner_changed": "旗幟已更換為 {{name}}！({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "卸下機器人的背包。"
+			"description": "卸下機器人的背飾。"
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "清理背包！"
+				"backpack_cleared": "背飾已卸下！"
 			}
 		}
 	},
 	"clear_emote": {
 		"config": {
-			"description": "停止機器人的舞蹈。"
+			"description": "停止機器人正在做的動作。"
 		},
 		"run": {
 			"msg": {
-				"emote_cleared": "清除了表情！"
+				"emote_cleared": "動作已停止！"
 			}
 		}
 	},
@@ -133,987 +149,1100 @@
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "清除的鞋子！"
+				"shoes_cleared": "鞋子已卸下！"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "卸下機器人的夥伴。"
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "夥伴已卸下！"
 			}
 		}
 	},
 	"copy": {
 		"config": {
-			"description": "複製用戶的化妝品，或者，如果未指定參數，則將化妝品複製。",
+			"description": "複製隊伍成員身上的裝飾品。名稱留空則複製你的。",
 			"usage": {
 				"filter": {
 					"name": "篩選",
 					"options": {
 						"all": "全部",
-						"outfit": "全套服裝",
-						"backpack": "背包",
+						"outfit": "服裝",
+						"backpack": "背飾",
 						"emoji": "表情符號",
-						"emote": "表情",
-						"pickaxe": "Pickaxe",
-						"shoes": "鞋",
-						"sidekick": "搭檔"
+						"emote": "動作",
+						"pickaxe": "鎬",
+						"shoes": "鞋子",
+						"sidekick": "夥伴"
 					},
-					"description": "複製化妝品時要設置的過濾器。"
+					"description": "要複製的內容。"
 				},
 				"query": {
-					"name": "會員名稱或ID",
-					"description": "會員的名稱或ID複製化妝品。"
+					"name": "隊伍成員的名稱或 ID",
+					"description": "要複製的隊伍成員。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "找到了多個成員：",
-				"member_not_found": "成員{{member}}找不到！",
-				"member_not_at_party": "你不是我黨的成員。",
-				"member_copied": "複製{{member}}{{filter}}！",
-				"filter": "使用過濾器{{filter}}"
+				"members_found": "有多名成員相符。請選擇一名：",
+				"member_not_found": "找不到與「{{member}}」相符的隊伍成員。",
+				"member_not_at_party": "你不在我的隊伍中。",
+				"member_copied": "已複製 {{member}}！{{filter}}",
+				"filter": "（篩選：{{filter}}）"
 			}
 		}
 	},
 	"cosmetic": {
 		"config": {
-			"description": "設置機器人的化妝品。",
+			"description": "裝備任意裝飾品：服裝、動作、背飾、鎬等。",
 			"usage": {
 				"query": {
-					"name": "化妝品名稱或ID",
-					"description": "設置化妝品的名稱或ID。"
+					"name": "裝飾品名稱或 ID",
+					"description": "要裝備的裝飾品的名稱或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "找不到化妝品{{query}}找不到！",
-				"cosmetic_changed": "將{{type}}設置為{{name}}！ （{{id}}）"
+				"cosmetic_not_found": "找不到與「{{query}}」相符的裝飾品。",
+				"cosmetic_changed": "{{type}}已更換為 {{name}}！({{id}})",
+				"instrument_select": "為 {{name}} 選擇一種樂器：",
+				"instrument_not_found": "找不到與「{{query}}」相符的樂器。"
 			}
 		}
 	},
 	"cosmetic_info": {
 		"config": {
-			"description": "顯示有​​關化妝品的信息。",
+			"description": "顯示裝飾品的 ID、類型和樣式數量。",
 			"usage": {
 				"query": {
-					"name": "化妝品名稱或ID",
-					"description": "設置化妝品的名稱或ID。"
+					"name": "裝飾品名稱或 ID",
+					"description": "要查詢的裝飾品的名稱或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "找不到化妝品{{query}}找不到！"
+				"cosmetic_not_found": "找不到與「{{query}}」相符的裝飾品。"
 			}
 		}
 	},
 	"emoji": {
 		"config": {
-			"description": "設置機器人的表情符號。",
+			"description": "更換機器人的表情符號。",
 			"usage": {
 				"query": {
-					"name": "表情符號名稱或ID",
-					"description": "要設置的表情符號的名稱或ID。"
+					"name": "表情符號名稱或 ID",
+					"description": "要裝備的表情符號的名稱或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emoji_not_found": "emoji {{query}}找不到！",
-				"emoji_changed": "將表情符號設置為{{name}}！ （{{id}}）"
+				"emoji_not_found": "找不到與「{{query}}」相符的表情符號。",
+				"emoji_changed": "表情符號已更換為 {{name}}！({{id}})"
 			}
 		}
 	},
 	"emote": {
 		"config": {
-			"description": "設置機器人的表情。",
+			"description": "更換機器人的動作。",
 			"usage": {
 				"query": {
-					"name": "表情名稱或ID",
-					"description": "符號的名稱或ID設置。"
+					"name": "動作名稱或 ID",
+					"description": "要裝備的動作的名稱或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emote_not_found": "emote {{query}}找不到！",
-				"emote_changed": "將表情符號設置為{{name}}！ （{{id}}）"
+				"emote_not_found": "找不到與「{{query}}」相符的動作。",
+				"emote_changed": "動作已更換為 {{name}}！({{id}})"
 			}
 		}
 	},
 	"mimic": {
 		"config": {
-			"description": "如果未指定參數，則與用戶相同或與您相同。 使用“停止”停止命令。",
+			"description": "隊伍成員每次更換裝飾品時都會跟著複製。名稱留空則複製你。使用 \"stop\" 結束。",
 			"usage": {
 				"filter": {
 					"name": "篩選",
 					"options": {
 						"all": "全部",
-						"changes": "更改",
+						"changes": "僅新的更改",
 						"outfits": "服裝",
-						"backpacks": "背包",
+						"backpacks": "背飾",
 						"emojis": "表情符號",
-						"emotes": "情緒",
-						"pickaxes": "採摘",
-						"shoes": "鞋",
-						"sidekicks": "搭檔"
+						"emotes": "動作",
+						"pickaxes": "鎬",
+						"shoes": "鞋子",
+						"sidekicks": "夥伴"
 					},
-					"description": "模仿化妝品時要設置的過濾器。"
+					"description": "要複製的內容。"
 				},
 				"query": {
-					"name": "會員名稱或ID",
-					"description": "成員的名稱或ID模仿化妝品。"
+					"name": "隊伍成員的名稱或 ID",
+					"description": "要模仿的隊伍成員。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "找到了多個成員：",
-				"member_not_found": "成員{{query}}找不到！",
-				"member_not_at_party": "你不是我黨的成員。",
-				"mimic_enabled": "啟用模擬{{member}} {{filter}}！",
-				"filter": "使用過濾器{{filter}}"
+				"members_found": "有多名成員相符。請選擇一名：",
+				"member_not_found": "找不到與「{{query}}」相符的隊伍成員。",
+				"member_not_at_party": "你不在我的隊伍中。",
+				"mimic_enabled": "正在模仿 {{member}}！{{filter}}",
+				"filter": "（篩選：{{filter}}）"
 			}
 		}
 	},
 	"new_items": {
 		"config": {
-			"description": "顯示在遊戲中添加的最新化妝品，可以添加一個可選的過濾器，您可以使用“停止”命令停止。",
+			"description": "在機器人身上逐一展示最新的裝飾品。使用 \"stop\" 結束。",
 			"usage": {
 				"filter": {
 					"name": "篩選",
 					"options": {
 						"outfits": "服裝",
-						"backpacks": "背包",
+						"backpacks": "背飾",
 						"emojis": "表情符號",
-						"emotes": "情緒",
-						"pickaxes": "採摘",
-						"shoes": "鞋"
+						"emotes": "動作",
+						"pickaxes": "鎬",
+						"shoes": "鞋子"
 					},
-					"description": "通過顯示項目來設置的過濾器。"
+					"description": "只展示一種裝飾品。"
 				},
 				"random_order": {
 					"name": "隨機順序",
-					"description": "使用隨機訂單而不是按最新訂購。",
+					"description": "以隨機順序展示裝飾品。",
 					"options": {
-						"yes": "是的",
-						"no": "不"
+						"yes": "是",
+						"no": "否"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"type_error": "如果您想要過濾器，請確保有效，只有衣服，背包，表情符號，情緒，拾音器或鞋子。",
-				"cosmetic_fetch_error": "無法獲取最近添加化妝品。",
-				"already_showing": "化妝品已經在顯示，必須首先使用“停止”命令停止。",
-				"showing_cosmetics": "設置所有最近添加的項目... {{filter}}",
-				"filter": "（由{{filter}}過濾）",
-				"ended": "完成了所有最近添加的項目..."
+				"type_error": "沒有這個篩選項。請使用 outfits、backpacks、emojis、emotes、pickaxes 或 shoes。",
+				"cosmetic_fetch_error": "無法載入裝飾品。請稍後再試。",
+				"already_showing": "我已經在展示裝飾品了。請先使用 \"stop\"。",
+				"showing_cosmetics": "正在展示最新的裝飾品... {{filter}}",
+				"filter": "（僅 {{filter}}）",
+				"ended": "完成！這是最後一件。"
 			}
 		}
 	},
 	"outfit": {
 		"config": {
-			"description": "設置機器人的衣服。",
+			"description": "更換機器人的服裝。",
 			"usage": {
 				"query": {
-					"name": "服裝名稱或ID",
-					"description": "要設置的服裝的名稱或ID。"
+					"name": "服裝名稱或 ID",
+					"description": "要裝備的服裝的名稱或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "未找到服裝{{query}}！",
-				"outfit_changed": "將衣服設置為{{name}}！ （{{id}}）"
+				"outfit_not_found": "找不到與「{{query}}」相符的服裝。",
+				"outfit_changed": "服裝已更換為 {{name}}！({{id}})"
 			}
 		}
 	},
 	"outfit_variants": {
 		"config": {
-			"description": "設置服裝的變體。"
+			"description": "更換機器人服裝的樣式。",
+			"usage": {
+				"variants": {
+					"name": "樣式",
+					"description": "要套用的各個樣式的編號，用空格分隔。"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "機器人沒有衣服！",
-				"invalid_outfit": "無效的服裝！",
-				"variants_not_found": "這件衣服沒有變體！",
-				"variants_select": "發送您要選擇{{type}}的變體",
-				"changed": "設置服裝變體！"
+				"outfit_not_found": "機器人沒有裝備服裝。",
+				"invalid_outfit": "無法識別機器人的服裝。",
+				"variants_not_found": "機器人的服裝不能更換樣式。",
+				"variants_select": "為 {{type}} 選擇一個樣式：",
+				"changed": "服裝樣式已更換！"
 			}
 		}
 	},
 	"perfect_timing": {
 		"config": {
-			"description": "設置機器人的化妝品同步。",
+			"description": "在精確的時刻（每 5 秒）裝備裝飾品，讓多個機器人同步進行。",
 			"usage": {
 				"query": {
-					"name": "化妝品名稱或ID",
-					"description": "設置化妝品的名稱或ID。"
+					"name": "裝飾品名稱或 ID",
+					"description": "要裝備的裝飾品的名稱或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "找不到化妝品{{query}}找不到！",
-				"perfect_timing_success": "同步執行完美的時機...",
-				"perfect_timing_done": "將{{value}}同步到{{name}}！ （{{id}}）"
+				"cosmetic_not_found": "找不到與「{{query}}」相符的裝飾品。",
+				"perfect_timing_success": "正在等待精確的時刻...",
+				"perfect_timing_done": "已同步完成：{{name}}！({{id}})"
 			}
 		}
 	},
 	"pickaxe": {
 		"config": {
-			"description": "設置機器人的拾音器。",
+			"description": "更換機器人的鎬。",
 			"usage": {
 				"query": {
-					"name": "選擇名稱或ID",
-					"description": "要設置的Pickaxe的名稱或ID。"
+					"name": "鎬名稱或 ID",
+					"description": "要裝備的鎬的名稱或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "挑選{{query}}找不到！",
-				"pickaxe_changed": "將Pickaxe設置為{{name}}！ （{{id}}）"
+				"pickaxe_not_found": "找不到與「{{query}}」相符的鎬。",
+				"pickaxe_changed": "鎬已更換為 {{name}}！({{id}})"
 			}
 		}
 	},
 	"pickaxe_variants": {
 		"config": {
-			"description": "設置Pickaxe的變體。"
+			"description": "更換機器人鎬的樣式。",
+			"usage": {
+				"variants": {
+					"name": "樣式",
+					"description": "要套用的各個樣式的編號，用空格分隔。"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "機器人沒有拾音器！",
-				"invalid_pickaxe": "無效的Pickaxe！",
-				"variants_not_found": "這個拾音器沒有變體！",
-				"variants_select": "發送您要選擇{{type}}的變體",
-				"changed": "設置Pickaxe變體！"
+				"pickaxe_not_found": "機器人沒有裝備鎬。",
+				"invalid_pickaxe": "無法識別機器人的鎬。",
+				"variants_not_found": "機器人的鎬不能更換樣式。",
+				"variants_select": "為 {{type}} 選擇一個樣式：",
+				"changed": "鎬樣式已更換！"
+			}
+		}
+	},
+	"petcarrier": {
+		"config": {
+			"description": "更換機器人的寵物背包。",
+			"usage": {
+				"query": {
+					"name": "寵物背包名稱或 ID",
+					"description": "要裝備的寵物背包的名稱或 ID。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"petcarrier_not_found": "找不到與「{{query}}」相符的寵物背包。",
+				"petcarrier_changed": "寵物背包已更換為 {{name}}！({{id}})"
 			}
 		}
 	},
 	"preset": {
 		"config": {
-			"description": "設置機器人的預設。 使用“無”去除化妝品。",
+			"description": "一次裝備一整套裝飾品。不想要的請填 \"none\"。",
 			"usage": {
 				"outfit": {
-					"name": "服裝ID",
-					"description": "服裝的身份證。"
+					"name": "服裝 ID",
+					"description": "要裝備的服裝的 ID，或 \"none\"。"
 				},
 				"backpack": {
-					"name": "背包ID",
-					"description": "背包的ID。"
+					"name": "背飾 ID",
+					"description": "要裝備的背飾的 ID，或 \"none\"。"
 				},
 				"pickaxe": {
-					"name": "選擇ID",
-					"description": "Pickaxe的ID。"
+					"name": "鎬 ID",
+					"description": "要裝備的鎬的 ID，或 \"none\"。"
 				},
 				"emote": {
-					"name": "emote id",
-					"description": "表情的ID。"
+					"name": "動作 ID",
+					"description": "要裝備的動作的 ID，或 \"none\"。"
 				},
 				"shoes": {
-					"name": "鞋子ID",
-					"description": "鞋子的身份證。"
+					"name": "鞋子 ID",
+					"description": "要裝備的鞋子的 ID，或 \"none\"。"
 				},
 				"sidekick": {
-					"name": "搭檔ID",
-					"description": "搭檔的ID。"
+					"name": "夥伴 ID",
+					"description": "要裝備的夥伴的 ID，或 \"none\"。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"preset_changed": "設置預設！"
+				"preset_changed": "預設已套用！"
 			}
 		}
 	},
 	"shoes": {
 		"config": {
-			"description": "設置了機器人的鞋子。",
+			"description": "更換機器人的鞋子。",
 			"usage": {
 				"query": {
-					"name": "鞋子或身份證",
-					"description": "要設置的鞋子的名稱或身份證。"
+					"name": "鞋子名稱或 ID",
+					"description": "要裝備的鞋子的名稱或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "鞋子{{query}}找不到！",
-				"shoes_changed": "將鞋子設置為{{name}}！ （{{id}}）"
+				"shoes_not_found": "找不到與「{{query}}」相符的鞋子。",
+				"shoes_changed": "鞋子已更換為 {{name}}！({{id}})"
 			}
 		}
 	},
 	"shoe_variants": {
 		"config": {
-			"description": "設置鞋子變體。"
+			"description": "更換機器人鞋子的樣式。",
+			"usage": {
+				"variants": {
+					"name": "樣式",
+					"description": "要套用的各個樣式的編號，用空格分隔。"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "機器人沒有鞋子！",
-				"invalid_shoes": "無效的鞋子！",
-				"variants_not_found": "這雙鞋沒有變體！",
-				"variants_select": "發送您要選擇{{type}}的變體",
-				"changed": "設置鞋子變體！"
+				"shoes_not_found": "機器人沒有裝備鞋子。",
+				"invalid_shoes": "無法識別機器人的鞋子。",
+				"variants_not_found": "機器人的鞋子不能更換樣式。",
+				"variants_select": "為 {{type}} 選擇一個樣式：",
+				"changed": "鞋子樣式已更換！"
 			}
 		}
 	},
 	"shop_items": {
 		"config": {
-			"description": "顯示物料商店中的化妝品，可以添加一個可選的過濾器，您可以使用“停止”命令停止。",
+			"description": "在機器人身上逐一展示今天的道具商城。使用 \"stop\" 結束。",
 			"usage": {
 				"filter": {
 					"name": "篩選",
 					"options": {
 						"outfits": "服裝",
-						"backpacks": "背包",
+						"backpacks": "背飾",
 						"emojis": "表情符號",
-						"emotes": "情緒",
-						"pickaxes": "採摘",
-						"shoes": "鞋"
+						"emotes": "動作",
+						"pickaxes": "鎬",
+						"shoes": "鞋子"
 					},
-					"description": "通過顯示項目來設置的過濾器。"
+					"description": "只展示一種裝飾品。"
 				},
 				"random_order": {
 					"name": "隨機順序",
-					"description": "使用隨機訂單而不是按最新訂購。",
+					"description": "以隨機順序展示裝飾品。",
 					"options": {
-						"yes": "是的",
-						"no": "不"
+						"yes": "是",
+						"no": "否"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "如果您想要過濾器，請確保有效，只有衣服，背包，表情符號，情緒，拾音器或鞋子。",
-				"fetch_failed": "無法獲取商店物品。",
-				"already_displaying": "化妝品已經在顯示，必須首先使用“停止”命令停止。",
-				"showing_items": "設置商店中的所有項目... {{filter}}",
-				"filter": "（由{{query}}過濾）",
-				"ended": "我已經完成了商店中的所有物品..."
+				"invalid_type": "沒有這個篩選項。請使用 outfits、backpacks、emojis、emotes、pickaxes 或 shoes。",
+				"fetch_failed": "無法載入裝飾品。請稍後再試。",
+				"already_displaying": "我已經在展示裝飾品了。請先使用 \"stop\"。",
+				"showing_items": "正在展示今天的道具商城... {{filter}}",
+				"filter": "（已篩選）",
+				"ended": "完成！這是最後一件。"
+			}
+		}
+	},
+	"track": {
+		"config": {
+			"description": "更換機器人的即興曲目。",
+			"usage": {
+				"query": {
+					"name": "即興曲目名稱或 ID",
+					"description": "要裝備的即興曲目的名稱或 ID。"
+				},
+				"instrument": {
+					"name": "樂器",
+					"description": "要演奏的部分：Drum、Vox、Bass 或 Lead。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"track_not_found": "找不到與「{{query}}」相符的即興曲目。",
+				"track_changed": "即興曲目已更換為 {{name}}（{{instrument}}）！({{id}})",
+				"instrument_select": "為 {{name}} 選擇一種樂器：",
+				"instrument_not_found": "找不到與「{{query}}」相符的樂器。"
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "更換機器人的夥伴。",
+			"usage": {
+				"query": {
+					"name": "夥伴名稱或 ID",
+					"description": "要裝備的夥伴的名稱或 ID。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "找不到與「{{query}}」相符的夥伴。",
+				"sidekick_changed": "夥伴已更換為 {{name}}！({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "更換機器人夥伴的樣式。",
+			"usage": {
+				"variants": {
+					"name": "樣式",
+					"description": "要套用的各個樣式的編號，用空格分隔。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "機器人沒有裝備夥伴。",
+				"invalid_sidekick": "無法識別機器人的夥伴。",
+				"variants_not_found": "機器人的夥伴不能更換樣式。",
+				"variants_select": "為 {{type}} 選擇一個樣式：",
+				"changed": "夥伴樣式已更換！"
 			}
 		}
 	},
 	"stop": {
 		"config": {
-			"description": "停止待處理的操作。"
+			"description": "停止機器人正在做的事：展示裝飾品、模仿他人或做動作。"
 		},
 		"run": {
 			"msg": {
-				"stopped_items": "停止展示物品！",
-				"stopped_mimic": "停止模仿！",
-				"stopped_emote": "停止表情！",
-				"nothing_to_stop": "沒什麼可停止的！"
+				"stopped_items": "已停止展示裝飾品！",
+				"stopped_mimic": "已停止模仿！",
+				"stopped_emote": "動作已停止！",
+				"nothing_to_stop": "沒有需要停止的內容。"
 			}
 		}
 	},
 	"accept_all_friends": {
 		"config": {
-			"description": "接受機器人的所有未決朋友。"
+			"description": "接受機器人收到的所有好友請求。"
 		},
 		"run": {
 			"msg": {
-				"accepting_friends": "接受所有未決的朋友！",
-				"accepted_friends": "接受{{count}}朋友！"
+				"accepting_friends": "正在接受所有好友請求...",
+				"accepted_friends": "已接受的好友請求：{{count}}"
 			}
 		}
 	},
 	"accept_friend": {
 		"config": {
-			"description": "接受朋友請求。",
+			"description": "接受機器人收到的一個好友請求。",
 			"usage": {
 				"query": {
-					"name": "等待朋友的姓名或ID",
-					"description": "朋友的名稱或ID等待接受。"
+					"name": "使用者名稱或 ID",
+					"description": "傳送請求的使用者。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多個朋友：",
-				"friends_not_found": "朋友{{query}}找不到！",
-				"self_request": "等待的朋友請求是我的！",
-				"error": "等待的朋友不接受！",
-				"request_accepted": "等待的朋友{{name}}成功接受！"
+				"multiple_friends_found": "有多名使用者相符。請選擇一名：",
+				"friends_not_found": "找不到「{{query}}」的好友請求。",
+				"self_request": "這個請求是我傳送的，需要對方來接受。",
+				"error": "無法接受好友請求。",
+				"request_accepted": "我和 {{name}} 現在是好友了！"
 			}
 		}
 	},
 	"add_friend": {
 		"config": {
-			"description": "將朋友請求發送給用戶或接受朋友請求。",
+			"description": "向使用者傳送好友請求，或接受對方的請求。",
 			"usage": {
 				"query": {
-					"name": "用戶名或ID",
-					"description": "用戶的名稱或ID要添加。"
+					"name": "使用者名稱或 ID",
+					"description": "要新增為好友的使用者。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多個朋友：",
-				"friends_not_found": "朋友{{query}}找不到！",
-				"already_friends": "已經是朋友！",
-				"error": "無法添加用戶！",
-				"request_sent": "朋友請求發送到{{name}}"
+				"multiple_friends_found": "有多名使用者相符。請選擇一名：",
+				"friends_not_found": "找不到與「{{query}}」相符的使用者。",
+				"already_friends": "我們已經是好友了！",
+				"error": "無法新增該使用者。",
+				"request_sent": "已向 {{name}} 傳送好友請求！"
 			}
 		}
 	},
 	"block_user": {
 		"config": {
-			"description": "阻止用戶。",
+			"description": "封鎖一名使用者。",
 			"usage": {
 				"query": {
-					"name": "用戶名或ID",
-					"description": "用戶的名稱或ID要阻止。"
+					"name": "使用者名稱或 ID",
+					"description": "要封鎖的使用者。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "找到了多個用戶：",
-				"user_not_found": "用戶{{query}}找不到！",
-				"error": "無法阻止{{name}}！",
-				"user_blocked": "用戶{{name}}成功地阻止了！"
+				"multiple_users_found": "有多名使用者相符。請選擇一名：",
+				"user_not_found": "找不到與「{{query}}」相符的使用者。",
+				"error": "無法封鎖 {{name}}。",
+				"user_blocked": "已封鎖 {{name}}。"
 			}
 		}
 	},
 	"decline_all_friends": {
 		"config": {
-			"description": "拒絕了所有尚待機​​器人的朋友。"
+			"description": "拒絕機器人收到的所有好友請求，並取消它傳送的請求。"
 		},
 		"run": {
 			"msg": {
-				"declining_friends": "拒絕所有等待的朋友！",
-				"declined_friends": "拒絕{{count}}朋友！"
+				"declining_friends": "正在移除所有好友請求...",
+				"declined_friends": "已移除的好友請求：{{count}}"
 			}
 		}
 	},
 	"decline_friend": {
 		"config": {
-			"description": "拒絕或中止朋友請求。",
+			"description": "拒絕一個好友請求，或取消機器人傳送的請求。",
 			"usage": {
 				"query": {
-					"name": "等待朋友的姓名或ID",
-					"description": "朋友的名稱或身份證，等待拒絕或流產。"
+					"name": "使用者名稱或 ID",
+					"description": "要拒絕或取消其請求的使用者。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多個朋友：",
-				"friends_not_found": "朋友{{query}}找不到！",
-				"error": "待定的朋友沒有被刪除！",
-				"request_sent": "等待的朋友{{name}}成功地刪除了！"
+				"multiple_friends_found": "有多名使用者相符。請選擇一名：",
+				"friends_not_found": "找不到「{{query}}」的好友請求。",
+				"error": "無法移除好友請求。",
+				"request_sent": "已移除與 {{name}} 的好友請求。"
 			}
 		}
 	},
 	"friend_count": {
 		"config": {
-			"description": "顯示了機器人的朋友的數量。"
+			"description": "顯示機器人的好友、好友請求和已封鎖使用者的數量。"
 		},
 		"run": {
 			"msg": {
-				"info": "我有{{friends}}朋友，{{pending}}待定（{{incoming}}輸入，{{outgoing}}向外發出）和{{blocked}} blocked！"
+				"info": "好友：{{friends}}。請求：{{pending}}（收到 {{incoming}}，傳送 {{outgoing}}）。已封鎖：{{blocked}}。"
 			}
 		}
 	},
 	"invite": {
 		"config": {
-			"description": "邀請朋友或您參加聚會。",
+			"description": "邀請你或一名好友加入機器人的隊伍。",
 			"usage": {
 				"query": {
-					"name": "朋友的姓名或ID",
-					"description": "朋友的名字或ID邀請。"
+					"name": "好友的名稱或 ID",
+					"description": "要邀請的好友。留空則邀請你自己。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"alone": "在與我的聚會上，需要邀請用戶。",
-				"multiple_friends_found": "找到了多個朋友：",
-				"friends_not_found": "朋友{{query}}找不到！",
-				"already_on_party": "{{name}}已經在我的聚會中！",
-				"invite_error": "無法將邀請發送到{{name}}！",
-				"invite_sent": "邀請發送到{{name}}！"
+				"alone": "請告訴我要邀請哪位好友。",
+				"multiple_friends_found": "有多名好友相符。請選擇一名：",
+				"friends_not_found": "找不到與「{{query}}」相符的好友。",
+				"already_on_party": "{{name}} 已經在我的隊伍中了！",
+				"invite_error": "無法邀請 {{name}}。",
+				"invite_sent": "已向 {{name}} 傳送邀請！"
 			}
 		}
 	},
 	"join": {
 		"config": {
-			"description": "加入您的聚會或某些用戶聚會。",
+			"description": "讓機器人加入你或好友的隊伍。",
 			"usage": {
 				"query": {
-					"name": "朋友的姓名或ID",
-					"description": "朋友的姓名或ID加入。"
+					"name": "好友的名稱或 ID",
+					"description": "要加入的好友。留空則加入你的隊伍。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_param": "您需要成為我的朋友或指定朋友！",
-				"multiple_friends_found": "找到了多個朋友：",
-				"friend_not_found": "朋友{{query}}找不到！",
-				"already_on_party": "朋友已經在我的聚會中！",
-				"party_error": "{{name}}沒有聚會！",
-				"join_request_error": "無法將加入請求發送到{{name}}！",
-				"joined": "加入{{name}}！",
-				"join_request_sent": "加入發送到{{name}}的請求！"
+				"invalid_param": "請先加我為好友，或告訴我要加入哪位好友。",
+				"multiple_friends_found": "有多名好友相符。請選擇一名：",
+				"friend_not_found": "找不到與「{{query}}」相符的好友。",
+				"already_on_party": "我們已經在同一個隊伍中了！",
+				"party_error": "{{name}} 不在隊伍中。",
+				"join_request_error": "無法向 {{name}} 傳送加入請求。",
+				"joined": "已加入 {{name}} 的隊伍！",
+				"join_request_sent": "已向 {{name}} 傳送加入請求！"
 			}
 		}
 	},
 	"promote": {
 		"config": {
-			"description": "如果您不指定參數，則會促進會員或使您成為領導者。",
+			"description": "讓你或其他成員成為隊長。",
 			"usage": {
 				"query": {
-					"name": "會員名稱或ID",
-					"description": "黨派的名稱或ID上升。"
+					"name": "隊伍成員的名稱或 ID",
+					"description": "要成為隊長的成員。留空則由你擔任。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多個朋友：",
-				"member_not_found": "成員{{query}}找不到！",
-				"member_not_at_party": "你不是我黨的成員。",
-				"member_promoted": "促進{{name}}！"
+				"multiple_friends_found": "有多名成員相符。請選擇一名：",
+				"member_not_found": "找不到與「{{query}}」相符的隊伍成員。",
+				"member_not_at_party": "你不在我的隊伍中。",
+				"member_promoted": "{{name}} 現在是隊長！",
+				"error": "無法讓 {{name}} 成為隊長。"
 			}
 		}
 	},
 	"remove_all_friends": {
 		"config": {
-			"description": "刪除所有機器人的朋友。 管理員和所有者被排除在外。"
+			"description": "刪除機器人的所有好友，所有者和管理員除外。"
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "刪除所有朋友！",
-				"removed_friends": "刪除了{{count}}朋友！"
+				"removing_friends": "正在刪除所有好友...",
+				"removed_friends": "已刪除的好友：{{count}}"
 			}
 		}
 	},
 	"remove_friend": {
 		"config": {
-			"description": "刪除了機器人的朋友。",
+			"description": "刪除機器人的一名好友。",
 			"usage": {
 				"query": {
-					"name": "朋友的姓名或ID",
-					"description": "朋友的姓名或ID要刪除。"
+					"name": "好友的名稱或 ID",
+					"description": "要刪除的好友。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多個朋友：",
-				"friend_not_found": "朋友{{query}}找不到！",
-				"error": "無法刪除{{name}}！",
-				"friend_removed": "朋友{{name}}成功刪除了！"
+				"multiple_friends_found": "有多名好友相符。請選擇一名：",
+				"friend_not_found": "找不到與「{{query}}」相符的好友。",
+				"error": "無法刪除 {{name}}。",
+				"friend_removed": "我和 {{name}} 不再是好友了。"
 			}
 		}
 	},
 	"unblock_all_users": {
 		"config": {
-			"description": "解散機器人的所有阻止用戶。"
+			"description": "解除機器人封鎖的所有使用者。"
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "解除所有阻止用戶！",
-				"removed_friends": "未阻止{{count}}阻止用戶！"
+				"unblocking_friends": "正在解除封鎖... {{count}}"
 			}
 		}
 	},
 	"unblock_user": {
 		"config": {
-			"description": "解開用戶。",
+			"description": "解除對一名使用者的封鎖。",
 			"usage": {
 				"query": {
-					"name": "用戶名或ID",
-					"description": "用戶的名稱或ID取消阻止。"
+					"name": "使用者名稱或 ID",
+					"description": "要解除封鎖的使用者。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "找到了多個用戶：",
-				"user_not_found": "用戶{{query}}找不到！",
-				"error": "不能解開{{name}}！",
-				"user_unblocked": "用戶{{name}}成功地取消了封鎖！"
+				"multiple_users_found": "有多名使用者相符。請選擇一名：",
+				"user_not_found": "找不到與「{{query}}」相符的使用者。",
+				"error": "無法解除對 {{name}} 的封鎖。",
+				"user_unblocked": "已解除對 {{name}} 的封鎖。"
 			}
 		}
 	},
 	"user_info": {
 		"config": {
-			"description": "顯示指定用戶的信息。",
+			"description": "顯示使用者的 Epic Games ID 和已關聯的帳號。",
 			"usage": {
 				"query": {
-					"name": "用戶名或ID",
-					"description": "用戶的名稱或ID。"
+					"name": "使用者名稱或 ID",
+					"description": "要查詢的使用者。留空則查看你自己的資訊。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "找到了多個用戶：",
-				"user_not_found": "用戶{{query}}找不到！"
+				"multiple_users_found": "有多名使用者相符。請選擇一名：",
+				"user_not_found": "找不到與「{{query}}」相符的使用者。"
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "只有tnfangel可以訪問此命令。"
+				"unauthorized_error": "只有 tnfAngel 才能使用此指令。"
 			}
 		}
 	},
 	"help": {
 		"config": {
-			"description": "顯示幫助和指揮面板。",
+			"description": "顯示所有指令，或某個指令的用法。",
 			"usage": {
 				"query": {
-					"name": "命令的名稱或ID",
-					"description": "命令的名稱或ID獲得詳細幫助。"
+					"name": "指令",
+					"description": "需要幫助的指令。"
 				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "向聚會發送消息。",
+			"description": "向隊伍聊天傳送訊息。",
 			"usage": {
 				"message": {
 					"name": "訊息",
-					"description": "將發送給聚會的消息。"
+					"description": "要傳送的訊息。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "向聚會發送消息"
+				"success": "訊息已傳送！"
 			}
 		}
 	},
 	"ping": {
 		"config": {
-			"description": "顯示機器人的延遲。"
+			"description": "顯示機器人的回應時間。"
 		},
 		"run": {
 			"msg": {
-				"measuring": "測量...",
-				"info": "p！ {{time}} MS"
+				"measuring": "正在測量...",
+				"info": "Pong! {{time}}ms"
 			}
 		}
 	},
 	"prev": {
 		"config": {
-			"description": "執行上一個命令。"
+			"description": "再次執行上一個指令。"
 		},
 		"run": {
 			"msg": {
-				"not_found": "以前的命令尚未執行！"
+				"not_found": "沒有可以重複的上一個指令。"
 			}
 		}
 	},
 	"restart_bot": {
 		"config": {
-			"description": "重新啟動當前機器人。"
+			"description": "重新啟動此機器人。"
 		},
 		"run": {
 			"msg": {
-				"success": "機器人現在正在重新啟動！"
+				"success": "正在重新啟動機器人..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "重新啟動當前類別。"
+			"description": "重新啟動此機器人所在分類中的所有機器人。"
 		},
 		"run": {
 			"msg": {
-				"success": "該類別正在重新啟動！"
+				"success": "正在重新啟動分類...",
+				"error": "無法從這裡重新啟動分類。"
 			}
 		}
 	},
 	"restart_shard": {
 		"config": {
-			"description": "重新啟動當前的碎片。"
+			"description": "重新啟動此機器人所在的分片，即一起執行的一組機器人。"
 		},
 		"run": {
 			"msg": {
-				"success": "碎片現在正在重新啟動！",
-				"error": "抱歉，該機器人在碎片中沒有運行。"
+				"success": "正在重新啟動分片...",
+				"error": "此機器人沒有在分片中執行。"
 			}
 		}
 	},
 	"send": {
 		"config": {
-			"description": "將命令發送到指定機器人。",
+			"description": "在你的另一個機器人上執行指令。",
 			"usage": {
 				"bot": {
-					"name": "機器人ID",
-					"description": "機器人ID發送命令。"
+					"name": "機器人 ID",
+					"description": "要執行指令的機器人的 ID。"
 				},
 				"command": {
-					"name": "命令",
-					"description": "該命令要在機器人中執行。"
+					"name": "指令",
+					"description": "要執行的指令。"
 				},
 				"args": {
-					"name": "爭論",
-					"description": "需要該命令的論點。"
+					"name": "參數",
+					"description": "如果指令需要，填寫指令後面的內容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "將命令發送到bot {{user}}"
+				"sending_command": "正在向機器人 {{user}} 傳送指令..."
 			}
 		}
 	},
 	"send_all": {
 		"config": {
-			"description": "向所有機器人發送命令。",
+			"description": "在你的所有機器人上執行指令。",
 			"usage": {
 				"command": {
-					"name": "命令",
-					"description": "該命令要在機器人中執行。"
+					"name": "指令",
+					"description": "要執行的指令。"
 				},
 				"args": {
-					"name": "爭論",
-					"description": "需要該命令的論點。"
+					"name": "參數",
+					"description": "如果指令需要，填寫指令後面的內容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "將命令發送到所有機器人..."
+				"sending_command": "正在向你的所有機器人傳送指令..."
 			}
 		}
 	},
 	"send_category": {
 		"config": {
-			"description": "將命令發送到機器人類別。",
+			"description": "在此機器人所在分類的所有機器人上執行指令。",
 			"usage": {
 				"command": {
-					"name": "命令",
-					"description": "該命令要在機器人中執行。"
+					"name": "指令",
+					"description": "要執行的指令。"
 				},
 				"args": {
-					"name": "爭論",
-					"description": "需要該命令的論點。"
+					"name": "參數",
+					"description": "如果指令需要，填寫指令後面的內容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "將命令發送到我的碎片中的所有機器人...",
-				"error": "抱歉，此機器人在類別內沒有運行。"
+				"sending_command": "正在向我所在分類的所有機器人傳送指令...",
+				"error": "此機器人不在任何分類中。"
 			}
 		}
 	},
 	"send_number": {
 		"config": {
-			"description": "將命令發送到指定數量的機器人。",
+			"description": "在你指定數量的機器人上執行指令。",
 			"usage": {
 				"number": {
-					"name": "機器人數",
-					"description": "發送命令的機器人數。"
+					"name": "機器人數量",
+					"description": "有多少個機器人要執行指令。"
 				},
 				"command": {
-					"name": "命令",
-					"description": "該命令要在機器人中執行。"
+					"name": "指令",
+					"description": "要執行的指令。"
 				},
 				"args": {
-					"name": "爭論",
-					"description": "需要該命令的論點。"
+					"name": "參數",
+					"description": "如果指令需要，填寫指令後面的內容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"count_negative": "這個數字必須大於0！",
-				"sending_command": "將命令發送到{{number}} bot ..."
+				"count_negative": "數字必須至少為 1。",
+				"sending_command": "正在向你的機器人傳送指令...（{{number}}）"
 			}
 		}
 	},
 	"send_party": {
 		"config": {
-			"description": "向共享同一方的所有機器人發送命令。",
+			"description": "在此隊伍中你的所有機器人上執行指令。",
 			"usage": {
 				"command": {
-					"name": "命令",
-					"description": "該命令要在機器人中執行。"
+					"name": "指令",
+					"description": "要執行的指令。"
 				},
 				"args": {
-					"name": "爭論",
-					"description": "需要該命令的論點。"
+					"name": "參數",
+					"description": "如果指令需要，填寫指令後面的內容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "將命令發送到我的聚會中的所有機器人..."
+				"sending_command": "正在向我隊伍中的所有機器人傳送指令..."
 			}
 		}
 	},
 	"send_shard": {
 		"config": {
-			"description": "將命令發送到機器人的碎片。",
+			"description": "在此機器人所在分片的所有機器人上執行指令。",
 			"usage": {
 				"command": {
-					"name": "命令",
-					"description": "該命令要在機器人中執行。"
+					"name": "指令",
+					"description": "要執行的指令。"
 				},
 				"args": {
-					"name": "爭論",
-					"description": "需要該命令的論點。"
+					"name": "參數",
+					"description": "如果指令需要，填寫指令後面的內容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "將命令發送到我的碎片中的所有機器人..."
+				"sending_command": "正在向我所在分片的所有機器人傳送指令..."
 			}
 		}
 	},
 	"set_status": {
 		"config": {
-			"description": "設置機器人狀態",
+			"description": "更改好友在機器人名稱下方看到的狀態訊息。",
 			"usage": {
 				"status": {
-					"name": "地位",
-					"description": "機器人的新狀態。"
+					"name": "狀態",
+					"description": "新的狀態訊息。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "狀態設置成功！"
+				"success": "狀態已更改！"
 			}
 		}
 	},
 	"whisper": {
 		"config": {
-			"description": "向朋友發送私人消息。",
+			"description": "向機器人的一名好友傳送私訊。",
 			"usage": {
 				"query": {
-					"name": "朋友的姓名或ID",
-					"description": "朋友的姓名或ID發送私人消息。"
+					"name": "好友的名稱或 ID",
+					"description": "接收訊息的好友。"
 				},
 				"message": {
 					"name": "訊息",
-					"description": "發送給朋友的消息。"
+					"description": "要傳送的訊息。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多個朋友：",
-				"friend_not_found": "朋友{{query}}找不到！",
-				"whisper_sent": "發送到{{name}}！"
+				"multiple_friends_found": "有多名好友相符。請選擇一名：",
+				"friend_not_found": "找不到與「{{query}}」相符的好友。",
+				"whisper_sent": "已向 {{name}} 傳送訊息！"
 			}
 		}
 	},
 	"bp_level": {
 		"config": {
-			"description": "設置機器人的戰鬥級別。",
+			"description": "更改機器人顯示的戰鬥通行證等級。",
 			"usage": {
 				"level": {
 					"name": "等級",
-					"description": "戰鬥通行證的設定水平。"
+					"description": "要顯示的等級。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"bp_level_set": "將戰鬥傳球級別設置為{{level}}！"
+				"bp_level_set": "戰鬥通行證等級已更改為 {{level}}！",
+				"error": "無法更改戰鬥通行證等級。"
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "清除自定義對接密鑰。"
+			"description": "移除自訂配對金鑰。"
 		},
 		"run": {
 			"msg": {
-				"success": "清除了自定義對接密鑰！"
+				"success": "自訂配對金鑰已移除！"
 			}
 		}
 	},
 	"crowns": {
 		"config": {
-			"description": "設置機器人冠。",
+			"description": "更改機器人顯示的勝利皇冠數量。",
 			"usage": {
 				"crowns": {
 					"name": "皇冠",
-					"description": "冠冕。"
+					"description": "要顯示的皇冠數量。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "將皇冠設置為{{crowns}}！"
+				"success": "皇冠數量已更改為 {{crowns}}！"
 			}
 		}
 	},
 	"hide": {
 		"config": {
-			"description": "隱藏派對的球員，或者如果您不指定參數，則會隱藏您。",
+			"description": "在大廳中隱藏你或其他隊伍成員。",
 			"usage": {
 				"query": {
-					"name": "會員名稱或ID",
-					"description": "黨員的名稱或ID隱藏。"
+					"name": "隊伍成員的名稱或 ID",
+					"description": "要隱藏的成員。留空則隱藏你自己。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多個朋友：",
-				"member_not_found": "成員{{query}}找不到！",
-				"member_not_at_party": "你不是我黨的成員。",
-				"success": "隱藏{{name}}！"
+				"multiple_friends_found": "有多名成員相符。請選擇一名：",
+				"member_not_found": "找不到與「{{query}}」相符的隊伍成員。",
+				"member_not_at_party": "你不在我的隊伍中。",
+				"success": "已隱藏 {{name}}！",
+				"error": "無法隱藏 {{name}}。"
 			}
 		}
 	},
 	"hide_all": {
 		"config": {
-			"description": "隱藏了聚會中的所有球員。"
+			"description": "隱藏隊伍中的所有人。"
 		},
 		"run": {
 			"msg": {
-				"success": "隱藏所有成員！"
+				"success": "已隱藏所有人！",
+				"error": "無法隱藏隊伍成員。"
 			}
 		}
 	},
 	"kick": {
 		"config": {
-			"description": "踢是聚會的球員。",
+			"description": "將一名成員踢出隊伍。",
 			"usage": {
 				"query": {
-					"name": "會員名稱或ID",
-					"description": "該黨成員的名字或ID踢。"
+					"name": "隊伍成員的名稱或 ID",
+					"description": "要踢出的成員。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多個朋友：",
-				"member_not_found": "成員{{query}}找不到！",
-				"success": "踢{{name}}！"
+				"multiple_friends_found": "有多名成員相符。請選擇一名：",
+				"member_not_found": "找不到與「{{query}}」相符的隊伍成員。",
+				"success": "已踢出 {{name}}！",
+				"error": "無法踢出 {{name}}。"
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "踢派對中的所有球員。"
+			"description": "將所有人踢出隊伍，你、白名單使用者和你的機器人除外。"
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "踢{{name}}！",
-				"success": "完成所有成員！"
+				"user_kicked": "已踢出 {{name}}！",
+				"success": "完成！其他人都已被踢出。",
+				"error": "無法踢出 {{name}}。"
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "機器人離開聚會。"
+			"description": "讓機器人離開隊伍。"
 		},
 		"run": {
 			"msg": {
@@ -1123,199 +1252,1257 @@
 	},
 	"level": {
 		"config": {
-			"description": "設置機器人級別。",
+			"description": "更改機器人顯示的等級。",
 			"usage": {
 				"level": {
 					"name": "等級",
-					"description": "要設置的級別。"
+					"description": "要顯示的等級。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "將級別設置為{{level}}！"
+				"success": "等級已更改為 {{level}}！"
 			}
 		}
 	},
 	"match": {
 		"config": {
-			"description": "設定州玩遊戲。",
+			"description": "讓機器人看起來正在比賽中。",
 			"usage": {
 				"number": {
-					"name": "球員數量",
-					"description": "遊戲中的玩家數量。"
+					"name": "剩餘玩家",
+					"description": "要顯示的剩餘玩家數量。留空則隨機。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "設置狀態！"
+				"success": "我現在看起來正在比賽中！"
 			}
 		}
 	},
 	"party_info": {
 		"config": {
-			"description": "顯示有​​關聚會的信息。"
+			"description": "顯示隊伍的 ID、人數、遊戲模式和成員。"
 		}
 	},
 	"playlist": {
 		"config": {
-			"description": "設置黨的播放列表。",
+			"description": "更改隊伍的遊戲模式。",
 			"usage": {
 				"query": {
-					"name": "播放列表的名稱或ID",
-					"description": "要設置的播放列表的名稱或ID。"
+					"name": "遊戲模式或島嶼代碼",
+					"description": "遊戲模式的名稱、ID 或島嶼代碼。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "錯誤設置播放列表！",
-				"success": "將播放列表設置為{{query}}！"
+				"error": "無法設定該遊戲模式。",
+				"success": "遊戲模式已更改為 {{query}}！"
 			}
 		}
 	},
 	"privacy": {
 		"config": {
-			"description": "設定黨的隱私。",
+			"description": "將隊伍設為公開或私密。",
 			"usage": {
 				"privacy": {
 					"name": "隱私",
 					"options": {
-						"public": "民眾",
-						"private": "私人的"
+						"public": "公開",
+						"private": "私密"
 					},
-					"description": "政黨設定的隱私。"
+					"description": "誰可以加入隊伍。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "將政黨隱私設置為{{privacy}}！",
-				"error": "無效的隱私，必須是公共或私人的！"
+				"success": "隊伍隱私：{{privacy}}",
+				"error": "請使用 public 或 private。"
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "設置機器人等級。",
+			"description": "更改機器人顯示的段位。",
 			"usage": {
 				"rank": {
-					"name": "秩",
-					"description": "等級。"
+					"name": "段位",
+					"description": "要顯示的段位編號。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "將等級設置為{{rank}}！"
+				"success": "段位已更改為 {{rank}}！"
 			}
 		}
 	},
 	"ready": {
 		"config": {
-			"description": "設置國家準備就緒。"
+			"description": "將機器人標記為已準備。"
 		},
 		"run": {
 			"msg": {
-				"warning": "警告：如果您想發起對接會，請不要使用此命令！ 只要自己打個準備就緒，我會自動打擊。",
-				"success": "準備好！"
+				"warning": "開始遊戲不需要這個指令：你點選準備，我也會跟著準備。",
+				"success": "已準備！"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "向聚會聊天發送消息。",
+			"description": "向隊伍聊天傳送訊息。",
 			"usage": {
 				"message": {
 					"name": "訊息",
-					"description": "將發送給聚會的消息。"
+					"description": "要傳送的訊息。"
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "在隊伍語音聊天中播放聲音。",
+			"usage": {
+				"sound": {
+					"name": "聲音",
+					"description": "預設聲音的名稱，或你自己聲音的 ID。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "此機器人的語音聊天已關閉。",
+				"party_empty": "隊伍中沒有人能聽到。",
+				"play_failed": "無法播放聲音：{{error}}",
+				"sound_not_found": "找不到與「{{query}}」相符的聲音。",
+				"playing": "正在播放聲音！（{{seconds}} 秒）"
 			}
 		}
 	},
 	"set_custom_key": {
 		"config": {
-			"description": "設置一個自定義對接密鑰。",
+			"description": "設定自訂配對金鑰。",
 			"usage": {
 				"key": {
-					"name": "自定義密鑰",
-					"description": "要設置的自定義對接鍵。"
+					"name": "自訂金鑰",
+					"description": "要使用的自訂配對金鑰。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "設置自定義對接密鑰！"
+				"success": "自訂配對金鑰已設定！"
 			}
 		}
 	},
 	"show": {
 		"config": {
-			"description": "在聚會中顯示隱藏的玩家，或者向您展示您是否沒有指定參數。",
+			"description": "重新顯示你或其他被隱藏的隊伍成員。",
 			"usage": {
 				"query": {
-					"name": "會員名稱或ID",
-					"description": "該黨成員的名稱或ID顯示。"
+					"name": "隊伍成員的名稱或 ID",
+					"description": "要顯示的成員。留空則顯示你自己。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多個朋友：",
-				"member_not_found": "成員{{query}}找不到！",
-				"member_not_at_party": "你不是我黨的成員。",
-				"success": "顯示{{name}}！"
+				"multiple_friends_found": "有多名成員相符。請選擇一名：",
+				"member_not_found": "找不到與「{{query}}」相符的隊伍成員。",
+				"member_not_at_party": "你不在我的隊伍中。",
+				"success": "已重新顯示 {{name}}！"
 			}
 		}
 	},
 	"show_all": {
 		"config": {
-			"description": "展示聚會中所有隱藏的球員。"
+			"description": "重新顯示所有被隱藏的隊伍成員。"
 		},
 		"run": {
 			"msg": {
-				"success": "顯示所有成員！"
+				"success": "已重新顯示所有人！"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "設定國家參加。"
+			"description": "讓機器人參加下一場比賽。"
 		},
 		"run": {
 			"msg": {
-				"success": "坐在..."
+				"success": "我會參加下一場比賽！"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "設定國家不參加。"
+			"description": "讓機器人不參加下一場比賽。"
 		},
 		"run": {
 			"msg": {
-				"success": "坐..."
+				"success": "這一場我不參加！"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "設定州不玩遊戲。"
+			"description": "讓機器人不再看起來正在比賽中。"
 		},
 		"run": {
 			"msg": {
-				"success": "刪除了比賽狀態！"
+				"success": "我看起來不再是在比賽中了！"
 			}
 		}
 	},
 	"unready": {
 		"config": {
-			"description": "設置國家未準備就緒。"
+			"description": "將機器人標記為未準備。"
 		},
 		"run": {
 			"msg": {
-				"success": "還沒準備好！"
+				"success": "未準備！"
+			}
+		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "根據條件執行兩個分支中的一個。",
+				"usage": {
+					"condition": {
+						"name": "條件",
+						"description": "要檢查的條件（真或假）。"
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "條件為真時執行。"
+					},
+					"false": {
+						"description": "條件為假時執行。"
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "按機率執行兩個分支中的一個。",
+				"usage": {
+					"percentage": {
+						"name": "機率",
+						"description": "成功的機率，0 到 100。"
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "成功時執行。"
+					},
+					"failure": {
+						"description": "失敗時執行。"
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "同時執行兩個分支。",
+				"outputs": {
+					"out1": {
+						"description": "第一個分支。"
+					},
+					"out2": {
+						"description": "第二個分支。"
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "依序執行各個分支。",
+				"outputs": {
+					"seq1": {
+						"description": "第一個分支。"
+					},
+					"seq2": {
+						"description": "第二個分支。"
+					},
+					"seq3": {
+						"description": "第三個分支。"
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "執行情況與某個值相符的分支。",
+				"usage": {
+					"value": {
+						"name": "值",
+						"description": "要檢查的值。"
+					},
+					"case1": {
+						"name": "情況 1",
+						"description": "情況 1 的值。"
+					},
+					"case2": {
+						"name": "情況 2",
+						"description": "情況 2 的值。"
+					},
+					"case3": {
+						"name": "情況 3",
+						"description": "情況 3 的值。"
+					},
+					"case4": {
+						"name": "情況 4",
+						"description": "情況 4 的值。"
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "值與情況 1 相符時執行。"
+					},
+					"out2": {
+						"description": "值與情況 2 相符時執行。"
+					},
+					"out3": {
+						"description": "值與情況 3 相符時執行。"
+					},
+					"out4": {
+						"description": "值與情況 4 相符時執行。"
+					},
+					"default": {
+						"description": "沒有任何情況相符時執行。"
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "先執行一次，然後在滿足條件時重複。",
+				"usage": {
+					"variable": {
+						"name": "變數名稱",
+						"description": "要檢查的變數。"
+					},
+					"operator": {
+						"name": "運算子",
+						"description": "如何比較這兩個值。"
+					},
+					"value": {
+						"name": "預期值",
+						"description": "用來比較的值。"
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "要重複的步驟。"
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "對清單中的每一項執行一個分支。",
+				"usage": {
+					"items": {
+						"name": "項目",
+						"description": "要使用的清單。"
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "目前項目。"
+					},
+					"index": {
+						"description": "目前項目的位置。"
+					},
+					"loop": {
+						"description": "對每個項目執行。"
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "對範圍內的每個數字執行一個分支。",
+				"usage": {
+					"start": {
+						"name": "開始",
+						"description": "範圍的第一個數字。"
+					},
+					"end": {
+						"name": "結束",
+						"description": "範圍的最後一個數字。"
+					},
+					"step": {
+						"name": "步長",
+						"description": "每次增加多少。"
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "目前數字。"
+					},
+					"loop": {
+						"description": "對每個數字執行。"
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "多次重複一個分支。",
+				"usage": {
+					"times": {
+						"name": "次數",
+						"description": "要重複多少次。"
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "目前重複的序號。"
+					},
+					"loop": {
+						"description": "每次重複時執行。"
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "重複執行，直到變數滿足條件。",
+				"usage": {
+					"variable": {
+						"name": "變數名稱",
+						"description": "要檢查的變數。"
+					},
+					"operator": {
+						"name": "運算子",
+						"description": "如何比較這兩個值。"
+					},
+					"value": {
+						"name": "預期值",
+						"description": "用來比較的值。"
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "條件為假時執行。"
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "變數滿足條件時重複執行。",
+				"usage": {
+					"variable": {
+						"name": "變數名稱",
+						"description": "要檢查的變數。"
+					},
+					"operator": {
+						"name": "運算子",
+						"description": "如何比較這兩個值。"
+					},
+					"value": {
+						"name": "預期值",
+						"description": "用來比較的值。"
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "條件為真時執行。"
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "取得清單中某個位置的項目。",
+				"usage": {
+					"items": {
+						"name": "項目",
+						"description": "要使用的清單。"
+					},
+					"index": {
+						"name": "位置",
+						"description": "項目的位置，從 0 開始。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "該位置的項目。"
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "將兩段文字合併為一段。",
+				"usage": {
+					"array1": {
+						"name": "第一個清單",
+						"description": "起始清單。"
+					},
+					"array2": {
+						"name": "第二個清單",
+						"description": "要新增到末尾的清單。"
+					},
+					"text1": {
+						"name": "第一段文字",
+						"description": "起始文字。"
+					},
+					"text2": {
+						"name": "第二段文字",
+						"description": "要新增到末尾的文字（可選）。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "合併後的文字。"
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "將清單中的項目合併為一段文字。",
+				"usage": {
+					"delimiter": {
+						"name": "分隔符",
+						"description": "放在項目之間的文字。"
+					},
+					"items": {
+						"name": "項目",
+						"description": "要合併的項目。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "合併後的文字。"
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "統計清單中的項目數。",
+				"usage": {
+					"items": {
+						"name": "項目",
+						"description": "要使用的清單。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "項目數量。"
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "從清單中隨機選擇一個項目。",
+				"usage": {
+					"list": {
+						"name": "清單",
+						"description": "要使用的清單。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "選中的項目。"
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "在清單末尾新增一個項目。",
+				"usage": {
+					"items": {
+						"name": "項目",
+						"description": "要使用的清單。"
+					},
+					"item": {
+						"name": "項目",
+						"description": "要新增的項目。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "新增了項目的新清單。"
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "將使用者新增到機器人的某個清單：黑名單、白名單、管理員、所有者，或從不自動新增的好友。",
+				"usage": {
+					"list": {
+						"name": "清單",
+						"description": "要將使用者新增到的清單。"
+					},
+					"user": {
+						"name": "使用者",
+						"description": "使用者名稱或 Epic Games ID。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "使用者是否已新增。"
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "將使用者新增到機器人的某個清單：黑名單、白名單、管理員、所有者，或從不自動新增的好友。",
+				"usage": {
+					"list": {
+						"name": "清單",
+						"description": "要將使用者新增到的清單。"
+					},
+					"user": {
+						"name": "使用者",
+						"description": "使用者名稱或 Epic Games ID。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "使用者是否已新增。"
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "取得機器人封鎖的使用者的 Epic Games ID。",
+				"outputs": {
+					"result": {
+						"description": "已封鎖使用者的清單。"
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "尋找一名隊伍成員。",
+				"usage": {
+					"query": {
+						"name": "隊伍成員",
+						"description": "使用者名稱或 Epic Games ID。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "找到的隊伍成員。"
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "取得機器人好友的 Epic Games ID。",
+				"outputs": {
+					"result": {
+						"description": "好友清單。"
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "取得機器人某個清單（例如白名單）中的 Epic Games ID。",
+				"usage": {
+					"list": {
+						"name": "清單",
+						"description": "要取得的清單。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "使用者清單。"
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "取得機器人隊伍的成員。",
+				"outputs": {
+					"result": {
+						"description": "隊伍成員清單。"
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "取得機器人待處理好友請求的 Epic Games ID。",
+				"usage": {
+					"direction": {
+						"name": "方向",
+						"description": "收到或傳送的請求。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "好友請求清單。"
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "取得物件的一個屬性。",
+				"usage": {
+					"object": {
+						"name": "物件",
+						"description": "要使用的物件。"
+					},
+					"key": {
+						"name": "屬性",
+						"description": "屬性的名稱。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "屬性的值。"
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "取得物件所有屬性的名稱。",
+				"usage": {
+					"object": {
+						"name": "物件",
+						"description": "要使用的物件。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "名稱清單。"
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "更改物件的屬性，或新增該屬性。",
+				"usage": {
+					"object": {
+						"name": "物件",
+						"description": "要使用的物件。"
+					},
+					"key": {
+						"name": "屬性",
+						"description": "屬性的名稱。"
+					},
+					"value": {
+						"name": "值",
+						"description": "新的值。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "更新後的物件。"
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "取得物件所有屬性的值。",
+				"usage": {
+					"object": {
+						"name": "物件",
+						"description": "要使用的物件。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "值的清單。"
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "將每個單字的首字母大寫。",
+				"usage": {
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文字。"
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "檢查文字是否以另一段文字結尾。",
+				"usage": {
+					"search": {
+						"name": "尋找的文字",
+						"description": "要尋找的文字。"
+					},
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "是否找到。"
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "檢查文字是否包含另一段文字。",
+				"usage": {
+					"search": {
+						"name": "尋找的文字",
+						"description": "要尋找的文字。"
+					},
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "是否找到。"
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "統計文字中的字元數。",
+				"usage": {
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "字元數量。"
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "將文字轉換為小寫。",
+				"usage": {
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文字。"
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "在文字末尾新增字元，直到達到指定長度。",
+				"usage": {
+					"length": {
+						"name": "長度",
+						"description": "要達到的長度。"
+					},
+					"fill": {
+						"name": "填充內容",
+						"description": "要新增的字元。"
+					},
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文字。"
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "在文字開頭新增字元，直到達到指定長度。",
+				"usage": {
+					"length": {
+						"name": "長度",
+						"description": "要達到的長度。"
+					},
+					"fill": {
+						"name": "填充內容",
+						"description": "要新增的字元。"
+					},
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文字。"
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "多次重複一段文字。",
+				"usage": {
+					"count": {
+						"name": "次數",
+						"description": "要重複多少次。"
+					},
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文字。"
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "用另一段文字替換部分文字。",
+				"usage": {
+					"search": {
+						"name": "尋找的文字",
+						"description": "要尋找的文字。"
+					},
+					"replacement": {
+						"name": "替換內容",
+						"description": "用來替換的文字。"
+					},
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文字。"
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "反轉文字。",
+				"usage": {
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文字。"
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "拆分文字並返回其中一部分；未指定位置時返回所有部分。",
+				"usage": {
+					"delimiter": {
+						"name": "分隔符",
+						"description": "用來拆分的字元。"
+					},
+					"index": {
+						"name": "位置",
+						"description": "該部分的位置，從 0 開始。"
+					},
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "該部分，或所有部分的清單。"
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "檢查文字是否以另一段文字開頭。",
+				"usage": {
+					"search": {
+						"name": "尋找的文字",
+						"description": "要尋找的文字。"
+					},
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "是否找到。"
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "截取文字的一部分。",
+				"usage": {
+					"start": {
+						"name": "開始",
+						"description": "該部分開始的位置。"
+					},
+					"end": {
+						"name": "結束",
+						"description": "該部分結束的位置。"
+					},
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "文字的一部分。"
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "去除文字開頭和末尾的空格。",
+				"usage": {
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文字。"
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "將文字轉換為大寫。",
+				"usage": {
+					"text": {
+						"name": "文字",
+						"description": "要使用的文字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文字。"
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "比較兩個值並返回真或假。",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "第一個值。"
+					},
+					"operator": {
+						"name": "運算子",
+						"description": "如何比較這兩個值。"
+					},
+					"b": {
+						"name": "B",
+						"description": "第二個值。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "比較結果是否為真。"
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "檢查值是否存在且不為空。",
+				"usage": {
+					"value": {
+						"name": "值",
+						"description": "要檢查的值。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "存在且不為空時為真。"
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "在主控台中寫入一條訊息。",
+				"usage": {
+					"message": {
+						"name": "訊息",
+						"description": "要寫入的訊息。"
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "進行簡單的計算。",
+				"usage": {
+					"operation": {
+						"name": "運算",
+						"description": "要進行的運算：+、-、*、/ 或 %。"
+					},
+					"a": {
+						"name": "A",
+						"description": "第一個數字。"
+					},
+					"b": {
+						"name": "B",
+						"description": "第二個數字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "計算結果。"
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "在兩個數字之間隨機選擇一個數字。",
+				"usage": {
+					"min": {
+						"name": "最小值",
+						"description": "最小的數字。"
+					},
+					"max": {
+						"name": "最大值",
+						"description": "最大的數字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "隨機數字。"
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "回覆使用者。",
+				"usage": {
+					"message": {
+						"name": "訊息",
+						"description": "要傳送的回覆。"
+					},
+					"format": {
+						"name": "格式",
+						"description": "回覆的格式。"
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "已傳送的訊息。"
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "等待一段時間再繼續（最長 24 小時）。",
+				"usage": {
+					"delay": {
+						"name": "等待時間",
+						"description": "要等待的時間，例如 10s、5m 或 2h（最長 24h）。"
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "刪除一個變數。\"Previous Result\" 和 \"Previous Success\" 保持不變。",
+				"usage": {
+					"name": {
+						"name": "名稱",
+						"description": "要刪除的變數。"
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "檢查變數是否存在且有值。",
+				"usage": {
+					"name": {
+						"name": "名稱",
+						"description": "要檢查的變數。"
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "存在且不為空時為真。"
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "建立或更改一個變數。\"Previous Result\" 和 \"Previous Success\" 保持不變。",
+				"usage": {
+					"name": {
+						"name": "名稱",
+						"description": "要建立或更改的變數。"
+					},
+					"value": {
+						"name": "值",
+						"description": "要儲存的值。"
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "已儲存的值。"
+					}
+				}
 			}
 		}
 	}
