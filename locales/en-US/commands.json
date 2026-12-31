@@ -1,22 +1,22 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_party_members": "This command is only available for members of my party.",
-			"only_for_private_messages": "This command is only available in private messages.",
-			"need_party_leader": "I need to be the party leader to execute this command!",
-			"only_for_owners": "This command is only available for bot owners.",
-			"only_for_admins": "This command is only available for bot administrators.",
-			"only_for_whitelist": "This command is only available for users on the whitelist of the bot.",
-			"requires_author_target": "Specify a user for this command (or link your Epic account to use yourself as the target).",
-			"command_loop": "This command cannot be sent or replayed because it could cause a loop."
+			"only_for_party_members": "Only members of my party can use this command.",
+			"only_for_private_messages": "This command only works in private messages.",
+			"need_party_leader": "I need to be the party leader to do that.",
+			"only_for_owners": "Only the bot's owners can use this command.",
+			"only_for_admins": "Only the bot's admins can use this command.",
+			"only_for_whitelist": "Only users on the bot's whitelist can use this command.",
+			"requires_author_target": "Name a user, or connect your Epic Games account to use yourself.",
+			"command_loop": "This command was stopped because it would repeat forever."
 		},
 		"cosmetic_types": {
 			"outfit": "Outfit",
 			"backpack": "Backpack",
-			"petcarrier": "Pet Carrier",
+			"petcarrier": "Pet carrier",
 			"emoji": "Emoji",
 			"emote": "Emote",
-			"track": "Track",
+			"track": "Jam track",
 			"pickaxe": "Pickaxe",
 			"shoe": "Shoes",
 			"sidekick": "Sidekick"
@@ -30,7 +30,7 @@
 	},
 	"all_items": {
 		"config": {
-			"description": "Shows all the cosmetics of the game, an optional filter can be added and you can stop with the \"stop\" command.",
+			"description": "Shows every cosmetic in the game on the bot, one by one. Use \"stop\" to end it.",
 			"usage": {
 				"filter": {
 					"name": "Filter",
@@ -42,11 +42,11 @@
 						"pickaxes": "Pickaxes",
 						"shoes": "Shoes"
 					},
-					"description": "The filter to be set by showing the items."
+					"description": "Show only one type of cosmetic."
 				},
 				"random_order": {
 					"name": "Random order",
-					"description": "Use a random order instead of ordering by newest first.",
+					"description": "Show the cosmetics in random order.",
 					"options": {
 						"yes": "Yes",
 						"no": "No"
@@ -56,100 +56,116 @@
 		},
 		"run": {
 			"msg": {
-				"no_items": "Unable to fetch the items.",
-				"items_already_displaying": "Cosmetics are already being displayed, it must first be stopped with the \"stop\" command.",
-				"setting_items": "Setting all game items... {{filtered}}",
-				"filtered_by": "(filtered by {{filter}})",
-				"items_showed": "I have finished showing all the items..."
+				"no_items": "The cosmetics couldn't be loaded. Try again later.",
+				"items_already_displaying": "I'm already showing cosmetics. Use \"stop\" first.",
+				"setting_items": "Showing every cosmetic in the game... {{filtered}}",
+				"filtered_by": "({{filter}} only)",
+				"items_showed": "Done! That was the last one."
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "Sets the bot's backpack.",
+			"description": "Changes the bot's backpack.",
 			"usage": {
 				"query": {
 					"name": "Backpack name or ID",
-					"description": "The name or ID of the backpack to set."
+					"description": "Name or ID of the backpack to equip."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "Backpack {{item}} not found!",
-				"backpack_changed": "Set the backpack to {{name}}! ({{id}})"
+				"backpack_not_found": "No backpack found for \"{{item}}\".",
+				"backpack_changed": "Backpack changed to {{name}}! ({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "Sets the backpack's variants."
-		},
-		"run": {
-			"msg": {
-				"backpack_not_found": "The bot does not have a backpack!",
-				"invalid_backpack": "Invalid backpack!",
-				"variants_not_founded": "This backpack does not have variants!",
-				"variants_select": "Send the variant you want to select for {{type}}",
-				"variants_changed": "Set the backpack variants!"
-			}
-		}
-	},
-	"banner": {
-		"config": {
-			"description": "Sets the bot's banner.",
+			"description": "Changes the style of the bot's backpack.",
 			"usage": {
-				"query": {
-					"name": "Banner name or ID",
-					"description": "The name or ID of the banner to set."
-				},
-				"color": {
-					"name": "Color name or ID",
-					"description": "The name or ID of the color to set."
+				"variants": {
+					"name": "Styles",
+					"description": "Number of each style to apply, separated by spaces."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "Banner {{item}} not found!",
-				"color_not_found": "Color {{item}} not found!",
-				"banner_changed": "Set the banner to {{name}}! ({{id}})"
+				"backpack_not_found": "The bot doesn't have a backpack.",
+				"invalid_backpack": "The bot's backpack wasn't recognized.",
+				"variants_not_found": "The bot's backpack can't change style.",
+				"variants_select": "Choose a style for {{type}}:",
+				"changed": "Backpack style changed!"
+			}
+		}
+	},
+	"banner": {
+		"config": {
+			"description": "Changes the bot's banner and its color.",
+			"usage": {
+				"query": {
+					"name": "Banner name or ID",
+					"description": "Name or ID of the banner to equip."
+				},
+				"color": {
+					"name": "Color name or ID",
+					"description": "Name or ID of the color to equip."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"banner_not_found": "No banner found for \"{{item}}\".",
+				"color_not_found": "No color found for \"{{item}}\".",
+				"banner_changed": "Banner changed to {{name}}! ({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "Removes the backpack of the bot."
+			"description": "Removes the bot's backpack."
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "Cleared backpack!"
+				"backpack_cleared": "Backpack removed!"
 			}
 		}
 	},
 	"clear_emote": {
 		"config": {
-			"description": "Stops the bot's dance."
+			"description": "Stops the emote the bot is doing."
 		},
 		"run": {
 			"msg": {
-				"emote_cleared": "Cleared emote!"
+				"emote_cleared": "Emote stopped!"
 			}
 		}
 	},
 	"clear_shoes": {
 		"config": {
-			"description": "Removes the shoes of the bot."
+			"description": "Removes the bot's shoes."
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "Cleared shoes!"
+				"shoes_cleared": "Shoes removed!"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "Removes the bot's sidekick."
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "Sidekick removed!"
 			}
 		}
 	},
 	"copy": {
 		"config": {
-			"description": "Copy the cosmetics of a user or copy the cosmetics to you if not specify arguments.",
+			"description": "Copies the cosmetics a party member is wearing. Leave the name empty to copy yours.",
 			"usage": {
 				"filter": {
 					"name": "Filter",
@@ -163,131 +179,131 @@
 						"shoes": "Shoes",
 						"sidekick": "Sidekick"
 					},
-					"description": "The filter to set when copying cosmetics."
+					"description": "What to copy."
 				},
 				"query": {
-					"name": "Member name or ID",
-					"description": "The member's name or ID to copy the cosmetics."
+					"name": "Party member's name or ID",
+					"description": "Party member to copy."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Found multiple members:",
-				"member_not_found": "Member {{member}} not found!",
-				"member_not_at_party": "You are not a member of my party.",
-				"member_copied": "Copied {{member}}{{filter}}!",
-				"filter": " with filter {{filter}}"
+				"members_found": "Several party members match. Choose one:",
+				"member_not_found": "No party member found for \"{{member}}\".",
+				"member_not_at_party": "You're not in my party.",
+				"member_copied": "Copied {{member}}! {{filter}}",
+				"filter": "(filter: {{filter}})"
 			}
 		}
 	},
 	"cosmetic": {
 		"config": {
-			"description": "Sets the bot's cosmetic.",
+			"description": "Equips any cosmetic: outfits, emotes, backpacks, pickaxes and more.",
 			"usage": {
 				"query": {
 					"name": "Cosmetic name or ID",
-					"description": "The name or ID of the cosmetic to set."
+					"description": "Name or ID of the cosmetic to equip."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Cosmetic {{query}} not found!",
-				"cosmetic_changed": "Set the {{type}} to {{name}}! ({{id}})",
-				"instrument_select": "Select an instrument for {{name}}:",
-				"instrument_not_found": "Instrument {{query}} not found!"
+				"cosmetic_not_found": "No cosmetic found for \"{{query}}\".",
+				"cosmetic_changed": "{{type}} changed to {{name}}! ({{id}})",
+				"instrument_select": "Choose an instrument for {{name}}:",
+				"instrument_not_found": "No instrument found for \"{{query}}\"."
 			}
 		}
 	},
 	"cosmetic_info": {
 		"config": {
-			"description": "Shows info about a cosmetic.",
+			"description": "Shows a cosmetic's ID, type and number of styles.",
 			"usage": {
 				"query": {
 					"name": "Cosmetic name or ID",
-					"description": "The name or ID of the cosmetic to set."
+					"description": "Name or ID of the cosmetic to look up."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Cosmetic {{query}} not found!"
+				"cosmetic_not_found": "No cosmetic found for \"{{query}}\"."
 			}
 		}
 	},
 	"emoji": {
 		"config": {
-			"description": "Sets the bot's emoji.",
+			"description": "Changes the bot's emoji.",
 			"usage": {
 				"query": {
 					"name": "Emoji name or ID",
-					"description": "The name or ID of the emoji to set."
+					"description": "Name or ID of the emoji to equip."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emoji_not_found": "Emoji {{query}} not found!",
-				"emoji_changed": "Set the emoji to {{name}}! ({{id}})"
+				"emoji_not_found": "No emoji found for \"{{query}}\".",
+				"emoji_changed": "Emoji changed to {{name}}! ({{id}})"
 			}
 		}
 	},
 	"emote": {
 		"config": {
-			"description": "Sets the bot's emote.",
+			"description": "Changes the bot's emote.",
 			"usage": {
 				"query": {
 					"name": "Emote name or ID",
-					"description": "The name or ID of the emote to set."
+					"description": "Name or ID of the emote to equip."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emote_not_found": "Emote {{query}} not found!",
-				"emote_changed": "Set the emote to {{name}}! ({{id}})"
+				"emote_not_found": "No emote found for \"{{query}}\".",
+				"emote_changed": "Emote changed to {{name}}! ({{id}})"
 			}
 		}
 	},
 	"mimic": {
 		"config": {
-			"description": "Does the same as a user or the same as you if not specify arguments. Use \"stop\" to stop the command.",
+			"description": "Keeps copying a party member every time they change cosmetics. Leave the name empty to copy yours. Use \"stop\" to end it.",
 			"usage": {
 				"filter": {
 					"name": "Filter",
 					"options": {
 						"all": "All",
-						"changes": "Changes",
+						"changes": "Only new changes",
 						"outfits": "Outfits",
 						"backpacks": "Backpacks",
 						"emojis": "Emojis",
 						"emotes": "Emotes",
 						"pickaxes": "Pickaxes",
 						"shoes": "Shoes",
-						"sidekicks": "Sidekick"
+						"sidekicks": "Sidekicks"
 					},
-					"description": "The filter to set when imitating cosmetics."
+					"description": "What to copy."
 				},
 				"query": {
-					"name": "Member name or ID",
-					"description": "The member's name or ID to imitate cosmetics."
+					"name": "Party member's name or ID",
+					"description": "Party member to mimic."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Found multiple members:",
-				"member_not_found": "Member {{query}} not found!",
-				"member_not_at_party": "You are not a member of my party.",
-				"mimic_enabled": "Enabled mimic for {{member}}{{filter}}!",
-				"filter": " with filter {{filter}}"
+				"members_found": "Several party members match. Choose one:",
+				"member_not_found": "No party member found for \"{{query}}\".",
+				"member_not_at_party": "You're not in my party.",
+				"mimic_enabled": "Now mimicking {{member}}! {{filter}}",
+				"filter": "(filter: {{filter}})"
 			}
 		}
 	},
 	"new_items": {
 		"config": {
-			"description": "Shows the latest cosmetics added to the game, an optional filter can be added and you can stop with the \"stop\" command.",
+			"description": "Shows the newest cosmetics on the bot, one by one. Use \"stop\" to end it.",
 			"usage": {
 				"filter": {
 					"name": "Filter",
@@ -299,11 +315,11 @@
 						"pickaxes": "Pickaxes",
 						"shoes": "Shoes"
 					},
-					"description": "The filter to be set by showing the items."
+					"description": "Show only one type of cosmetic."
 				},
 				"random_order": {
 					"name": "Random order",
-					"description": "Use a random order instead of ordering by newest first.",
+					"description": "Show the cosmetics in random order.",
 					"options": {
 						"yes": "Yes",
 						"no": "No"
@@ -313,182 +329,200 @@
 		},
 		"run": {
 			"msg": {
-				"type_error": "If you want an filter, make sure is valid, only outfits, backpacks, emojis, emotes, pickaxes or shoes.",
-				"cosmetic_fetch_error": "Unable to fetch recently added cosmetics.",
-				"already_showing": "Cosmetics are already being displayed, it must first be stopped with the \"stop\" command.",
-				"showing_cosmetics": "Setting all the recently added items... {{filter}}",
-				"filter": "(filtered by {{filter}})",
-				"ended": "Finished showing all recently added items..."
+				"type_error": "That filter doesn't exist. Use outfits, backpacks, emojis, emotes, pickaxes or shoes.",
+				"cosmetic_fetch_error": "The cosmetics couldn't be loaded. Try again later.",
+				"already_showing": "I'm already showing cosmetics. Use \"stop\" first.",
+				"showing_cosmetics": "Showing the newest cosmetics... {{filter}}",
+				"filter": "({{filter}} only)",
+				"ended": "Done! That was the last one."
 			}
 		}
 	},
 	"outfit": {
 		"config": {
-			"description": "Sets the bot's outfit.",
+			"description": "Changes the bot's outfit.",
 			"usage": {
 				"query": {
 					"name": "Outfit name or ID",
-					"description": "The name or ID of the outfit to be set."
+					"description": "Name or ID of the outfit to equip."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "Outfit {{query}} not found!",
-				"outfit_changed": "Set the outfit to {{name}}! ({{id}})"
+				"outfit_not_found": "No outfit found for \"{{query}}\".",
+				"outfit_changed": "Outfit changed to {{name}}! ({{id}})"
 			}
 		}
 	},
 	"outfit_variants": {
 		"config": {
-			"description": "Sets the outfit's variants."
+			"description": "Changes the style of the bot's outfit.",
+			"usage": {
+				"variants": {
+					"name": "Styles",
+					"description": "Number of each style to apply, separated by spaces."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "The bot does not have an outfit!",
-				"invalid_outfit": "Invalid outfit!",
-				"variants_not_found": "This outfit does not have variants!",
-				"variants_select": "Send the variant you want to select for {{type}}",
-				"changed": "Set the outfit variants!"
+				"outfit_not_found": "The bot doesn't have an outfit.",
+				"invalid_outfit": "The bot's outfit wasn't recognized.",
+				"variants_not_found": "The bot's outfit can't change style.",
+				"variants_select": "Choose a style for {{type}}:",
+				"changed": "Outfit style changed!"
 			}
 		}
 	},
 	"perfect_timing": {
 		"config": {
-			"description": "Sets the bot's cosmetics synchronized.",
+			"description": "Equips a cosmetic at an exact moment (every 5 seconds), so several bots can do it in sync.",
 			"usage": {
 				"query": {
 					"name": "Cosmetic name or ID",
-					"description": "The name or ID of the cosmetic to set."
+					"description": "Name or ID of the cosmetic to equip."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Cosmetic {{query}} not found!",
-				"perfect_timing_success": "Synchronizing to perform a perfect timing...",
-				"perfect_timing_done": "Synchronized the {{value}} to {{name}}! ({{id}})"
+				"cosmetic_not_found": "No cosmetic found for \"{{query}}\".",
+				"perfect_timing_success": "Waiting for the exact moment...",
+				"perfect_timing_done": "Done in sync: {{name}}! ({{id}})"
 			}
 		}
 	},
 	"pickaxe": {
 		"config": {
-			"description": "Sets the bot's pickaxe.",
+			"description": "Changes the bot's pickaxe.",
 			"usage": {
 				"query": {
 					"name": "Pickaxe name or ID",
-					"description": "The name or ID of the pickaxe to be set."
+					"description": "Name or ID of the pickaxe to equip."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Pickaxe {{query}} not found!",
-				"pickaxe_changed": "Set the pickaxe to {{name}}! ({{id}})"
+				"pickaxe_not_found": "No pickaxe found for \"{{query}}\".",
+				"pickaxe_changed": "Pickaxe changed to {{name}}! ({{id}})"
 			}
 		}
 	},
 	"pickaxe_variants": {
 		"config": {
-			"description": "Sets pickaxe's variants."
+			"description": "Changes the style of the bot's pickaxe.",
+			"usage": {
+				"variants": {
+					"name": "Styles",
+					"description": "Number of each style to apply, separated by spaces."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "The bot does not have a pickaxe!",
-				"invalid_pickaxe": "Invalid pickaxe!",
-				"variants_not_found": "This pickaxe does not have variants!",
-				"variants_select": "Send the variant you want to select for {{type}}",
-				"changed": "Set the pickaxe variants!"
+				"pickaxe_not_found": "The bot doesn't have a pickaxe.",
+				"invalid_pickaxe": "The bot's pickaxe wasn't recognized.",
+				"variants_not_found": "The bot's pickaxe can't change style.",
+				"variants_select": "Choose a style for {{type}}:",
+				"changed": "Pickaxe style changed!"
 			}
 		}
 	},
 	"petcarrier": {
 		"config": {
-			"description": "Sets the bot's pet carrier.",
+			"description": "Changes the bot's pet carrier.",
 			"usage": {
 				"query": {
 					"name": "Pet carrier name or ID",
-					"description": "The name or ID of the pet carrier to set."
+					"description": "Name or ID of the pet carrier to equip."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"petcarrier_not_found": "Pet carrier {{query}} not found!",
-				"petcarrier_changed": "Set the pet carrier to {{name}}! ({{id}})"
+				"petcarrier_not_found": "No pet carrier found for \"{{query}}\".",
+				"petcarrier_changed": "Pet carrier changed to {{name}}! ({{id}})"
 			}
 		}
 	},
 	"preset": {
 		"config": {
-			"description": "Sets the bot's preset. Use \"none\" to remove a cosmetic.",
+			"description": "Equips a full set of cosmetics at once. Use \"none\" for the ones you don't want.",
 			"usage": {
 				"outfit": {
 					"name": "Outfit ID",
-					"description": "The ID of the outfit."
+					"description": "ID of the outfit to equip, or \"none\"."
 				},
 				"backpack": {
 					"name": "Backpack ID",
-					"description": "The ID of the backpack."
+					"description": "ID of the backpack to equip, or \"none\"."
 				},
 				"pickaxe": {
 					"name": "Pickaxe ID",
-					"description": "The ID of the pickaxe."
+					"description": "ID of the pickaxe to equip, or \"none\"."
 				},
 				"emote": {
 					"name": "Emote ID",
-					"description": "The ID of the emote."
+					"description": "ID of the emote to equip, or \"none\"."
 				},
 				"shoes": {
 					"name": "Shoes ID",
-					"description": "The ID of the shoes."
+					"description": "ID of the shoes to equip, or \"none\"."
 				},
 				"sidekick": {
 					"name": "Sidekick ID",
-					"description": "The ID of the sidekick."
+					"description": "ID of the sidekick to equip, or \"none\"."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"preset_changed": "Set the preset!"
+				"preset_changed": "Preset applied!"
 			}
 		}
 	},
 	"shoes": {
 		"config": {
-			"description": "Sets the bot's shoes.",
+			"description": "Changes the bot's shoes.",
 			"usage": {
 				"query": {
 					"name": "Shoes name or ID",
-					"description": "The name or ID of the shoes to be set."
+					"description": "Name or ID of the shoes to equip."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "Shoes {{query}} not found!",
-				"shoes_changed": "Set the shoes to {{name}}! ({{id}})"
+				"shoes_not_found": "No shoes found for \"{{query}}\".",
+				"shoes_changed": "Shoes changed to {{name}}! ({{id}})"
 			}
 		}
 	},
 	"shoe_variants": {
 		"config": {
-			"description": "Sets the shoe variants."
+			"description": "Changes the style of the bot's shoes.",
+			"usage": {
+				"variants": {
+					"name": "Styles",
+					"description": "Number of each style to apply, separated by spaces."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "The bot does not have shoes!",
-				"invalid_shoes": "Invalid shoes!",
-				"variants_not_found": "This shoes does not have variants!",
-				"variants_select": "Send the variant you want to select for {{type}}",
-				"changed": "Set the shoe variants!"
+				"shoes_not_found": "The bot doesn't have any shoes.",
+				"invalid_shoes": "The bot's shoes wasn't recognized.",
+				"variants_not_found": "The bot's shoes can't change style.",
+				"variants_select": "Choose a style for {{type}}:",
+				"changed": "Shoes style changed!"
 			}
 		}
 	},
 	"shop_items": {
 		"config": {
-			"description": "Shows the cosmetics from the item shop, an optional filter can be added and you can stop with the \"stop\" command.",
+			"description": "Shows today's item shop on the bot, one by one. Use \"stop\" to end it.",
 			"usage": {
 				"filter": {
 					"name": "Filter",
@@ -500,11 +534,11 @@
 						"pickaxes": "Pickaxes",
 						"shoes": "Shoes"
 					},
-					"description": "The filter to be set by showing the items."
+					"description": "Show only one type of cosmetic."
 				},
 				"random_order": {
 					"name": "Random order",
-					"description": "Use a random order instead of ordering by newest first.",
+					"description": "Show the cosmetics in random order.",
 					"options": {
 						"yes": "Yes",
 						"no": "No"
@@ -514,99 +548,136 @@
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "If you want an filter, make sure is valid, only outfits, backpacks, emojis, emotes, pickaxes or shoes.",
-				"fetch_failed": "Unable to fetch the shop items.",
-				"already_displaying": "Cosmetics are already being displayed, it must first be stopped with the \"stop\" command.",
-				"showing_items": "Setting all the items in the shop... {{filter}}",
-				"filter": "(filtered by {{query}})",
-				"ended": "I have finished showing all the items in the store..."
+				"invalid_type": "That filter doesn't exist. Use outfits, backpacks, emojis, emotes, pickaxes or shoes.",
+				"fetch_failed": "The cosmetics couldn't be loaded. Try again later.",
+				"already_displaying": "I'm already showing cosmetics. Use \"stop\" first.",
+				"showing_items": "Showing today's item shop... {{filter}}",
+				"filter": "(filtered)",
+				"ended": "Done! That was the last one."
 			}
 		}
 	},
 	"track": {
 		"config": {
-			"description": "Sets the bot's jam track.",
+			"description": "Changes the bot's jam track.",
 			"usage": {
 				"query": {
-					"name": "Track name or ID",
-					"description": "The name or ID of the track to set."
+					"name": "Jam track name or ID",
+					"description": "Name or ID of the jam track to equip."
 				},
 				"instrument": {
 					"name": "Instrument",
-					"description": "The instrument part to play (Drum, Vox, Bass, or Lead)."
+					"description": "Part to play: Drum, Vox, Bass or Lead."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"track_not_found": "Track {{query}} not found!",
-				"track_changed": "Set the track to {{name}} ({{instrument}})! ({{id}})",
-				"instrument_select": "Select an instrument for {{name}}:",
-				"instrument_not_found": "Instrument {{query}} not found!"
+				"track_not_found": "No jam track found for \"{{query}}\".",
+				"track_changed": "Jam track changed to {{name}} ({{instrument}})! ({{id}})",
+				"instrument_select": "Choose an instrument for {{name}}:",
+				"instrument_not_found": "No instrument found for \"{{query}}\"."
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "Changes the bot's sidekick.",
+			"usage": {
+				"query": {
+					"name": "Sidekick name or ID",
+					"description": "Name or ID of the sidekick to equip."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "No sidekick found for \"{{query}}\".",
+				"sidekick_changed": "Sidekick changed to {{name}}! ({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "Changes the style of the bot's sidekick.",
+			"usage": {
+				"variants": {
+					"name": "Styles",
+					"description": "Number of each style to apply, separated by spaces."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "The bot doesn't have a sidekick.",
+				"invalid_sidekick": "The bot's sidekick wasn't recognized.",
+				"variants_not_found": "The bot's sidekick can't change style.",
+				"variants_select": "Choose a style for {{type}}:",
+				"changed": "Sidekick style changed!"
 			}
 		}
 	},
 	"stop": {
 		"config": {
-			"description": "Stops pending operations."
+			"description": "Stops what the bot is doing: showing cosmetics, mimicking someone or an emote."
 		},
 		"run": {
 			"msg": {
-				"stopped_items": "Stopped showing items!",
-				"stopped_mimic": "Stopped mimic!",
-				"stopped_emote": "Stopped emote!",
-				"nothing_to_stop": "Nothing to stop!"
+				"stopped_items": "Stopped showing cosmetics!",
+				"stopped_mimic": "Stopped mimicking!",
+				"stopped_emote": "Emote stopped!",
+				"nothing_to_stop": "There's nothing to stop."
 			}
 		}
 	},
 	"accept_all_friends": {
 		"config": {
-			"description": "Accepts all the pending friends of the bot."
+			"description": "Accepts all the friend requests the bot has received."
 		},
 		"run": {
 			"msg": {
-				"accepting_friends": "Accepting all the pending friends!",
-				"accepted_friends": "Accepted {{count}} friends!"
+				"accepting_friends": "Accepting all friend requests...",
+				"accepted_friends": "Friend requests accepted: {{count}}"
 			}
 		}
 	},
 	"accept_friend": {
 		"config": {
-			"description": "Accept a friend request.",
+			"description": "Accepts a friend request the bot has received.",
 			"usage": {
 				"query": {
-					"name": "Pending friend's name or ID",
-					"description": "The name or ID of the friend pending to accept."
+					"name": "Username or ID",
+					"description": "User who sent the request."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Found multiple friends:",
-				"friends_not_found": "Friend {{query}} not found!",
-				"self_request": "The pending friend request is mine!",
-				"error": "Pending friend not accepted!",
-				"request_accepted": "Pending friend {{name}} accepted successfully!"
+				"multiple_friends_found": "Several users match. Choose one:",
+				"friends_not_found": "No friend request found for \"{{query}}\".",
+				"self_request": "I sent that request, so they have to accept it.",
+				"error": "The friend request couldn't be accepted.",
+				"request_accepted": "{{name}} and I are friends now!"
 			}
 		}
 	},
 	"add_friend": {
 		"config": {
-			"description": "Send a friend request to a user or accept a friend request.",
+			"description": "Sends a friend request to a user, or accepts the one they sent.",
 			"usage": {
 				"query": {
 					"name": "Username or ID",
-					"description": "The user's name or ID to add."
+					"description": "User to add as a friend."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Found multiple friends:",
-				"friends_not_found": "Friend {{query}} not found!",
-				"already_friends": "Already a friend!",
-				"error": "Cannot add the user!",
-				"request_sent": "Friend request sent to {{name}}"
+				"multiple_friends_found": "Several users match. Choose one:",
+				"friends_not_found": "No user found for \"{{query}}\".",
+				"already_friends": "We're already friends!",
+				"error": "That user couldn't be added.",
+				"request_sent": "Friend request sent to {{name}}!"
 			}
 		}
 	},
@@ -616,160 +687,160 @@
 			"usage": {
 				"query": {
 					"name": "Username or ID",
-					"description": "The user's name or ID to block."
+					"description": "User to block."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Found multiple users:",
-				"user_not_found": "User {{query}} not found!",
-				"error": "Cannot block {{name}}!",
-				"user_blocked": "User {{name}} blocked successfully!"
+				"multiple_users_found": "Several users match. Choose one:",
+				"user_not_found": "No user found for \"{{query}}\".",
+				"error": "{{name}} couldn't be blocked.",
+				"user_blocked": "{{name}} is now blocked."
 			}
 		}
 	},
 	"decline_all_friends": {
 		"config": {
-			"description": "Declines all the pending friends of the bot."
+			"description": "Declines all the friend requests the bot has received and cancels the ones it sent."
 		},
 		"run": {
 			"msg": {
-				"declining_friends": "Declining all the pending friends!",
-				"declined_friends": "Declined {{count}} friends!"
+				"declining_friends": "Removing all friend requests...",
+				"declined_friends": "Friend requests removed: {{count}}"
 			}
 		}
 	},
 	"decline_friend": {
 		"config": {
-			"description": "Reject or abort a friend request.",
+			"description": "Declines a friend request, or cancels one the bot sent.",
 			"usage": {
 				"query": {
-					"name": "Pending friend's name or ID",
-					"description": "The name or ID of the friend pending to reject or abort."
+					"name": "Username or ID",
+					"description": "User whose request you want to decline or cancel."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Found multiple friends:",
-				"friends_not_found": "Friend {{query}} not found!",
-				"error": "Pending friend not removed!",
-				"request_sent": "Pending friend {{name}} removed successfully!"
+				"multiple_friends_found": "Several users match. Choose one:",
+				"friends_not_found": "No friend request found for \"{{query}}\".",
+				"error": "The friend request couldn't be removed.",
+				"request_sent": "Friend request with {{name}} removed."
 			}
 		}
 	},
 	"friend_count": {
 		"config": {
-			"description": "Shows the number of friends of the bot."
+			"description": "Shows how many friends, friend requests and blocked users the bot has."
 		},
 		"run": {
 			"msg": {
-				"info": "I have {{friends}} friends, {{pending}} pending ({{incoming}} incoming, {{outgoing}} outgoing) and {{blocked}} blocked!"
+				"info": "Friends: {{friends}}. Requests: {{pending}} ({{incoming}} received, {{outgoing}} sent). Blocked: {{blocked}}."
 			}
 		}
 	},
 	"invite": {
 		"config": {
-			"description": "Invites a friend or you to the party.",
+			"description": "Invites you or a friend to the bot's party.",
 			"usage": {
 				"query": {
 					"name": "Friend's name or ID",
-					"description": "The friend's name or ID to invite."
+					"description": "Friend to invite. Leave it empty to invite yourself."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"alone": "On a party with me, the user to invite is required.",
-				"multiple_friends_found": "Found multiple friends:",
-				"friends_not_found": "Friend {{query}} not found!",
+				"alone": "Tell me which friend to invite.",
+				"multiple_friends_found": "Several friends match. Choose one:",
+				"friends_not_found": "No friend found for \"{{query}}\".",
 				"already_on_party": "{{name}} is already in my party!",
-				"invite_error": "Cannot send the invitation to {{name}}!",
-				"invite_sent": "Invitation sent to {{name}}!"
+				"invite_error": "{{name}} couldn't be invited.",
+				"invite_sent": "Invite sent to {{name}}!"
 			}
 		}
 	},
 	"join": {
 		"config": {
-			"description": "Joins your party or some user's party.",
+			"description": "Makes the bot join your party or a friend's.",
 			"usage": {
 				"query": {
 					"name": "Friend's name or ID",
-					"description": "The friend's name or ID to join."
+					"description": "Friend to join. Leave it empty to join yours."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_param": "You need to be my friend or specify a friend!",
-				"multiple_friends_found": "Found multiple friends:",
-				"friend_not_found": "Friend {{query}} not found!",
-				"already_on_party": "Friend already in my party!",
-				"party_error": "{{name}} does not have a party!",
-				"join_request_error": "Cannot send the join request to {{name}}!",
-				"joined": "Joined to {{name}}!",
-				"join_request_sent": "Join request sent to {{name}}!"
+				"invalid_param": "Add me as a friend first, or tell me which friend to join.",
+				"multiple_friends_found": "Several friends match. Choose one:",
+				"friend_not_found": "No friend found for \"{{query}}\".",
+				"already_on_party": "We're already in the same party!",
+				"party_error": "{{name}} isn't in a party.",
+				"join_request_error": "I couldn't ask to join {{name}}.",
+				"joined": "Joined {{name}}!",
+				"join_request_sent": "I asked to join {{name}}!"
 			}
 		}
 	},
 	"promote": {
 		"config": {
-			"description": "Promotes a member or makes you leader if you do not specify arguments.",
+			"description": "Gives the party leader role to you or another member.",
 			"usage": {
 				"query": {
-					"name": "Member name or ID",
-					"description": "The name or ID of the party to ascend."
+					"name": "Party member's name or ID",
+					"description": "Member to promote. Leave it empty to promote yourself."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Found multiple friends:",
-				"member_not_found": "Member {{query}} not found!",
-				"member_not_at_party": "You are not a member of my party.",
-				"member_promoted": "Promoted {{name}}!"
+				"multiple_friends_found": "Several party members match. Choose one:",
+				"member_not_found": "No party member found for \"{{query}}\".",
+				"member_not_at_party": "You're not in my party.",
+				"member_promoted": "{{name}} is now the party leader!",
+				"error": "{{name}} couldn't be promoted."
 			}
 		}
 	},
 	"remove_all_friends": {
 		"config": {
-			"description": "Removes all the friends of the bot. Admins and owners are excluded."
+			"description": "Removes all the bot's friends, except its owners and admins."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Removing all friends!",
-				"removed_friends": "Removed {{count}} friends!"
+				"removing_friends": "Removing all friends...",
+				"removed_friends": "Friends removed: {{count}}"
 			}
 		}
 	},
 	"remove_friend": {
 		"config": {
-			"description": "Removes a bot's friend.",
+			"description": "Removes one of the bot's friends.",
 			"usage": {
 				"query": {
 					"name": "Friend's name or ID",
-					"description": "The friend's name or ID to remove."
+					"description": "Friend to remove."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Found multiple friends:",
-				"friend_not_found": "Friend {{query}} not found!",
-				"error": "Cannot remove {{name}}!",
-				"friend_removed": "Friend {{name}} removed successfully!"
+				"multiple_friends_found": "Several friends match. Choose one:",
+				"friend_not_found": "No friend found for \"{{query}}\".",
+				"error": "{{name}} couldn't be removed.",
+				"friend_removed": "{{name}} and I are no longer friends."
 			}
 		}
 	},
 	"unblock_all_users": {
 		"config": {
-			"description": "Unblocks all the blocked users of the bot."
+			"description": "Unblocks everyone the bot has blocked."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Unblocking all blocked users!",
-				"removed_friends": "Unblocked {{count}} blocked users!"
+				"unblocking_friends": "Unblocking users... {{count}}"
 			}
 		}
 	},
@@ -779,73 +850,73 @@
 			"usage": {
 				"query": {
 					"name": "Username or ID",
-					"description": "The user's name or ID to unblock."
+					"description": "User to unblock."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Found multiple users:",
-				"user_not_found": "User {{query}} not found!",
-				"error": "Cannot unblock {{name}}!",
-				"user_unblocked": "User {{name}} unblocked successfully!"
+				"multiple_users_found": "Several users match. Choose one:",
+				"user_not_found": "No user found for \"{{query}}\".",
+				"error": "{{name}} couldn't be unblocked.",
+				"user_unblocked": "{{name}} is no longer blocked."
 			}
 		}
 	},
 	"user_info": {
 		"config": {
-			"description": "Shows the information of a specified user.",
+			"description": "Shows a user's Epic Games ID and connected accounts.",
 			"usage": {
 				"query": {
 					"name": "Username or ID",
-					"description": "The user's name or ID."
+					"description": "User to look up. Leave it empty to see yours."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Found multiple users:",
-				"user_not_found": "User {{query}} not found!"
+				"multiple_users_found": "Several users match. Choose one:",
+				"user_not_found": "No user found for \"{{query}}\"."
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "Only tnfAngel have access to this command."
+				"unauthorized_error": "Only tnfAngel can use this command."
 			}
 		}
 	},
 	"help": {
 		"config": {
-			"description": "Shows the help and command panel.",
+			"description": "Shows all the commands, or how to use one of them.",
 			"usage": {
 				"query": {
-					"name": "Name or ID of the command",
-					"description": "The name or ID of the command to get detailed help."
+					"name": "Command",
+					"description": "Command you need help with."
 				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "Sends a message to the party.",
+			"description": "Sends a message to the party chat.",
 			"usage": {
 				"message": {
 					"name": "Message",
-					"description": "The message to be sent to the party."
+					"description": "Message to send."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Sent a message to the party"
+				"success": "Message sent!"
 			}
 		}
 	},
 	"ping": {
 		"config": {
-			"description": "Shows the latency of the bot."
+			"description": "Shows how long the bot takes to respond."
 		},
 		"run": {
 			"msg": {
@@ -856,316 +927,322 @@
 	},
 	"prev": {
 		"config": {
-			"description": "Executes the previous command."
+			"description": "Runs the last command again."
 		},
 		"run": {
 			"msg": {
-				"not_found": "A previous command has not been executed!"
+				"not_found": "There's no previous command to repeat."
 			}
 		}
 	},
 	"restart_bot": {
 		"config": {
-			"description": "Restarts the current bot."
+			"description": "Restarts this bot."
 		},
 		"run": {
 			"msg": {
-				"success": "The bot is restarting now!"
+				"success": "Restarting the bot..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "Restarts the current category."
+			"description": "Restarts all the bots in this bot's category."
 		},
 		"run": {
 			"msg": {
-				"success": "The category is restarting now!"
+				"success": "Restarting the category...",
+				"error": "The category can't be restarted from here."
 			}
 		}
 	},
 	"restart_shard": {
 		"config": {
-			"description": "Restarts the current shard."
+			"description": "Restarts this bot's shard, the group of bots running together."
 		},
 		"run": {
 			"msg": {
-				"success": "The shard is restarting now!",
-				"error": "Sorry, this bot is no running inside a shard."
+				"success": "Restarting the shard...",
+				"error": "This bot isn't running in a shard."
 			}
 		}
 	},
 	"send": {
 		"config": {
-			"description": "Sends a command to a specify bot.",
+			"description": "Runs a command on another of your bots.",
 			"usage": {
 				"bot": {
 					"name": "Bot ID",
-					"description": "The bot ID to send the command."
+					"description": "ID of the bot that will run it."
 				},
 				"command": {
 					"name": "Command",
-					"description": "The command to be executed in the bot."
+					"description": "Command to run."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "The arguments of the command are required."
+					"description": "What you'd type after the command, if it needs anything."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Sending command to bot {{user}}"
+				"sending_command": "Sending the command to the bot {{user}}..."
 			}
 		}
 	},
 	"send_all": {
 		"config": {
-			"description": "Sends a command to all bots.",
+			"description": "Runs a command on all your bots.",
 			"usage": {
 				"command": {
 					"name": "Command",
-					"description": "The command to be executed in the bots."
+					"description": "Command to run."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "The arguments of the command are required."
+					"description": "What you'd type after the command, if it needs anything."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Sending command to all bots..."
+				"sending_command": "Sending the command to all your bots..."
 			}
 		}
 	},
 	"send_category": {
 		"config": {
-			"description": "Sends a command to the bot's Category.",
+			"description": "Runs a command on every bot in this bot's category.",
 			"usage": {
 				"command": {
 					"name": "Command",
-					"description": "The command to be executed in the bots."
+					"description": "Command to run."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "The arguments of the command are required."
+					"description": "What you'd type after the command, if it needs anything."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Sending command to all bots in my shard...",
-				"error": "Sorry, this bot is no running inside a category."
+				"sending_command": "Sending the command to every bot in my category...",
+				"error": "This bot isn't in a category."
 			}
 		}
 	},
 	"send_number": {
 		"config": {
-			"description": "Sends a command to a specify number of bots.",
+			"description": "Runs a command on as many of your bots as you choose.",
 			"usage": {
 				"number": {
 					"name": "Number of bots",
-					"description": "The number of bots to send the command."
+					"description": "How many bots will run it."
 				},
 				"command": {
 					"name": "Command",
-					"description": "The command to be executed in the bots."
+					"description": "Command to run."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "The arguments of the command are required."
+					"description": "What you'd type after the command, if it needs anything."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"count_negative": "The number must be greater than 0!",
-				"sending_command": "Sending command to {{number}} bots..."
+				"count_negative": "The number must be at least 1.",
+				"sending_command": "Sending the command to your bots... ({{number}})"
 			}
 		}
 	},
 	"send_party": {
 		"config": {
-			"description": "Sends a command to all the bots that share the same party.",
+			"description": "Runs a command on all your bots in this party.",
 			"usage": {
 				"command": {
 					"name": "Command",
-					"description": "The command to be executed in the bots."
+					"description": "Command to run."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "The arguments of the command are required."
+					"description": "What you'd type after the command, if it needs anything."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Sending command to all bots in my party..."
+				"sending_command": "Sending the command to all the bots in my party..."
 			}
 		}
 	},
 	"send_shard": {
 		"config": {
-			"description": "Sends a command to the bot's Shard.",
+			"description": "Runs a command on every bot in this bot's shard.",
 			"usage": {
 				"command": {
 					"name": "Command",
-					"description": "The command to be executed in the bots."
+					"description": "Command to run."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "The arguments of the command are required."
+					"description": "What you'd type after the command, if it needs anything."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Sending command to all bots in my shard..."
+				"sending_command": "Sending the command to every bot in my shard..."
 			}
 		}
 	},
 	"set_status": {
 		"config": {
-			"description": "Sets the bot status",
+			"description": "Changes the status message friends see under the bot's name.",
 			"usage": {
 				"status": {
 					"name": "Status",
-					"description": "The new status of the bot."
+					"description": "New status message."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Status set successfully!"
+				"success": "Status changed!"
 			}
 		}
 	},
 	"whisper": {
 		"config": {
-			"description": "Sends a private message to a friend.",
+			"description": "Sends a private message to one of the bot's friends.",
 			"usage": {
 				"query": {
 					"name": "Friend's name or ID",
-					"description": "The friend's name or ID to send the private message."
+					"description": "Friend who will get the message."
 				},
 				"message": {
 					"name": "Message",
-					"description": "The message to send to the friend."
+					"description": "Message to send."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Found multiple friends:",
-				"friend_not_found": "Friend {{query}} not found!",
-				"whisper_sent": "Sent to {{name}}!"
+				"multiple_friends_found": "Several friends match. Choose one:",
+				"friend_not_found": "No friend found for \"{{query}}\".",
+				"whisper_sent": "Message sent to {{name}}!"
 			}
 		}
 	},
 	"bp_level": {
 		"config": {
-			"description": "Sets the battle pass level of the bot.",
+			"description": "Changes the Battle Pass level the bot shows.",
 			"usage": {
 				"level": {
 					"name": "Level",
-					"description": "The level of the battle pass to be set."
+					"description": "Level to show."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"bp_level_set": "Set battle pass level to {{level}}!"
+				"bp_level_set": "Battle Pass level changed to {{level}}!",
+				"error": "The Battle Pass level couldn't be changed."
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "Clears the custom matchmaking key."
+			"description": "Removes the custom matchmaking key."
 		},
 		"run": {
 			"msg": {
-				"success": "Cleared the custom matchmaking key!"
+				"success": "Custom matchmaking key removed!"
 			}
 		}
 	},
 	"crowns": {
 		"config": {
-			"description": "Sets the bot crowns.",
+			"description": "Changes how many Victory Crowns the bot shows.",
 			"usage": {
 				"crowns": {
 					"name": "Crowns",
-					"description": "The crowns to set."
+					"description": "Number of crowns to show."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Set the crowns to {{crowns}}!"
+				"success": "Crowns changed to {{crowns}}!"
 			}
 		}
 	},
 	"hide": {
 		"config": {
-			"description": "Hides a player from the party or hides you if you don't specify arguments.",
+			"description": "Hides you or another party member in the lobby.",
 			"usage": {
 				"query": {
-					"name": "Member name or ID",
-					"description": "The name or ID of the member of the party to hide."
+					"name": "Party member's name or ID",
+					"description": "Member to hide. Leave it empty to hide yourself."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Found multiple friends:",
-				"member_not_found": "Member {{query}} not found!",
-				"member_not_at_party": "You are not a member of my party.",
-				"success": "Hidden {{name}}!"
+				"multiple_friends_found": "Several party members match. Choose one:",
+				"member_not_found": "No party member found for \"{{query}}\".",
+				"member_not_at_party": "You're not in my party.",
+				"success": "{{name}} is now hidden!",
+				"error": "{{name}} couldn't be hidden."
 			}
 		}
 	},
 	"hide_all": {
 		"config": {
-			"description": "Hides all the players in the party."
+			"description": "Hides everyone in the party."
 		},
 		"run": {
 			"msg": {
-				"success": "Hidden all members!"
+				"success": "Everyone is now hidden!",
+				"error": "The party members couldn't be hidden."
 			}
 		}
 	},
 	"kick": {
 		"config": {
-			"description": "Kick's a player from the party.",
+			"description": "Kicks a member out of the party.",
 			"usage": {
 				"query": {
-					"name": "Member name or ID",
-					"description": "The name or ID of the member of the party to kick."
+					"name": "Party member's name or ID",
+					"description": "Member to kick."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Found multiple friends:",
-				"member_not_found": "Member {{query}} not found!",
-				"success": "Kicked {{name}}!"
+				"multiple_friends_found": "Several party members match. Choose one:",
+				"member_not_found": "No party member found for \"{{query}}\".",
+				"success": "{{name}} was kicked!",
+				"error": "{{name}} couldn't be kicked."
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "Kicks all the players in the party."
+			"description": "Kicks everyone out of the party except you, the whitelist and your bots."
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "Kicked {{name}}!",
-				"success": "Finished kicking all members!"
+				"user_kicked": "{{name}} was kicked!",
+				"success": "Done! Everyone else was kicked.",
+				"error": "{{name}} couldn't be kicked."
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "The bot leaves the party."
+			"description": "Makes the bot leave the party."
 		},
 		"run": {
 			"msg": {
@@ -1175,61 +1252,61 @@
 	},
 	"level": {
 		"config": {
-			"description": "Sets the bot level.",
+			"description": "Changes the level the bot shows.",
 			"usage": {
 				"level": {
 					"name": "Level",
-					"description": "The level to be set."
+					"description": "Level to show."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Set level to {{level}}!"
+				"success": "Level changed to {{level}}!"
 			}
 		}
 	},
 	"match": {
 		"config": {
-			"description": "Sets the state to playing a game.",
+			"description": "Makes the bot look like it's in a match.",
 			"usage": {
 				"number": {
-					"name": "Number of players",
-					"description": "The number of players in the game."
+					"name": "Players left",
+					"description": "Number of players left to show. Leave it empty for a random one."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Set to playing state!"
+				"success": "I now look like I'm in a match!"
 			}
 		}
 	},
 	"party_info": {
 		"config": {
-			"description": "Shows information about the party."
+			"description": "Shows the party's ID, size, game mode and members."
 		}
 	},
 	"playlist": {
 		"config": {
-			"description": "Sets the party's playlist.",
+			"description": "Changes the party's game mode.",
 			"usage": {
 				"query": {
-					"name": "Name or ID of the playlist",
-					"description": "The name or ID of the playlist to be set."
+					"name": "Game mode or island code",
+					"description": "Name, ID or island code of the game mode."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "Error setting playlist!",
-				"success": "Set the playlist to {{query}}!"
+				"error": "That game mode couldn't be set.",
+				"success": "Game mode changed to {{query}}!"
 			}
 		}
 	},
 	"privacy": {
 		"config": {
-			"description": "Sets the privacy of the party.",
+			"description": "Makes the party public or private.",
 			"usage": {
 				"privacy": {
 					"name": "Privacy",
@@ -1237,72 +1314,72 @@
 						"public": "Public",
 						"private": "Private"
 					},
-					"description": "The privacy of the party to set."
+					"description": "Who can join the party."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Set party privacy to {{privacy}}!",
-				"error": "Invalid privacy, must be public or private!"
+				"success": "Party privacy: {{privacy}}",
+				"error": "Use public or private."
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "Sets the bot rank.",
+			"description": "Changes the rank the bot shows.",
 			"usage": {
 				"rank": {
 					"name": "Rank",
-					"description": "The rank to set."
+					"description": "Number of the rank to show."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Set the rank to {{rank}}!"
+				"success": "Rank changed to {{rank}}!"
 			}
 		}
 	},
 	"ready": {
 		"config": {
-			"description": "Sets the state to ready."
+			"description": "Marks the bot as ready."
 		},
 		"run": {
 			"msg": {
-				"warning": "WARNING: If you're trying to init matchmaking, don't use this command! Just hit ready yourself and I'll hit ready automatically.",
+				"warning": "You don't need this command to play: ready up yourself and I'll do the same.",
 				"success": "Ready!"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "Send a message to the party chat.",
+			"description": "Sends a message to the party chat.",
 			"usage": {
 				"message": {
 					"name": "Message",
-					"description": "The message to be sent to the party."
+					"description": "Message to send."
 				}
 			}
 		}
 	},
 	"sound": {
 		"config": {
-			"description": "Plays a sound in party voice: one of the owner's uploaded sounds or a default sound.",
+			"description": "Plays a sound in the party's voice chat.",
 			"usage": {
 				"sound": {
 					"name": "Sound",
-					"description": "The sound id, or the name of a default sound."
+					"description": "Name of a default sound, or ID of one of yours."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"voice_disabled": "Voice chat is turned off for this bot.",
-				"party_empty": "There is no one in the party to hear it.",
-				"play_failed": "Could not play the sound: {{error}}",
-				"sound_not_found": "Sound {{query}} not found!",
-				"playing": "Playing sound ({{seconds}}s)!"
+				"voice_disabled": "Voice chat is off for this bot.",
+				"party_empty": "There's no one in the party to hear it.",
+				"play_failed": "The sound couldn't be played: {{error}}",
+				"sound_not_found": "No sound found for \"{{query}}\".",
+				"playing": "Playing the sound! ({{seconds}}s)"
 			}
 		}
 	},
@@ -1311,84 +1388,1216 @@
 			"description": "Sets a custom matchmaking key.",
 			"usage": {
 				"key": {
-					"name": "Custom Key",
-					"description": "The custom matchmaking key to set."
+					"name": "Custom key",
+					"description": "Custom matchmaking key to use."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Set custom matchmaking key!"
+				"success": "Custom matchmaking key set!"
 			}
 		}
 	},
 	"show": {
 		"config": {
-			"description": "Shows a hidden player from the party or shows you if you do not specify arguments.",
+			"description": "Shows you or another hidden party member again.",
 			"usage": {
 				"query": {
-					"name": "Member name or ID",
-					"description": "The name or ID of the member of the party to show."
+					"name": "Party member's name or ID",
+					"description": "Member to show. Leave it empty to show yourself."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Found multiple friends:",
-				"member_not_found": "Member {{query}} not found!",
-				"member_not_at_party": "You are not a member of my party.",
-				"success": "Shown {{name}}!"
+				"multiple_friends_found": "Several party members match. Choose one:",
+				"member_not_found": "No party member found for \"{{query}}\".",
+				"member_not_at_party": "You're not in my party.",
+				"success": "{{name}} is visible again!"
 			}
 		}
 	},
 	"show_all": {
 		"config": {
-			"description": "Shows all the hidden players in the party."
+			"description": "Shows all the hidden party members again."
 		},
 		"run": {
 			"msg": {
-				"success": "Shown all members!"
+				"success": "Everyone is visible again!"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "Sets the state to participating."
+			"description": "Makes the bot take part in the next match."
 		},
 		"run": {
 			"msg": {
-				"success": "Sitting in..."
+				"success": "I'm in for the next match!"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "Sets the state to not participating."
+			"description": "Makes the bot sit out the next match."
 		},
 		"run": {
 			"msg": {
-				"success": "Sitting out..."
+				"success": "I'm sitting this one out!"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "Sets the state to not playing a game."
+			"description": "Stops making the bot look like it's in a match."
 		},
 		"run": {
 			"msg": {
-				"success": "Removed playing state!"
+				"success": "I no longer look like I'm in a match!"
 			}
 		}
 	},
 	"unready": {
 		"config": {
-			"description": "Sets the state to not ready."
+			"description": "Marks the bot as not ready."
 		},
 		"run": {
 			"msg": {
 				"success": "Not ready!"
 			}
 		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "Runs one of two branches, depending on a condition.",
+				"usage": {
+					"condition": {
+						"name": "Condition",
+						"description": "Condition to check (true or false)."
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "Runs when the condition is true."
+					},
+					"false": {
+						"description": "Runs when the condition is false."
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "Runs one of two branches by chance.",
+				"usage": {
+					"percentage": {
+						"name": "Chance",
+						"description": "Chance of success, from 0 to 100."
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "Runs on success."
+					},
+					"failure": {
+						"description": "Runs on failure."
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "Runs both branches at the same time.",
+				"outputs": {
+					"out1": {
+						"description": "First branch."
+					},
+					"out2": {
+						"description": "Second branch."
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "Runs the branches one after another.",
+				"outputs": {
+					"seq1": {
+						"description": "First branch."
+					},
+					"seq2": {
+						"description": "Second branch."
+					},
+					"seq3": {
+						"description": "Third branch."
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "Runs the branch whose case matches a value.",
+				"usage": {
+					"value": {
+						"name": "Value",
+						"description": "Value to check."
+					},
+					"case1": {
+						"name": "Case 1",
+						"description": "Value for case 1."
+					},
+					"case2": {
+						"name": "Case 2",
+						"description": "Value for case 2."
+					},
+					"case3": {
+						"name": "Case 3",
+						"description": "Value for case 3."
+					},
+					"case4": {
+						"name": "Case 4",
+						"description": "Value for case 4."
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "Runs when the value matches case 1."
+					},
+					"out2": {
+						"description": "Runs when the value matches case 2."
+					},
+					"out3": {
+						"description": "Runs when the value matches case 3."
+					},
+					"out4": {
+						"description": "Runs when the value matches case 4."
+					},
+					"default": {
+						"description": "Runs when no case matches."
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "Runs once, then repeats while a condition is met.",
+				"usage": {
+					"variable": {
+						"name": "Variable name",
+						"description": "Variable to check."
+					},
+					"operator": {
+						"name": "Operator",
+						"description": "How to compare the two values."
+					},
+					"value": {
+						"name": "Expected value",
+						"description": "Value to compare with."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Steps to repeat."
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "Runs a branch for each item in a list.",
+				"usage": {
+					"items": {
+						"name": "Items",
+						"description": "List to use."
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "Current item."
+					},
+					"index": {
+						"description": "Position of the current item."
+					},
+					"loop": {
+						"description": "Runs for each item."
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "Runs a branch for each number in a range.",
+				"usage": {
+					"start": {
+						"name": "Start",
+						"description": "First number of the range."
+					},
+					"end": {
+						"name": "End",
+						"description": "Last number of the range."
+					},
+					"step": {
+						"name": "Step",
+						"description": "How much to add each time."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Current number."
+					},
+					"loop": {
+						"description": "Runs for each number."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Repeats a branch several times.",
+				"usage": {
+					"times": {
+						"name": "Times",
+						"description": "How many times to repeat."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Number of the current repetition."
+					},
+					"loop": {
+						"description": "Runs on each repetition."
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "Repeats until a variable meets a condition.",
+				"usage": {
+					"variable": {
+						"name": "Variable name",
+						"description": "Variable to check."
+					},
+					"operator": {
+						"name": "Operator",
+						"description": "How to compare the two values."
+					},
+					"value": {
+						"name": "Expected value",
+						"description": "Value to compare with."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Runs when the condition is false."
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "Repeats while a variable meets a condition.",
+				"usage": {
+					"variable": {
+						"name": "Variable name",
+						"description": "Variable to check."
+					},
+					"operator": {
+						"name": "Operator",
+						"description": "How to compare the two values."
+					},
+					"value": {
+						"name": "Expected value",
+						"description": "Value to compare with."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Runs while the condition is true."
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "Gets the item at a position in a list.",
+				"usage": {
+					"items": {
+						"name": "Items",
+						"description": "List to use."
+					},
+					"index": {
+						"name": "Position",
+						"description": "Position of the item, starting at 0."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Item at that position."
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "Joins two texts into one.",
+				"usage": {
+					"text1": {
+						"name": "First text",
+						"description": "Text to start with."
+					},
+					"text2": {
+						"name": "Second text",
+						"description": "Text to add at the end (optional)."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Joined text."
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "Joins the items of a list into one text.",
+				"usage": {
+					"delimiter": {
+						"name": "Separator",
+						"description": "Text placed between the items."
+					},
+					"items": {
+						"name": "Items",
+						"description": "Items to join."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Joined text."
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "Counts the items in a list.",
+				"usage": {
+					"items": {
+						"name": "Items",
+						"description": "List to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Number of items."
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "Picks a random item from a list.",
+				"usage": {
+					"list": {
+						"name": "List",
+						"description": "List to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Picked item."
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "Adds an item to the end of a list.",
+				"usage": {
+					"items": {
+						"name": "Items",
+						"description": "List to use."
+					},
+					"item": {
+						"name": "Item",
+						"description": "Item to add."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "New list with the item added."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Joins two lists into one.",
+				"usage": {
+					"array1": {
+						"name": "First list",
+						"description": "List to start with."
+					},
+					"array2": {
+						"name": "Second list",
+						"description": "List to add at the end."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "New list with all the items."
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "Adds a user to one of the bot's lists: blacklist, whitelist, admins, owners or friends never added automatically.",
+				"usage": {
+					"list": {
+						"name": "List",
+						"description": "List to add the user to."
+					},
+					"user": {
+						"name": "User",
+						"description": "Username or Epic Games ID."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Whether the user was added."
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "Adds a user to one of the bot's lists: blacklist, whitelist, admins, owners or friends never added automatically.",
+				"usage": {
+					"list": {
+						"name": "List",
+						"description": "List to add the user to."
+					},
+					"user": {
+						"name": "User",
+						"description": "Username or Epic Games ID."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Whether the user was added."
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "Gets the Epic Games IDs of the users the bot has blocked.",
+				"outputs": {
+					"result": {
+						"description": "List of blocked users."
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "Finds a party member.",
+				"usage": {
+					"query": {
+						"name": "Party member",
+						"description": "Username or Epic Games ID."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Party member that was found."
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "Gets the Epic Games IDs of the bot's friends.",
+				"outputs": {
+					"result": {
+						"description": "List of friends."
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "Gets the Epic Games IDs in one of the bot's lists, such as the whitelist.",
+				"usage": {
+					"list": {
+						"name": "List",
+						"description": "List to get."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "List of users."
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "Gets the members of the bot's party.",
+				"outputs": {
+					"result": {
+						"description": "List of party members."
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "Gets the Epic Games IDs of the bot's pending friend requests.",
+				"usage": {
+					"direction": {
+						"name": "Direction",
+						"description": "Requests received or sent."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "List of friend requests."
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "Gets one property of an object.",
+				"usage": {
+					"object": {
+						"name": "Object",
+						"description": "Object to use."
+					},
+					"key": {
+						"name": "Property",
+						"description": "Name of the property."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Value of the property."
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "Gets the names of all the properties of an object.",
+				"usage": {
+					"object": {
+						"name": "Object",
+						"description": "Object to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "List of names."
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "Changes a property of an object, or adds it.",
+				"usage": {
+					"object": {
+						"name": "Object",
+						"description": "Object to use."
+					},
+					"key": {
+						"name": "Property",
+						"description": "Name of the property."
+					},
+					"value": {
+						"name": "Value",
+						"description": "New value."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Updated object."
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "Gets the values of all the properties of an object.",
+				"usage": {
+					"object": {
+						"name": "Object",
+						"description": "Object to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "List of values."
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "Capitalizes the first letter of each word.",
+				"usage": {
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Resulting text."
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "Checks whether a text ends with another text.",
+				"usage": {
+					"search": {
+						"name": "Text to find",
+						"description": "Text to look for."
+					},
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Whether it was found."
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "Checks whether a text contains another text.",
+				"usage": {
+					"search": {
+						"name": "Text to find",
+						"description": "Text to look for."
+					},
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Whether it was found."
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "Counts the characters in a text.",
+				"usage": {
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Number of characters."
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "Changes a text to lowercase.",
+				"usage": {
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Resulting text."
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "Adds characters to the end of a text until it reaches a length.",
+				"usage": {
+					"length": {
+						"name": "Length",
+						"description": "Length to reach."
+					},
+					"fill": {
+						"name": "Filler",
+						"description": "Characters to add."
+					},
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Resulting text."
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "Adds characters to the start of a text until it reaches a length.",
+				"usage": {
+					"length": {
+						"name": "Length",
+						"description": "Length to reach."
+					},
+					"fill": {
+						"name": "Filler",
+						"description": "Characters to add."
+					},
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Resulting text."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Repeats a text several times.",
+				"usage": {
+					"count": {
+						"name": "Times",
+						"description": "How many times to repeat."
+					},
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Resulting text."
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "Replaces part of a text with another text.",
+				"usage": {
+					"search": {
+						"name": "Text to find",
+						"description": "Text to look for."
+					},
+					"replacement": {
+						"name": "Replacement",
+						"description": "Text to put in its place."
+					},
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Resulting text."
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "Reverses a text.",
+				"usage": {
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Resulting text."
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "Splits a text and returns one part, or all of them if no position is given.",
+				"usage": {
+					"delimiter": {
+						"name": "Separator",
+						"description": "Character to split at."
+					},
+					"index": {
+						"name": "Position",
+						"description": "Position of the part, starting at 0."
+					},
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "The part, or the list of all the parts."
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "Checks whether a text starts with another text.",
+				"usage": {
+					"search": {
+						"name": "Text to find",
+						"description": "Text to look for."
+					},
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Whether it was found."
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "Takes a part of a text.",
+				"usage": {
+					"start": {
+						"name": "Start",
+						"description": "Position where the part starts."
+					},
+					"end": {
+						"name": "End",
+						"description": "Position where the part ends."
+					},
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Part of the text."
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "Removes the spaces at the start and end of a text.",
+				"usage": {
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Resulting text."
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "Changes a text to uppercase.",
+				"usage": {
+					"text": {
+						"name": "Text",
+						"description": "Text to use."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Resulting text."
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "Compares two values and returns true or false.",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "First value."
+					},
+					"operator": {
+						"name": "Operator",
+						"description": "How to compare the two values."
+					},
+					"b": {
+						"name": "B",
+						"description": "Second value."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Whether the comparison is true."
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "Checks whether a value exists and isn't empty.",
+				"usage": {
+					"value": {
+						"name": "Value",
+						"description": "Value to check."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "True if it exists and isn't empty."
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "Writes a message to the console.",
+				"usage": {
+					"message": {
+						"name": "Message",
+						"description": "Message to write."
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "Does a basic calculation.",
+				"usage": {
+					"operation": {
+						"name": "Operation",
+						"description": "Operation to do: +, -, *, / or %."
+					},
+					"a": {
+						"name": "A",
+						"description": "First number."
+					},
+					"b": {
+						"name": "B",
+						"description": "Second number."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Result of the calculation."
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "Picks a random number between two numbers.",
+				"usage": {
+					"min": {
+						"name": "Minimum",
+						"description": "Smallest number."
+					},
+					"max": {
+						"name": "Maximum",
+						"description": "Largest number."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Random number."
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "Replies to the user.",
+				"usage": {
+					"message": {
+						"name": "Message",
+						"description": "Reply to send."
+					},
+					"format": {
+						"name": "Format",
+						"description": "Format of the reply."
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "Message that was sent."
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "Waits before continuing (24 hours at most).",
+				"usage": {
+					"delay": {
+						"name": "Wait time",
+						"description": "Time to wait, such as 10s, 5m or 2h (24h at most)."
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "Deletes a variable. \"Previous Result\" and \"Previous Success\" stay the same.",
+				"usage": {
+					"name": {
+						"name": "Name",
+						"description": "Variable to delete."
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "Checks whether a variable exists and has a value.",
+				"usage": {
+					"name": {
+						"name": "Name",
+						"description": "Variable to check."
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "True if it exists and isn't empty."
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "Creates or changes a variable. \"Previous Result\" and \"Previous Success\" stay the same.",
+				"usage": {
+					"name": {
+						"name": "Name",
+						"description": "Variable to create or change."
+					},
+					"value": {
+						"name": "Value",
+						"description": "Value to save."
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "Value that was saved."
+					}
+				}
+			}
+		}
+	},
+	"chat": {
+		"invites_off": "Sorry, this bot doesn't accept invites.",
+		"busy": "I'm a little busy right now. I'll accept your invite when I finish, or you can try another bot.",
+		"priority_user": "A priority user is using this bot right now, so I can't accept your invite. Please try another bot.",
+		"other_invite": "I'm accepting another invite right now. Please try again later or use another bot.",
+		"invite_failed": "I can't accept your invite right now. Please try again or use another bot.",
+		"too_many_bots": "Sorry, this lobby already has the maximum number of active bots ({{limit}}).",
+		"found_several": "Found several results:",
+		"choose_number": "Send a number from 1 to {{count}}",
+		"choose_timeout": "Time's up! You need to send a number from 1 to {{count}} sooner.",
+		"choose_not_a_number": "That isn't a number. Send a number from 1 to {{count}}.",
+		"choose_out_of_range": "The number must be from 1 to {{count}}.",
+		"choose_region": "Party leader, I couldn't find your matchmaking region. Please choose it:",
+		"command_failed": "The command failed: {{error}}",
+		"command_not_found": "Command not found.",
+		"not_in_party": "I'm not in a party.",
+		"no_send_commands": "Commands that send other commands can't be used here.",
+		"author_not_found": "I couldn't find the user who sent this command.",
+		"trigger_loop": "The trigger \"{{name}}\" was skipped because triggers ran each other too many times.",
+		"usage": "Usage: {{usage}}",
+		"example": "Example: {{example}}",
+		"no_arguments": "This command doesn't take any arguments.",
+		"extra_arguments": "There are too many arguments for this command.",
+		"required": "The parameter \"{{name}}\" is required.",
+		"required_option": "Choose an option for \"{{name}}\": {{options}}",
+		"invalid_option": "\"{{value}}\" isn't a valid option for \"{{name}}\". Choose one of: {{options}}",
+		"not_a_number": "\"{{name}}\" must be a number, not \"{{value}}\".",
+		"not_a_boolean": "\"{{name}}\" must be true or false, not \"{{value}}\".",
+		"not_an_object": "\"{{name}}\" must be a valid JSON object, not \"{{value}}\".",
+		"choose_user": "Please choose a user.",
+		"user": "User {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Epic Games account: {{answer}}",
+		"yes": "Yes",
+		"no": "No",
+		"unknown": "Unknown",
+		"party": "Party information",
+		"party_size": "Party size: {{size}}/{{max}}",
+		"playlist": "Playlist: {{playlist}}",
+		"members": "Members:",
+		"help_commands": "Available commands",
+		"help_legend": "Legend: <required>, [optional], $number, | one of several, ...free text",
+		"help_not_found": "There's no command with that name.",
+		"help_command": "Help for the command {{name}}",
+		"help_description": "Description: {{description}}",
+		"help_alias": "Other names: {{names}}",
+		"help_private": "Only in private messages",
+		"help_owners": "Only for owners",
+		"help_admins": "Only for admins",
+		"help_whitelist": "Only for users on the whitelist",
+		"sitting_out": "I'm sitting out, so I won't start matchmaking.",
+		"matchmaking_off": "Sorry, matchmaking is turned off on this bot.",
+		"not_ready": "I can't start matchmaking yet. Wait 10 seconds and try again, or use another bot.",
+		"mode_unsupported": "The game mode {{mode}} isn't supported. Competitive modes and creative islands don't work with this bot.",
+		"mode_not_allowed": "The game mode {{mode}} isn't supported. Choose Duos, Trios or Squads, with or without building.",
+		"mode_checks": "To play other modes, turn on \"Disable Game Mode Checks\" in the category settings. Bot lobbies are only fully supported in the default modes.",
+		"mode_sitting_out": "I'm sitting out now. Choose a supported mode and ready up again.",
+		"squad_fill": "Squad fill can match you with real players. I recommend turning it off.",
+		"starting": "Starting matchmaking...\n👀 Enjoy! Join our Discord: https://discord.fnlb.net",
+		"several_bots": "There are several bots in this party, so matchmaking may fail. Keep only one bot to avoid errors.",
+		"match_started": "Matchmaking finished. Real players in the match: {{players}}",
+		"match_cancelled": "Matchmaking was cancelled.",
+		"match_failed": "Matchmaking didn't start ({{mode}}): {{error}}",
+		"no_party": "I'm not in a party. Please invite me again.",
+		"invite_again": "I need a new invite to start matchmaking. Please kick me and invite me again.",
+		"party_too_small": "I'm alone in the party. Please invite me again.",
+		"no_mode": "I couldn't read the current game mode. Switch to another mode, come back to this one and try again.",
+		"cooldown": "Sorry, I must wait 20 minutes between matches. Try again in {{time}} or use another bot.",
+		"leader": "I can't start matchmaking as the party leader. Please invite me to your party instead of joining mine.",
+		"leader_kicked": "I kicked you because I can't start matchmaking as the party leader. Please invite me to your party instead of joining mine.",
+		"no_owner": "I couldn't find the party leader. Please kick me and invite me again.",
+		"no_region": "I couldn't find the matchmaking region. Please try again later.",
+		"verify_failed": "The match couldn't be verified. Please try again later.",
+		"banned": "Sorry, this bot is banned from matchmaking. Please try again or use another bot.",
+		"timed_out": "Matchmaking timed out after 10 minutes. Please try again.",
+		"ticket_failed": "The matchmaking ticket couldn't be created. Please try again later.",
+		"start_failed": "Matchmaking didn't start. Please try again.",
+		"epic_error": "Epic Games stopped the matchmaking: {{reason}}",
+		"real_players": "Matchmaking with real players isn't allowed. Please leave and invite me again.",
+		"owner_not_ready": "The party leader is no longer ready.",
+		"members_loading": "Some party members haven't fully loaded yet. Wait a moment and try again."
 	}
 }

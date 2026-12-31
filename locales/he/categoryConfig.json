@@ -3,88 +3,88 @@
 		"name": "הגדרות כלליות",
 		"settings": {
 			"searchLangs": {
-				"name": "שפת חיפוש קוסמטית",
-				"itemDenomination": "שָׂפָה",
-				"description": "שפות בהן תוכלו להשתמש כדי לחפש קוסמטיקה."
+				"name": "שפות לחיפוש פריטים קוסמטיים",
+				"itemDenomination": "שפה",
+				"description": "השפות שבהן אפשר לחפש פריטים קוסמטיים."
 			},
 			"platform": {
-				"name": "סמל פלטפורמה",
-				"itemDenomination": "סמל פלטפורמה",
-				"description": "בחר את סמל הפלטפורמה עבור ה- BOT (למשל, מחשב, קונסולה)."
+				"name": "סמל הפלטפורמה",
+				"itemDenomination": "סמל הפלטפורמה",
+				"description": "הפלטפורמה שמוצגת ליד הבוט, למשל מחשב או קונסולה."
 			},
 			"privacy": {
-				"name": "פרטיות מפלגה",
-				"itemDenomination": "פְּרָטִיוּת",
-				"description": "הגדרת פרטיות ברירת מחדל עבור המפלגה, כגון ציבורי או פרטי.",
+				"name": "פרטיות הקבוצה",
+				"itemDenomination": "פרטיות הקבוצה",
+				"description": "מי יכול להצטרף לקבוצה של הבוט כברירת מחדל.",
 				"selectOptions": {
-					"private": "פְּרָטִי",
-					"public": "פּוּמְבֵּי"
+					"private": "פרטית",
+					"public": "ציבורית"
 				}
 			},
 			"prefixes": {
 				"name": "קידומות",
 				"itemDenomination": "קידומת",
-				"description": "קידומות מותרות להפעיל פקודות."
+				"description": "התווים שבאים לפני פקודה, למשל \"!\"."
+			},
+			"statusType": {
+				"name": "סטטוס מקוון",
+				"itemDenomination": "סטטוס מקוון",
+				"description": "איך הבוט מופיע אצל החברים שלו.",
+				"selectOptions": {
+					"auto": "אוטומטי",
+					"online": "מקוון",
+					"away": "לא ליד המכשיר"
+				}
 			},
 			"statusText": {
-				"name": "הודעת סטטוס",
+				"name": "הודעות סטטוס",
 				"itemDenomination": "הודעת סטטוס",
-				"description": "הודעות סטטוס בהתאמה אישית הבוט יכול להציג.",
+				"description": "ההודעות שהבוט מציג כסטטוס.",
 				"variables": {
 					"party_size": {
-						"name": "גודל המסיבה",
-						"description": "המספר הנוכחי של חברי המפלגה."
+						"name": "גודל הקבוצה",
+						"description": "מספר חברי הקבוצה כרגע."
 					},
 					"party_max_size": {
-						"name": "גודל מקסימום של מסיבות",
-						"description": "חברי מפלגה מקסימליים המותרים."
+						"name": "גודל קבוצה מרבי",
+						"description": "המספר המרבי של חברים בקבוצה."
 					},
 					"busy_status": {
-						"name": "סטטוס עסוק",
-						"description": "מראה אם ​​הבוט עמוס כרגע."
+						"name": "מצב עסוק",
+						"description": "מציג אם הבוט עסוק."
 					},
 					"mms_status": {
-						"name": "סטטוס שידוכים",
-						"description": "סטטוס שידוכים נוכחי."
+						"name": "מצב השידוך",
+						"description": "מציג את מצב השידוך הנוכחי."
 					},
 					"friends_count": {
-						"name": "חברים נחשבים",
-						"description": "המספר הכולל של החברים שיש לבוט."
+						"name": "מספר החברים",
+						"description": "כמה חברים יש לבוט."
 					},
 					"pending_friends_count": {
-						"name": "חברים תלויים ועומדים",
-						"description": "מספר בקשות החברים הממתינים."
+						"name": "בקשות חברות ממתינות",
+						"description": "כמה בקשות חברות ממתינות."
 					},
 					"blocked_users_count": {
-						"name": "משתמשים חסומים נחשבים",
-						"description": "מספר המשתמשים שנחסמו על ידי ה- BOT."
+						"name": "משתמשים חסומים",
+						"description": "כמה משתמשים הבוט חסם."
 					}
 				}
 			},
 			"statusInterval": {
-				"name": "מרווח הודעות סטטוס",
-				"itemDenomination": "מרווח (שניות)",
-				"description": "באיזו תדירות הודעת הסטטוס משתנה, תוך שניות."
+				"name": "מרווח בין הודעות סטטוס",
+				"itemDenomination": "שניות",
+				"description": "כמה שניות מוצגת כל הודעת סטטוס."
 			},
 			"level": {
-				"name": "רָמָה",
-				"itemDenomination": "רָמָה",
-				"description": "רמת הקוסמטיקה של הבוט."
+				"name": "רמה",
+				"itemDenomination": "רמה",
+				"description": "הרמה שהבוט מציג. זה עניין חזותי בלבד."
 			},
 			"bpLevel": {
-				"name": "רמת מעבר קרב",
-				"itemDenomination": "רמת מעבר קרב",
-				"description": "הקרב הקוסמטי של הבוט עובר את רמת העברת."
-			},
-			"statusType": {
-				"name": "סוג סטטוס",
-				"itemDenomination": "סוג סטטוס",
-				"description": "כיצד מוצגת נוכחות מקוונת של הבוט.",
-				"selectOptions": {
-					"auto": "אוטומטי",
-					"online": "מחובר",
-					"away": "לא זמין"
-				}
+				"name": "רמת Battle Pass",
+				"itemDenomination": "רמת Battle Pass",
+				"description": "רמת Battle Pass שהבוט מציג. זה עניין חזותי בלבד."
 			}
 		}
 	},
@@ -93,33 +93,33 @@
 		"settings": {
 			"extraOwners": {
 				"name": "בעלים נוספים",
-				"itemDenomination": "בַּעַל",
-				"description": "משתמשים נוספים בעלי גישה מלאה לפקודה."
+				"itemDenomination": "בעלים",
+				"description": "אנשים נוספים שיכולים להשתמש בכל הפקודות."
 			},
 			"admins": {
 				"name": "מנהלים",
 				"itemDenomination": "מנהל",
-				"description": "משתמשים עם הרשאות ניהול לפקודות מוגבלות."
+				"description": "אנשים שיכולים להשתמש בפקודות מנהל."
 			},
 			"whitelistUsers": {
-				"name": "משתמשי רשימת הלבנים",
-				"itemDenomination": "משתמש רשימת הלבנים",
-				"description": "משתמשים הרשו להריץ פקודות מוגבלות מסוימות."
+				"name": "רשימה לבנה",
+				"itemDenomination": "משתמש",
+				"description": "אנשים שיכולים להשתמש בפקודות הרשימה הלבנה."
 			},
 			"blacklistUsers": {
-				"name": "משתמשי רשימה שחורה",
-				"itemDenomination": "משתמש ברשימה שחורה",
-				"description": "משתמשים המוגבלים או אסורים להשתמש ב- BOT."
+				"name": "רשימה שחורה",
+				"itemDenomination": "משתמש",
+				"description": "אנשים שלא יכולים להשתמש בבוט."
 			},
 			"excludedAutoAddFriends": {
-				"name": "הוסיפו רכב הוסף חברים",
-				"itemDenomination": "חבר לא נכלל",
-				"description": "משתמשים שלא הוחרגו מלבד הוספו אוטומטית כחברים."
+				"name": "לעולם לא להוסיף כחברים",
+				"itemDenomination": "משתמש",
+				"description": "הבוט לא מוסיף את האנשים האלה כחברים באופן אוטומטי."
 			},
 			"otherBots": {
 				"name": "בוטים אחרים",
 				"itemDenomination": "בוט",
-				"description": "בוטים שאינך בבעלותך ורוצים להתעלם מהם."
+				"description": "בוטים שלא שייכים לכם ושהבוט שלכם צריך להתעלם מהם."
 			}
 		}
 	},
@@ -127,272 +127,272 @@
 		"name": "מגבלות והתנהגות",
 		"settings": {
 			"inviteTimeout": {
-				"name": "להזמין פסק זמן",
-				"itemDenomination": "פסק זמן (שניות)",
-				"description": "תקופת COOLDOWN לפני שהבוט ניתן להופיע מחדש, תוך שניות."
+				"name": "המתנה בין הזמנות",
+				"itemDenomination": "שניות",
+				"description": "כמה שניות צריכות לעבור עד שאפשר להזמין שוב את הבוט."
 			},
 			"maxBotsPerLobby": {
-				"name": "מקסימום בוטים למסיבה",
-				"itemDenomination": "מקסימום בוטים למסיבה",
-				"description": "המספר המרבי של הבוטים המותרים במסיבה יחידה."
+				"name": "מספר בוטים מרבי בקבוצה",
+				"itemDenomination": "מספר בוטים מרבי בקבוצה",
+				"description": "המספר המרבי של בוטים בקבוצה אחת."
 			},
 			"maxBotsPerLobbyWithOwner": {
-				"name": "מקסימום בוטים למסיבה עם הבעלים",
-				"itemDenomination": "מקסימום בוטים למסיבה",
-				"description": "בוטים מקסימליים המותרים במסיבה יחידה כאשר בעל נוכח."
+				"name": "מספר בוטים מרבי בקבוצה עם בעלים",
+				"itemDenomination": "מספר בוטים מרבי בקבוצה עם בעלים",
+				"description": "המספר המרבי של בוטים בקבוצה אחת כשיש בה בעלים."
 			},
 			"maxBotsPerLobbyWithAdmin": {
-				"name": "מקסימום בוטים למסיבה עם מנהל",
-				"itemDenomination": "מקסימום בוטים למסיבה",
-				"description": "בוטים מקסימליים המותרים במפלגה יחידה כאשר מנהל מנהל."
+				"name": "מספר בוטים מרבי בקבוצה עם מנהל",
+				"itemDenomination": "מספר בוטים מרבי בקבוצה עם מנהל",
+				"description": "המספר המרבי של בוטים בקבוצה אחת כשיש בה מנהל."
 			},
 			"maxBotsPerLobbyWithWhitelistUser": {
-				"name": "מקסימום בוטים למסיבה עם משתמש רשימת הלבנים",
-				"itemDenomination": "מקסימום בוטים עם משתמש רשימת הלבנים",
-				"description": "בוטים מקסימליים המותרים במסיבה יחידה כאשר משתמש ברשימת הלבנים קיים."
+				"name": "מספר בוטים מרבי בקבוצה עם משתמש מהרשימה הלבנה",
+				"itemDenomination": "מספר בוטים מרבי בקבוצה עם משתמש מהרשימה הלבנה",
+				"description": "המספר המרבי של בוטים בקבוצה אחת כשיש בה משתמש מהרשימה הלבנה."
 			},
 			"allowMatchmaking": {
-				"name": "אפשר שידוכים",
-				"itemDenomination": "אפשר שידוכים",
-				"description": "הפעל או השבת שידוכים עם הבוט."
+				"name": "אישור שידוך",
+				"itemDenomination": "אישור שידוך",
+				"description": "מאפשר לבוט להצטרף למשחקים."
 			},
 			"leaveAfterMatchmaking": {
-				"name": "עזוב לאחר שידוכים",
-				"itemDenomination": "עזוב לאחר שידוכים",
-				"description": "הבוט עוזב את המסיבה לאחר תחילת השידוכים."
+				"name": "יציאה אחרי השידוך",
+				"itemDenomination": "יציאה אחרי השידוך",
+				"description": "הבוט יוצא מהקבוצה כשהשידוך מתחיל."
 			},
 			"disableMatchmakingChecks": {
-				"name": "השבת בדיקות שידוכים",
-				"itemDenomination": "השבת בדיקות שידוכים",
-				"description": "מסיר את ההמתנה של 20 דקות בין משחקים בלובי בוטים."
+				"name": "כיבוי ההמתנה לשידוך",
+				"itemDenomination": "כיבוי ההמתנה לשידוך",
+				"description": "מבטל את ההמתנה של 20 דקות בין משחקי לובי בוטים."
 			},
 			"disablePlaylistChecks": {
-				"name": "השבת בדיקות מצב משחק",
-				"itemDenomination": "השבת בדיקות מצב משחק",
-				"description": "אפשר לבוט לשחק כל מצב משחק למעט מדורגים. "
+				"name": "כיבוי בדיקת מצב המשחק",
+				"itemDenomination": "כיבוי בדיקת מצב המשחק",
+				"description": "מאפשר לבוט לשחק בכל מצב משחק חוץ ממצבים מדורגים. לובי בוטים לא מובטח במצבים אחרים."
 			},
 			"disableJoinMessages": {
-				"name": "השבת הודעות הצטרפות",
-				"itemDenomination": "השבת את הודעת ההצטרפות",
-				"description": "כבה הודעות בעת הצטרפות למסיבה."
+				"name": "כיבוי הודעות הצטרפות",
+				"itemDenomination": "כיבוי הודעות הצטרפות",
+				"description": "הבוט לא שולח הודעות כשהוא מצטרף לקבוצה."
 			},
 			"disableAutomaticMessages": {
-				"name": "השבת הודעות אוטומטיות",
-				"itemDenomination": "השבת הודעה אוטומטית",
-				"description": "כבה את כל ההודעות האוטומטיות."
+				"name": "כיבוי הודעות אוטומטיות",
+				"itemDenomination": "כיבוי הודעות אוטומטיות",
+				"description": "הבוט לא שולח שום הודעה אוטומטית."
 			},
 			"acceptFriendRequests": {
-				"name": "קבל בקשות לחברים",
-				"itemDenomination": "קבל בקשות לחברים",
-				"description": "קבל אוטומטית בקשות חברים נכנסות."
+				"name": "קבלת בקשות חברות",
+				"itemDenomination": "קבלת בקשות חברות",
+				"description": "הבוט מקבל בקשות חברות באופן אוטומטי."
 			},
 			"sendFriendRequestOnJoinParty": {
-				"name": "שלח בקשת חברות למסיבת הצטרפות",
-				"itemDenomination": "שלח בקשת חברים",
-				"description": "שלח בקשות לחברים לכל חברי המפלגה כאשר הבוט מצטרף למסיבה."
+				"name": "הוספת חברי הקבוצה בעת הצטרפות",
+				"itemDenomination": "הוספת חברי הקבוצה בעת הצטרפות",
+				"description": "הבוט שולח בקשת חברות לכל חברי הקבוצה כשהוא מצטרף."
 			},
 			"sendFriendRequestOnMemberJoinParty": {
-				"name": "שלח בקשת חברים לחבר להצטרף למסיבה",
-				"itemDenomination": "שלח בקשת חבר לחבר",
-				"description": "שלח בקשת חברות לחברים חדשים כאשר הם מצטרפים למסיבה."
+				"name": "הוספת חברי קבוצה חדשים",
+				"itemDenomination": "הוספת חברי קבוצה חדשים",
+				"description": "הבוט שולח בקשת חברות לכל חבר חדש שמצטרף לקבוצה."
 			},
 			"enableVoiceChat": {
-				"name": "הפעלת צ'אט קולי",
+				"name": "צ'אט קולי",
 				"itemDenomination": "צ'אט קולי",
-				"description": "מאפשר לבוטים להשתמש בצ'אט הקולי של הקבוצה: צלילי הצטרפות, לוח הצלילים וה-SDK. כבו כדי שהבוטים יישארו שקטים."
+				"description": "מאפשר לבוטים להשתמש בצ'אט הקולי של הקבוצה לצלילי הצטרפות, ללוח הצלילים ול-SDK. כבו אותו כדי שהבוטים יישארו שקטים."
 			},
 			"runCommandsWithoutPrefix": {
-				"name": "הפעל פקודות ללא קידומת",
-				"itemDenomination": "הפעל פקודות",
-				"description": "אפשר להפעיל פקודות ללא קידומת."
+				"name": "פקודות בלי קידומת",
+				"itemDenomination": "פקודות בלי קידומת",
+				"description": "מאפשר להריץ פקודות בלי להקליד קידומת."
 			},
 			"setCosmeticsWithoutCommands": {
-				"name": "הגדר קוסמטיקה ללא פקודות",
-				"itemDenomination": "הגדר קוסמטיקה",
-				"description": "הגדר קוסמטיקה רק על ידי הקלדת שמם בצ'אט מסיבות, אין צורך בפקודה."
+				"name": "פריטים קוסמטיים בלי פקודות",
+				"itemDenomination": "פריטים קוסמטיים בלי פקודות",
+				"description": "הקלידו בצ'אט הקבוצה רק את שם הפריט הקוסמטי כדי שהבוט ישתמש בו."
 			},
 			"setCosmeticsWithPrefix": {
-				"name": "הגדר קוסמטיקה עם קידומת",
-				"itemDenomination": "הגדר קוסמטיקה",
-				"description": "הגדר קוסמטיקה באמצעות קידומת, כמו! חוט דנטלי."
+				"name": "פריטים קוסמטיים עם קידומת",
+				"itemDenomination": "פריטים קוסמטיים עם קידומת",
+				"description": "הקלידו את הקידומת ואת שם הפריט הקוסמטי כדי שהבוט ישתמש בו, למשל !floss."
 			},
 			"acceptInvites": {
-				"name": "לקבל הזמנות",
-				"itemDenomination": "לקבל הזמנות",
-				"description": "קבל באופן אוטומטי הזמנות של מפלגה והצטרף לבקשות."
+				"name": "קבלת הזמנות",
+				"itemDenomination": "קבלת הזמנות",
+				"description": "הבוט מקבל הזמנות לקבוצה ובקשות הצטרפות באופן אוטומטי."
 			},
 			"startBannedBots": {
-				"name": "התחל בוטים אסורים",
-				"itemDenomination": "התחל בוטים אסורים",
-				"description": "אם יופעלו, בוטים יתחיל גם אם נאסרים עליהם לשידוך."
+				"name": "הפעלת בוטים חסומים",
+				"itemDenomination": "הפעלת בוטים חסומים",
+				"description": "מפעיל בוטים גם אם הם חסומים משידוך."
 			}
 		}
 	},
 	"triggers": {
-		"name": "מפעילים ופעולות"
+		"name": "טריגרים ופעולות"
 	},
 	"commandRestrictions": {
-		"name": "מגבלות פקודה",
+		"name": "הגבלות על פקודות",
 		"settings": {
 			"onlyOwnerCommands": {
 				"name": "פקודות בעלים",
-				"itemDenomination": "פְּקוּדָה",
-				"description": "פקודות שרק בעלי בוט יכולים להשתמש בהם."
+				"itemDenomination": "פקודה",
+				"description": "רק בעלים יכולים להשתמש בפקודות האלה."
 			},
 			"onlyAdminCommands": {
 				"name": "פקודות מנהל",
-				"itemDenomination": "פְּקוּדָה",
-				"description": "פקודות רק מנהלים או בעלים יכולים להשתמש בהם."
+				"itemDenomination": "פקודה",
+				"description": "רק מנהלים ובעלים יכולים להשתמש בפקודות האלה."
 			},
 			"onlyWhitelistUsersCommands": {
-				"name": "פקודות משתמש לבנות",
-				"itemDenomination": "פְּקוּדָה",
-				"description": "פקודות למשתמשים, מנהלים או בעלים בעלי רשימות לבנים בלבד."
+				"name": "פקודות הרשימה הלבנה",
+				"itemDenomination": "פקודה",
+				"description": "רק משתמשים מהרשימה הלבנה, מנהלים ובעלים יכולים להשתמש בפקודות האלה."
 			},
 			"onlyFriendsCommands": {
-				"name": "פקודות בלבד",
-				"itemDenomination": "פְּקוּדָה",
-				"description": "פקודות זמינות רק לחבריו של הבוט."
+				"name": "פקודות לחברים",
+				"itemDenomination": "פקודה",
+				"description": "רק חברים של הבוט יכולים להשתמש בפקודות האלה."
 			},
 			"onlyPartyMembersCommands": {
-				"name": "פקודות של חברי המפלגה בלבד",
-				"itemDenomination": "פְּקוּדָה",
-				"description": "פקודות זמינות רק לחברי המפלגה הנוכחיים."
+				"name": "פקודות לחברי הקבוצה",
+				"itemDenomination": "פקודה",
+				"description": "רק מי שנמצא בקבוצה של הבוט יכול להשתמש בפקודות האלה."
 			},
 			"onlyWhisperCommands": {
-				"name": "פקודות DM בלבד",
-				"itemDenomination": "פְּקוּדָה",
-				"description": "פקודות שיש לשלוח באמצעות לחישה/DM."
+				"name": "פקודות בהודעה פרטית",
+				"itemDenomination": "פקודה",
+				"description": "הפקודות האלה עובדות רק בהודעה פרטית לבוט."
 			}
 		}
 	},
 	"cosmetics": {
-		"name": "התאמה אישית קוסמטית",
+		"name": "פריטים קוסמטיים",
 		"settings": {
 			"startOutfit": {
-				"name": "התחל תלבושת",
-				"itemDenomination": "תִלְבּוֹשֶׁת",
-				"description": "תלבושת ברירת מחדל (ים) כאשר הבוט מתחיל."
+				"name": "תלבושת בהפעלה",
+				"itemDenomination": "תלבושת",
+				"description": "הבוט משתמש בזה כשהוא מופעל."
 			},
 			"startBackpack": {
-				"name": "התחל תרמיל",
-				"itemDenomination": "תַרמִיל",
-				"description": "תרמיל (ים) ברירת מחדל כאשר הבוט מתחיל."
+				"name": "קישוט גב בהפעלה",
+				"itemDenomination": "קישוט גב",
+				"description": "הבוט משתמש בזה כשהוא מופעל."
 			},
 			"startPickaxe": {
-				"name": "התחל פיקקס",
-				"itemDenomination": "מַכּוֹשׁ",
-				"description": "ברירת מחדל Pickaxe / ים כאשר הבוט מתחיל."
+				"name": "מכוש בהפעלה",
+				"itemDenomination": "מכוש",
+				"description": "הבוט משתמש בזה כשהוא מופעל."
 			},
 			"startShoes": {
-				"name": "התחל נעליים",
+				"name": "נעליים בהפעלה",
 				"itemDenomination": "נעליים",
-				"description": "נעלי ברירת מחדל כאשר הבוט מתחיל."
-			},
-			"startBanner": {
-				"name": "התחל באנר",
-				"itemDenomination": "דֶגֶל",
-				"description": "באנר ברירת מחדל כאשר הבוט מתחיל."
-			},
-			"startBannerColor": {
-				"name": "התחל צבע באנר",
-				"itemDenomination": "צבע באנר",
-				"description": "ברירת מחדל צבעי באנר ברירת מחדל כאשר הבוט מתחיל."
-			},
-			"joinOutfit": {
-				"name": "הצטרף לתלבושת",
-				"itemDenomination": "תִלְבּוֹשֶׁת",
-				"description": "תלבושת (ים) ללבוש בעת הצטרפות למסיבה."
-			},
-			"joinBackpack": {
-				"name": "הצטרף לתרמיל",
-				"itemDenomination": "תַרמִיל",
-				"description": "תרמיל (ים) ללבוש בעת הצטרפות למסיבה."
-			},
-			"joinPickaxe": {
-				"name": "הצטרף ל- Pickaxe",
-				"itemDenomination": "מַכּוֹשׁ",
-				"description": "Pickaxe (S) לשימוש בעת הצטרפות למסיבה."
-			},
-			"joinEmote": {
-				"name": "הצטרף ל- EMOTE",
-				"itemDenomination": "emote",
-				"description": "אמורים (ים) להופיע בעת הצטרפות למסיבה."
-			},
-			"joinSound": {
-				"name": "צליל הצטרפות",
-				"itemDenomination": "צליל",
-				"description": "צליל(ים) שיושמעו בצ'אט הקולי בעת הצטרפות לקבוצה. אחד נבחר באקראי."
-			},
-			"joinShoes": {
-				"name": "הצטרף לנעליים",
-				"itemDenomination": "נעליים",
-				"description": "נעליים ללבוש בעת הצטרפות למסיבה."
-			},
-			"joinBanner": {
-				"name": "הצטרף לאנדר",
-				"itemDenomination": "דֶגֶל",
-				"description": "באנר (ים) לקבוע בעת הצטרפות למסיבה."
-			},
-			"joinBannerColor": {
-				"name": "הצטרף לצבע באנר",
-				"itemDenomination": "צבע באנר",
-				"description": "צבעי באנר (ים) לקבוע בעת הצטרפות למסיבה."
-			},
-			"memberJoinOutfit": {
-				"name": "חבר הצטרף לתלבושת",
-				"itemDenomination": "תִלְבּוֹשֶׁת",
-				"description": "תלבושת (ים) לקבוע כאשר חבר מצטרף למסיבה."
-			},
-			"memberJoinBackpack": {
-				"name": "חבר הצטרף לתרמיל",
-				"itemDenomination": "תַרמִיל",
-				"description": "תרמיל (ים) לקבוע כאשר חבר מצטרף למסיבה."
-			},
-			"memberJoinPickaxe": {
-				"name": "חבר הצטרף לפסקרס",
-				"itemDenomination": "מַכּוֹשׁ",
-				"description": "Pickaxe (ים) להגדיר כאשר חבר מצטרף למסיבה."
-			},
-			"memberJoinEmote": {
-				"name": "החבר מצטרף לאמוטה",
-				"itemDenomination": "emote",
-				"description": "אמורה (ים) לקבוע כאשר חבר מצטרף למסיבה."
-			},
-			"memberJoinSound": {
-				"name": "צליל הצטרפות חבר",
-				"itemDenomination": "צליל",
-				"description": "צליל(ים) שיושמעו בצ'אט הקולי כשמישהו מצטרף לקבוצה. אחד נבחר באקראי."
-			},
-			"memberJoinShoes": {
-				"name": "חבר להצטרף לנעליים",
-				"itemDenomination": "נעליים",
-				"description": "נעליים להגדיר כאשר חבר מצטרף למסיבה."
-			},
-			"memberJoinBanner": {
-				"name": "חבר הצטרף לאנדר",
-				"itemDenomination": "דֶגֶל",
-				"description": "באנר (ים) לקבוע כאשר חבר מצטרף למפלגה."
-			},
-			"memberJoinBannerColor": {
-				"name": "חבר הצטרף לצבע באנר",
-				"itemDenomination": "צבע באנר",
-				"description": "צבעי באנר (ים) לקבוע כאשר חבר מצטרף למסיבה."
+				"description": "הבוט משתמש בזה כשהוא מופעל."
 			},
 			"startSidekick": {
-				"name": "Sidekick התחלה",
-				"itemDenomination": "sidekick",
-				"description": "Sidekick ברירת מחדל בעת הפעלת הבוט."
+				"name": "עוזר בהפעלה",
+				"itemDenomination": "עוזר",
+				"description": "הבוט משתמש בזה כשהוא מופעל."
+			},
+			"startBanner": {
+				"name": "דגל בהפעלה",
+				"itemDenomination": "דגל",
+				"description": "הבוט משתמש בזה כשהוא מופעל."
+			},
+			"startBannerColor": {
+				"name": "צבע הדגל בהפעלה",
+				"itemDenomination": "צבע הדגל",
+				"description": "הבוט משתמש בזה כשהוא מופעל."
+			},
+			"joinOutfit": {
+				"name": "תלבושת בהצטרפות לקבוצה",
+				"itemDenomination": "תלבושת",
+				"description": "הבוט משתמש בזה כשהוא מצטרף לקבוצה."
+			},
+			"joinBackpack": {
+				"name": "קישוט גב בהצטרפות לקבוצה",
+				"itemDenomination": "קישוט גב",
+				"description": "הבוט משתמש בזה כשהוא מצטרף לקבוצה."
+			},
+			"joinPickaxe": {
+				"name": "מכוש בהצטרפות לקבוצה",
+				"itemDenomination": "מכוש",
+				"description": "הבוט משתמש בזה כשהוא מצטרף לקבוצה."
+			},
+			"joinEmote": {
+				"name": "ריקוד בהצטרפות לקבוצה",
+				"itemDenomination": "ריקוד",
+				"description": "הבוט משתמש בזה כשהוא מצטרף לקבוצה."
+			},
+			"joinSound": {
+				"name": "צליל בהצטרפות לקבוצה",
+				"itemDenomination": "צליל",
+				"description": "הבוט משמיע את זה בצ'אט הקולי כשהוא מצטרף לקבוצה. אם תבחרו כמה, אחד מהם ייבחר באקראי."
+			},
+			"joinShoes": {
+				"name": "נעליים בהצטרפות לקבוצה",
+				"itemDenomination": "נעליים",
+				"description": "הבוט משתמש בזה כשהוא מצטרף לקבוצה."
 			},
 			"joinSidekick": {
-				"name": "Sidekick הצטרפות",
-				"itemDenomination": "sidekick",
-				"description": "Sidekick בעת הצטרפות למסיבה."
+				"name": "עוזר בהצטרפות לקבוצה",
+				"itemDenomination": "עוזר",
+				"description": "הבוט משתמש בזה כשהוא מצטרף לקבוצה."
+			},
+			"joinBanner": {
+				"name": "דגל בהצטרפות לקבוצה",
+				"itemDenomination": "דגל",
+				"description": "הבוט משתמש בזה כשהוא מצטרף לקבוצה."
+			},
+			"joinBannerColor": {
+				"name": "צבע הדגל בהצטרפות לקבוצה",
+				"itemDenomination": "צבע הדגל",
+				"description": "הבוט משתמש בזה כשהוא מצטרף לקבוצה."
+			},
+			"memberJoinOutfit": {
+				"name": "תלבושת כשחבר קבוצה מצטרף",
+				"itemDenomination": "תלבושת",
+				"description": "הבוט משתמש בזה כשמישהו מצטרף לקבוצה."
+			},
+			"memberJoinBackpack": {
+				"name": "קישוט גב כשחבר קבוצה מצטרף",
+				"itemDenomination": "קישוט גב",
+				"description": "הבוט משתמש בזה כשמישהו מצטרף לקבוצה."
+			},
+			"memberJoinPickaxe": {
+				"name": "מכוש כשחבר קבוצה מצטרף",
+				"itemDenomination": "מכוש",
+				"description": "הבוט משתמש בזה כשמישהו מצטרף לקבוצה."
+			},
+			"memberJoinEmote": {
+				"name": "ריקוד כשחבר קבוצה מצטרף",
+				"itemDenomination": "ריקוד",
+				"description": "הבוט משתמש בזה כשמישהו מצטרף לקבוצה."
+			},
+			"memberJoinSound": {
+				"name": "צליל כשחבר קבוצה מצטרף",
+				"itemDenomination": "צליל",
+				"description": "הבוט משמיע את זה בצ'אט הקולי כשמישהו מצטרף לקבוצה. אם תבחרו כמה, אחד מהם ייבחר באקראי."
+			},
+			"memberJoinShoes": {
+				"name": "נעליים כשחבר קבוצה מצטרף",
+				"itemDenomination": "נעליים",
+				"description": "הבוט משתמש בזה כשמישהו מצטרף לקבוצה."
 			},
 			"memberJoinSidekick": {
-				"name": "Sidekick הצטרפת חבר",
-				"itemDenomination": "sidekick",
-				"description": "Sidekick כשחבר מצטרף למסיבה."
+				"name": "עוזר כשחבר קבוצה מצטרף",
+				"itemDenomination": "עוזר",
+				"description": "הבוט משתמש בזה כשמישהו מצטרף לקבוצה."
+			},
+			"memberJoinBanner": {
+				"name": "דגל כשחבר קבוצה מצטרף",
+				"itemDenomination": "דגל",
+				"description": "הבוט משתמש בזה כשמישהו מצטרף לקבוצה."
+			},
+			"memberJoinBannerColor": {
+				"name": "צבע הדגל כשחבר קבוצה מצטרף",
+				"itemDenomination": "צבע הדגל",
+				"description": "הבוט משתמש בזה כשמישהו מצטרף לקבוצה."
 			}
 		}
 	}

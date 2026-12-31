@@ -1,42 +1,52 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_party_members": "Cette commande n'est disponible que pour les membres de mon parti.",
-			"only_for_private_messages": "Cette commande n'est disponible que dans des messages privés.",
-			"need_party_leader": "J'ai besoin d'être le chef de parti pour exécuter cette commande!",
-			"only_for_owners": "Cette commande n'est disponible que pour les propriétaires de bots.",
-			"only_for_admins": "Cette commande n'est disponible que pour les administrateurs de bot.",
-			"only_for_whitelist": "Cette commande n'est disponible que pour les utilisateurs sur la liste blanche du bot."
+			"only_for_party_members": "Seuls les membres de mon groupe peuvent utiliser cette commande.",
+			"only_for_private_messages": "Cette commande fonctionne uniquement en message privé.",
+			"need_party_leader": "Je dois être le chef du groupe pour faire ça.",
+			"only_for_owners": "Seuls les propriétaires du bot peuvent utiliser cette commande.",
+			"only_for_admins": "Seuls les administrateurs du bot peuvent utiliser cette commande.",
+			"only_for_whitelist": "Seuls les utilisateurs de la liste blanche du bot peuvent utiliser cette commande.",
+			"requires_author_target": "Indiquez un utilisateur, ou connectez votre compte Epic Games pour utiliser le vôtre.",
+			"command_loop": "J’ai arrêté cette commande, car elle se répéterait sans fin."
 		},
 		"cosmetic_types": {
 			"outfit": "Tenue",
-			"backpack": "Sac à dos",
-			"emoji": "Emoji",
-			"emote": "Émoter",
+			"backpack": "Accessoire de dos",
+			"petcarrier": "Sac à compagnon",
+			"emoji": "Émoticône",
+			"emote": "Emote",
+			"track": "Morceau",
 			"pickaxe": "Pioche",
 			"shoe": "Chaussures",
-			"sidekick": "Sidekick"
+			"sidekick": "Acolyte"
+		},
+		"track_instruments": {
+			"drum": "Batterie",
+			"vox": "Voix",
+			"bass": "Basse",
+			"lead": "Guitare"
 		}
 	},
 	"all_items": {
 		"config": {
-			"description": "Affiche tous les cosmétiques du jeu, un filtre en option peut être ajouté et vous pouvez vous arrêter avec la commande \"stop\".",
+			"description": "Montre sur le bot tous les cosmétiques du jeu, un par un. Utilisez \"stop\" pour arrêter.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
 						"outfits": "Tenues",
-						"backpacks": "Sac à dos",
-						"emojis": "Emojis",
-						"emotes": "Émotes",
-						"pickaxes": "Pic",
+						"backpacks": "Accessoires de dos",
+						"emojis": "Émoticônes",
+						"emotes": "Emotes",
+						"pickaxes": "Pioches",
 						"shoes": "Chaussures"
 					},
-					"description": "Le filtre à définir en affichant les éléments."
+					"description": "Montrer un seul type de cosmétique."
 				},
 				"random_order": {
 					"name": "Ordre aléatoire",
-					"description": "Utilisez un ordre aléatoire au lieu de commander par la plus récente en premier.",
+					"description": "Montrer les cosmétiques dans un ordre aléatoire.",
 					"options": {
 						"yes": "Oui",
 						"no": "Non"
@@ -46,252 +56,270 @@
 		},
 		"run": {
 			"msg": {
-				"no_items": "Impossible de récupérer les articles.",
-				"items_already_displaying": "Les cosmétiques sont déjà affichés, il doit d'abord être arrêté avec la commande \"stop\".",
-				"setting_items": "Définir tous les éléments de jeu ... {{filtered}}",
-				"filtered_by": "(filtré par {{filter}})",
-				"items_showed": "J'ai fini de montrer tous les articles ..."
+				"no_items": "Impossible de charger les cosmétiques. Réessayez plus tard.",
+				"items_already_displaying": "Je montre déjà des cosmétiques. Utilisez d’abord \"stop\".",
+				"setting_items": "Voici tous les cosmétiques du jeu... {{filtered}}",
+				"filtered_by": "({{filter}} uniquement)",
+				"items_showed": "Terminé ! C’était le dernier."
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "Définit le sac à dos du bot.",
+			"description": "Change l’accessoire de dos du bot.",
 			"usage": {
 				"query": {
-					"name": "Nom de sac à dos ou identifiant",
-					"description": "Le nom ou l'ID du sac à dos à régler."
+					"name": "Nom ou ID de l’accessoire de dos",
+					"description": "Nom ou ID de l’accessoire de dos à équiper."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "Sac à dos {{item}} introuvable!",
-				"backpack_changed": "Définissez le sac à dos sur {{name}}! ({{id}})"
+				"backpack_not_found": "Rien trouvé pour « {{item}} ». Vérifiez le nom ou l’ID de l’accessoire de dos.",
+				"backpack_changed": "Accessoire de dos : {{name}} ({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "Définit les variantes du sac à dos."
+			"description": "Change le style de l’accessoire de dos du bot.",
+			"usage": {
+				"variants": {
+					"name": "Styles",
+					"description": "Numéro de chaque style à appliquer, séparés par des espaces."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "Le bot n'a pas de sac à dos!",
-				"invalid_backpack": "Sac à dos non valide!",
-				"variants_not_founded": "Ce sac à dos n'a pas de variantes!",
-				"variants_select": "Envoyer la variante que vous souhaitez sélectionner pour {{type}}",
-				"variants_changed": "Réglez les variantes de sac à dos!"
+				"backpack_not_found": "Le bot ne porte aucun accessoire de dos.",
+				"invalid_backpack": "Impossible de reconnaître l’accessoire de dos du bot.",
+				"variants_not_found": "Impossible de changer le style de l’accessoire de dos du bot.",
+				"variants_select": "Choisissez un style pour {{type}} :",
+				"changed": "Style de l’accessoire de dos changé !"
 			}
 		}
 	},
 	"banner": {
 		"config": {
-			"description": "Définit la bannière du bot.",
+			"description": "Change la bannière du bot et sa couleur.",
 			"usage": {
 				"query": {
-					"name": "Nom de la bannière ou identifiant",
-					"description": "Le nom ou l'identifiant de la bannière à définir."
+					"name": "Nom ou ID de la bannière",
+					"description": "Nom ou ID de la bannière à équiper."
 				},
 				"color": {
-					"name": "Nom de couleur ou identifiant",
-					"description": "Le nom ou l'identifiant de la couleur à définir."
+					"name": "Nom ou ID de la couleur",
+					"description": "Nom ou ID de la couleur à équiper."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "Bannière {{item}} introuvable!",
-				"color_not_found": "Couleur {{item}} introuvable!",
-				"banner_changed": "Définissez la bannière sur {{name}}! ({{id}})"
+				"banner_not_found": "Rien trouvé pour « {{item}} ». Vérifiez le nom ou l’ID de la bannière.",
+				"color_not_found": "Rien trouvé pour « {{item}} ». Vérifiez le nom ou l’ID de la couleur.",
+				"banner_changed": "Bannière : {{name}} ({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "Supprime le sac à dos du bot."
+			"description": "Retire l’accessoire de dos du bot."
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "Sac à dos effacé!"
+				"backpack_cleared": "Le bot ne porte plus aucun accessoire de dos !"
 			}
 		}
 	},
 	"clear_emote": {
 		"config": {
-			"description": "Arrête la danse du bot."
+			"description": "Arrête l’emote en cours du bot."
 		},
 		"run": {
 			"msg": {
-				"emote_cleared": "Emote effacé!"
+				"emote_cleared": "Emote arrêtée !"
 			}
 		}
 	},
 	"clear_shoes": {
 		"config": {
-			"description": "Supprime les chaussures du bot."
+			"description": "Retire les chaussures du bot."
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "Chaussures effacées!"
+				"shoes_cleared": "Le bot ne porte plus aucunes chaussures !"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "Retire l’acolyte du bot."
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "Le bot ne porte plus aucun acolyte !"
 			}
 		}
 	},
 	"copy": {
 		"config": {
-			"description": "Copiez les cosmétiques d'un utilisateur ou copiez les cosmétiques si vous ne spécifiez pas d'arguments.",
+			"description": "Copie les cosmétiques portés par un membre du groupe. Laissez le nom vide pour copier les vôtres.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
-						"all": "Toute",
+						"all": "Tout",
 						"outfit": "Tenue",
-						"backpack": "Sac à dos",
-						"emoji": "Emoji",
-						"emote": "Émoter",
+						"backpack": "Accessoire de dos",
+						"emoji": "Émoticône",
+						"emote": "Emote",
 						"pickaxe": "Pioche",
 						"shoes": "Chaussures",
-						"sidekick": "Sidekick"
+						"sidekick": "Acolyte"
 					},
-					"description": "Le filtre à définir lors de la copie des cosmétiques."
+					"description": "Ce qu’il faut copier."
 				},
 				"query": {
-					"name": "Nom ou identifiant du membre",
-					"description": "Le nom ou l'identifiant du membre pour copier les cosmétiques."
+					"name": "Nom ou ID du membre du groupe",
+					"description": "Membre du groupe à copier."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Trouvé plusieurs membres:",
-				"member_not_found": "Membre {{member}} introuvable!",
-				"member_not_at_party": "Vous n'êtes pas membre de mon parti.",
-				"member_copied": "Copié {{member}}{{filter}}!",
-				"filter": "avec filtre {{filter}}"
+				"members_found": "Plusieurs membres correspondent. Choisissez-en un :",
+				"member_not_found": "Aucun membre du groupe trouvé pour « {{member}} ».",
+				"member_not_at_party": "Vous n’êtes pas dans mon groupe.",
+				"member_copied": "J’ai copié {{member}} ! {{filter}}",
+				"filter": "(filtre : {{filter}})"
 			}
 		}
 	},
 	"cosmetic": {
 		"config": {
-			"description": "Définit le cosmétique du bot.",
+			"description": "Équipe n’importe quel cosmétique : tenues, emotes, accessoires de dos, pioches et plus encore.",
 			"usage": {
 				"query": {
-					"name": "Nom ou pièce d'identité esthétique",
-					"description": "Le nom ou l'identifiant du cosmétique à définir."
+					"name": "Nom ou ID du cosmétique",
+					"description": "Nom ou ID du cosmétique à équiper."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Cosmetic {{query}} introuvable!",
-				"cosmetic_changed": "Définissez le {{type}} sur {{name}}! ({{id}})"
+				"cosmetic_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID du cosmétique.",
+				"cosmetic_changed": "{{type}} : {{name}} ({{id}})",
+				"instrument_select": "Choisissez un instrument pour {{name}} :",
+				"instrument_not_found": "Aucun instrument trouvé pour « {{query}} »."
 			}
 		}
 	},
 	"cosmetic_info": {
 		"config": {
-			"description": "Montre des informations sur un cosmétique.",
+			"description": "Affiche l’ID, le type et le nombre de styles d’un cosmétique.",
 			"usage": {
 				"query": {
-					"name": "Nom ou pièce d'identité esthétique",
-					"description": "Le nom ou l'identifiant du cosmétique à définir."
+					"name": "Nom ou ID du cosmétique",
+					"description": "Nom ou ID du cosmétique à consulter."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Cosmetic {{query}} introuvable!"
+				"cosmetic_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID du cosmétique."
 			}
 		}
 	},
 	"emoji": {
 		"config": {
-			"description": "Définit les emoji du bot.",
+			"description": "Change l’émoticône du bot.",
 			"usage": {
 				"query": {
-					"name": "Nom ou identifiant des emoji",
-					"description": "Le nom ou l'identifiant de l'emoji à définir."
+					"name": "Nom ou ID de l’émoticône",
+					"description": "Nom ou ID de l’émoticône à équiper."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emoji_not_found": "Emoji {{query}} n'est pas trouvé!",
-				"emoji_changed": "Définissez les emoji sur {{name}}! ({{id}})"
+				"emoji_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID de l’émoticône.",
+				"emoji_changed": "Émoticône : {{name}} ({{id}})"
 			}
 		}
 	},
 	"emote": {
 		"config": {
-			"description": "Définit l'émote du bot.",
+			"description": "Change l’emote du bot.",
 			"usage": {
 				"query": {
-					"name": "Nom émote ou identifiant",
-					"description": "Le nom ou l'identifiant de l'emote à définir."
+					"name": "Nom ou ID de l’emote",
+					"description": "Nom ou ID de l’emote à équiper."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emote_not_found": "EMOTE {{query}} INTORSEMBLE!",
-				"emote_changed": "Définissez l'emote sur {{name}}! ({{id}})"
+				"emote_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID de l’emote.",
+				"emote_changed": "Emote : {{name}} ({{id}})"
 			}
 		}
 	},
 	"mimic": {
 		"config": {
-			"description": "Fait la même chose qu'un utilisateur ou le même que vous ne spécifiez pas les arguments. Utilisez \"stop\" pour arrêter la commande.",
+			"description": "Copie un membre du groupe à chaque fois qu’il change de cosmétiques. Laissez le nom vide pour vous copier. Utilisez \"stop\" pour arrêter.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
-						"all": "Toute",
-						"changes": "Changements",
+						"all": "Tout",
+						"changes": "Nouveaux changements uniquement",
 						"outfits": "Tenues",
-						"backpacks": "Sac à dos",
-						"emojis": "Emojis",
-						"emotes": "Émotes",
-						"pickaxes": "Pic",
+						"backpacks": "Accessoires de dos",
+						"emojis": "Émoticônes",
+						"emotes": "Emotes",
+						"pickaxes": "Pioches",
 						"shoes": "Chaussures",
-						"sidekicks": "Sidekick"
+						"sidekicks": "Acolytes"
 					},
-					"description": "Le filtre à définir lors de l'imitation des cosmétiques."
+					"description": "Ce qu’il faut copier."
 				},
 				"query": {
-					"name": "Nom ou identifiant du membre",
-					"description": "Le nom ou l'identifiant du membre pour imiter les cosmétiques."
+					"name": "Nom ou ID du membre du groupe",
+					"description": "Membre du groupe à imiter."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Trouvé plusieurs membres:",
-				"member_not_found": "Membre {{query}} n'est pas trouvé!",
-				"member_not_at_party": "Vous n'êtes pas membre de mon parti.",
-				"mimic_enabled": "Activé Mimic pour {{member}} {{filter}}!",
-				"filter": "avec filtre {{filter}}"
+				"members_found": "Plusieurs membres correspondent. Choisissez-en un :",
+				"member_not_found": "Aucun membre du groupe trouvé pour « {{query}} ».",
+				"member_not_at_party": "Vous n’êtes pas dans mon groupe.",
+				"mimic_enabled": "J’imite maintenant {{member}} ! {{filter}}",
+				"filter": "(filtre : {{filter}})"
 			}
 		}
 	},
 	"new_items": {
 		"config": {
-			"description": "Affiche les derniers cosmétiques ajoutés au jeu, un filtre en option peut être ajouté et vous pouvez vous arrêter avec la commande \"stop\".",
+			"description": "Montre sur le bot les cosmétiques les plus récents, un par un. Utilisez \"stop\" pour arrêter.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
 						"outfits": "Tenues",
-						"backpacks": "Sac à dos",
-						"emojis": "Emojis",
-						"emotes": "Émotes",
-						"pickaxes": "Pic",
+						"backpacks": "Accessoires de dos",
+						"emojis": "Émoticônes",
+						"emotes": "Emotes",
+						"pickaxes": "Pioches",
 						"shoes": "Chaussures"
 					},
-					"description": "Le filtre à définir en affichant les éléments."
+					"description": "Montrer un seul type de cosmétique."
 				},
 				"random_order": {
 					"name": "Ordre aléatoire",
-					"description": "Utilisez un ordre aléatoire au lieu de commander par la plus récente en premier.",
+					"description": "Montrer les cosmétiques dans un ordre aléatoire.",
 					"options": {
 						"yes": "Oui",
 						"no": "Non"
@@ -301,181 +329,216 @@
 		},
 		"run": {
 			"msg": {
-				"type_error": "Si vous voulez un filtre, assurez-vous que vous êtes valide, seulement des tenues, des sacs à dos, des emojis, des émotes ou des pickax",
-				"cosmetic_fetch_error": "Impossible de récupérer des cosmétiques récemment ajoutés.",
-				"already_showing": "Les cosmétiques sont déjà affichés, il doit d'abord être arrêté avec la commande \"stop\".",
-				"showing_cosmetics": "Définition de tous les éléments récemment ajoutés ... {{filter}}",
-				"filter": "(filtré par {{filter}})",
-				"ended": "Fini de montrer tous les articles récemment ajoutés ..."
+				"type_error": "Ce filtre n’existe pas. Utilisez outfits, backpacks, emojis, emotes, pickaxes ou shoes.",
+				"cosmetic_fetch_error": "Impossible de charger les cosmétiques. Réessayez plus tard.",
+				"already_showing": "Je montre déjà des cosmétiques. Utilisez d’abord \"stop\".",
+				"showing_cosmetics": "Voici les cosmétiques les plus récents... {{filter}}",
+				"filter": "({{filter}} uniquement)",
+				"ended": "Terminé ! C’était le dernier."
 			}
 		}
 	},
 	"outfit": {
 		"config": {
-			"description": "Définit la tenue du bot.",
+			"description": "Change la tenue du bot.",
 			"usage": {
 				"query": {
-					"name": "Nom ou identifiant de tenue",
-					"description": "Le nom ou l'identifiant de la tenue à définir."
+					"name": "Nom ou ID de la tenue",
+					"description": "Nom ou ID de la tenue à équiper."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "Tenue {{query}} n'est pas trouvée!",
-				"outfit_changed": "Définissez la tenue sur {{name}}! ({{id}})!"
+				"outfit_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID de la tenue.",
+				"outfit_changed": "Tenue : {{name}} ({{id}})"
 			}
 		}
 	},
 	"outfit_variants": {
 		"config": {
-			"description": "Définit les variantes de la tenue."
+			"description": "Change le style de la tenue du bot.",
+			"usage": {
+				"variants": {
+					"name": "Styles",
+					"description": "Numéro de chaque style à appliquer, séparés par des espaces."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "Le bot n'a pas de tenue!",
-				"invalid_outfit": "Tenue invalide!",
-				"variants_not_found": "Cette tenue n'a pas de variantes!",
-				"variants_select": "Envoyer la variante que vous souhaitez sélectionner pour {{type}}",
-				"changed": "Définissez les variantes de tenue!"
+				"outfit_not_found": "Le bot ne porte aucune tenue.",
+				"invalid_outfit": "Impossible de reconnaître la tenue du bot.",
+				"variants_not_found": "Impossible de changer le style de la tenue du bot.",
+				"variants_select": "Choisissez un style pour {{type}} :",
+				"changed": "Style de la tenue changé !"
 			}
 		}
 	},
 	"perfect_timing": {
 		"config": {
-			"description": "Définit les cosmétiques du bot synchronisés.",
+			"description": "Équipe un cosmétique à un moment précis (toutes les 5 secondes), pour que plusieurs bots le fassent en même temps.",
 			"usage": {
 				"query": {
-					"name": "Nom ou pièce d'identité esthétique",
-					"description": "Le nom ou l'identifiant du cosmétique à définir."
+					"name": "Nom ou ID du cosmétique",
+					"description": "Nom ou ID du cosmétique à équiper."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Cosmetic {{query}} introuvable!",
-				"perfect_timing_success": "Synchronisation pour effectuer un timing parfait ...",
-				"perfect_timing_done": "Synchronisé la {{value}} à {{name}}! ({{id}})"
+				"cosmetic_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID du cosmétique.",
+				"perfect_timing_success": "J’attends le moment précis...",
+				"perfect_timing_done": "Fait en même temps : {{name}} ! ({{id}})"
 			}
 		}
 	},
 	"pickaxe": {
 		"config": {
-			"description": "Définit la pioche du bot.",
+			"description": "Change la pioche du bot.",
 			"usage": {
 				"query": {
-					"name": "Nom ou identifiant Pickaxe",
-					"description": "Le nom ou l'identifiant de la pioche à définir."
+					"name": "Nom ou ID de la pioche",
+					"description": "Nom ou ID de la pioche à équiper."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Pickaxe {{query}} introuvable!",
-				"pickaxe_changed": "Définissez la pickaxe sur {{name}}! ({{id}})"
+				"pickaxe_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID de la pioche.",
+				"pickaxe_changed": "Pioche : {{name}} ({{id}})"
 			}
 		}
 	},
 	"pickaxe_variants": {
 		"config": {
-			"description": "Définit les variantes de Pickaxe."
+			"description": "Change le style de la pioche du bot.",
+			"usage": {
+				"variants": {
+					"name": "Styles",
+					"description": "Numéro de chaque style à appliquer, séparés par des espaces."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Le bot n'a pas de pioche!",
-				"invalid_pickaxe": "Pickaxe non valide!",
-				"variants_not_found": "Cette pioche n'a pas de variantes!",
-				"variants_select": "Envoyer la variante que vous souhaitez sélectionner pour {{type}}",
-				"changed": "Définissez les variantes Pickaxe!"
+				"pickaxe_not_found": "Le bot ne porte aucune pioche.",
+				"invalid_pickaxe": "Impossible de reconnaître la pioche du bot.",
+				"variants_not_found": "Impossible de changer le style de la pioche du bot.",
+				"variants_select": "Choisissez un style pour {{type}} :",
+				"changed": "Style de la pioche changé !"
+			}
+		}
+	},
+	"petcarrier": {
+		"config": {
+			"description": "Change le sac à compagnon du bot.",
+			"usage": {
+				"query": {
+					"name": "Nom ou ID du sac à compagnon",
+					"description": "Nom ou ID du sac à compagnon à équiper."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"petcarrier_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID du sac à compagnon.",
+				"petcarrier_changed": "Sac à compagnon : {{name}} ({{id}})"
 			}
 		}
 	},
 	"preset": {
 		"config": {
-			"description": "Définit le préréglage du bot. Utilisez \"none\" pour supprimer un cosmétique.",
+			"description": "Équipe un ensemble complet de cosmétiques d’un coup. Mettez \"none\" pour ceux que vous ne voulez pas.",
 			"usage": {
 				"outfit": {
-					"name": "ID de tenue",
-					"description": "L'identité de la tenue."
+					"name": "ID de la tenue",
+					"description": "ID de la tenue à équiper, ou \"none\"."
 				},
 				"backpack": {
-					"name": "ID de sac à dos",
-					"description": "L'ID du sac à dos."
+					"name": "ID de l’accessoire de dos",
+					"description": "ID de l’accessoire de dos à équiper, ou \"none\"."
 				},
 				"pickaxe": {
-					"name": "Pickaxe id",
-					"description": "L'ID de la pioche."
+					"name": "ID de la pioche",
+					"description": "ID de la pioche à équiper, ou \"none\"."
 				},
 				"emote": {
-					"name": "Emote ID",
-					"description": "L'ID de l'émote."
+					"name": "ID de l’emote",
+					"description": "ID de l’emote à équiper, ou \"none\"."
 				},
 				"shoes": {
-					"name": "ID de chaussures",
-					"description": "L'identité des chaussures."
+					"name": "ID des chaussures",
+					"description": "ID des chaussures à équiper, ou \"none\"."
 				},
 				"sidekick": {
-					"name": "ID du sidekick",
-					"description": "L'ID du sidekick."
+					"name": "ID de l’acolyte",
+					"description": "ID de l’acolyte à équiper, ou \"none\"."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"preset_changed": "Réglez le préréglage!"
+				"preset_changed": "Ensemble appliqué !"
 			}
 		}
 	},
 	"shoes": {
 		"config": {
-			"description": "Définit les chaussures du bot.",
+			"description": "Change les chaussures du bot.",
 			"usage": {
 				"query": {
-					"name": "Nom des chaussures ou identifiant",
-					"description": "Le nom ou l'identifiant des chaussures à définir."
+					"name": "Nom ou ID des chaussures",
+					"description": "Nom ou ID des chaussures à équiper."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "Chaussures {{query}} introuvable!",
-				"shoes_changed": "Définissez les chaussures sur {{name}}! ({{id}})"
+				"shoes_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID des chaussures.",
+				"shoes_changed": "Chaussures : {{name}} ({{id}})"
 			}
 		}
 	},
 	"shoe_variants": {
 		"config": {
-			"description": "Définit les variantes de chaussures."
+			"description": "Change le style des chaussures du bot.",
+			"usage": {
+				"variants": {
+					"name": "Styles",
+					"description": "Numéro de chaque style à appliquer, séparés par des espaces."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "Le bot n'a pas de chaussures!",
-				"invalid_shoes": "Chaussures non valides!",
-				"variants_not_found": "Ces chaussures n'ont pas de variantes!",
-				"variants_select": "Envoyer la variante que vous souhaitez sélectionner pour {{type}}",
-				"changed": "Réglez les variantes de chaussures!"
+				"shoes_not_found": "Le bot ne porte aucunes chaussures.",
+				"invalid_shoes": "Impossible de reconnaître les chaussures du bot.",
+				"variants_not_found": "Impossible de changer le style des chaussures du bot.",
+				"variants_select": "Choisissez un style pour {{type}} :",
+				"changed": "Style des chaussures changé !"
 			}
 		}
 	},
 	"shop_items": {
 		"config": {
-			"description": "Affiche les cosmétiques de la boutique d'articles, un filtre en option peut être ajouté et vous pouvez vous arrêter avec la commande \"stop\".",
+			"description": "Montre sur le bot la boutique du jour, un cosmétique à la fois. Utilisez \"stop\" pour arrêter.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
 						"outfits": "Tenues",
-						"backpacks": "Sac à dos",
-						"emojis": "Emojis",
-						"emotes": "Émotes",
-						"pickaxes": "Pic",
+						"backpacks": "Accessoires de dos",
+						"emojis": "Émoticônes",
+						"emotes": "Emotes",
+						"pickaxes": "Pioches",
 						"shoes": "Chaussures"
 					},
-					"description": "Le filtre à définir en affichant les éléments."
+					"description": "Montrer un seul type de cosmétique."
 				},
 				"random_order": {
 					"name": "Ordre aléatoire",
-					"description": "Utilisez un ordre aléatoire au lieu de commander par la plus récente en premier.",
+					"description": "Montrer les cosmétiques dans un ordre aléatoire.",
 					"options": {
 						"yes": "Oui",
 						"no": "Non"
@@ -485,76 +548,136 @@
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "Si vous voulez un filtre, assurez-vous que vous êtes valide, seulement des tenues, des sacs à dos, des emojis, des émotes ou des pickax",
-				"fetch_failed": "Impossible de récupérer les articles de la boutique.",
-				"already_displaying": "Les cosmétiques sont déjà affichés, il doit d'abord être arrêté avec la commande \"stop\".",
-				"showing_items": "Définir tous les articles de la boutique ... {{filter}}",
-				"filter": "(filtré par {{query}})",
-				"ended": "J'ai fini de montrer tous les articles du magasin ..."
+				"invalid_type": "Ce filtre n’existe pas. Utilisez outfits, backpacks, emojis, emotes, pickaxes ou shoes.",
+				"fetch_failed": "Impossible de charger les cosmétiques. Réessayez plus tard.",
+				"already_displaying": "Je montre déjà des cosmétiques. Utilisez d’abord \"stop\".",
+				"showing_items": "Voici la boutique du jour... {{filter}}",
+				"filter": "(avec filtre)",
+				"ended": "Terminé ! C’était le dernier."
+			}
+		}
+	},
+	"track": {
+		"config": {
+			"description": "Change le morceau du bot.",
+			"usage": {
+				"query": {
+					"name": "Nom ou ID du morceau",
+					"description": "Nom ou ID du morceau à équiper."
+				},
+				"instrument": {
+					"name": "Instrument",
+					"description": "Partie à jouer : Drum, Vox, Bass ou Lead."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"track_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID du morceau.",
+				"track_changed": "Morceau : {{name}}, {{instrument}} ({{id}})",
+				"instrument_select": "Choisissez un instrument pour {{name}} :",
+				"instrument_not_found": "Aucun instrument trouvé pour « {{query}} »."
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "Change l’acolyte du bot.",
+			"usage": {
+				"query": {
+					"name": "Nom ou ID de l’acolyte",
+					"description": "Nom ou ID de l’acolyte à équiper."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "Rien trouvé pour « {{query}} ». Vérifiez le nom ou l’ID de l’acolyte.",
+				"sidekick_changed": "Acolyte : {{name}} ({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "Change le style de l’acolyte du bot.",
+			"usage": {
+				"variants": {
+					"name": "Styles",
+					"description": "Numéro de chaque style à appliquer, séparés par des espaces."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "Le bot ne porte aucun acolyte.",
+				"invalid_sidekick": "Impossible de reconnaître l’acolyte du bot.",
+				"variants_not_found": "Impossible de changer le style de l’acolyte du bot.",
+				"variants_select": "Choisissez un style pour {{type}} :",
+				"changed": "Style de l’acolyte changé !"
 			}
 		}
 	},
 	"stop": {
 		"config": {
-			"description": "Arrête les opérations en instance."
+			"description": "Arrête ce que fait le bot : montrer des cosmétiques, imiter quelqu’un ou une emote."
 		},
 		"run": {
 			"msg": {
-				"stopped_items": "Arrêté de montrer des articles!",
-				"stopped_mimic": "Arrêté imiter!",
-				"stopped_emote": "Emote arrêté!",
-				"nothing_to_stop": "Rien à arrêter!"
+				"stopped_items": "Je ne montre plus de cosmétiques !",
+				"stopped_mimic": "Je n’imite plus personne !",
+				"stopped_emote": "Emote arrêtée !",
+				"nothing_to_stop": "Il n’y a rien à arrêter."
 			}
 		}
 	},
 	"accept_all_friends": {
 		"config": {
-			"description": "Accepte tous les amis du bot en attente."
+			"description": "Accepte toutes les demandes d’ami reçues par le bot."
 		},
 		"run": {
 			"msg": {
-				"accepting_friends": "Accepter tous les amis en attente!",
-				"accepted_friends": "Amis {{count}} acceptés!"
+				"accepting_friends": "J’accepte toutes les demandes d’ami...",
+				"accepted_friends": "Demandes d’ami acceptées : {{count}}"
 			}
 		}
 	},
 	"accept_friend": {
 		"config": {
-			"description": "Accepter une demande d'ami.",
+			"description": "Accepte une demande d’ami reçue par le bot.",
 			"usage": {
 				"query": {
-					"name": "Le nom ou l'identification de l'ami en attente",
-					"description": "Le nom ou l'identifiant de l'ami en attente pour accepter."
+					"name": "Nom d’utilisateur ou ID",
+					"description": "Utilisateur qui a envoyé la demande."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"friends_not_found": "Ami {{query}} n'est pas trouvé!",
-				"self_request": "La demande d'ami en instance est la mienne!",
-				"error": "Ami en attente non accepté!",
-				"request_accepted": "L'ami en attente $ {{name}} a accepté avec succès!"
+				"multiple_friends_found": "Plusieurs utilisateurs correspondent. Choisissez-en un :",
+				"friends_not_found": "Aucune demande d’ami trouvée pour « {{query}} ».",
+				"self_request": "C’est moi qui ai envoyé cette demande : l’autre personne doit l’accepter.",
+				"error": "Impossible d’accepter la demande d’ami.",
+				"request_accepted": "{{name}} et moi sommes maintenant amis !"
 			}
 		}
 	},
 	"add_friend": {
 		"config": {
-			"description": "Envoyez une demande d'ami à un utilisateur ou acceptez une demande d'ami.",
+			"description": "Envoie une demande d’ami à un utilisateur, ou accepte la sienne.",
 			"usage": {
 				"query": {
-					"name": "Nom d'utilisateur ou identifiant",
-					"description": "Le nom ou l'ID de l'utilisateur à ajouter."
+					"name": "Nom d’utilisateur ou ID",
+					"description": "Utilisateur à ajouter en ami."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"friends_not_found": "Ami {{query}} n'est pas trouvé!",
-				"already_friends": "Déjà un ami!",
-				"error": "Impossible d'ajouter l'utilisateur!",
-				"request_sent": "Demande d'amie envoyée à {{name}}"
+				"multiple_friends_found": "Plusieurs utilisateurs correspondent. Choisissez-en un :",
+				"friends_not_found": "Aucun utilisateur trouvé pour « {{query}} ».",
+				"already_friends": "Nous sommes déjà amis !",
+				"error": "Impossible d’ajouter cet utilisateur.",
+				"request_sent": "Demande d’ami envoyée à {{name}} !"
 			}
 		}
 	},
@@ -563,161 +686,161 @@
 			"description": "Bloque un utilisateur.",
 			"usage": {
 				"query": {
-					"name": "Nom d'utilisateur ou identifiant",
-					"description": "Le nom ou l'ID de l'utilisateur à bloquer."
+					"name": "Nom d’utilisateur ou ID",
+					"description": "Utilisateur à bloquer."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Trouvé plusieurs utilisateurs:",
-				"user_not_found": "Utilisateur {{query}} n'est pas trouvé!",
-				"error": "Impossible de bloquer {{name}}!",
-				"user_blocked": "L'utilisateur {{name}} a bloqué avec succès!"
+				"multiple_users_found": "Plusieurs utilisateurs correspondent. Choisissez-en un :",
+				"user_not_found": "Aucun utilisateur trouvé pour « {{query}} ».",
+				"error": "Impossible de bloquer {{name}}.",
+				"user_blocked": "{{name}} est maintenant dans la liste des bloqués."
 			}
 		}
 	},
 	"decline_all_friends": {
 		"config": {
-			"description": "Déclinas tous les amis du bot en attente."
+			"description": "Refuse toutes les demandes d’ami reçues par le bot et annule celles qu’il a envoyées."
 		},
 		"run": {
 			"msg": {
-				"declining_friends": "Refuser tous les amis en attente!",
-				"declined_friends": "A décliné {{count}} amis!"
+				"declining_friends": "Je supprime toutes les demandes d’ami...",
+				"declined_friends": "Demandes d’ami supprimées : {{count}}"
 			}
 		}
 	},
 	"decline_friend": {
 		"config": {
-			"description": "Rejeter ou abandonner une demande d'ami.",
+			"description": "Refuse une demande d’ami, ou annule une demande envoyée par le bot.",
 			"usage": {
 				"query": {
-					"name": "Le nom ou l'identification de l'ami en attente",
-					"description": "Le nom ou l'identifiant de l'ami en attendant de rejeter ou d'abandonner."
+					"name": "Nom d’utilisateur ou ID",
+					"description": "Utilisateur dont vous voulez refuser ou annuler la demande."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"friends_not_found": "Ami {{query}} n'est pas trouvé!",
-				"error": "Ami en attente non supprimé!",
-				"request_sent": "Friend en attente {{name}} a supprimé avec succès!"
+				"multiple_friends_found": "Plusieurs utilisateurs correspondent. Choisissez-en un :",
+				"friends_not_found": "Aucune demande d’ami trouvée pour « {{query}} ».",
+				"error": "Impossible de supprimer la demande d’ami.",
+				"request_sent": "Demande d’ami avec {{name}} supprimée."
 			}
 		}
 	},
 	"friend_count": {
 		"config": {
-			"description": "Montre le nombre d'amis du bot."
+			"description": "Affiche le nombre d’amis, de demandes d’ami et d’utilisateurs bloqués du bot."
 		},
 		"run": {
 			"msg": {
-				"info": "J'ai {{friends}} amis, {{pending}} en attente ({{incoming}} entrant, {{outgoing}} sortant) et {{blocked}} bloqué!"
+				"info": "Amis : {{friends}}. Demandes : {{pending}} ({{incoming}} reçues, {{outgoing}} envoyées). Bloqués : {{blocked}}."
 			}
 		}
 	},
 	"invite": {
 		"config": {
-			"description": "Invite un ami ou vous à la fête.",
+			"description": "Vous invite, vous ou un ami, dans le groupe du bot.",
 			"usage": {
 				"query": {
-					"name": "Nom ou ID d'un ami",
-					"description": "Le nom ou l'identité de l'ami à inviter."
+					"name": "Nom ou ID de l’ami",
+					"description": "Ami à inviter. Laissez vide pour vous inviter."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"alone": "Lors d'une partie avec moi, l'utilisateur à inviter est requis.",
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"friends_not_found": "Ami {{query}} n'est pas trouvé!",
-				"already_on_party": "{{name}} est déjà dans ma fête!",
-				"invite_error": "Impossible d'envoyer l'invitation à {{name}}!",
-				"invite_sent": "Invitation envoyée à {{name}}!"
+				"alone": "Dites-moi quel ami inviter.",
+				"multiple_friends_found": "Plusieurs amis correspondent. Choisissez-en un :",
+				"friends_not_found": "Aucun ami trouvé pour « {{query}} ».",
+				"already_on_party": "{{name}} est déjà dans mon groupe !",
+				"invite_error": "Impossible d’inviter {{name}}.",
+				"invite_sent": "Invitation envoyée à {{name}} !"
 			}
 		}
 	},
 	"join": {
 		"config": {
-			"description": "Rejoint votre groupe ou la fête de l'utilisateur.",
+			"description": "Fait rejoindre au bot votre groupe ou celui d’un ami.",
 			"usage": {
 				"query": {
-					"name": "Nom ou ID d'un ami",
-					"description": "Le nom ou l'identifiant de l'ami à rejoindre."
+					"name": "Nom ou ID de l’ami",
+					"description": "Ami à rejoindre. Laissez vide pour qu’il vous rejoigne."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_param": "Vous devez être mon ami ou spécifier un ami!",
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"friend_not_found": "Ami {{query}} n'est pas trouvé!",
-				"already_on_party": "Ami déjà dans ma fête!",
-				"party_error": "{{name}} n'a pas de fête!",
-				"join_request_error": "Impossible d'envoyer la demande de jointure à {{name}}!",
-				"joined": "Joint à {{name}}!",
-				"join_request_sent": "Recherchez la demande envoyée à {{name}}!"
+				"invalid_param": "Ajoutez-moi d’abord en ami, ou dites-moi quel ami rejoindre.",
+				"multiple_friends_found": "Plusieurs amis correspondent. Choisissez-en un :",
+				"friend_not_found": "Aucun ami trouvé pour « {{query}} ».",
+				"already_on_party": "Nous sommes déjà dans le même groupe !",
+				"party_error": "{{name}} n’est dans aucun groupe.",
+				"join_request_error": "Impossible de demander à rejoindre {{name}}.",
+				"joined": "J’ai rejoint {{name}} !",
+				"join_request_sent": "J’ai demandé à rejoindre {{name}} !"
 			}
 		}
 	},
 	"promote": {
 		"config": {
-			"description": "Promose un membre ou vous fait le leader si vous ne spécifiez pas d'arguments.",
+			"description": "Donne le rôle de chef du groupe à vous ou à un autre membre.",
 			"usage": {
 				"query": {
-					"name": "Nom ou identifiant du membre",
-					"description": "Le nom ou l'identifiant de la partie à monter."
+					"name": "Nom ou ID du membre du groupe",
+					"description": "Membre à nommer chef. Laissez vide pour que ce soit vous."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"member_not_found": "Membre {{query}} n'est pas trouvé!",
-				"member_not_at_party": "Vous n'êtes pas membre de mon parti.",
-				"member_promoted": "Promu {{name}}!"
+				"multiple_friends_found": "Plusieurs membres correspondent. Choisissez-en un :",
+				"member_not_found": "Aucun membre du groupe trouvé pour « {{query}} ».",
+				"member_not_at_party": "Vous n’êtes pas dans mon groupe.",
+				"member_promoted": "{{name}} est maintenant chef du groupe !",
+				"error": "Impossible de nommer {{name}} chef du groupe."
 			}
 		}
 	},
 	"remove_all_friends": {
 		"config": {
-			"description": "Supprime tous les amis du bot."
+			"description": "Supprime tous les amis du bot, sauf ses propriétaires et administrateurs."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Retirer tous les amis!",
-				"removed_friends": "Remoute {{count}} amis!"
+				"removing_friends": "Je supprime tous les amis...",
+				"removed_friends": "Amis supprimés : {{count}}"
 			}
 		}
 	},
 	"remove_friend": {
 		"config": {
-			"description": "Supprime l'ami d'un bot.",
+			"description": "Supprime l’un des amis du bot.",
 			"usage": {
 				"query": {
-					"name": "Nom ou ID d'un ami",
-					"description": "Le nom ou l'identifiant de l'ami à supprimer."
+					"name": "Nom ou ID de l’ami",
+					"description": "Ami à supprimer."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"friend_not_found": "Ami {{query}} n'est pas trouvé!",
-				"error": "Impossible de supprimer {{name}}!",
-				"friend_removed": "Ami {{name}} a supprimé avec succès!"
+				"multiple_friends_found": "Plusieurs amis correspondent. Choisissez-en un :",
+				"friend_not_found": "Aucun ami trouvé pour « {{query}} ».",
+				"error": "Impossible de supprimer {{name}}.",
+				"friend_removed": "{{name}} et moi ne sommes plus amis."
 			}
 		}
 	},
 	"unblock_all_users": {
 		"config": {
-			"description": "Débloque tous les utilisateurs bloqués du bot."
+			"description": "Débloque tous les utilisateurs bloqués par le bot."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Débloquer tous les utilisateurs bloqués!",
-				"removed_friends": "Utilisateurs bloqués {{count}} non bloqués!"
+				"unblocking_friends": "Déblocage des utilisateurs... {{count}}"
 			}
 		}
 	},
@@ -726,511 +849,537 @@
 			"description": "Débloque un utilisateur.",
 			"usage": {
 				"query": {
-					"name": "Nom d'utilisateur ou identifiant",
-					"description": "Le nom ou l'ID de l'utilisateur à débloquer."
+					"name": "Nom d’utilisateur ou ID",
+					"description": "Utilisateur à débloquer."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Trouvé plusieurs utilisateurs:",
-				"user_not_found": "Utilisateur {{query}} n'est pas trouvé!",
-				"error": "Impossible de débloquer {{name}}!",
-				"user_unblocked": "Utilisateur {{name}} débloqué avec succès!"
+				"multiple_users_found": "Plusieurs utilisateurs correspondent. Choisissez-en un :",
+				"user_not_found": "Aucun utilisateur trouvé pour « {{query}} ».",
+				"error": "Impossible de débloquer {{name}}.",
+				"user_unblocked": "{{name}} n’est plus dans la liste des bloqués."
 			}
 		}
 	},
 	"user_info": {
 		"config": {
-			"description": "Affiche les informations d'un utilisateur spécifié.",
+			"description": "Affiche l’ID Epic Games d’un utilisateur et ses comptes connectés.",
 			"usage": {
 				"query": {
-					"name": "Nom d'utilisateur ou identifiant",
-					"description": "Le nom ou l'ID de l'utilisateur."
+					"name": "Nom d’utilisateur ou ID",
+					"description": "Utilisateur à consulter. Laissez vide pour voir vos informations."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Trouvé plusieurs utilisateurs:",
-				"user_not_found": "Utilisateur {{query}} n'est pas trouvé!"
+				"multiple_users_found": "Plusieurs utilisateurs correspondent. Choisissez-en un :",
+				"user_not_found": "Aucun utilisateur trouvé pour « {{query}} »."
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "Seuls TNFAngel ont accès à cette commande."
+				"unauthorized_error": "Seul tnfAngel peut utiliser cette commande."
 			}
 		}
 	},
 	"help": {
 		"config": {
-			"description": "Affiche le panneau d'aide et de commande.",
+			"description": "Affiche toutes les commandes, ou comment utiliser l’une d’elles.",
 			"usage": {
 				"query": {
-					"name": "Nom ou identifiant de la commande",
-					"description": "Le nom ou l'ID de la commande pour obtenir une aide détaillée."
+					"name": "Commande",
+					"description": "Commande pour laquelle vous avez besoin d’aide."
 				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "Envoie un message à la fête.",
+			"description": "Envoie un message dans le chat du groupe.",
 			"usage": {
 				"message": {
 					"name": "Message",
-					"description": "Le message à envoyer à la fête."
+					"description": "Message à envoyer."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "A envoyé un message à la fête"
+				"success": "Message envoyé !"
 			}
 		}
 	},
 	"ping": {
 		"config": {
-			"description": "Montre la latence du bot."
+			"description": "Affiche le temps que met le bot à répondre."
 		},
 		"run": {
 			"msg": {
-				"measuring": "Mesure...",
-				"info": "Pong! {{time}} ms"
+				"measuring": "Mesure en cours...",
+				"info": "Pong! {{time}}ms"
 			}
 		}
 	},
 	"prev": {
 		"config": {
-			"description": "Exécute la commande précédente."
+			"description": "Relance la dernière commande."
 		},
 		"run": {
 			"msg": {
-				"not_found": "Une commande précédente n'a pas été exécutée!"
+				"not_found": "Il n’y a aucune commande précédente à relancer."
 			}
 		}
 	},
 	"restart_bot": {
 		"config": {
-			"description": "Redémarre le bot actuel."
+			"description": "Redémarre ce bot."
 		},
 		"run": {
 			"msg": {
-				"success": "Le bot redémarre maintenant!"
+				"success": "Redémarrage du bot..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "Redémarre la catégorie actuelle."
+			"description": "Redémarre tous les bots de la catégorie de ce bot."
 		},
 		"run": {
 			"msg": {
-				"success": "La catégorie redémarre maintenant!"
+				"success": "Redémarrage de la catégorie...",
+				"error": "La catégorie ne peut pas être redémarrée d’ici."
 			}
 		}
 	},
 	"restart_shard": {
 		"config": {
-			"description": "Redémarre l'éclat actuel."
+			"description": "Redémarre le shard de ce bot, c’est-à-dire l’ensemble des bots lancés avec lui."
 		},
 		"run": {
 			"msg": {
-				"success": "Le fragment redémarre maintenant!",
-				"error": "Désolé, ce bot ne fonctionne pas à l'intérieur d'un éclat."
+				"success": "Redémarrage du shard...",
+				"error": "Ce bot ne tourne pas dans un shard."
 			}
 		}
 	},
 	"send": {
 		"config": {
-			"description": "Envoie une commande à un bot spécifié.",
+			"description": "Exécute une commande sur un autre de vos bots.",
 			"usage": {
 				"bot": {
-					"name": "Id bot",
-					"description": "L'ID Bot pour envoyer la commande."
+					"name": "ID du bot",
+					"description": "ID du bot qui va l’exécuter."
 				},
 				"command": {
 					"name": "Commande",
-					"description": "La commande à exécuter dans le bot."
+					"description": "Commande à exécuter."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "Les arguments de la commande sont requis."
+					"description": "Ce que vous écririez après la commande, si elle en a besoin."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Commande d'envoi à bot {{user}}"
+				"sending_command": "Envoi de la commande au bot {{user}}..."
 			}
 		}
 	},
 	"send_all": {
 		"config": {
-			"description": "Envoie une commande à tous les bots.",
+			"description": "Exécute une commande sur tous vos bots.",
 			"usage": {
 				"command": {
 					"name": "Commande",
-					"description": "La commande à exécuter dans les bots."
+					"description": "Commande à exécuter."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "Les arguments de la commande sont requis."
+					"description": "Ce que vous écririez après la commande, si elle en a besoin."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Envoi de la commande à tous les bots ..."
+				"sending_command": "Envoi de la commande à tous vos bots..."
 			}
 		}
 	},
 	"send_category": {
 		"config": {
-			"description": "Envoie une commande à la catégorie du bot.",
+			"description": "Exécute une commande sur tous les bots de la catégorie de ce bot.",
 			"usage": {
 				"command": {
 					"name": "Commande",
-					"description": "La commande à exécuter dans les bots."
+					"description": "Commande à exécuter."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "Les arguments de la commande sont requis."
+					"description": "Ce que vous écririez après la commande, si elle en a besoin."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Envoi de la commande à tous les robots de mon éclat ...",
-				"error": "Désolé, ce bot ne fonctionne pas dans une catégorie."
+				"sending_command": "Envoi de la commande à tous les bots de ma catégorie...",
+				"error": "Ce bot n’est dans aucune catégorie."
 			}
 		}
 	},
 	"send_number": {
 		"config": {
-			"description": "Envoie une commande à un nombre de bots spécifier.",
+			"description": "Exécute une commande sur autant de vos bots que vous voulez.",
 			"usage": {
 				"number": {
-					"name": "Nombre de robots",
-					"description": "Le nombre de bots pour envoyer la commande."
+					"name": "Nombre de bots",
+					"description": "Combien de bots vont l’exécuter."
 				},
 				"command": {
 					"name": "Commande",
-					"description": "La commande à exécuter dans les bots."
+					"description": "Commande à exécuter."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "Les arguments de la commande sont requis."
+					"description": "Ce que vous écririez après la commande, si elle en a besoin."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"count_negative": "Le nombre doit être supérieur à 0!",
-				"sending_command": "Commande d'envoi à {{number}} bots ..."
+				"count_negative": "Le nombre doit être d’au moins 1.",
+				"sending_command": "Envoi de la commande à vos bots... ({{number}})"
 			}
 		}
 	},
 	"send_party": {
 		"config": {
-			"description": "Envoie une commande à tous les robots qui partagent la même partie.",
+			"description": "Exécute une commande sur tous vos bots de ce groupe.",
 			"usage": {
 				"command": {
 					"name": "Commande",
-					"description": "La commande à exécuter dans les bots."
+					"description": "Commande à exécuter."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "Les arguments de la commande sont requis."
+					"description": "Ce que vous écririez après la commande, si elle en a besoin."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Envoi de la commande à tous les robots de ma fête ..."
+				"sending_command": "Envoi de la commande à tous les bots de mon groupe..."
 			}
 		}
 	},
 	"send_shard": {
 		"config": {
-			"description": "Envoie une commande à l'éclat de bot.",
+			"description": "Exécute une commande sur tous les bots du shard de ce bot.",
 			"usage": {
 				"command": {
 					"name": "Commande",
-					"description": "La commande à exécuter dans les bots."
+					"description": "Commande à exécuter."
 				},
 				"args": {
 					"name": "Arguments",
-					"description": "Les arguments de la commande sont requis."
+					"description": "Ce que vous écririez après la commande, si elle en a besoin."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Envoi de la commande à tous les robots de mon éclat ..."
+				"sending_command": "Envoi de la commande à tous les bots de mon shard..."
 			}
 		}
 	},
 	"set_status": {
 		"config": {
-			"description": "Définit le statut de bot",
+			"description": "Change le message de statut que les amis voient sous le nom du bot.",
 			"usage": {
 				"status": {
 					"name": "Statut",
-					"description": "Le nouveau statut du bot."
+					"description": "Nouveau message de statut."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Le statut définit avec succès!"
+				"success": "Statut changé !"
 			}
 		}
 	},
 	"whisper": {
 		"config": {
-			"description": "Envoie un message privé à un ami.",
+			"description": "Envoie un message privé à l’un des amis du bot.",
 			"usage": {
 				"query": {
-					"name": "Nom ou ID d'un ami",
-					"description": "Le nom ou l'identifiant de l'ami pour envoyer le message privé."
+					"name": "Nom ou ID de l’ami",
+					"description": "Ami qui recevra le message."
 				},
 				"message": {
 					"name": "Message",
-					"description": "Le message à envoyer à l'ami."
+					"description": "Message à envoyer."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"friend_not_found": "Ami {{query}} n'est pas trouvé!",
-				"whisper_sent": "Envoyé à {{name}}!"
+				"multiple_friends_found": "Plusieurs amis correspondent. Choisissez-en un :",
+				"friend_not_found": "Aucun ami trouvé pour « {{query}} ».",
+				"whisper_sent": "Message envoyé à {{name}} !"
 			}
 		}
 	},
 	"bp_level": {
 		"config": {
-			"description": "Définit le niveau de passe de bataille du bot.",
+			"description": "Change le niveau du passe de combat affiché par le bot.",
 			"usage": {
 				"level": {
 					"name": "Niveau",
-					"description": "Le niveau du pass de bataille à régler."
+					"description": "Niveau à afficher."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"bp_level_set": "Réglez le niveau de passe de bataille à {{level}}!"
+				"bp_level_set": "Niveau du passe de combat changé : {{level}} !",
+				"error": "Impossible de changer le niveau du passe de combat."
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "Efface la clé de matchmaking personnalisée."
+			"description": "Retire la clé de matchmaking personnalisée."
 		},
 		"run": {
 			"msg": {
-				"success": "Effacer la clé de matchmaking personnalisée!"
+				"success": "Clé de matchmaking personnalisée retirée !"
 			}
 		}
 	},
 	"crowns": {
 		"config": {
-			"description": "Définit les couronnes de bot.",
+			"description": "Change le nombre de couronnes de victoire affichées par le bot.",
 			"usage": {
 				"crowns": {
 					"name": "Couronnes",
-					"description": "Les couronnes à définir."
+					"description": "Nombre de couronnes à afficher."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Réglez les couronnes sur {{crowns}}!"
+				"success": "Nombre de couronnes changé : {{crowns}} !"
 			}
 		}
 	},
 	"hide": {
 		"config": {
-			"description": "Cache un joueur de la fête ou vous cache si vous ne spécifiez pas d'arguments.",
+			"description": "Vous cache, vous ou un autre membre du groupe, dans le salon.",
 			"usage": {
 				"query": {
-					"name": "Nom ou identifiant du membre",
-					"description": "Le nom ou l'identifiant du membre du parti à se cacher."
+					"name": "Nom ou ID du membre du groupe",
+					"description": "Membre à cacher. Laissez vide pour vous cacher."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"member_not_found": "Membre {{query}} n'est pas trouvé!",
-				"member_not_at_party": "Vous n'êtes pas membre de mon parti.",
-				"success": "Hidden {{name}}!"
+				"multiple_friends_found": "Plusieurs membres correspondent. Choisissez-en un :",
+				"member_not_found": "Aucun membre du groupe trouvé pour « {{query}} ».",
+				"member_not_at_party": "Vous n’êtes pas dans mon groupe.",
+				"success": "{{name}} n’est plus visible !",
+				"error": "Impossible de cacher {{name}}."
 			}
 		}
 	},
 	"hide_all": {
 		"config": {
-			"description": "Cache tous les joueurs du parti."
+			"description": "Cache tous les membres du groupe."
 		},
 		"run": {
 			"msg": {
-				"success": "Caché tous les membres!"
+				"success": "Plus personne n’est visible !",
+				"error": "Impossible de cacher les membres du groupe."
 			}
 		}
 	},
 	"kick": {
 		"config": {
-			"description": "Kick est un joueur de la fête.",
+			"description": "Expulse un membre du groupe.",
 			"usage": {
 				"query": {
-					"name": "Nom ou identifiant du membre",
-					"description": "Le nom ou l'identifiant du membre du parti à expulser."
+					"name": "Nom ou ID du membre du groupe",
+					"description": "Membre à expulser."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"member_not_found": "Membre {{query}} n'est pas trouvé!",
-				"success": "Botté {{name}}!"
+				"multiple_friends_found": "Plusieurs membres correspondent. Choisissez-en un :",
+				"member_not_found": "Aucun membre du groupe trouvé pour « {{query}} ».",
+				"success": "J’ai expulsé {{name}} !",
+				"error": "Impossible d’expulser {{name}}."
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "Donne un coup de pied à tous les joueurs de la fête."
+			"description": "Expulse tout le monde du groupe, sauf vous, la liste blanche et vos bots."
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "Botté {{name}}!",
-				"success": "A fini de donner des coups de pied à tous les membres!"
+				"user_kicked": "J’ai expulsé {{name}} !",
+				"success": "Terminé ! J’ai expulsé les autres.",
+				"error": "Impossible d’expulser {{name}}."
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "Le bot quitte la fête."
+			"description": "Fait quitter le groupe au bot."
 		},
 		"run": {
 			"msg": {
-				"success": "Au revoir!."
+				"success": "Au revoir !"
 			}
 		}
 	},
 	"level": {
 		"config": {
-			"description": "Définit le niveau de bot.",
+			"description": "Change le niveau affiché par le bot.",
 			"usage": {
 				"level": {
 					"name": "Niveau",
-					"description": "Le niveau à définir."
+					"description": "Niveau à afficher."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Définir le niveau sur {{level}}!"
+				"success": "Niveau changé : {{level}} !"
 			}
 		}
 	},
 	"match": {
 		"config": {
-			"description": "Définit l'état de jouer à un jeu.",
+			"description": "Donne l’impression que le bot est en partie.",
 			"usage": {
 				"number": {
-					"name": "Nombre de joueurs",
-					"description": "Le nombre de joueurs dans le jeu."
+					"name": "Joueurs restants",
+					"description": "Nombre de joueurs restants à afficher. Laissez vide pour un nombre aléatoire."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Pour jouer à l'état!"
+				"success": "On dirait maintenant que je suis en partie !"
 			}
 		}
 	},
 	"party_info": {
 		"config": {
-			"description": "Montre des informations sur la fête."
+			"description": "Affiche l’ID, la taille, le mode de jeu et les membres du groupe."
 		}
 	},
 	"playlist": {
 		"config": {
-			"description": "Définit la playlist de la fête.",
+			"description": "Change le mode de jeu du groupe.",
 			"usage": {
 				"query": {
-					"name": "Nom ou identifiant de la playlist",
-					"description": "Le nom ou l'ID de la playlist à définir."
+					"name": "Mode de jeu ou code d’île",
+					"description": "Nom, ID ou code d’île du mode de jeu."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "Playlist de réglage d'erreur!",
-				"success": "Définissez la playlist sur {{query}}!"
+				"error": "Impossible de choisir ce mode de jeu.",
+				"success": "Mode de jeu changé : {{query}} !"
 			}
 		}
 	},
 	"privacy": {
 		"config": {
-			"description": "Définit l'intimité du parti.",
+			"description": "Rend le groupe public ou privé.",
 			"usage": {
 				"privacy": {
 					"name": "Confidentialité",
 					"options": {
-						"public": "Publique",
-						"private": "Privée"
+						"public": "Public",
+						"private": "Privé"
 					},
-					"description": "La confidentialité du parti à définir."
+					"description": "Qui peut rejoindre le groupe."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Définissez la confidentialité des parties sur {{privacy}}!",
-				"error": "Intimité invalide, doit être publique ou privée!"
+				"success": "Confidentialité du groupe : {{privacy}}",
+				"error": "Utilisez public ou private."
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "Définit le rang de bot.",
+			"description": "Change le rang affiché par le bot.",
 			"usage": {
 				"rank": {
 					"name": "Rang",
-					"description": "Le rang à régler."
+					"description": "Numéro du rang à afficher."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Définissez le rang sur {{rank}}!"
+				"success": "Rang changé : {{rank}} !"
 			}
 		}
 	},
 	"ready": {
 		"config": {
-			"description": "Définit l'état pour être prêt."
+			"description": "Met le bot prêt."
 		},
 		"run": {
 			"msg": {
-				"warning": "AVERTISSEMENT: Si vous essayez de faire du matchmaking, n'utilisez pas cette commande! Appuyez simplement sur vous-même et je vais frapper automatiquement.",
-				"success": "Prêt!"
+				"warning": "Vous n’avez pas besoin de cette commande pour jouer : mettez-vous prêt et je ferai de même.",
+				"success": "Prêt !"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "Envoyez un message au chat du parti.",
+			"description": "Envoie un message dans le chat du groupe.",
 			"usage": {
 				"message": {
 					"name": "Message",
-					"description": "Le message à envoyer à la fête."
+					"description": "Message à envoyer."
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "Joue un son dans le chat vocal du groupe.",
+			"usage": {
+				"sound": {
+					"name": "Son",
+					"description": "Nom d’un son par défaut, ou ID de l’un des vôtres."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "Le chat vocal est désactivé pour ce bot.",
+				"party_empty": "Il n’y a personne dans le groupe pour l’entendre.",
+				"play_failed": "Impossible de jouer le son : {{error}}",
+				"sound_not_found": "Aucun son trouvé pour « {{query}} ».",
+				"playing": "Lecture du son ! ({{seconds}} s)"
 			}
 		}
 	},
@@ -1240,83 +1389,1215 @@
 			"usage": {
 				"key": {
 					"name": "Clé personnalisée",
-					"description": "La clé de matchmaking personnalisée à définir."
+					"description": "Clé de matchmaking personnalisée à utiliser."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Définissez la clé de matchmaking personnalisée!"
+				"success": "Clé de matchmaking personnalisée définie !"
 			}
 		}
 	},
 	"show": {
 		"config": {
-			"description": "Affiche un lecteur caché de la fête ou vous montre si vous ne spécifiez pas d'arguments.",
+			"description": "Vous affiche à nouveau, vous ou un autre membre caché du groupe.",
 			"usage": {
 				"query": {
-					"name": "Nom ou identifiant du membre",
-					"description": "Le nom ou l'identifiant du membre du parti à montrer."
+					"name": "Nom ou ID du membre du groupe",
+					"description": "Membre à afficher. Laissez vide pour vous afficher."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Trouvé plusieurs amis:",
-				"member_not_found": "Membre {{query}} n'est pas trouvé!",
-				"member_not_at_party": "Vous n'êtes pas membre de mon parti.",
-				"success": "Montré {{name}}!"
+				"multiple_friends_found": "Plusieurs membres correspondent. Choisissez-en un :",
+				"member_not_found": "Aucun membre du groupe trouvé pour « {{query}} ».",
+				"member_not_at_party": "Vous n’êtes pas dans mon groupe.",
+				"success": "{{name}} est à nouveau visible !"
 			}
 		}
 	},
 	"show_all": {
 		"config": {
-			"description": "Montre tous les joueurs cachés de la fête."
+			"description": "Affiche à nouveau tous les membres cachés du groupe."
 		},
 		"run": {
 			"msg": {
-				"success": "Montré à tous les membres!"
+				"success": "Tout le monde est à nouveau visible !"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "Définit l'État pour participer."
+			"description": "Fait participer le bot à la prochaine partie."
 		},
 		"run": {
 			"msg": {
-				"success": "S'asseoir dans..."
+				"success": "Je participe à la prochaine partie !"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "Définit l'État pour ne pas participer."
+			"description": "Le bot ne participe pas à la prochaine partie."
 		},
 		"run": {
 			"msg": {
-				"success": "Assis ..."
+				"success": "Je ne joue pas la prochaine partie !"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "Définit l'état de ne pas jouer à un jeu."
+			"description": "Ne donne plus l’impression que le bot est en partie."
 		},
 		"run": {
 			"msg": {
-				"success": "Éliminé l'état de jeu!"
+				"success": "On ne dirait plus que je suis en partie !"
 			}
 		}
 	},
 	"unready": {
 		"config": {
-			"description": "Définit l'état pour ne pas être prêt."
+			"description": "Met le bot non prêt."
 		},
 		"run": {
 			"msg": {
-				"success": "Pas prêt!"
+				"success": "Pas prêt !"
 			}
 		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "Exécute l’une de deux branches selon une condition.",
+				"usage": {
+					"condition": {
+						"name": "Condition",
+						"description": "Condition à vérifier (vraie ou fausse)."
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "S’exécute si la condition est vraie."
+					},
+					"false": {
+						"description": "S’exécute si la condition est fausse."
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "Exécute l’une de deux branches au hasard.",
+				"usage": {
+					"percentage": {
+						"name": "Probabilité",
+						"description": "Probabilité de réussite, de 0 à 100."
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "S’exécute en cas de réussite."
+					},
+					"failure": {
+						"description": "S’exécute en cas d’échec."
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "Exécute les deux branches en même temps.",
+				"outputs": {
+					"out1": {
+						"description": "Première branche."
+					},
+					"out2": {
+						"description": "Deuxième branche."
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "Exécute les branches l’une après l’autre.",
+				"outputs": {
+					"seq1": {
+						"description": "Première branche."
+					},
+					"seq2": {
+						"description": "Deuxième branche."
+					},
+					"seq3": {
+						"description": "Troisième branche."
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "Exécute la branche dont le cas correspond à une valeur.",
+				"usage": {
+					"value": {
+						"name": "Valeur",
+						"description": "Valeur à vérifier."
+					},
+					"case1": {
+						"name": "Cas 1",
+						"description": "Valeur du cas 1."
+					},
+					"case2": {
+						"name": "Cas 2",
+						"description": "Valeur du cas 2."
+					},
+					"case3": {
+						"name": "Cas 3",
+						"description": "Valeur du cas 3."
+					},
+					"case4": {
+						"name": "Cas 4",
+						"description": "Valeur du cas 4."
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "S’exécute si la valeur correspond au cas 1."
+					},
+					"out2": {
+						"description": "S’exécute si la valeur correspond au cas 2."
+					},
+					"out3": {
+						"description": "S’exécute si la valeur correspond au cas 3."
+					},
+					"out4": {
+						"description": "S’exécute si la valeur correspond au cas 4."
+					},
+					"default": {
+						"description": "S’exécute si aucun cas ne correspond."
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "S’exécute une fois, puis se répète tant qu’une condition est remplie.",
+				"usage": {
+					"variable": {
+						"name": "Nom de la variable",
+						"description": "Variable à vérifier."
+					},
+					"operator": {
+						"name": "Opérateur",
+						"description": "Comment comparer les deux valeurs."
+					},
+					"value": {
+						"name": "Valeur attendue",
+						"description": "Valeur à laquelle comparer."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Étapes à répéter."
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "Exécute une branche pour chaque élément d’une liste.",
+				"usage": {
+					"items": {
+						"name": "Éléments",
+						"description": "Liste à utiliser."
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "Élément actuel."
+					},
+					"index": {
+						"description": "Position de l’élément actuel."
+					},
+					"loop": {
+						"description": "S’exécute pour chaque élément."
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "Exécute une branche pour chaque nombre d’un intervalle.",
+				"usage": {
+					"start": {
+						"name": "Début",
+						"description": "Premier nombre de l’intervalle."
+					},
+					"end": {
+						"name": "Fin",
+						"description": "Dernier nombre de l’intervalle."
+					},
+					"step": {
+						"name": "Pas",
+						"description": "Valeur ajoutée à chaque fois."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Nombre actuel."
+					},
+					"loop": {
+						"description": "S’exécute pour chaque nombre."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Répète une branche plusieurs fois.",
+				"usage": {
+					"times": {
+						"name": "Fois",
+						"description": "Nombre de répétitions."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Numéro de la répétition actuelle."
+					},
+					"loop": {
+						"description": "S’exécute à chaque répétition."
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "Se répète jusqu’à ce qu’une variable remplisse une condition.",
+				"usage": {
+					"variable": {
+						"name": "Nom de la variable",
+						"description": "Variable à vérifier."
+					},
+					"operator": {
+						"name": "Opérateur",
+						"description": "Comment comparer les deux valeurs."
+					},
+					"value": {
+						"name": "Valeur attendue",
+						"description": "Valeur à laquelle comparer."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "S’exécute si la condition est fausse."
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "Se répète tant qu’une variable remplit une condition.",
+				"usage": {
+					"variable": {
+						"name": "Nom de la variable",
+						"description": "Variable à vérifier."
+					},
+					"operator": {
+						"name": "Opérateur",
+						"description": "Comment comparer les deux valeurs."
+					},
+					"value": {
+						"name": "Valeur attendue",
+						"description": "Valeur à laquelle comparer."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "S’exécute tant que la condition est vraie."
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "Récupère l’élément à une position d’une liste.",
+				"usage": {
+					"items": {
+						"name": "Éléments",
+						"description": "Liste à utiliser."
+					},
+					"index": {
+						"name": "Position",
+						"description": "Position de l’élément, à partir de 0."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Élément à cette position."
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "Réunit deux textes en un seul.",
+				"usage": {
+					"text1": {
+						"name": "Premier texte",
+						"description": "Texte de départ."
+					},
+					"text2": {
+						"name": "Deuxième texte",
+						"description": "Texte à ajouter à la fin (facultatif)."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte réuni."
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "Réunit les éléments d’une liste en un texte.",
+				"usage": {
+					"delimiter": {
+						"name": "Séparateur",
+						"description": "Texte placé entre les éléments."
+					},
+					"items": {
+						"name": "Éléments",
+						"description": "Éléments à réunir."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte réuni."
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "Compte les éléments d’une liste.",
+				"usage": {
+					"items": {
+						"name": "Éléments",
+						"description": "Liste à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Nombre d’éléments."
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "Choisit un élément au hasard dans une liste.",
+				"usage": {
+					"list": {
+						"name": "Liste",
+						"description": "Liste à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Élément choisi."
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "Ajoute un élément à la fin d’une liste.",
+				"usage": {
+					"items": {
+						"name": "Éléments",
+						"description": "Liste à utiliser."
+					},
+					"item": {
+						"name": "Élément",
+						"description": "Élément à ajouter."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Nouvelle liste avec l’élément ajouté."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Réunit deux listes en une seule.",
+				"usage": {
+					"array1": {
+						"name": "Première liste",
+						"description": "Liste de départ."
+					},
+					"array2": {
+						"name": "Deuxième liste",
+						"description": "Liste à ajouter à la fin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Nouvelle liste avec tous les éléments."
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "Ajoute un utilisateur à l’une des listes du bot : liste noire, liste blanche, administrateurs, propriétaires ou amis jamais ajoutés automatiquement.",
+				"usage": {
+					"list": {
+						"name": "Liste",
+						"description": "Liste à laquelle ajouter l’utilisateur."
+					},
+					"user": {
+						"name": "Utilisateur",
+						"description": "Nom d’utilisateur ou ID Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Indique si l’utilisateur a été ajouté."
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "Ajoute un utilisateur à l’une des listes du bot : liste noire, liste blanche, administrateurs, propriétaires ou amis jamais ajoutés automatiquement.",
+				"usage": {
+					"list": {
+						"name": "Liste",
+						"description": "Liste à laquelle ajouter l’utilisateur."
+					},
+					"user": {
+						"name": "Utilisateur",
+						"description": "Nom d’utilisateur ou ID Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Indique si l’utilisateur a été ajouté."
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "Récupère les ID Epic Games des utilisateurs bloqués par le bot.",
+				"outputs": {
+					"result": {
+						"description": "Liste des utilisateurs bloqués."
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "Trouve un membre du groupe.",
+				"usage": {
+					"query": {
+						"name": "Membre du groupe",
+						"description": "Nom d’utilisateur ou ID Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Membre du groupe trouvé."
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "Récupère les ID Epic Games des amis du bot.",
+				"outputs": {
+					"result": {
+						"description": "Liste des amis."
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "Récupère les ID Epic Games de l’une des listes du bot, comme la liste blanche.",
+				"usage": {
+					"list": {
+						"name": "Liste",
+						"description": "Liste à récupérer."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Liste d’utilisateurs."
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "Récupère les membres du groupe du bot.",
+				"outputs": {
+					"result": {
+						"description": "Liste des membres du groupe."
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "Récupère les ID Epic Games des demandes d’ami en attente du bot.",
+				"usage": {
+					"direction": {
+						"name": "Sens",
+						"description": "Demandes reçues ou envoyées."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Liste des demandes d’ami."
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "Récupère une propriété d’un objet.",
+				"usage": {
+					"object": {
+						"name": "Objet",
+						"description": "Objet à utiliser."
+					},
+					"key": {
+						"name": "Propriété",
+						"description": "Nom de la propriété."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Valeur de la propriété."
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "Récupère les noms de toutes les propriétés d’un objet.",
+				"usage": {
+					"object": {
+						"name": "Objet",
+						"description": "Objet à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Liste des noms."
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "Change une propriété d’un objet, ou l’ajoute.",
+				"usage": {
+					"object": {
+						"name": "Objet",
+						"description": "Objet à utiliser."
+					},
+					"key": {
+						"name": "Propriété",
+						"description": "Nom de la propriété."
+					},
+					"value": {
+						"name": "Valeur",
+						"description": "Nouvelle valeur."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Objet mis à jour."
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "Récupère les valeurs de toutes les propriétés d’un objet.",
+				"usage": {
+					"object": {
+						"name": "Objet",
+						"description": "Objet à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Liste des valeurs."
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "Met en majuscule la première lettre de chaque mot.",
+				"usage": {
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte obtenu."
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "Vérifie si un texte se termine par un autre.",
+				"usage": {
+					"search": {
+						"name": "Texte recherché",
+						"description": "Texte à rechercher."
+					},
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Indique s’il a été trouvé."
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "Vérifie si un texte en contient un autre.",
+				"usage": {
+					"search": {
+						"name": "Texte recherché",
+						"description": "Texte à rechercher."
+					},
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Indique s’il a été trouvé."
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "Compte les caractères d’un texte.",
+				"usage": {
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Nombre de caractères."
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "Met un texte en minuscules.",
+				"usage": {
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte obtenu."
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "Ajoute des caractères à la fin d’un texte jusqu’à atteindre une longueur.",
+				"usage": {
+					"length": {
+						"name": "Longueur",
+						"description": "Longueur à atteindre."
+					},
+					"fill": {
+						"name": "Remplissage",
+						"description": "Caractères à ajouter."
+					},
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte obtenu."
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "Ajoute des caractères au début d’un texte jusqu’à atteindre une longueur.",
+				"usage": {
+					"length": {
+						"name": "Longueur",
+						"description": "Longueur à atteindre."
+					},
+					"fill": {
+						"name": "Remplissage",
+						"description": "Caractères à ajouter."
+					},
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte obtenu."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Répète un texte plusieurs fois.",
+				"usage": {
+					"count": {
+						"name": "Fois",
+						"description": "Nombre de répétitions."
+					},
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte obtenu."
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "Remplace une partie d’un texte par un autre.",
+				"usage": {
+					"search": {
+						"name": "Texte recherché",
+						"description": "Texte à rechercher."
+					},
+					"replacement": {
+						"name": "Remplacement",
+						"description": "Texte à mettre à la place."
+					},
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte obtenu."
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "Inverse un texte.",
+				"usage": {
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte obtenu."
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "Découpe un texte et renvoie une partie, ou toutes si aucune position n’est indiquée.",
+				"usage": {
+					"delimiter": {
+						"name": "Séparateur",
+						"description": "Caractère où découper."
+					},
+					"index": {
+						"name": "Position",
+						"description": "Position de la partie, à partir de 0."
+					},
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "La partie, ou la liste de toutes les parties."
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "Vérifie si un texte commence par un autre.",
+				"usage": {
+					"search": {
+						"name": "Texte recherché",
+						"description": "Texte à rechercher."
+					},
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Indique s’il a été trouvé."
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "Prend une partie d’un texte.",
+				"usage": {
+					"start": {
+						"name": "Début",
+						"description": "Position où commence la partie."
+					},
+					"end": {
+						"name": "Fin",
+						"description": "Position où finit la partie."
+					},
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Partie du texte."
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "Retire les espaces au début et à la fin d’un texte.",
+				"usage": {
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte obtenu."
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "Met un texte en majuscules.",
+				"usage": {
+					"text": {
+						"name": "Texte",
+						"description": "Texte à utiliser."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Texte obtenu."
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "Compare deux valeurs et renvoie vrai ou faux.",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "Première valeur."
+					},
+					"operator": {
+						"name": "Opérateur",
+						"description": "Comment comparer les deux valeurs."
+					},
+					"b": {
+						"name": "B",
+						"description": "Deuxième valeur."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Indique si la comparaison est vraie."
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "Vérifie si une valeur existe et n’est pas vide.",
+				"usage": {
+					"value": {
+						"name": "Valeur",
+						"description": "Valeur à vérifier."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Vrai si elle existe et n’est pas vide."
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "Écrit un message dans la console.",
+				"usage": {
+					"message": {
+						"name": "Message",
+						"description": "Message à écrire."
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "Fait un calcul simple.",
+				"usage": {
+					"operation": {
+						"name": "Opération",
+						"description": "Opération à faire : +, -, *, / ou %."
+					},
+					"a": {
+						"name": "A",
+						"description": "Premier nombre."
+					},
+					"b": {
+						"name": "B",
+						"description": "Deuxième nombre."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Résultat du calcul."
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "Choisit un nombre au hasard entre deux nombres.",
+				"usage": {
+					"min": {
+						"name": "Minimum",
+						"description": "Plus petit nombre."
+					},
+					"max": {
+						"name": "Maximum",
+						"description": "Plus grand nombre."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Nombre au hasard."
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "Répond à l’utilisateur.",
+				"usage": {
+					"message": {
+						"name": "Message",
+						"description": "Réponse à envoyer."
+					},
+					"format": {
+						"name": "Format",
+						"description": "Format de la réponse."
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "Message envoyé."
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "Attend avant de continuer (24 heures maximum).",
+				"usage": {
+					"delay": {
+						"name": "Temps d’attente",
+						"description": "Temps d’attente, par exemple 10s, 5m ou 2h (24h maximum)."
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "Supprime une variable. \"Previous Result\" et \"Previous Success\" ne changent pas.",
+				"usage": {
+					"name": {
+						"name": "Nom",
+						"description": "Variable à supprimer."
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "Vérifie si une variable existe et a une valeur.",
+				"usage": {
+					"name": {
+						"name": "Nom",
+						"description": "Variable à vérifier."
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "Vrai si elle existe et n’est pas vide."
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "Crée ou change une variable. \"Previous Result\" et \"Previous Success\" ne changent pas.",
+				"usage": {
+					"name": {
+						"name": "Nom",
+						"description": "Variable à créer ou à changer."
+					},
+					"value": {
+						"name": "Valeur",
+						"description": "Valeur à enregistrer."
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "Valeur enregistrée."
+					}
+				}
+			}
+		}
+	},
+	"chat": {
+		"invites_off": "Désolé, ce bot n’accepte pas les invitations.",
+		"busy": "Je suis un peu occupé pour le moment. J’accepterai votre invitation dès que j’aurai fini, ou vous pouvez essayer un autre bot.",
+		"priority_user": "Un utilisateur prioritaire utilise ce bot, je ne peux donc pas accepter votre invitation. Essayez un autre bot.",
+		"other_invite": "J’accepte déjà une autre invitation. Réessayez plus tard ou utilisez un autre bot.",
+		"invite_failed": "Je ne peux pas accepter votre invitation pour le moment. Réessayez ou utilisez un autre bot.",
+		"too_many_bots": "Désolé, ce salon contient déjà le nombre maximal de bots actifs ({{limit}}).",
+		"found_several": "Plusieurs résultats trouvés :",
+		"choose_number": "Envoyez un nombre de 1 à {{count}}",
+		"choose_timeout": "Temps écoulé ! Vous devez envoyer plus vite un nombre de 1 à {{count}}.",
+		"choose_not_a_number": "Ce n’est pas un nombre. Envoyez un nombre de 1 à {{count}}.",
+		"choose_out_of_range": "Le nombre doit être compris entre 1 et {{count}}.",
+		"choose_region": "Chef du groupe, je n’ai pas trouvé votre région de matchmaking. Choisissez-la :",
+		"command_failed": "La commande a échoué : {{error}}",
+		"command_not_found": "Commande introuvable.",
+		"not_in_party": "Je ne suis pas dans un groupe.",
+		"no_send_commands": "Les commandes qui en envoient d’autres ne peuvent pas être utilisées ici.",
+		"author_not_found": "Je n’ai pas trouvé l’utilisateur qui a envoyé cette commande.",
+		"trigger_loop": "Le déclencheur « {{name}} » a été ignoré, car des déclencheurs se sont lancés entre eux trop de fois.",
+		"usage": "Utilisation : {{usage}}",
+		"example": "Exemple : {{example}}",
+		"no_arguments": "Cette commande ne prend aucun argument.",
+		"extra_arguments": "Il y a trop d’arguments pour cette commande.",
+		"required": "Le paramètre « {{name}} » est obligatoire.",
+		"required_option": "Choisissez une option pour « {{name}} » : {{options}}",
+		"invalid_option": "« {{value}} » n’est pas une option valide pour « {{name}} ». Choisissez parmi : {{options}}",
+		"not_a_number": "« {{name}} » doit être un nombre, pas « {{value}} ».",
+		"not_a_boolean": "« {{name}} » doit être true ou false, pas « {{value}} ».",
+		"not_an_object": "« {{name}} » doit être un objet JSON valide, pas « {{value}} ».",
+		"choose_user": "Choisissez un utilisateur.",
+		"user": "Utilisateur {{name}}",
+		"id": "ID : {{id}}",
+		"epic_account": "Compte Epic Games : {{answer}}",
+		"yes": "Oui",
+		"no": "Non",
+		"unknown": "Inconnu",
+		"party": "Informations sur le groupe",
+		"party_size": "Taille du groupe : {{size}}/{{max}}",
+		"playlist": "Mode de jeu : {{playlist}}",
+		"members": "Membres :",
+		"help_commands": "Commandes disponibles",
+		"help_legend": "Légende : <obligatoire>, [facultatif], $nombre, | un parmi plusieurs, ...texte libre",
+		"help_not_found": "Aucune commande ne porte ce nom.",
+		"help_command": "Aide de la commande {{name}}",
+		"help_description": "Description : {{description}}",
+		"help_alias": "Autres noms : {{names}}",
+		"help_private": "Uniquement en messages privés",
+		"help_owners": "Réservée aux propriétaires",
+		"help_admins": "Réservée aux administrateurs",
+		"help_whitelist": "Réservée aux utilisateurs de la liste blanche",
+		"sitting_out": "Je ne participe pas, je ne lancerai donc pas le matchmaking.",
+		"matchmaking_off": "Désolé, le matchmaking est désactivé sur ce bot.",
+		"not_ready": "Je ne peux pas encore lancer le matchmaking. Attendez 10 secondes et réessayez, ou utilisez un autre bot.",
+		"mode_unsupported": "Le mode de jeu {{mode}} n’est pas pris en charge. Les modes compétitifs et les îles créatives ne fonctionnent pas avec ce bot.",
+		"mode_not_allowed": "Le mode de jeu {{mode}} n’est pas pris en charge. Choisissez Duos, Trios ou Sections, avec ou sans construction.",
+		"mode_checks": "Pour jouer à d’autres modes, activez « Désactiver la vérification du mode de jeu » dans les paramètres de la catégorie. Les lobbies de bots ne sont entièrement pris en charge que dans les modes par défaut.",
+		"mode_sitting_out": "Je ne participe plus pour le moment. Choisissez un mode pris en charge et remettez-vous prêt.",
+		"squad_fill": "Le remplissage de section peut vous associer à de vrais joueurs. Je vous conseille de le désactiver.",
+		"starting": "Lancement du matchmaking...\n👀 Amusez-vous bien ! Rejoignez notre Discord : https://discord.fnlb.net",
+		"several_bots": "Il y a plusieurs bots dans ce groupe, le matchmaking peut donc échouer. Gardez un seul bot pour éviter les erreurs.",
+		"match_started": "Matchmaking terminé. Vrais joueurs dans la partie : {{players}}",
+		"match_cancelled": "Le matchmaking a été annulé.",
+		"match_failed": "Le matchmaking n’a pas démarré ({{mode}}) : {{error}}",
+		"no_party": "Je ne suis pas dans un groupe. Invitez-moi à nouveau.",
+		"invite_again": "J’ai besoin d’une nouvelle invitation pour lancer le matchmaking. Excluez-moi et invitez-moi à nouveau.",
+		"party_too_small": "Je suis seul dans le groupe. Invitez-moi à nouveau.",
+		"no_mode": "Je n’ai pas pu lire le mode de jeu actuel. Passez à un autre mode, revenez à celui-ci et réessayez.",
+		"cooldown": "Désolé, je dois attendre 20 minutes entre les parties. Réessayez dans {{time}} ou utilisez un autre bot.",
+		"leader": "Je ne peux pas lancer le matchmaking en tant que chef du groupe. Invitez-moi dans votre groupe au lieu de rejoindre le mien.",
+		"leader_kicked": "Je vous ai exclu, car je ne peux pas lancer le matchmaking en tant que chef du groupe. Invitez-moi dans votre groupe au lieu de rejoindre le mien.",
+		"no_owner": "Je n’ai pas trouvé le chef du groupe. Excluez-moi et invitez-moi à nouveau.",
+		"no_region": "Je n’ai pas trouvé la région de matchmaking. Réessayez plus tard.",
+		"verify_failed": "La partie n’a pas pu être vérifiée. Réessayez plus tard.",
+		"banned": "Désolé, ce bot est banni du matchmaking. Réessayez ou utilisez un autre bot.",
+		"timed_out": "Le matchmaking a dépassé la limite de 10 minutes. Réessayez.",
+		"ticket_failed": "Le ticket de matchmaking n’a pas pu être créé. Réessayez plus tard.",
+		"start_failed": "Le matchmaking n’a pas démarré. Réessayez.",
+		"epic_error": "Epic Games a arrêté le matchmaking : {{reason}}",
+		"real_players": "Le matchmaking avec de vrais joueurs n’est pas autorisé. Quittez le groupe et invitez-moi à nouveau.",
+		"owner_not_ready": "Le chef du groupe n’est plus prêt.",
+		"members_loading": "Certains membres du groupe n’ont pas fini de charger. Attendez un instant et réessayez."
 	}
 }

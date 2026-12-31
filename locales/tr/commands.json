@@ -1,560 +1,683 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_party_members": "Bu komut yalnızca partimin üyeleri için kullanılabilir.",
-			"only_for_private_messages": "Bu komut yalnızca özel mesajlarda mevcuttur.",
-			"need_party_leader": "Bu komutu yürütmek için parti lideri olmalıyım!",
-			"only_for_owners": "Bu komut yalnızca bot sahipleri için kullanılabilir.",
-			"only_for_admins": "Bu komut yalnızca bot yöneticileri için kullanılabilir.",
-			"only_for_whitelist": "Bu komut yalnızca botun beyaz listesindeki kullanıcılar için kullanılabilir."
+			"only_for_party_members": "Bu komutu yalnızca grubumun üyeleri kullanabilir.",
+			"only_for_private_messages": "Bu komut yalnızca özel mesajlarda çalışır.",
+			"need_party_leader": "Bunu yapmak için grup lideri olmam gerekiyor.",
+			"only_for_owners": "Bu komutu yalnızca botun sahipleri kullanabilir.",
+			"only_for_admins": "Bu komutu yalnızca botun yöneticileri kullanabilir.",
+			"only_for_whitelist": "Bu komutu yalnızca botun beyaz listesindeki kullanıcılar kullanabilir.",
+			"requires_author_target": "Bir kullanıcı yaz veya kendini seçmek için Epic Games hesabını bağla.",
+			"command_loop": "Sonsuza kadar tekrarlanacağı için bu komutu durdurdum."
 		},
 		"cosmetic_types": {
 			"outfit": "Kıyafet",
-			"backpack": "Sırt çantası",
+			"backpack": "Sırt süsü",
+			"petcarrier": "Evcil hayvan taşıyıcısı",
 			"emoji": "Emoji",
-			"emote": "Zorlamak",
+			"emote": "İfade",
+			"track": "Parça",
 			"pickaxe": "Kazma",
 			"shoe": "Ayakkabı",
-			"sidekick": "Sidekick"
+			"sidekick": "Yardımcı"
+		},
+		"track_instruments": {
+			"drum": "Davul",
+			"vox": "Vokal",
+			"bass": "Bas",
+			"lead": "Solo gitar"
 		}
 	},
 	"all_items": {
 		"config": {
-			"description": "Oyunun tüm kozmetiklerini gösterir, isteğe bağlı bir filtre eklenebilir ve \"stop\" komutuyla durabilirsiniz.",
+			"description": "Oyundaki tüm kozmetikleri botun üzerinde sırayla gösterir. Bitirmek için \"stop\" kullan.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
 						"outfits": "Kıyafetler",
-						"backpacks": "Sırt çantaları",
+						"backpacks": "Sırt süsleri",
 						"emojis": "Emojiler",
-						"emotes": "Eşler",
-						"pickaxes": "Kazık",
-						"shoes": "Ayakkabı"
+						"emotes": "İfadeler",
+						"pickaxes": "Kazmalar",
+						"shoes": "Ayakkabılar"
 					},
-					"description": "Öğeleri göstererek ayarlanacak filtre."
+					"description": "Yalnızca tek bir kozmetik türünü göster."
 				},
 				"random_order": {
-					"name": "Rastgele sipariş",
-					"description": "İlk önce sipariş vermek yerine rastgele bir sipariş kullanın.",
+					"name": "Rastgele sıra",
+					"description": "Kozmetikleri rastgele sırayla göster.",
 					"options": {
 						"yes": "Evet",
-						"no": "HAYIR"
+						"no": "Hayır"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"no_items": "Öğeleri alamıyor.",
-				"items_already_displaying": "Kozmetikler zaten görüntüleniyor, önce \"stop\" komutuyla durdurulmalıdır.",
-				"setting_items": "Tüm oyun öğelerini ayarlama ... {{filtered}}",
-				"filtered_by": "({{filter}} tarafından filtrelenmiş)",
-				"items_showed": "Tüm öğeleri göstermeyi bitirdim ..."
+				"no_items": "Kozmetikler yüklenemedi. Daha sonra tekrar dene.",
+				"items_already_displaying": "Zaten kozmetik gösteriyorum. Önce \"stop\" kullan.",
+				"setting_items": "Oyundaki tüm kozmetikleri gösteriyorum... {{filtered}}",
+				"filtered_by": "(yalnızca {{filter}})",
+				"items_showed": "Bitti! Sonuncusu buydu."
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "Botun sırt çantasını ayarlar.",
+			"description": "Botun sırt süsünü değiştirir.",
 			"usage": {
 				"query": {
-					"name": "Sırt çantası adı veya kimliği",
-					"description": "Ayarlanacak sırt çantasının adı veya kimliği."
+					"name": "Sırt süsü adı veya kimliği",
+					"description": "Kullanılacak sırt süsü adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "Sırt çantası {{item}} bulunamadı!",
-				"backpack_changed": "Sırt çantasını {{name}} olarak ayarlayın! ({{id}})"
+				"backpack_not_found": "\"{{item}}\" için sırt süsü bulunamadı.",
+				"backpack_changed": "Sırt süsü: {{name}} ({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "Sırt çantasının varyantlarını ayarlar."
+			"description": "Botun sırt süsü için stil seçer.",
+			"usage": {
+				"variants": {
+					"name": "Stiller",
+					"description": "Uygulanacak stil numaraları, aralarında boşlukla."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "Botun bir sırt çantası yok!",
-				"invalid_backpack": "Geçersiz sırt çantası!",
-				"variants_not_founded": "Bu sırt çantasının varyantları yok!",
-				"variants_select": "{{type}} için seçmek istediğiniz varyantı gönderin",
-				"variants_changed": "Sırt çantası varyantlarını ayarlayın!"
+				"backpack_not_found": "Botun sırt süsü yok.",
+				"invalid_backpack": "Botun sırt süsü tanınamadı.",
+				"variants_not_found": "Botun sırt süsü için başka stil yok.",
+				"variants_select": "{{type}} için bir stil seç:",
+				"changed": "Sırt süsü stili değişti!"
 			}
 		}
 	},
 	"banner": {
 		"config": {
-			"description": "Botun afişini ayarlar.",
+			"description": "Botun sancağını ve rengini değiştirir.",
 			"usage": {
 				"query": {
-					"name": "Banner Adı veya Kimliği",
-					"description": "Banner'ın adı veya kimliği ayarlanacak."
+					"name": "Sancak adı veya kimliği",
+					"description": "Kullanılacak sancak adı veya kimliği."
 				},
 				"color": {
-					"name": "Renk Adı veya Kimliği",
-					"description": "Ayarlanacak rengin adı veya kimliği."
+					"name": "Renk adı veya kimliği",
+					"description": "Kullanılacak renk adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "Banner {{item}} bulunamadı!",
-				"color_not_found": "Renk {{item}} bulunamadı!",
-				"banner_changed": "Banneyi {{name}} olarak ayarlayın! ({{id}})"
+				"banner_not_found": "\"{{item}}\" için sancak bulunamadı.",
+				"color_not_found": "\"{{item}}\" için renk bulunamadı.",
+				"banner_changed": "Sancak: {{name}} ({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "Botun sırt çantasını kaldırır."
+			"description": "Botun sırt süsünü çıkarır."
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "Sıralı sırt çantası!"
+				"backpack_cleared": "Artık botun sırt süsü yok!"
 			}
 		}
 	},
 	"clear_emote": {
 		"config": {
-			"description": "Botun dansını durdurur."
+			"description": "Botun yaptığı ifadeyi durdurur."
 		},
 		"run": {
 			"msg": {
-				"emote_cleared": "Emote'u temizledi!"
+				"emote_cleared": "İfade durduruldu!"
 			}
 		}
 	},
 	"clear_shoes": {
 		"config": {
-			"description": "Botun ayakkabılarını kaldırır."
+			"description": "Botun ayakkabısını çıkarır."
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "Temizlenmiş ayakkabılar!"
+				"shoes_cleared": "Artık botun ayakkabısı yok!"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "Botun yardımcısını çıkarır."
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "Artık botun yardımcısı yok!"
 			}
 		}
 	},
 	"copy": {
 		"config": {
-			"description": "Bir kullanıcının kozmetiklerini kopyalayın veya bağımsız değişkenler belirtmezse kozmetikleri size kopyalayın.",
+			"description": "Bir grup üyesinin kozmetiklerini kopyalar. Kendininkileri kopyalamak için adı boş bırak.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
-						"all": "Tüm",
+						"all": "Hepsi",
 						"outfit": "Kıyafet",
-						"backpack": "Sırt çantası",
+						"backpack": "Sırt süsü",
 						"emoji": "Emoji",
-						"emote": "Zorlamak",
+						"emote": "İfade",
 						"pickaxe": "Kazma",
 						"shoes": "Ayakkabı",
-						"sidekick": "Sidekick"
+						"sidekick": "Yardımcı"
 					},
-					"description": "Kozmetik kopyalarken ayarlanacak filtre."
+					"description": "Neyin kopyalanacağı."
 				},
 				"query": {
-					"name": "Üye Adı veya Kimlik",
-					"description": "Kozmetikleri kopyalamak için üyenin adı veya kimliği."
+					"name": "Grup üyesinin adı veya kimliği",
+					"description": "Kopyalanacak grup üyesi."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Birden fazla üye bulundu:",
-				"member_not_found": "Üye {{member}} bulunamadı!",
-				"member_not_at_party": "Partimin bir üyesi değilsin.",
-				"member_copied": "Kopyalandı {{member}}{{filter}}!",
-				"filter": "filtre ile {{filter}}"
+				"members_found": "Birden fazla grup üyesi eşleşiyor. Birini seç:",
+				"member_not_found": "\"{{member}}\" için grup üyesi bulunamadı.",
+				"member_not_at_party": "Grubumda değilsin.",
+				"member_copied": "{{member}} kopyalandı! {{filter}}",
+				"filter": "(filtre: {{filter}})"
 			}
 		}
 	},
 	"cosmetic": {
 		"config": {
-			"description": "Botun kozmetikini ayarlar.",
+			"description": "Her türlü kozmetiği kullanır: kıyafetler, ifadeler, sırt süsleri, kazmalar ve daha fazlası.",
 			"usage": {
 				"query": {
-					"name": "Kozmetik Adı veya Kimliği",
-					"description": "Set için kozmetik adı veya kimliği."
+					"name": "Kozmetik adı veya kimliği",
+					"description": "Kullanılacak kozmetik adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Kozmetik {{query}} bulunamadı!",
-				"cosmetic_changed": "{{type}} 'ye {{name}} olarak ayarlayın! ({{id}})"
+				"cosmetic_not_found": "\"{{query}}\" için kozmetik bulunamadı.",
+				"cosmetic_changed": "{{type}}: {{name}} ({{id}})",
+				"instrument_select": "{{name}} için bir enstrüman seç:",
+				"instrument_not_found": "\"{{query}}\" için enstrüman bulunamadı."
 			}
 		}
 	},
 	"cosmetic_info": {
 		"config": {
-			"description": "Bir kozmetik hakkında bilgi gösterir.",
+			"description": "Bir kozmetiğin kimliğini, türünü ve stil sayısını gösterir.",
 			"usage": {
 				"query": {
-					"name": "Kozmetik Adı veya Kimliği",
-					"description": "Set için kozmetik adı veya kimliği."
+					"name": "Kozmetik adı veya kimliği",
+					"description": "Aranan kozmetiğin adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Kozmetik {{query}} bulunamadı!"
+				"cosmetic_not_found": "\"{{query}}\" için kozmetik bulunamadı."
 			}
 		}
 	},
 	"emoji": {
 		"config": {
-			"description": "Botun emojisini ayarlar.",
+			"description": "Botun emojisini değiştirir.",
 			"usage": {
 				"query": {
 					"name": "Emoji adı veya kimliği",
-					"description": "Emoji'nin adı veya kimliği ayarlanacak."
+					"description": "Kullanılacak emoji adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emoji_not_found": "Emoji {{query}} bulunamadı!",
-				"emoji_changed": "Emoji'yi {{name}} olarak ayarlayın! ({{id}})"
+				"emoji_not_found": "\"{{query}}\" için emoji bulunamadı.",
+				"emoji_changed": "Emoji: {{name}} ({{id}})"
 			}
 		}
 	},
 	"emote": {
 		"config": {
-			"description": "Botun emotesini ayarlar.",
+			"description": "Botun ifadesini değiştirir.",
 			"usage": {
 				"query": {
-					"name": "Emote Adı veya Kimliği",
-					"description": "Ayarlanacak emote adı veya kimliği."
+					"name": "İfade adı veya kimliği",
+					"description": "Kullanılacak ifade adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emote_not_found": "Emote {{query}} bulunamadı!",
-				"emote_changed": "Emote {{name}} olarak ayarlayın! ({{id}})"
+				"emote_not_found": "\"{{query}}\" için ifade bulunamadı.",
+				"emote_changed": "İfade: {{name}} ({{id}})"
 			}
 		}
 	},
 	"mimic": {
 		"config": {
-			"description": "Bir kullanıcı ile aynı veya bağımsız değişkenler belirtmezseniz sizinle aynı yapar. Komutu durdurmak için \"stop\" kullanın.",
+			"description": "Bir grup üyesini her kozmetik değişiminde kopyalar. Seni kopyalaması için adı boş bırak. Bitirmek için \"stop\" kullan.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
-						"all": "Tüm",
-						"changes": "Değişim",
+						"all": "Hepsi",
+						"changes": "Yalnızca yeni değişiklikler",
 						"outfits": "Kıyafetler",
-						"backpacks": "Sırt çantaları",
+						"backpacks": "Sırt süsleri",
 						"emojis": "Emojiler",
-						"emotes": "Eşler",
-						"pickaxes": "Kazık",
-						"shoes": "Ayakkabı",
-						"sidekicks": "Sidekick"
+						"emotes": "İfadeler",
+						"pickaxes": "Kazmalar",
+						"shoes": "Ayakkabılar",
+						"sidekicks": "Yardımcılar"
 					},
-					"description": "Kozmetik taklit ederken ayarlanacak filtre."
+					"description": "Neyin kopyalanacağı."
 				},
 				"query": {
-					"name": "Üye Adı veya Kimlik",
-					"description": "Kozmetikleri taklit etmek için üyenin adı veya kimliği."
+					"name": "Grup üyesinin adı veya kimliği",
+					"description": "Taklit edilecek grup üyesi."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Birden fazla üye bulundu:",
-				"member_not_found": "Üye {{query}} bulunamadı!",
-				"member_not_at_party": "Partimin bir üyesi değilsin.",
-				"mimic_enabled": "{{member}} {{filter}} için etkinleştirilmiş mimik!",
-				"filter": "filtre ile {{filter}}"
+				"members_found": "Birden fazla grup üyesi eşleşiyor. Birini seç:",
+				"member_not_found": "\"{{query}}\" için grup üyesi bulunamadı.",
+				"member_not_at_party": "Grubumda değilsin.",
+				"mimic_enabled": "Artık {{member}} adlı üyeyi taklit ediyorum! {{filter}}",
+				"filter": "(filtre: {{filter}})"
 			}
 		}
 	},
 	"new_items": {
 		"config": {
-			"description": "Oyuna eklenen en son kozmetikleri gösterir, isteğe bağlı bir filtre eklenebilir ve \"stop\" komutuyla durabilirsiniz.",
+			"description": "En yeni kozmetikleri botun üzerinde sırayla gösterir. Bitirmek için \"stop\" kullan.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
 						"outfits": "Kıyafetler",
-						"backpacks": "Sırt çantaları",
+						"backpacks": "Sırt süsleri",
 						"emojis": "Emojiler",
-						"emotes": "Eşler",
-						"pickaxes": "Kazık",
-						"shoes": "Ayakkabı"
+						"emotes": "İfadeler",
+						"pickaxes": "Kazmalar",
+						"shoes": "Ayakkabılar"
 					},
-					"description": "Öğeleri göstererek ayarlanacak filtre."
+					"description": "Yalnızca tek bir kozmetik türünü göster."
 				},
 				"random_order": {
-					"name": "Rastgele sipariş",
-					"description": "İlk önce sipariş vermek yerine rastgele bir sipariş kullanın.",
+					"name": "Rastgele sıra",
+					"description": "Kozmetikleri rastgele sırayla göster.",
 					"options": {
 						"yes": "Evet",
-						"no": "HAYIR"
+						"no": "Hayır"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"type_error": "Bir filtre istiyorsanız, geçerli olduğundan emin olun, sadece kıyafetler, sırt çantaları, emojiler, emotlar veya kazıklar",
-				"cosmetic_fetch_error": "Yakın zamanda eklenemiyor kozmetikler eklenemiyor.",
-				"already_showing": "Kozmetikler zaten görüntüleniyor, önce \"stop\" komutuyla durdurulmalıdır.",
-				"showing_cosmetics": "Yakın zamanda eklenen tüm öğeleri ayarlama ... {{filter}}",
-				"filter": "({{filter}} tarafından filtrelenmiş)",
-				"ended": "Yakın zamanda eklenen tüm öğeleri göstermeyi bitirdim ..."
+				"type_error": "Böyle bir filtre yok. outfits, backpacks, emojis, emotes, pickaxes veya shoes kullan.",
+				"cosmetic_fetch_error": "Kozmetikler yüklenemedi. Daha sonra tekrar dene.",
+				"already_showing": "Zaten kozmetik gösteriyorum. Önce \"stop\" kullan.",
+				"showing_cosmetics": "En yeni kozmetikleri gösteriyorum... {{filter}}",
+				"filter": "(yalnızca {{filter}})",
+				"ended": "Bitti! Sonuncusu buydu."
 			}
 		}
 	},
 	"outfit": {
 		"config": {
-			"description": "Botun kıyafetini ayarlar.",
+			"description": "Botun kıyafetini değiştirir.",
 			"usage": {
 				"query": {
-					"name": "Kıyafet Adı veya Kimliği",
-					"description": "Ayarlanacak kıyafetin adı veya kimliği."
+					"name": "Kıyafet adı veya kimliği",
+					"description": "Kullanılacak kıyafet adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "Kıyafet {{query}} bulunamadı!",
-				"outfit_changed": "Kıyafeti {{name}} olarak ayarlayın! ({{id}})!"
+				"outfit_not_found": "\"{{query}}\" için kıyafet bulunamadı.",
+				"outfit_changed": "Kıyafet: {{name}} ({{id}})"
 			}
 		}
 	},
 	"outfit_variants": {
 		"config": {
-			"description": "Kıyafetin varyantlarını ayarlar."
+			"description": "Botun kıyafeti için stil seçer.",
+			"usage": {
+				"variants": {
+					"name": "Stiller",
+					"description": "Uygulanacak stil numaraları, aralarında boşlukla."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "Botun bir kıyafeti yok!",
-				"invalid_outfit": "Geçersiz kıyafet!",
-				"variants_not_found": "Bu kıyafetin varyantları yok!",
-				"variants_select": "{{type}} için seçmek istediğiniz varyantı gönderin",
-				"changed": "Kıyafet varyantlarını ayarlayın!"
+				"outfit_not_found": "Botun kıyafeti yok.",
+				"invalid_outfit": "Botun kıyafeti tanınamadı.",
+				"variants_not_found": "Botun kıyafeti için başka stil yok.",
+				"variants_select": "{{type}} için bir stil seç:",
+				"changed": "Kıyafet stili değişti!"
 			}
 		}
 	},
 	"perfect_timing": {
 		"config": {
-			"description": "Bot'un kozmetiklerini senkronize ettirir.",
+			"description": "Birkaç bot aynı anda yapabilsin diye bir kozmetiği tam belirli bir anda (5 saniyede bir) kullanır.",
 			"usage": {
 				"query": {
-					"name": "Kozmetik Adı veya Kimliği",
-					"description": "Set için kozmetik adı veya kimliği."
+					"name": "Kozmetik adı veya kimliği",
+					"description": "Kullanılacak kozmetik adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Kozmetik {{query}} bulunamadı!",
-				"perfect_timing_success": "Mükemmel bir zamanlama yapmak için senkronizasyon ...",
-				"perfect_timing_done": "{{value}} ile {{name}} ile senkronize! ({{id}})"
+				"cosmetic_not_found": "\"{{query}}\" için kozmetik bulunamadı.",
+				"perfect_timing_success": "Doğru anı bekliyorum...",
+				"perfect_timing_done": "Aynı anda yapıldı: {{name}}! ({{id}})"
 			}
 		}
 	},
 	"pickaxe": {
 		"config": {
-			"description": "Botun kazışmasını ayarlar.",
+			"description": "Botun kazmasını değiştirir.",
 			"usage": {
 				"query": {
-					"name": "Kaçak Adı veya Kimliği",
-					"description": "Ayarlanacak kazma adı veya kimliği."
+					"name": "Kazma adı veya kimliği",
+					"description": "Kullanılacak kazma adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Picsaxe {{query}} bulunamadı!",
-				"pickaxe_changed": "Kuşunu {{name}} olarak ayarlayın! ({{id}})"
+				"pickaxe_not_found": "\"{{query}}\" için kazma bulunamadı.",
+				"pickaxe_changed": "Kazma: {{name}} ({{id}})"
 			}
 		}
 	},
 	"pickaxe_variants": {
 		"config": {
-			"description": "Picakse'nin varyantlarını ayarlar."
+			"description": "Botun kazması için stil seçer.",
+			"usage": {
+				"variants": {
+					"name": "Stiller",
+					"description": "Uygulanacak stil numaraları, aralarında boşlukla."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Botun bir kazma yok!",
-				"invalid_pickaxe": "Geçersiz kazma!",
-				"variants_not_found": "Bu kazma işleminin varyantları yok!",
-				"variants_select": "{{type}} için seçmek istediğiniz varyantı gönderin",
-				"changed": "Picakse varyantlarını ayarlayın!"
+				"pickaxe_not_found": "Botun kazması yok.",
+				"invalid_pickaxe": "Botun kazması tanınamadı.",
+				"variants_not_found": "Botun kazması için başka stil yok.",
+				"variants_select": "{{type}} için bir stil seç:",
+				"changed": "Kazma stili değişti!"
+			}
+		}
+	},
+	"petcarrier": {
+		"config": {
+			"description": "Botun evcil hayvan taşıyıcısını değiştirir.",
+			"usage": {
+				"query": {
+					"name": "Evcil hayvan taşıyıcısı adı veya kimliği",
+					"description": "Kullanılacak evcil hayvan taşıyıcısı adı veya kimliği."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"petcarrier_not_found": "\"{{query}}\" için evcil hayvan taşıyıcısı bulunamadı.",
+				"petcarrier_changed": "Evcil hayvan taşıyıcısı: {{name}} ({{id}})"
 			}
 		}
 	},
 	"preset": {
 		"config": {
-			"description": "Botun ön ayarını ayarlar. Bir kozmetiği kaldırmak için \"none\" kullanın.",
+			"description": "Bir kozmetik setinin tamamını tek seferde kullanır. İstemediklerin için \"none\" yaz.",
 			"usage": {
 				"outfit": {
 					"name": "Kıyafet kimliği",
-					"description": "Kıyafet kimliği."
+					"description": "Kullanılacak kıyafet kimliği veya \"none\"."
 				},
 				"backpack": {
-					"name": "Sırt çantası kimliği",
-					"description": "Sırt çantasının kimliği."
+					"name": "Sırt süsü kimliği",
+					"description": "Kullanılacak sırt süsü kimliği veya \"none\"."
 				},
 				"pickaxe": {
-					"name": "Kişme Kimliği",
-					"description": "Kuşkse kimliği."
+					"name": "Kazma kimliği",
+					"description": "Kullanılacak kazma kimliği veya \"none\"."
 				},
 				"emote": {
-					"name": "Emote ID",
-					"description": "Emote kimliği."
+					"name": "İfade kimliği",
+					"description": "Kullanılacak ifade kimliği veya \"none\"."
 				},
 				"shoes": {
 					"name": "Ayakkabı kimliği",
-					"description": "Ayakkabıların kimliği."
+					"description": "Kullanılacak ayakkabı kimliği veya \"none\"."
 				},
 				"sidekick": {
-					"name": "Sidekick kimliği",
-					"description": "Sidekick kimliği."
+					"name": "Yardımcı kimliği",
+					"description": "Kullanılacak yardımcı kimliği veya \"none\"."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"preset_changed": "Ön ayarını ayarlayın!"
+				"preset_changed": "Set uygulandı!"
 			}
 		}
 	},
 	"shoes": {
 		"config": {
-			"description": "Botun ayakkabılarını ayarlar.",
+			"description": "Botun ayakkabısını değiştirir.",
 			"usage": {
 				"query": {
 					"name": "Ayakkabı adı veya kimliği",
-					"description": "Ayarlanacak ayakkabıların adı veya kimliği."
+					"description": "Kullanılacak ayakkabı adı veya kimliği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "Ayakkabı {{query}} bulunamadı!",
-				"shoes_changed": "Ayakkabıları {{name}} olarak ayarlayın! ({{id}})"
+				"shoes_not_found": "\"{{query}}\" için ayakkabı bulunamadı.",
+				"shoes_changed": "Ayakkabı: {{name}} ({{id}})"
 			}
 		}
 	},
 	"shoe_variants": {
 		"config": {
-			"description": "Ayakkabı varyantlarını ayarlar."
+			"description": "Botun ayakkabısı için stil seçer.",
+			"usage": {
+				"variants": {
+					"name": "Stiller",
+					"description": "Uygulanacak stil numaraları, aralarında boşlukla."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "Botun ayakkabı yok!",
-				"invalid_shoes": "Geçersiz ayakkabılar!",
-				"variants_not_found": "Bu ayakkabıların varyantları yok!",
-				"variants_select": "{{type}} için seçmek istediğiniz varyantı gönderin",
-				"changed": "Ayakkabı varyantlarını ayarlayın!"
+				"shoes_not_found": "Botun ayakkabısı yok.",
+				"invalid_shoes": "Botun ayakkabısı tanınamadı.",
+				"variants_not_found": "Botun ayakkabısı için başka stil yok.",
+				"variants_select": "{{type}} için bir stil seç:",
+				"changed": "Ayakkabı stili değişti!"
 			}
 		}
 	},
 	"shop_items": {
 		"config": {
-			"description": "Ürün dükkanından kozmetikleri gösterir, isteğe bağlı bir filtre eklenebilir ve \"stop\" komutuyla durabilirsiniz.",
+			"description": "Bugünkü eşya mağazasını botun üzerinde sırayla gösterir. Bitirmek için \"stop\" kullan.",
 			"usage": {
 				"filter": {
 					"name": "Filtre",
 					"options": {
 						"outfits": "Kıyafetler",
-						"backpacks": "Sırt çantaları",
+						"backpacks": "Sırt süsleri",
 						"emojis": "Emojiler",
-						"emotes": "Eşler",
-						"pickaxes": "Kazık",
-						"shoes": "Ayakkabı"
+						"emotes": "İfadeler",
+						"pickaxes": "Kazmalar",
+						"shoes": "Ayakkabılar"
 					},
-					"description": "Öğeleri göstererek ayarlanacak filtre."
+					"description": "Yalnızca tek bir kozmetik türünü göster."
 				},
 				"random_order": {
-					"name": "Rastgele sipariş",
-					"description": "İlk önce sipariş vermek yerine rastgele bir sipariş kullanın.",
+					"name": "Rastgele sıra",
+					"description": "Kozmetikleri rastgele sırayla göster.",
 					"options": {
 						"yes": "Evet",
-						"no": "HAYIR"
+						"no": "Hayır"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "Bir filtre istiyorsanız, geçerli olduğundan emin olun, sadece kıyafetler, sırt çantaları, emojiler, emotlar veya kazıklar",
-				"fetch_failed": "Mağaza eşyalarını alamıyor.",
-				"already_displaying": "Kozmetikler zaten görüntüleniyor, önce \"stop\" komutuyla durdurulmalıdır.",
-				"showing_items": "Dükkandaki tüm öğeleri ayarlayın ... {{filter}}",
-				"filter": "({{query}} tarafından filtrelenmiş)",
-				"ended": "Mağazadaki tüm öğeleri göstermeyi bitirdim ..."
+				"invalid_type": "Böyle bir filtre yok. outfits, backpacks, emojis, emotes, pickaxes veya shoes kullan.",
+				"fetch_failed": "Kozmetikler yüklenemedi. Daha sonra tekrar dene.",
+				"already_displaying": "Zaten kozmetik gösteriyorum. Önce \"stop\" kullan.",
+				"showing_items": "Bugünkü eşya mağazasını gösteriyorum... {{filter}}",
+				"filter": "(filtreli)",
+				"ended": "Bitti! Sonuncusu buydu."
+			}
+		}
+	},
+	"track": {
+		"config": {
+			"description": "Botun parçasını değiştirir.",
+			"usage": {
+				"query": {
+					"name": "Parça adı veya kimliği",
+					"description": "Kullanılacak parça adı veya kimliği."
+				},
+				"instrument": {
+					"name": "Enstrüman",
+					"description": "Çalınacak bölüm: Drum, Vox, Bass veya Lead."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"track_not_found": "\"{{query}}\" için parça bulunamadı.",
+				"track_changed": "Parça: {{name}}, {{instrument}} ({{id}})",
+				"instrument_select": "{{name}} için bir enstrüman seç:",
+				"instrument_not_found": "\"{{query}}\" için enstrüman bulunamadı."
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "Botun yardımcısını değiştirir.",
+			"usage": {
+				"query": {
+					"name": "Yardımcı adı veya kimliği",
+					"description": "Kullanılacak yardımcı adı veya kimliği."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "\"{{query}}\" için yardımcı bulunamadı.",
+				"sidekick_changed": "Yardımcı: {{name}} ({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "Botun yardımcısı için stil seçer.",
+			"usage": {
+				"variants": {
+					"name": "Stiller",
+					"description": "Uygulanacak stil numaraları, aralarında boşlukla."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "Botun yardımcısı yok.",
+				"invalid_sidekick": "Botun yardımcısı tanınamadı.",
+				"variants_not_found": "Botun yardımcısı için başka stil yok.",
+				"variants_select": "{{type}} için bir stil seç:",
+				"changed": "Yardımcı stili değişti!"
 			}
 		}
 	},
 	"stop": {
 		"config": {
-			"description": "Bekleyen operasyonları durdurur."
+			"description": "Botun yaptığını durdurur: kozmetik gösterme, birini taklit etme veya ifade."
 		},
 		"run": {
 			"msg": {
-				"stopped_items": "Öğeleri göstermeyi bıraktı!",
-				"stopped_mimic": "Mimik'i durdurdu!",
-				"stopped_emote": "Emote durdu!",
-				"nothing_to_stop": "Duracak bir şey yok!"
+				"stopped_items": "Artık kozmetik göstermiyorum!",
+				"stopped_mimic": "Artık kimseyi taklit etmiyorum!",
+				"stopped_emote": "İfade durduruldu!",
+				"nothing_to_stop": "Durdurulacak bir şey yok."
 			}
 		}
 	},
 	"accept_all_friends": {
 		"config": {
-			"description": "Botun bekleyen tüm arkadaşlarını kabul eder."
+			"description": "Bota gelen tüm arkadaşlık isteklerini kabul eder."
 		},
 		"run": {
 			"msg": {
-				"accepting_friends": "Bekleyen tüm arkadaşları kabul ediyorum!",
-				"accepted_friends": "Kabul Edildi {{count}} Arkadaşlar!"
+				"accepting_friends": "Tüm arkadaşlık isteklerini kabul ediyorum...",
+				"accepted_friends": "Kabul edilen arkadaşlık istekleri: {{count}}"
 			}
 		}
 	},
 	"accept_friend": {
 		"config": {
-			"description": "Bir arkadaşlık isteğini kabul edin.",
+			"description": "Bota gelen bir arkadaşlık isteğini kabul eder.",
 			"usage": {
 				"query": {
-					"name": "Bekleyen Arkadaşın Adı veya Kimliği",
-					"description": "Kabul etmek için bekleyen arkadaşın adı veya kimliği."
+					"name": "Kullanıcı adı veya kimliği",
+					"description": "İsteği gönderen kullanıcı."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"friends_not_found": "Arkadaş {{query}} bulunamadı!",
-				"self_request": "Bekleyen arkadaşlık isteği benim!",
-				"error": "Bekleyen arkadaş kabul edilmedi!",
-				"request_accepted": "Bekleyen arkadaş {{name}} başarılı bir şekilde kabul edildi!"
+				"multiple_friends_found": "Birden fazla kullanıcı eşleşiyor. Birini seç:",
+				"friends_not_found": "\"{{query}}\" için arkadaşlık isteği bulunamadı.",
+				"self_request": "Bu isteği ben gönderdim, bu yüzden karşı tarafın kabul etmesi gerekiyor.",
+				"error": "Arkadaşlık isteği kabul edilemedi.",
+				"request_accepted": "{{name}} ile artık arkadaşız!"
 			}
 		}
 	},
 	"add_friend": {
 		"config": {
-			"description": "Bir kullanıcıya bir arkadaşlık isteği gönderin veya bir arkadaşlık isteğini kabul edin.",
+			"description": "Bir kullanıcıya arkadaşlık isteği gönderir veya onun isteğini kabul eder.",
 			"usage": {
 				"query": {
-					"name": "Kullanıcı adı veya kimlik",
-					"description": "Kullanıcının adı veya kimliği eklemek için."
+					"name": "Kullanıcı adı veya kimliği",
+					"description": "Arkadaş olarak eklenecek kullanıcı."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"friends_not_found": "Arkadaş {{query}} bulunamadı!",
-				"already_friends": "Zaten bir arkadaş!",
-				"error": "Kullanıcıyı ekleyemezsiniz!",
-				"request_sent": "{{name}} 'e gönderilen arkadaş isteği"
+				"multiple_friends_found": "Birden fazla kullanıcı eşleşiyor. Birini seç:",
+				"friends_not_found": "\"{{query}}\" için kullanıcı bulunamadı.",
+				"already_friends": "Zaten arkadaşız!",
+				"error": "Bu kullanıcı eklenemedi.",
+				"request_sent": "Arkadaşlık isteği gönderildi: {{name}}!"
 			}
 		}
 	},
@@ -563,674 +686,700 @@
 			"description": "Bir kullanıcıyı engeller.",
 			"usage": {
 				"query": {
-					"name": "Kullanıcı adı veya kimlik",
-					"description": "Kullanıcının adı veya kimliği engellemek için."
+					"name": "Kullanıcı adı veya kimliği",
+					"description": "Engellenecek kullanıcı."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Birden fazla kullanıcı bulundu:",
-				"user_not_found": "Kullanıcı {{query}} bulunamadı!",
-				"error": "{{name}} engellenemez!",
-				"user_blocked": "Kullanıcı {{name}} başarıyla engellendi!"
+				"multiple_users_found": "Birden fazla kullanıcı eşleşiyor. Birini seç:",
+				"user_not_found": "\"{{query}}\" için kullanıcı bulunamadı.",
+				"error": "{{name}} engellenemedi.",
+				"user_blocked": "{{name}} artık engelli."
 			}
 		}
 	},
 	"decline_all_friends": {
 		"config": {
-			"description": "Botun bekleyen tüm arkadaşlarını çekin."
+			"description": "Bota gelen tüm arkadaşlık isteklerini reddeder ve gönderdiklerini iptal eder."
 		},
 		"run": {
 			"msg": {
-				"declining_friends": "Bekleyen tüm arkadaşları azaltmak!",
-				"declined_friends": "Redel {{count}} arkadaşlar!"
+				"declining_friends": "Tüm arkadaşlık isteklerini kaldırıyorum...",
+				"declined_friends": "Kaldırılan arkadaşlık istekleri: {{count}}"
 			}
 		}
 	},
 	"decline_friend": {
 		"config": {
-			"description": "Bir arkadaşlık isteğini reddedin veya iptal edin.",
+			"description": "Bir arkadaşlık isteğini reddeder veya botun gönderdiğini iptal eder.",
 			"usage": {
 				"query": {
-					"name": "Bekleyen Arkadaşın Adı veya Kimliği",
-					"description": "Reddetmek veya iptal etmek bekleyen arkadaşın adı veya kimliği."
+					"name": "Kullanıcı adı veya kimliği",
+					"description": "İsteği reddedilecek veya iptal edilecek kullanıcı."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"friends_not_found": "Arkadaş {{query}} bulunamadı!",
-				"error": "Bekleyen arkadaş kaldırılmadı!",
-				"request_sent": "Bekleyen Friend {{name}} başarıyla kaldırıldı!"
+				"multiple_friends_found": "Birden fazla kullanıcı eşleşiyor. Birini seç:",
+				"friends_not_found": "\"{{query}}\" için arkadaşlık isteği bulunamadı.",
+				"error": "Arkadaşlık isteği kaldırılamadı.",
+				"request_sent": "Arkadaşlık isteği kaldırıldı: {{name}}."
 			}
 		}
 	},
 	"friend_count": {
 		"config": {
-			"description": "Botun arkadaşlarının sayısını gösterir."
+			"description": "Botun arkadaş, arkadaşlık isteği ve engellenen kullanıcı sayısını gösterir."
 		},
 		"run": {
 			"msg": {
-				"info": "{{friends}} arkadaşlarım var, {{pending}} Bekleyen ({{incoming}} Gelen, {{outgoing}} giden) ve {{blocked}} bloke!"
+				"info": "Arkadaşlar: {{friends}}. İstekler: {{pending}} ({{incoming}} gelen, {{outgoing}} gönderilen). Engellenenler: {{blocked}}."
 			}
 		}
 	},
 	"invite": {
 		"config": {
-			"description": "Bir arkadaşınızı veya sizi partiye davet eder.",
+			"description": "Seni veya bir arkadaşını botun grubuna davet eder.",
 			"usage": {
 				"query": {
-					"name": "Arkadaşın Adı veya Kimliği",
-					"description": "Arkadaşın adı veya kimliği davet etmek."
+					"name": "Arkadaşın adı veya kimliği",
+					"description": "Davet edilecek arkadaş. Kendini davet etmek için boş bırak."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"alone": "Benimle bir partide, kullanıcı davet etmek için gereklidir.",
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"friends_not_found": "Arkadaş {{query}} bulunamadı!",
-				"already_on_party": "{{name}} zaten partimde!",
-				"invite_error": "Davetiyeyi {{name}} 'e gönderilemez!",
-				"invite_sent": "Davet {{name}} 'e gönderildi!"
+				"alone": "Hangi arkadaşı davet edeceğimi söyle.",
+				"multiple_friends_found": "Birden fazla arkadaş eşleşiyor. Birini seç:",
+				"friends_not_found": "\"{{query}}\" için arkadaş bulunamadı.",
+				"already_on_party": "{{name}} zaten grubumda!",
+				"invite_error": "{{name}} davet edilemedi.",
+				"invite_sent": "Davet gönderildi: {{name}}!"
 			}
 		}
 	},
 	"join": {
 		"config": {
-			"description": "Partinize veya bir kullanıcı partisine katılır.",
+			"description": "Botu senin veya bir arkadaşının grubuna katar.",
 			"usage": {
 				"query": {
-					"name": "Arkadaşın Adı veya Kimliği",
-					"description": "Arkadaşın adı veya kimliği katılacak."
+					"name": "Arkadaşın adı veya kimliği",
+					"description": "Grubuna katılınacak arkadaş. Sana katılması için boş bırak."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_param": "Arkadaşım olmalısın veya bir arkadaşım belirtmelisin!",
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"friend_not_found": "Arkadaş {{query}} bulunamadı!",
-				"already_on_party": "Arkadaşım zaten partimde!",
-				"party_error": "{{name}} 'nin bir partisi yok!",
-				"join_request_error": "Birleştirme isteğini {{name}} 'e gönderilemez!",
-				"joined": "{{name}} 'e katıldı!",
-				"join_request_sent": "{{name}} adresine gönderilen isteğe katılın!"
+				"invalid_param": "Önce beni arkadaş olarak ekle veya hangi arkadaşa katılacağımı söyle.",
+				"multiple_friends_found": "Birden fazla arkadaş eşleşiyor. Birini seç:",
+				"friend_not_found": "\"{{query}}\" için arkadaş bulunamadı.",
+				"already_on_party": "Zaten aynı gruptayız!",
+				"party_error": "{{name}} bir grupta değil.",
+				"join_request_error": "Katılma isteği gönderilemedi: {{name}}.",
+				"joined": "{{name}} ile aynı gruptayım!",
+				"join_request_sent": "Katılma isteği gönderildi: {{name}}!"
 			}
 		}
 	},
 	"promote": {
 		"config": {
-			"description": "Argüman belirtmezseniz bir üyesi tanıtır veya lider yapar.",
+			"description": "Grup liderliğini sana veya başka bir üyeye verir.",
 			"usage": {
 				"query": {
-					"name": "Üye Adı veya Kimlik",
-					"description": "Partinin adı veya kimliği yükselecek."
+					"name": "Grup üyesinin adı veya kimliği",
+					"description": "Lider yapılacak üye. Kendini lider yapmak için boş bırak."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"member_not_found": "Üye {{query}} bulunamadı!",
-				"member_not_at_party": "Partimin bir üyesi değilsin.",
-				"member_promoted": "Tanıtıldı {{name}}!"
+				"multiple_friends_found": "Birden fazla grup üyesi eşleşiyor. Birini seç:",
+				"member_not_found": "\"{{query}}\" için grup üyesi bulunamadı.",
+				"member_not_at_party": "Grubumda değilsin.",
+				"member_promoted": "{{name}} artık grup lideri!",
+				"error": "{{name}} lider yapılamadı."
 			}
 		}
 	},
 	"remove_all_friends": {
 		"config": {
-			"description": "Botun tüm arkadaşlarını kaldırır."
+			"description": "Sahipleri ve yöneticileri dışında botun tüm arkadaşlarını siler."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Tüm arkadaşları kaldırıyorum!",
-				"removed_friends": "Kaldırıldı {{count}} arkadaşlar!"
+				"removing_friends": "Tüm arkadaşları siliyorum...",
+				"removed_friends": "Silinen arkadaşlar: {{count}}"
 			}
 		}
 	},
 	"remove_friend": {
 		"config": {
-			"description": "Bir botun arkadaşını kaldırır.",
+			"description": "Botun arkadaşlarından birini siler.",
 			"usage": {
 				"query": {
-					"name": "Arkadaşın Adı veya Kimliği",
-					"description": "Arkadaşın adı veya kimliği kaldırılacak."
+					"name": "Arkadaşın adı veya kimliği",
+					"description": "Silinecek arkadaş."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"friend_not_found": "Arkadaş {{query}} bulunamadı!",
-				"error": "{{name}} kaldırılamıyor!",
-				"friend_removed": "Arkadaş {{name}} başarıyla kaldırıldı!"
+				"multiple_friends_found": "Birden fazla arkadaş eşleşiyor. Birini seç:",
+				"friend_not_found": "\"{{query}}\" için arkadaş bulunamadı.",
+				"error": "{{name}} silinemedi.",
+				"friend_removed": "{{name}} ile artık arkadaş değiliz."
 			}
 		}
 	},
 	"unblock_all_users": {
 		"config": {
-			"description": "Botun tüm engellenen kullanıcılarını engeller."
+			"description": "Botun engellediği herkesin engelini kaldırır."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Tüm engellenen kullanıcıları engellemek!",
-				"removed_friends": "Engelsiz {{count}} bloke kullanıcıları!"
+				"unblocking_friends": "Kullanıcıların engeli kaldırılıyor... {{count}}"
 			}
 		}
 	},
 	"unblock_user": {
 		"config": {
-			"description": "Bir kullanıcıyı engeller.",
+			"description": "Bir kullanıcının engelini kaldırır.",
 			"usage": {
 				"query": {
-					"name": "Kullanıcı adı veya kimlik",
-					"description": "Kullanıcının adı veya blok için kimliği."
+					"name": "Kullanıcı adı veya kimliği",
+					"description": "Engeli kaldırılacak kullanıcı."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Birden fazla kullanıcı bulundu:",
-				"user_not_found": "Kullanıcı {{query}} bulunamadı!",
-				"error": "Engellenemez {{name}}!",
-				"user_unblocked": "Kullanıcı {{name}} başarıyla engellenmedi!"
+				"multiple_users_found": "Birden fazla kullanıcı eşleşiyor. Birini seç:",
+				"user_not_found": "\"{{query}}\" için kullanıcı bulunamadı.",
+				"error": "Engel kaldırılamadı: {{name}}.",
+				"user_unblocked": "{{name}} artık engelli değil."
 			}
 		}
 	},
 	"user_info": {
 		"config": {
-			"description": "Belirli bir kullanıcının bilgilerini gösterir.",
+			"description": "Bir kullanıcının Epic Games kimliğini ve bağlı hesaplarını gösterir.",
 			"usage": {
 				"query": {
-					"name": "Kullanıcı adı veya kimlik",
-					"description": "Kullanıcının adı veya kimliği."
+					"name": "Kullanıcı adı veya kimliği",
+					"description": "Aranan kullanıcı. Kendi bilgilerini görmek için boş bırak."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Birden fazla kullanıcı bulundu:",
-				"user_not_found": "Kullanıcı {{query}} bulunamadı!"
+				"multiple_users_found": "Birden fazla kullanıcı eşleşiyor. Birini seç:",
+				"user_not_found": "\"{{query}}\" için kullanıcı bulunamadı."
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "Yalnızca tnfangel bu komuta erişebilir."
+				"unauthorized_error": "Bu komutu yalnızca tnfAngel kullanabilir."
 			}
 		}
 	},
 	"help": {
 		"config": {
-			"description": "Yardım ve komut panelini gösterir.",
+			"description": "Tüm komutları veya birinin nasıl kullanıldığını gösterir.",
 			"usage": {
 				"query": {
-					"name": "Komutun adı veya kimliği",
-					"description": "Ayrıntılı yardım almak için komutun adı veya kimliği."
+					"name": "Komut",
+					"description": "Yardıma ihtiyacın olan komut."
 				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "Partiye bir mesaj gönderir.",
+			"description": "Grup sohbetine mesaj gönderir.",
 			"usage": {
 				"message": {
-					"name": "İleti",
-					"description": "Partiye gönderilecek mesaj."
+					"name": "Mesaj",
+					"description": "Gönderilecek mesaj."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Partiye bir mesaj gönderdi"
+				"success": "Mesaj gönderildi!"
 			}
 		}
 	},
 	"ping": {
 		"config": {
-			"description": "Botun gecikmesini gösterir."
+			"description": "Botun ne kadar sürede yanıt verdiğini gösterir."
 		},
 		"run": {
 			"msg": {
-				"measuring": "Ölçme ...",
-				"info": "Pong! {{time}} ms"
+				"measuring": "Ölçüyorum...",
+				"info": "Pong! {{time}}ms"
 			}
 		}
 	},
 	"prev": {
 		"config": {
-			"description": "Önceki komutu yürütür."
+			"description": "Son komutu tekrarlar."
 		},
 		"run": {
 			"msg": {
-				"not_found": "Önceki bir komut yürütülmedi!"
+				"not_found": "Tekrarlanacak önceki bir komut yok."
 			}
 		}
 	},
 	"restart_bot": {
 		"config": {
-			"description": "Geçerli botu yeniden başlatır."
+			"description": "Bu botu yeniden başlatır."
 		},
 		"run": {
 			"msg": {
-				"success": "Bot şimdi yeniden başlıyor!"
+				"success": "Bot yeniden başlatılıyor..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "Geçerli kategoriyi yeniden başlatır."
+			"description": "Bu botun kategorisindeki tüm botları yeniden başlatır."
 		},
 		"run": {
 			"msg": {
-				"success": "Kategori şimdi yeniden başlıyor!"
+				"success": "Kategori yeniden başlatılıyor...",
+				"error": "Kategori buradan yeniden başlatılamaz."
 			}
 		}
 	},
 	"restart_shard": {
 		"config": {
-			"description": "Geçerli parçayı yeniden başlatır."
+			"description": "Bu botun shard'ını, yani birlikte çalışan botları yeniden başlatır."
 		},
 		"run": {
 			"msg": {
-				"success": "Kırık şimdi yeniden başlıyor!",
-				"error": "Üzgünüm, bu bot bir parçanın içinde koşmuyor."
+				"success": "Shard yeniden başlatılıyor...",
+				"error": "Bu bot bir shard içinde çalışmıyor."
 			}
 		}
 	},
 	"send": {
 		"config": {
-			"description": "Belirtme botuna bir komut gönderir.",
+			"description": "Başka bir botunda komut çalıştırır.",
 			"usage": {
 				"bot": {
 					"name": "Bot kimliği",
-					"description": "Komutu göndermek için bot kimliği."
+					"description": "Komutu çalıştıracak botun kimliği."
 				},
 				"command": {
-					"name": "Emretmek",
-					"description": "Botta yürütülecek komut."
+					"name": "Komut",
+					"description": "Çalıştırılacak komut."
 				},
 				"args": {
 					"name": "Argümanlar",
-					"description": "Komutun argümanları gereklidir."
+					"description": "Komut bir şey gerektiriyorsa, komuttan sonra yazacağın şey."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Bot için komut gönderme {{user}}"
+				"sending_command": "Komut {{user}} botuna gönderiliyor..."
 			}
 		}
 	},
 	"send_all": {
 		"config": {
-			"description": "Tüm botlara bir komut gönderir.",
+			"description": "Tüm botlarında komut çalıştırır.",
 			"usage": {
 				"command": {
-					"name": "Emretmek",
-					"description": "Botlarda yürütülecek komut."
+					"name": "Komut",
+					"description": "Çalıştırılacak komut."
 				},
 				"args": {
 					"name": "Argümanlar",
-					"description": "Komutun argümanları gereklidir."
+					"description": "Komut bir şey gerektiriyorsa, komuttan sonra yazacağın şey."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Tüm botlara komut gönderme ..."
+				"sending_command": "Komut tüm botlarına gönderiliyor..."
 			}
 		}
 	},
 	"send_category": {
 		"config": {
-			"description": "Bot kategorisine bir komut gönderir.",
+			"description": "Bu botun kategorisindeki tüm botlarda komut çalıştırır.",
 			"usage": {
 				"command": {
-					"name": "Emretmek",
-					"description": "Botlarda yürütülecek komut."
+					"name": "Komut",
+					"description": "Çalıştırılacak komut."
 				},
 				"args": {
 					"name": "Argümanlar",
-					"description": "Komutun argümanları gereklidir."
+					"description": "Komut bir şey gerektiriyorsa, komuttan sonra yazacağın şey."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Parçalığımdaki tüm botlara komut gönderiyorum ...",
-				"error": "Üzgünüm, bu bot bir kategorinin içinde koşmuyor."
+				"sending_command": "Komut kategorimdeki tüm botlara gönderiliyor...",
+				"error": "Bu bot bir kategoride değil."
 			}
 		}
 	},
 	"send_number": {
 		"config": {
-			"description": "Belirtilen sayıda bot için bir komut gönderir.",
+			"description": "Seçtiğin sayıda botunda komut çalıştırır.",
 			"usage": {
 				"number": {
 					"name": "Bot sayısı",
-					"description": "Komutu gönderecek bot sayısı."
+					"description": "Komutu kaç botun çalıştıracağı."
 				},
 				"command": {
-					"name": "Emretmek",
-					"description": "Botlarda yürütülecek komut."
+					"name": "Komut",
+					"description": "Çalıştırılacak komut."
 				},
 				"args": {
 					"name": "Argümanlar",
-					"description": "Komutun argümanları gereklidir."
+					"description": "Komut bir şey gerektiriyorsa, komuttan sonra yazacağın şey."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"count_negative": "Sayı 0'dan büyük olmalı!",
-				"sending_command": "{{number}} botlarına komut gönderme ..."
+				"count_negative": "Sayı en az 1 olmalı.",
+				"sending_command": "Komut botlarına gönderiliyor... ({{number}})"
 			}
 		}
 	},
 	"send_party": {
 		"config": {
-			"description": "Aynı partiyi paylaşan tüm botlara bir komut gönderir.",
+			"description": "Bu gruptaki tüm botlarında komut çalıştırır.",
 			"usage": {
 				"command": {
-					"name": "Emretmek",
-					"description": "Botlarda yürütülecek komut."
+					"name": "Komut",
+					"description": "Çalıştırılacak komut."
 				},
 				"args": {
 					"name": "Argümanlar",
-					"description": "Komutun argümanları gereklidir."
+					"description": "Komut bir şey gerektiriyorsa, komuttan sonra yazacağın şey."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Partimdeki tüm botlara komut gönderiyorum ..."
+				"sending_command": "Komut grubumdaki tüm botlara gönderiliyor..."
 			}
 		}
 	},
 	"send_shard": {
 		"config": {
-			"description": "Bot parçasına bir komut gönderir.",
+			"description": "Bu botun shard'ındaki tüm botlarda komut çalıştırır.",
 			"usage": {
 				"command": {
-					"name": "Emretmek",
-					"description": "Botlarda yürütülecek komut."
+					"name": "Komut",
+					"description": "Çalıştırılacak komut."
 				},
 				"args": {
 					"name": "Argümanlar",
-					"description": "Komutun argümanları gereklidir."
+					"description": "Komut bir şey gerektiriyorsa, komuttan sonra yazacağın şey."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Parçalığımdaki tüm botlara komut gönderiyorum ..."
+				"sending_command": "Komut shard'ımdaki tüm botlara gönderiliyor..."
 			}
 		}
 	},
 	"set_status": {
 		"config": {
-			"description": "Bot durumunu ayarlar",
+			"description": "Arkadaşların botun adının altında gördüğü durum mesajını değiştirir.",
 			"usage": {
 				"status": {
 					"name": "Durum",
-					"description": "Botun yeni durumu."
+					"description": "Yeni durum mesajı."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Durum başarıyla ayarlandı!"
+				"success": "Durum değişti!"
 			}
 		}
 	},
 	"whisper": {
 		"config": {
-			"description": "Bir arkadaşınıza özel bir mesaj gönderir.",
+			"description": "Botun bir arkadaşına özel mesaj gönderir.",
 			"usage": {
 				"query": {
-					"name": "Arkadaşın Adı veya Kimliği",
-					"description": "Özel mesajı göndermek için arkadaşın adı veya kimliği."
+					"name": "Arkadaşın adı veya kimliği",
+					"description": "Mesajı alacak arkadaş."
 				},
 				"message": {
-					"name": "İleti",
-					"description": "Arkadaşa gönderilecek mesaj."
+					"name": "Mesaj",
+					"description": "Gönderilecek mesaj."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"friend_not_found": "Arkadaş {{query}} bulunamadı!",
-				"whisper_sent": "{{name}} 'e gönderildi!"
+				"multiple_friends_found": "Birden fazla arkadaş eşleşiyor. Birini seç:",
+				"friend_not_found": "\"{{query}}\" için arkadaş bulunamadı.",
+				"whisper_sent": "Mesaj gönderildi: {{name}}!"
 			}
 		}
 	},
 	"bp_level": {
 		"config": {
-			"description": "Botun Battle Pass seviyesini ayarlar.",
+			"description": "Botun gösterdiği Savaş Bileti seviyesini değiştirir.",
 			"usage": {
 				"level": {
-					"name": "Seviyesi",
-					"description": "Belirtilecek savaş geçişinin seviyesi."
+					"name": "Seviye",
+					"description": "Gösterilecek seviye."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"bp_level_set": "Battle Pass seviyesini {{level}} olarak ayarlayın!"
+				"bp_level_set": "Yeni Savaş Bileti seviyesi: {{level}}!",
+				"error": "Savaş Bileti seviyesi değiştirilemedi."
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "Özel eşleştirme anahtarını temizler."
+			"description": "Özel eşleştirme anahtarını kaldırır."
 		},
 		"run": {
 			"msg": {
-				"success": "Özel eşleştirme anahtarını temizledi!"
+				"success": "Özel eşleştirme anahtarı kaldırıldı!"
 			}
 		}
 	},
 	"crowns": {
 		"config": {
-			"description": "Bot kronlarını ayarlar.",
+			"description": "Botun gösterdiği Zafer Tacı sayısını değiştirir.",
 			"usage": {
 				"crowns": {
-					"name": "Kronlar",
-					"description": "Ayarlanacak kronlar."
+					"name": "Taçlar",
+					"description": "Gösterilecek taç sayısı."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Kronları {{crowns}} olarak ayarlayın!"
+				"success": "Yeni taç sayısı: {{crowns}}!"
 			}
 		}
 	},
 	"hide": {
 		"config": {
-			"description": "Bir oyuncuyu partiden gizler veya argüman belirtmezseniz sizi gizler.",
+			"description": "Seni veya başka bir grup üyesini lobide gizler.",
 			"usage": {
 				"query": {
-					"name": "Üye Adı veya Kimlik",
-					"description": "Saklanacak partinin üyesinin adı veya kimliği."
+					"name": "Grup üyesinin adı veya kimliği",
+					"description": "Gizlenecek üye. Kendini gizlemek için boş bırak."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"member_not_found": "Üye {{query}} bulunamadı!",
-				"member_not_at_party": "Partimin bir üyesi değilsin.",
-				"success": "Gizli {{name}}!"
+				"multiple_friends_found": "Birden fazla grup üyesi eşleşiyor. Birini seç:",
+				"member_not_found": "\"{{query}}\" için grup üyesi bulunamadı.",
+				"member_not_at_party": "Grubumda değilsin.",
+				"success": "{{name}} artık gizli!",
+				"error": "{{name}} gizlenemedi."
 			}
 		}
 	},
 	"hide_all": {
 		"config": {
-			"description": "Partideki tüm oyuncuları gizler."
+			"description": "Gruptaki herkesi gizler."
 		},
 		"run": {
 			"msg": {
-				"success": "Tüm üyeler gizli!"
+				"success": "Artık herkes gizli!",
+				"error": "Grup üyeleri gizlenemedi."
 			}
 		}
 	},
 	"kick": {
 		"config": {
-			"description": "Partiden bir oyuncu vuruşu.",
+			"description": "Bir üyeyi gruptan atar.",
 			"usage": {
 				"query": {
-					"name": "Üye Adı veya Kimlik",
-					"description": "Partinin üyesinin adı veya kimliği, sınır dışı edilecek."
+					"name": "Grup üyesinin adı veya kimliği",
+					"description": "Atılacak üye."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"member_not_found": "Üye {{query}} bulunamadı!",
-				"success": "Tekme {{name}}!"
+				"multiple_friends_found": "Birden fazla grup üyesi eşleşiyor. Birini seç:",
+				"member_not_found": "\"{{query}}\" için grup üyesi bulunamadı.",
+				"success": "{{name}} atıldı!",
+				"error": "{{name}} atılamadı."
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "Partideki tüm oyuncuları tekmeliyor."
+			"description": "Sen, beyaz liste ve botların dışında herkesi gruptan atar."
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "Tekme {{name}}!",
-				"success": "Tüm üyeleri tekmelemeyi bitirdi!"
+				"user_kicked": "{{name}} atıldı!",
+				"success": "Bitti! Diğer herkes atıldı.",
+				"error": "{{name}} atılamadı."
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "Bot partiyi terk ediyor."
+			"description": "Botu gruptan çıkarır."
 		},
 		"run": {
 			"msg": {
-				"success": "Hoşçakal!"
+				"success": "Hoşça kal!"
 			}
 		}
 	},
 	"level": {
 		"config": {
-			"description": "Bot seviyesini ayarlar.",
+			"description": "Botun gösterdiği seviyeyi değiştirir.",
 			"usage": {
 				"level": {
-					"name": "Seviyesi",
-					"description": "Ayarlanacak seviye."
+					"name": "Seviye",
+					"description": "Gösterilecek seviye."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Seviyeyi {{level}} olarak ayarlayın!"
+				"success": "Yeni seviye: {{level}}!"
 			}
 		}
 	},
 	"match": {
 		"config": {
-			"description": "Devleti bir oyun oynamaya ayarlar.",
+			"description": "Botu maçtaymış gibi gösterir.",
 			"usage": {
 				"number": {
-					"name": "Oyuncu sayısı",
-					"description": "Oyundaki oyuncu sayısı."
+					"name": "Kalan oyuncular",
+					"description": "Gösterilecek kalan oyuncu sayısı. Rastgele olması için boş bırak."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Oynatmaya ayarlanmış!"
+				"success": "Artık maçtaymışım gibi görünüyorum!"
 			}
 		}
 	},
 	"party_info": {
 		"config": {
-			"description": "Parti hakkında bilgi gösterir."
+			"description": "Grubun kimliğini, boyutunu, oyun modunu ve üyelerini gösterir."
 		}
 	},
 	"playlist": {
 		"config": {
-			"description": "Partinin çalma listesini ayarlar.",
+			"description": "Grubun oyun modunu değiştirir.",
 			"usage": {
 				"query": {
-					"name": "Oynatma listesinin adı veya kimliği",
-					"description": "Ayarlanacak çalma listesinin adı veya kimliği."
+					"name": "Oyun modu veya ada kodu",
+					"description": "Oyun modunun adı, kimliği veya ada kodu."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "Hata Ayarlama Çalma Listesi!",
-				"success": "Çalma listesini {{query}} olarak ayarlayın!"
+				"error": "Bu oyun modu ayarlanamadı.",
+				"success": "Yeni oyun modu: {{query}}!"
 			}
 		}
 	},
 	"privacy": {
 		"config": {
-			"description": "Partinin gizliliğini belirler.",
+			"description": "Grubu herkese açık veya özel yapar.",
 			"usage": {
 				"privacy": {
-					"name": "Mahremiyet",
+					"name": "Gizlilik",
 					"options": {
-						"public": "Halk",
+						"public": "Herkese açık",
 						"private": "Özel"
 					},
-					"description": "Partinin gizliliği."
+					"description": "Gruba kimlerin katılabileceği."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Parti gizliliğini {{privacy}} olarak ayarlayın!",
-				"error": "Geçersiz gizlilik, kamuya açık veya özel olmalıdır!"
+				"success": "Grup gizliliği: {{privacy}}",
+				"error": "Public veya private kullan."
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "Bot sırasını ayarlar.",
+			"description": "Botun gösterdiği rütbeyi değiştirir.",
 			"usage": {
 				"rank": {
 					"name": "Rütbe",
-					"description": "Ayarlanacak rütbe."
+					"description": "Gösterilecek rütbenin numarası."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Sıralamayı {{rank}} olarak ayarlayın!"
+				"success": "Yeni rütbe: {{rank}}!"
 			}
 		}
 	},
 	"ready": {
 		"config": {
-			"description": "Durumu hazır hale getirir."
+			"description": "Botu hazır olarak işaretler."
 		},
 		"run": {
 			"msg": {
-				"warning": "UYARI: Eşleme yapımını başlatmaya çalışıyorsanız, bu komutu kullanmayın! Sadece kendinizi hazırlayın ve otomatik olarak hazırım.",
-				"success": "Hazır!"
+				"warning": "Oynamak için bu komuta ihtiyacın yok: hazır ol, ben de aynısını yaparım.",
+				"success": "Hazırım!"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "Parti sohbetine bir mesaj gönderin.",
+			"description": "Grup sohbetine mesaj gönderir.",
 			"usage": {
 				"message": {
 					"name": "Mesaj",
-					"description": "Partiye gönderilecek mesaj."
+					"description": "Gönderilecek mesaj."
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "Grubun sesli sohbetinde bir ses çalar.",
+			"usage": {
+				"sound": {
+					"name": "Ses",
+					"description": "Varsayılan bir sesin adı veya kendi seslerinden birinin kimliği."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "Bu bot için sesli sohbet kapalı.",
+				"party_empty": "Grupta duyacak kimse yok.",
+				"play_failed": "Ses çalınamadı: {{error}}",
+				"sound_not_found": "\"{{query}}\" için ses bulunamadı.",
+				"playing": "Ses çalınıyor! ({{seconds}} sn)"
 			}
 		}
 	},
@@ -1240,83 +1389,1215 @@
 			"usage": {
 				"key": {
 					"name": "Özel anahtar",
-					"description": "Ayarlamak için özel eşleştirme anahtarı."
+					"description": "Kullanılacak özel eşleştirme anahtarı."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Özel eşleştirme anahtarını ayarlayın!"
+				"success": "Özel eşleştirme anahtarı ayarlandı!"
 			}
 		}
 	},
 	"show": {
 		"config": {
-			"description": "Partiden gizli bir oyuncuyu gösterir veya argüman belirtmediyseniz size gösterir.",
+			"description": "Seni veya gizlenmiş başka bir grup üyesini yeniden gösterir.",
 			"usage": {
 				"query": {
-					"name": "Üye Adı veya Kimlik",
-					"description": "Partinin üyesinin adı veya kimliği gösterilecek."
+					"name": "Grup üyesinin adı veya kimliği",
+					"description": "Gösterilecek üye. Kendini göstermek için boş bırak."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Birden fazla arkadaş buldum:",
-				"member_not_found": "Üye {{query}} bulunamadı!",
-				"member_not_at_party": "Partimin bir üyesi değilsin.",
-				"success": "Gösterilen {{name}}!"
+				"multiple_friends_found": "Birden fazla grup üyesi eşleşiyor. Birini seç:",
+				"member_not_found": "\"{{query}}\" için grup üyesi bulunamadı.",
+				"member_not_at_party": "Grubumda değilsin.",
+				"success": "{{name}} yeniden görünüyor!"
 			}
 		}
 	},
 	"show_all": {
 		"config": {
-			"description": "Partideki tüm gizli oyuncuları gösterir."
+			"description": "Gizlenmiş tüm grup üyelerini yeniden gösterir."
 		},
 		"run": {
 			"msg": {
-				"success": "Tüm üyeler gösterildi!"
+				"success": "Herkes yeniden görünüyor!"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "Devleti katılmaya ayarlar."
+			"description": "Botun sonraki maça katılmasını sağlar."
 		},
 		"run": {
 			"msg": {
-				"success": "Oturmak..."
+				"success": "Sonraki maçta varım!"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "Devleti katılmamaya ayarlar."
+			"description": "Botun sonraki maça katılmamasını sağlar."
 		},
 		"run": {
 			"msg": {
-				"success": "Dışarıda oturuyor ..."
+				"success": "Bu maçta yokum!"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "Devleti bir oyun oynamamaya ayarlar."
+			"description": "Botu artık maçtaymış gibi göstermez."
 		},
 		"run": {
 			"msg": {
-				"success": "Oynatma durumu kaldırıldı!"
+				"success": "Artık maçtaymışım gibi görünmüyorum!"
 			}
 		}
 	},
 	"unready": {
 		"config": {
-			"description": "Durumu hazırlamayacak şekilde ayarlar."
+			"description": "Botu hazır değil olarak işaretler."
 		},
 		"run": {
 			"msg": {
-				"success": "Hazır değil!"
+				"success": "Hazır değilim!"
 			}
 		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "Bir koşula göre iki daldan birini çalıştırır.",
+				"usage": {
+					"condition": {
+						"name": "Koşul",
+						"description": "Kontrol edilecek koşul (doğru veya yanlış)."
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "Koşul doğruysa çalışır."
+					},
+					"false": {
+						"description": "Koşul yanlışsa çalışır."
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "İki daldan birini şansa göre çalıştırır.",
+				"usage": {
+					"percentage": {
+						"name": "Şans",
+						"description": "Başarı şansı, 0 ile 100 arası."
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "Başarılı olursa çalışır."
+					},
+					"failure": {
+						"description": "Başarısız olursa çalışır."
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "İki dalı aynı anda çalıştırır.",
+				"outputs": {
+					"out1": {
+						"description": "Birinci dal."
+					},
+					"out2": {
+						"description": "İkinci dal."
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "Dalları sırayla çalıştırır.",
+				"outputs": {
+					"seq1": {
+						"description": "Birinci dal."
+					},
+					"seq2": {
+						"description": "İkinci dal."
+					},
+					"seq3": {
+						"description": "Üçüncü dal."
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "Durumu bir değerle eşleşen dalı çalıştırır.",
+				"usage": {
+					"value": {
+						"name": "Değer",
+						"description": "Kontrol edilecek değer."
+					},
+					"case1": {
+						"name": "Durum 1",
+						"description": "Durum 1 için değer."
+					},
+					"case2": {
+						"name": "Durum 2",
+						"description": "Durum 2 için değer."
+					},
+					"case3": {
+						"name": "Durum 3",
+						"description": "Durum 3 için değer."
+					},
+					"case4": {
+						"name": "Durum 4",
+						"description": "Durum 4 için değer."
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "Değer durum 1 ile eşleşirse çalışır."
+					},
+					"out2": {
+						"description": "Değer durum 2 ile eşleşirse çalışır."
+					},
+					"out3": {
+						"description": "Değer durum 3 ile eşleşirse çalışır."
+					},
+					"out4": {
+						"description": "Değer durum 4 ile eşleşirse çalışır."
+					},
+					"default": {
+						"description": "Hiçbir durum eşleşmezse çalışır."
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "Bir kez çalışır, sonra koşul sağlandıkça tekrarlanır.",
+				"usage": {
+					"variable": {
+						"name": "Değişken adı",
+						"description": "Kontrol edilecek değişken."
+					},
+					"operator": {
+						"name": "Operatör",
+						"description": "İki değerin nasıl karşılaştırılacağı."
+					},
+					"value": {
+						"name": "Beklenen değer",
+						"description": "Karşılaştırılacak değer."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Tekrarlanacak adımlar."
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "Listedeki her öğe için bir dal çalıştırır.",
+				"usage": {
+					"items": {
+						"name": "Öğeler",
+						"description": "Kullanılacak liste."
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "Geçerli öğe."
+					},
+					"index": {
+						"description": "Geçerli öğenin konumu."
+					},
+					"loop": {
+						"description": "Her öğe için çalışır."
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "Bir aralıktaki her sayı için bir dal çalıştırır.",
+				"usage": {
+					"start": {
+						"name": "Başlangıç",
+						"description": "Aralığın ilk sayısı."
+					},
+					"end": {
+						"name": "Bitiş",
+						"description": "Aralığın son sayısı."
+					},
+					"step": {
+						"name": "Artış",
+						"description": "Her seferinde eklenecek miktar."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Geçerli sayı."
+					},
+					"loop": {
+						"description": "Her sayı için çalışır."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Bir dalı birkaç kez tekrarlar.",
+				"usage": {
+					"times": {
+						"name": "Kez",
+						"description": "Kaç kez tekrarlanacağı."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Geçerli tekrarın numarası."
+					},
+					"loop": {
+						"description": "Her tekrarda çalışır."
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "Bir değişken koşulu sağlayana kadar tekrarlanır.",
+				"usage": {
+					"variable": {
+						"name": "Değişken adı",
+						"description": "Kontrol edilecek değişken."
+					},
+					"operator": {
+						"name": "Operatör",
+						"description": "İki değerin nasıl karşılaştırılacağı."
+					},
+					"value": {
+						"name": "Beklenen değer",
+						"description": "Karşılaştırılacak değer."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Koşul yanlışsa çalışır."
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "Bir değişken koşulu sağladıkça tekrarlanır.",
+				"usage": {
+					"variable": {
+						"name": "Değişken adı",
+						"description": "Kontrol edilecek değişken."
+					},
+					"operator": {
+						"name": "Operatör",
+						"description": "İki değerin nasıl karşılaştırılacağı."
+					},
+					"value": {
+						"name": "Beklenen değer",
+						"description": "Karşılaştırılacak değer."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Koşul doğru oldukça çalışır."
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "Listenin belirli konumundaki öğeyi alır.",
+				"usage": {
+					"items": {
+						"name": "Öğeler",
+						"description": "Kullanılacak liste."
+					},
+					"index": {
+						"name": "Konum",
+						"description": "Öğenin konumu, 0'dan başlar."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Bu konumdaki öğe."
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "İki metni birleştirir.",
+				"usage": {
+					"text1": {
+						"name": "Birinci metin",
+						"description": "Başlangıç metni."
+					},
+					"text2": {
+						"name": "İkinci metin",
+						"description": "Sona eklenecek metin (isteğe bağlı)."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Birleştirilmiş metin."
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "Listedeki öğeleri tek bir metinde birleştirir.",
+				"usage": {
+					"delimiter": {
+						"name": "Ayırıcı",
+						"description": "Öğelerin arasına konacak metin."
+					},
+					"items": {
+						"name": "Öğeler",
+						"description": "Birleştirilecek öğeler."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Birleştirilmiş metin."
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "Listedeki öğeleri sayar.",
+				"usage": {
+					"items": {
+						"name": "Öğeler",
+						"description": "Kullanılacak liste."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Öğe sayısı."
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "Listeden rastgele bir öğe seçer.",
+				"usage": {
+					"list": {
+						"name": "Liste",
+						"description": "Kullanılacak liste."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Seçilen öğe."
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "Listenin sonuna bir öğe ekler.",
+				"usage": {
+					"items": {
+						"name": "Öğeler",
+						"description": "Kullanılacak liste."
+					},
+					"item": {
+						"name": "Öğe",
+						"description": "Eklenecek öğe."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Öğenin eklendiği yeni liste."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "İki listeyi tek listede birleştirir.",
+				"usage": {
+					"array1": {
+						"name": "Birinci liste",
+						"description": "Başlangıç listesi."
+					},
+					"array2": {
+						"name": "İkinci liste",
+						"description": "Sona eklenecek liste."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Tüm öğeleri içeren yeni liste."
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "Bir kullanıcıyı botun listelerinden birine ekler: kara liste, beyaz liste, yöneticiler, sahipler veya hiçbir zaman otomatik eklenmeyen arkadaşlar.",
+				"usage": {
+					"list": {
+						"name": "Liste",
+						"description": "Kullanıcının ekleneceği liste."
+					},
+					"user": {
+						"name": "Kullanıcı",
+						"description": "Kullanıcı adı veya Epic Games kimliği."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Kullanıcının eklenip eklenmediği."
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "Bir kullanıcıyı botun listelerinden birine ekler: kara liste, beyaz liste, yöneticiler, sahipler veya hiçbir zaman otomatik eklenmeyen arkadaşlar.",
+				"usage": {
+					"list": {
+						"name": "Liste",
+						"description": "Kullanıcının ekleneceği liste."
+					},
+					"user": {
+						"name": "Kullanıcı",
+						"description": "Kullanıcı adı veya Epic Games kimliği."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Kullanıcının eklenip eklenmediği."
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "Botun engellediği kullanıcıların Epic Games kimliklerini alır.",
+				"outputs": {
+					"result": {
+						"description": "Engellenen kullanıcıların listesi."
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "Bir grup üyesini bulur.",
+				"usage": {
+					"query": {
+						"name": "Grup üyesi",
+						"description": "Kullanıcı adı veya Epic Games kimliği."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Bulunan grup üyesi."
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "Botun arkadaşlarının Epic Games kimliklerini alır.",
+				"outputs": {
+					"result": {
+						"description": "Arkadaş listesi."
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "Botun listelerinden birindeki, örneğin beyaz listedeki Epic Games kimliklerini alır.",
+				"usage": {
+					"list": {
+						"name": "Liste",
+						"description": "Alınacak liste."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Kullanıcı listesi."
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "Botun grubundaki üyeleri alır.",
+				"outputs": {
+					"result": {
+						"description": "Grup üyelerinin listesi."
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "Botun bekleyen arkadaşlık isteklerinin Epic Games kimliklerini alır.",
+				"usage": {
+					"direction": {
+						"name": "Yön",
+						"description": "Gelen veya gönderilen istekler."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Arkadaşlık isteklerinin listesi."
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "Bir nesnenin bir özelliğini alır.",
+				"usage": {
+					"object": {
+						"name": "Nesne",
+						"description": "Kullanılacak nesne."
+					},
+					"key": {
+						"name": "Özellik",
+						"description": "Özelliğin adı."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Özelliğin değeri."
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "Bir nesnenin tüm özelliklerinin adlarını alır.",
+				"usage": {
+					"object": {
+						"name": "Nesne",
+						"description": "Kullanılacak nesne."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ad listesi."
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "Bir nesnenin özelliğini değiştirir veya ekler.",
+				"usage": {
+					"object": {
+						"name": "Nesne",
+						"description": "Kullanılacak nesne."
+					},
+					"key": {
+						"name": "Özellik",
+						"description": "Özelliğin adı."
+					},
+					"value": {
+						"name": "Değer",
+						"description": "Yeni değer."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Güncellenen nesne."
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "Bir nesnenin tüm özelliklerinin değerlerini alır.",
+				"usage": {
+					"object": {
+						"name": "Nesne",
+						"description": "Kullanılacak nesne."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Değer listesi."
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "Her kelimenin ilk harfini büyük yapar.",
+				"usage": {
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ortaya çıkan metin."
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "Bir metnin başka bir metinle bitip bitmediğini kontrol eder.",
+				"usage": {
+					"search": {
+						"name": "Aranan metin",
+						"description": "Aranacak metin."
+					},
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Bulunup bulunmadığı."
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "Bir metnin başka bir metni içerip içermediğini kontrol eder.",
+				"usage": {
+					"search": {
+						"name": "Aranan metin",
+						"description": "Aranacak metin."
+					},
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Bulunup bulunmadığı."
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "Metindeki karakterleri sayar.",
+				"usage": {
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Karakter sayısı."
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "Metni küçük harfe çevirir.",
+				"usage": {
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ortaya çıkan metin."
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "Belirli bir uzunluğa ulaşana kadar metnin sonuna karakter ekler.",
+				"usage": {
+					"length": {
+						"name": "Uzunluk",
+						"description": "Ulaşılacak uzunluk."
+					},
+					"fill": {
+						"name": "Dolgu",
+						"description": "Eklenecek karakterler."
+					},
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ortaya çıkan metin."
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "Belirli bir uzunluğa ulaşana kadar metnin başına karakter ekler.",
+				"usage": {
+					"length": {
+						"name": "Uzunluk",
+						"description": "Ulaşılacak uzunluk."
+					},
+					"fill": {
+						"name": "Dolgu",
+						"description": "Eklenecek karakterler."
+					},
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ortaya çıkan metin."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Bir metni birkaç kez tekrarlar.",
+				"usage": {
+					"count": {
+						"name": "Kez",
+						"description": "Kaç kez tekrarlanacağı."
+					},
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ortaya çıkan metin."
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "Metnin bir kısmını başka bir metinle değiştirir.",
+				"usage": {
+					"search": {
+						"name": "Aranan metin",
+						"description": "Aranacak metin."
+					},
+					"replacement": {
+						"name": "Yeni metin",
+						"description": "Yerine konacak metin."
+					},
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ortaya çıkan metin."
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "Metni ters çevirir.",
+				"usage": {
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ortaya çıkan metin."
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "Metni böler ve bir parçasını, konum verilmezse tümünü döndürür.",
+				"usage": {
+					"delimiter": {
+						"name": "Ayırıcı",
+						"description": "Metnin bölüneceği karakter."
+					},
+					"index": {
+						"name": "Konum",
+						"description": "Parçanın konumu, 0'dan başlar."
+					},
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Parça veya tüm parçaların listesi."
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "Bir metnin başka bir metinle başlayıp başlamadığını kontrol eder.",
+				"usage": {
+					"search": {
+						"name": "Aranan metin",
+						"description": "Aranacak metin."
+					},
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Bulunup bulunmadığı."
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "Metnin bir parçasını alır.",
+				"usage": {
+					"start": {
+						"name": "Başlangıç",
+						"description": "Parçanın başladığı konum."
+					},
+					"end": {
+						"name": "Bitiş",
+						"description": "Parçanın bittiği konum."
+					},
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Metnin parçası."
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "Metnin başındaki ve sonundaki boşlukları kaldırır.",
+				"usage": {
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ortaya çıkan metin."
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "Metni büyük harfe çevirir.",
+				"usage": {
+					"text": {
+						"name": "Metin",
+						"description": "Kullanılacak metin."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Ortaya çıkan metin."
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "İki değeri karşılaştırır ve doğru veya yanlış döndürür.",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "Birinci değer."
+					},
+					"operator": {
+						"name": "Operatör",
+						"description": "İki değerin nasıl karşılaştırılacağı."
+					},
+					"b": {
+						"name": "B",
+						"description": "İkinci değer."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Karşılaştırmanın doğru olup olmadığı."
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "Bir değerin var olup boş olmadığını kontrol eder.",
+				"usage": {
+					"value": {
+						"name": "Değer",
+						"description": "Kontrol edilecek değer."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Varsa ve boş değilse doğru."
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "Konsola bir mesaj yazar.",
+				"usage": {
+					"message": {
+						"name": "Mesaj",
+						"description": "Yazılacak mesaj."
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "Basit bir hesaplama yapar.",
+				"usage": {
+					"operation": {
+						"name": "İşlem",
+						"description": "Yapılacak işlem: +, -, *, / veya %."
+					},
+					"a": {
+						"name": "A",
+						"description": "Birinci sayı."
+					},
+					"b": {
+						"name": "B",
+						"description": "İkinci sayı."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Hesaplamanın sonucu."
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "İki sayı arasında rastgele bir sayı seçer.",
+				"usage": {
+					"min": {
+						"name": "En az",
+						"description": "En küçük sayı."
+					},
+					"max": {
+						"name": "En çok",
+						"description": "En büyük sayı."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Rastgele sayı."
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "Kullanıcıya yanıt verir.",
+				"usage": {
+					"message": {
+						"name": "Mesaj",
+						"description": "Gönderilecek yanıt."
+					},
+					"format": {
+						"name": "Biçim",
+						"description": "Yanıtın biçimi."
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "Gönderilen mesaj."
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "Devam etmeden önce bekler (en fazla 24 saat).",
+				"usage": {
+					"delay": {
+						"name": "Bekleme süresi",
+						"description": "Beklenecek süre, örneğin 10s, 5m veya 2h (en fazla 24h)."
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "Bir değişkeni siler. \"Previous Result\" ve \"Previous Success\" değişmez.",
+				"usage": {
+					"name": {
+						"name": "Ad",
+						"description": "Silinecek değişken."
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "Bir değişkenin var olup değeri olup olmadığını kontrol eder.",
+				"usage": {
+					"name": {
+						"name": "Ad",
+						"description": "Kontrol edilecek değişken."
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "Varsa ve boş değilse doğru."
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "Bir değişken oluşturur veya değiştirir. \"Previous Result\" ve \"Previous Success\" değişmez.",
+				"usage": {
+					"name": {
+						"name": "Ad",
+						"description": "Oluşturulacak veya değiştirilecek değişken."
+					},
+					"value": {
+						"name": "Değer",
+						"description": "Kaydedilecek değer."
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "Kaydedilen değer."
+					}
+				}
+			}
+		}
+	},
+	"chat": {
+		"invites_off": "Üzgünüm, bu bot davet kabul etmiyor.",
+		"busy": "Şu anda biraz meşgulüm. İşim bitince davetini kabul edeceğim ya da başka bir bot deneyebilirsin.",
+		"priority_user": "Bu botu şu anda öncelikli bir kullanıcı kullanıyor, bu yüzden davetini kabul edemiyorum. Başka bir bot dene.",
+		"other_invite": "Şu anda başka bir daveti kabul ediyorum. Daha sonra tekrar dene veya başka bir bot kullan.",
+		"invite_failed": "Şu anda davetini kabul edemiyorum. Tekrar dene veya başka bir bot kullan.",
+		"too_many_bots": "Üzgünüm, bu lobide zaten en fazla sayıda etkin bot var ({{limit}}).",
+		"found_several": "Birden fazla sonuç bulundu:",
+		"choose_number": "1 ile {{count}} arasında bir sayı gönder",
+		"choose_timeout": "Süre doldu! 1 ile {{count}} arasında bir sayıyı daha hızlı göndermelisin.",
+		"choose_not_a_number": "Bu bir sayı değil. 1 ile {{count}} arasında bir sayı gönder.",
+		"choose_out_of_range": "Sayı 1 ile {{count}} arasında olmalı.",
+		"choose_region": "Grup lideri, eşleştirme bölgeni bulamadım. Lütfen seç:",
+		"command_failed": "Komut başarısız oldu: {{error}}",
+		"command_not_found": "Komut bulunamadı.",
+		"not_in_party": "Bir grupta değilim.",
+		"no_send_commands": "Başka komutlar gönderen komutlar burada kullanılamaz.",
+		"author_not_found": "Bu komutu gönderen kullanıcıyı bulamadım.",
+		"trigger_loop": "Tetikleyiciler birbirini çok fazla kez çalıştırdığı için \"{{name}}\" tetikleyicisi atlandı.",
+		"usage": "Kullanım: {{usage}}",
+		"example": "Örnek: {{example}}",
+		"no_arguments": "Bu komut argüman almaz.",
+		"extra_arguments": "Bu komut için çok fazla argüman var.",
+		"required": "\"{{name}}\" parametresi zorunlu.",
+		"required_option": "\"{{name}}\" için bir seçenek seç: {{options}}",
+		"invalid_option": "\"{{value}}\", \"{{name}}\" için geçerli bir seçenek değil. Şunlardan birini seç: {{options}}",
+		"not_a_number": "\"{{name}}\" bir sayı olmalı, \"{{value}}\" değil.",
+		"not_a_boolean": "\"{{name}}\" true veya false olmalı, \"{{value}}\" değil.",
+		"not_an_object": "\"{{name}}\" geçerli bir JSON nesnesi olmalı, \"{{value}}\" değil.",
+		"choose_user": "Lütfen bir kullanıcı seç.",
+		"user": "Kullanıcı: {{name}}",
+		"id": "Kimlik: {{id}}",
+		"epic_account": "Epic Games hesabı: {{answer}}",
+		"yes": "Evet",
+		"no": "Hayır",
+		"unknown": "Bilinmiyor",
+		"party": "Grup bilgileri",
+		"party_size": "Grup boyutu: {{size}}/{{max}}",
+		"playlist": "Oyun modu: {{playlist}}",
+		"members": "Üyeler:",
+		"help_commands": "Kullanılabilir komutlar",
+		"help_legend": "Açıklama: <zorunlu>, [isteğe bağlı], $sayı, | birkaçından biri, ...serbest metin",
+		"help_not_found": "Bu adda bir komut yok.",
+		"help_command": "{{name}} komutu için yardım",
+		"help_description": "Açıklama: {{description}}",
+		"help_alias": "Diğer adlar: {{names}}",
+		"help_private": "Yalnızca özel mesajlarda",
+		"help_owners": "Yalnızca sahipler için",
+		"help_admins": "Yalnızca yöneticiler için",
+		"help_whitelist": "Yalnızca beyaz listedeki kullanıcılar için",
+		"sitting_out": "Bu maçta yokum, bu yüzden eşleştirmeyi başlatmayacağım.",
+		"matchmaking_off": "Üzgünüm, bu botta eşleştirme kapalı.",
+		"not_ready": "Eşleştirmeyi henüz başlatamıyorum. 10 saniye bekleyip tekrar dene veya başka bir bot kullan.",
+		"mode_unsupported": "{{mode}} oyun modu desteklenmiyor. Rekabetçi modlar ve yaratıcı adalar bu botla çalışmaz.",
+		"mode_not_allowed": "{{mode}} oyun modu desteklenmiyor. İnşa olan veya olmayan İkili, Üçlü ya da Ekip modunu seç.",
+		"mode_checks": "Başka modlar oynamak için kategori ayarlarında \"Oyun modu kontrolünü kapat\" seçeneğini aç. Bot lobileri yalnızca varsayılan modlarda tam olarak desteklenir.",
+		"mode_sitting_out": "Şimdilik katılmıyorum. Desteklenen bir mod seç ve tekrar hazır ol.",
+		"squad_fill": "Ekip doldurma seni gerçek oyuncularla eşleştirebilir. Kapatmanı öneririm.",
+		"starting": "Eşleştirme başlatılıyor...\n👀 İyi eğlenceler! Discord sunucumuza katıl: https://discord.fnlb.net",
+		"several_bots": "Bu grupta birden fazla bot var, bu yüzden eşleştirme başarısız olabilir. Hataları önlemek için yalnızca bir bot bırak.",
+		"match_started": "Eşleştirme tamamlandı. Maçtaki gerçek oyuncular: {{players}}",
+		"match_cancelled": "Eşleştirme iptal edildi.",
+		"match_failed": "Eşleştirme başlamadı ({{mode}}): {{error}}",
+		"no_party": "Bir grupta değilim. Lütfen beni tekrar davet et.",
+		"invite_again": "Eşleştirmeyi başlatmak için yeni bir davete ihtiyacım var. Lütfen beni at ve tekrar davet et.",
+		"party_too_small": "Grupta tek başımayım. Lütfen beni tekrar davet et.",
+		"no_mode": "Geçerli oyun modunu okuyamadım. Başka bir moda geç, bu moda geri dön ve tekrar dene.",
+		"cooldown": "Üzgünüm, maçlar arasında 20 dakika beklemem gerekiyor. {{time}} sonra tekrar dene veya başka bir bot kullan.",
+		"leader": "Grup lideriyken eşleştirmeyi başlatamam. Lütfen benim grubuma katılmak yerine beni kendi grubuna davet et.",
+		"leader_kicked": "Grup lideriyken eşleştirmeyi başlatamadığım için seni attım. Lütfen benim grubuma katılmak yerine beni kendi grubuna davet et.",
+		"no_owner": "Grup liderini bulamadım. Lütfen beni at ve tekrar davet et.",
+		"no_region": "Eşleştirme bölgesini bulamadım. Lütfen daha sonra tekrar dene.",
+		"verify_failed": "Maç doğrulanamadı. Lütfen daha sonra tekrar dene.",
+		"banned": "Üzgünüm, bu botun eşleştirmesi yasaklandı. Tekrar dene veya başka bir bot kullan.",
+		"timed_out": "Eşleştirme 10 dakikalık sınırı aştı. Lütfen tekrar dene.",
+		"ticket_failed": "Eşleştirme bileti oluşturulamadı. Lütfen daha sonra tekrar dene.",
+		"start_failed": "Eşleştirme başlamadı. Lütfen tekrar dene.",
+		"epic_error": "Epic Games eşleştirmeyi durdurdu: {{reason}}",
+		"real_players": "Gerçek oyuncularla eşleştirmeye izin verilmiyor. Lütfen ayrıl ve beni tekrar davet et.",
+		"owner_not_ready": "Grup lideri artık hazır değil.",
+		"members_loading": "Bazı grup üyeleri henüz tam olarak yüklenmedi. Biraz bekleyip tekrar dene."
 	}
 }

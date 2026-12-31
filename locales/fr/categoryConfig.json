@@ -3,19 +3,19 @@
 		"name": "Paramètres généraux",
 		"settings": {
 			"searchLangs": {
-				"name": "Langue de recherche cosmétique",
+				"name": "Langues de recherche des cosmétiques",
 				"itemDenomination": "langue",
-				"description": "Langues que vous pouvez utiliser pour rechercher des cosmétiques."
+				"description": "Les langues dans lesquelles vous pouvez rechercher des cosmétiques."
 			},
 			"platform": {
 				"name": "Icône de plateforme",
 				"itemDenomination": "icône de plateforme",
-				"description": "Sélectionnez l'icône de plateforme pour le bot (ex : PC, console)."
+				"description": "La plateforme affichée à côté du bot, par exemple PC ou console."
 			},
 			"privacy": {
 				"name": "Confidentialité du groupe",
-				"itemDenomination": "confidentialité",
-				"description": "Paramètre de confidentialité par défaut du groupe, comme public ou privé.",
+				"itemDenomination": "confidentialité du groupe",
+				"description": "Qui peut rejoindre le groupe du bot par défaut.",
 				"selectOptions": {
 					"private": "Privé",
 					"public": "Public"
@@ -24,67 +24,67 @@
 			"prefixes": {
 				"name": "Préfixes",
 				"itemDenomination": "préfixe",
-				"description": "Préfixes autorisés pour déclencher les commandes."
+				"description": "Les caractères placés avant une commande, par exemple « ! »."
+			},
+			"statusType": {
+				"name": "Statut en ligne",
+				"itemDenomination": "statut en ligne",
+				"description": "Comment le bot apparaît à ses amis.",
+				"selectOptions": {
+					"auto": "Automatique",
+					"online": "En ligne",
+					"away": "Absent"
+				}
 			},
 			"statusText": {
-				"name": "Message d'état",
-				"itemDenomination": "message d'état",
-				"description": "Messages d'état personnalisés que le bot peut afficher.",
+				"name": "Messages de statut",
+				"itemDenomination": "message de statut",
+				"description": "Les messages que le bot affiche comme statut.",
 				"variables": {
 					"party_size": {
 						"name": "Taille du groupe",
-						"description": "Nombre actuel de membres du groupe."
+						"description": "Le nombre de membres actuellement dans le groupe."
 					},
 					"party_max_size": {
-						"name": "Taille max du groupe",
-						"description": "Nombre maximum de membres autorisés."
+						"name": "Taille maximale du groupe",
+						"description": "Le nombre maximal de membres du groupe."
 					},
 					"busy_status": {
-						"name": "Statut occupé",
+						"name": "État occupé",
 						"description": "Indique si le bot est occupé."
 					},
 					"mms_status": {
-						"name": "Statut matchmaking",
-						"description": "Statut actuel du matchmaking."
+						"name": "État du matchmaking",
+						"description": "Indique l’état actuel du matchmaking."
 					},
 					"friends_count": {
-						"name": "Nombre d'amis",
-						"description": "Nombre total d'amis du bot."
+						"name": "Nombre d’amis",
+						"description": "Le nombre d’amis du bot."
 					},
 					"pending_friends_count": {
-						"name": "Demandes d'amis en attente",
-						"description": "Nombre de demandes d'amis en attente."
+						"name": "Demandes d’ami en attente",
+						"description": "Le nombre de demandes d’ami en attente."
 					},
 					"blocked_users_count": {
 						"name": "Utilisateurs bloqués",
-						"description": "Nombre d'utilisateurs bloqués par le bot."
+						"description": "Le nombre d’utilisateurs bloqués par le bot."
 					}
 				}
 			},
 			"statusInterval": {
-				"name": "Intervalle du message d'état",
-				"itemDenomination": "intervalle (secondes)",
-				"description": "Fréquence de changement du message d'état, en secondes."
+				"name": "Intervalle des messages de statut",
+				"itemDenomination": "secondes",
+				"description": "Durée d’affichage de chaque message de statut, en secondes."
 			},
 			"level": {
 				"name": "Niveau",
 				"itemDenomination": "niveau",
-				"description": "Niveau cosmétique du bot."
+				"description": "Le niveau affiché par le bot. C’est purement visuel."
 			},
 			"bpLevel": {
-				"name": "Niveau du Passe de Combat",
+				"name": "Niveau du passe de combat",
 				"itemDenomination": "niveau du passe de combat",
-				"description": "Niveau du passe de combat cosmétique du bot."
-			},
-			"statusType": {
-				"name": "Type de statut",
-				"itemDenomination": "type de statut",
-				"description": "Comment la présence en ligne du bot est affichée.",
-				"selectOptions": {
-					"auto": "Auto",
-					"online": "En ligne",
-					"away": "Absent"
-				}
+				"description": "Le niveau du passe de combat affiché par le bot. C’est purement visuel."
 			}
 		}
 	},
@@ -94,32 +94,32 @@
 			"extraOwners": {
 				"name": "Propriétaires supplémentaires",
 				"itemDenomination": "propriétaire",
-				"description": "Utilisateurs supplémentaires ayant un accès complet aux commandes."
+				"description": "Les autres personnes qui peuvent utiliser toutes les commandes."
 			},
 			"admins": {
 				"name": "Administrateurs",
 				"itemDenomination": "administrateur",
-				"description": "Utilisateurs avec privilèges d'administrateur pour les commandes restreintes."
+				"description": "Les personnes qui peuvent utiliser les commandes d’administrateur."
 			},
 			"whitelistUsers": {
-				"name": "Utilisateurs sur liste blanche",
-				"itemDenomination": "utilisateur sur liste blanche",
-				"description": "Utilisateurs autorisés à exécuter certaines commandes restreintes."
+				"name": "Liste blanche",
+				"itemDenomination": "utilisateur",
+				"description": "Les personnes qui peuvent utiliser les commandes de la liste blanche."
 			},
 			"blacklistUsers": {
-				"name": "Utilisateurs sur liste noire",
-				"itemDenomination": "utilisateur sur liste noire",
-				"description": "Utilisateurs restreints ou bannis de l'utilisation du bot."
+				"name": "Liste noire",
+				"itemDenomination": "utilisateur",
+				"description": "Les personnes qui ne peuvent pas utiliser le bot."
 			},
 			"excludedAutoAddFriends": {
-				"name": "Exclus de l'ajout auto d'amis",
-				"itemDenomination": "ami exclu",
-				"description": "Utilisateurs exclus de l'ajout automatique comme amis."
+				"name": "Ne jamais ajouter en ami",
+				"itemDenomination": "utilisateur",
+				"description": "Le bot n’ajoute pas automatiquement ces personnes en ami."
 			},
 			"otherBots": {
 				"name": "Autres bots",
 				"itemDenomination": "bot",
-				"description": "Bots que vous ne possédez pas et souhaitez ignorer."
+				"description": "Les bots qui ne sont pas à vous et que votre bot doit ignorer."
 			}
 		}
 	},
@@ -127,104 +127,104 @@
 		"name": "Limites et comportement",
 		"settings": {
 			"inviteTimeout": {
-				"name": "Délai d'invitation",
-				"itemDenomination": "délai (secondes)",
-				"description": "Délai avant de pouvoir réinviter le bot, en secondes."
+				"name": "Délai entre les invitations",
+				"itemDenomination": "secondes",
+				"description": "Nombre de secondes à attendre avant de pouvoir réinviter le bot."
 			},
 			"maxBotsPerLobby": {
-				"name": "Max bots par groupe",
-				"itemDenomination": "max bots par groupe",
-				"description": "Nombre maximum de bots autorisés dans un groupe."
+				"name": "Maximum de bots par groupe",
+				"itemDenomination": "maximum de bots par groupe",
+				"description": "Le nombre maximal de bots dans un même groupe."
 			},
 			"maxBotsPerLobbyWithOwner": {
-				"name": "Max bots avec propriétaire",
-				"itemDenomination": "max bots par groupe",
-				"description": "Nombre maximum de bots si un propriétaire est présent."
+				"name": "Maximum de bots par groupe avec un propriétaire",
+				"itemDenomination": "maximum de bots par groupe avec un propriétaire",
+				"description": "Le nombre maximal de bots dans un même groupe quand un propriétaire s’y trouve."
 			},
 			"maxBotsPerLobbyWithAdmin": {
-				"name": "Max bots avec admin",
-				"itemDenomination": "max bots par groupe",
-				"description": "Nombre maximum de bots si un admin est présent."
+				"name": "Maximum de bots par groupe avec un administrateur",
+				"itemDenomination": "maximum de bots par groupe avec un administrateur",
+				"description": "Le nombre maximal de bots dans un même groupe quand un administrateur s’y trouve."
 			},
 			"maxBotsPerLobbyWithWhitelistUser": {
-				"name": "Max bots avec utilisateur sur liste blanche",
-				"itemDenomination": "max bots avec utilisateur sur liste blanche",
-				"description": "Nombre maximum de bots si un utilisateur sur liste blanche est présent."
+				"name": "Maximum de bots par groupe avec un utilisateur de la liste blanche",
+				"itemDenomination": "maximum de bots par groupe avec un utilisateur de la liste blanche",
+				"description": "Le nombre maximal de bots dans un même groupe quand un utilisateur de la liste blanche s’y trouve."
 			},
 			"allowMatchmaking": {
 				"name": "Autoriser le matchmaking",
 				"itemDenomination": "autoriser le matchmaking",
-				"description": "Activer ou désactiver le matchmaking avec le bot."
+				"description": "Permet au bot de rejoindre des parties."
 			},
 			"leaveAfterMatchmaking": {
-				"name": "Quitter après matchmaking",
-				"itemDenomination": "quitter après matchmaking",
-				"description": "Le bot quitte le groupe après le début du matchmaking."
+				"name": "Quitter après le matchmaking",
+				"itemDenomination": "quitter après le matchmaking",
+				"description": "Le bot quitte le groupe quand le matchmaking commence."
 			},
 			"disableMatchmakingChecks": {
-				"name": "Désactiver les vérifications de matchmaking",
-				"itemDenomination": "désactiver les vérifications de matchmaking",
-				"description": "Supprime le délai de 20 minutes entre les parties en lobby bots."
+				"name": "Désactiver le délai du matchmaking",
+				"itemDenomination": "désactiver le délai du matchmaking",
+				"description": "Supprime l’attente de 20 minutes entre les parties de lobbies de bots."
 			},
 			"disablePlaylistChecks": {
-				"name": "Désactiver les vérifications de mode de jeu",
-				"itemDenomination": "désactiver les vérifications de mode de jeu",
-				"description": "Permettre au bot de jouer à tout mode sauf classé. Les lobbys bots ne sont pas garantis dans les autres modes."
+				"name": "Désactiver la vérification du mode de jeu",
+				"itemDenomination": "désactiver la vérification du mode de jeu",
+				"description": "Permet au bot de jouer à tous les modes sauf les modes classés. Les lobbies de bots ne sont pas garantis dans les autres modes."
 			},
 			"disableJoinMessages": {
-				"name": "Désactiver les messages d'entrée",
-				"itemDenomination": "désactiver le message d'entrée",
-				"description": "Désactiver les messages lors de la jonction d'un groupe."
+				"name": "Désactiver les messages d’arrivée",
+				"itemDenomination": "désactiver les messages d’arrivée",
+				"description": "Le bot n’envoie pas de message quand il rejoint un groupe."
 			},
 			"disableAutomaticMessages": {
 				"name": "Désactiver les messages automatiques",
-				"itemDenomination": "désactiver le message automatique",
-				"description": "Désactiver tous les messages automatiques."
+				"itemDenomination": "désactiver les messages automatiques",
+				"description": "Le bot n’envoie aucun message automatique."
 			},
 			"acceptFriendRequests": {
-				"name": "Accepter les demandes d'amis",
-				"itemDenomination": "accepter les demandes d'amis",
-				"description": "Accepter automatiquement les demandes d'amis entrantes."
+				"name": "Accepter les demandes d’ami",
+				"itemDenomination": "accepter les demandes d’ami",
+				"description": "Le bot accepte automatiquement les demandes d’ami."
 			},
 			"sendFriendRequestOnJoinParty": {
-				"name": "Envoyer une demande d'ami à la jonction",
-				"itemDenomination": "envoyer une demande d'ami",
-				"description": "Envoyer des demandes d'amis à tous les membres du groupe lorsque le bot rejoint."
+				"name": "Ajouter les membres en arrivant",
+				"itemDenomination": "ajouter les membres en arrivant",
+				"description": "Le bot envoie une demande d’ami à tous les membres du groupe quand il le rejoint."
 			},
 			"sendFriendRequestOnMemberJoinParty": {
-				"name": "Envoyer une demande d'ami à l'arrivée d'un membre",
-				"itemDenomination": "envoyer une demande à un membre",
-				"description": "Envoyer une demande d'ami aux nouveaux membres lorsqu'ils rejoignent le groupe."
+				"name": "Ajouter les nouveaux membres",
+				"itemDenomination": "ajouter les nouveaux membres",
+				"description": "Le bot envoie une demande d’ami à chaque nouveau membre qui rejoint le groupe."
 			},
 			"enableVoiceChat": {
-				"name": "Activer le chat vocal",
+				"name": "Chat vocal",
 				"itemDenomination": "chat vocal",
-				"description": "Permet aux bots d'utiliser le chat vocal du groupe : sons d'arrivée, table de sons et SDK. Désactivez pour garder les bots silencieux."
+				"description": "Permet aux bots d’utiliser le chat vocal du groupe pour les sons d’arrivée, la table de sons et le SDK. Désactivez-le pour les garder silencieux."
 			},
 			"runCommandsWithoutPrefix": {
-				"name": "Exécuter les commandes sans préfixe",
-				"itemDenomination": "exécuter les commandes",
-				"description": "Permettre d'exécuter des commandes sans préfixe."
+				"name": "Commandes sans préfixe",
+				"itemDenomination": "commandes sans préfixe",
+				"description": "Permet d’exécuter des commandes sans saisir de préfixe."
 			},
 			"setCosmeticsWithoutCommands": {
-				"name": "Définir des cosmétiques sans commande",
-				"itemDenomination": "définir des cosmétiques",
-				"description": "Définir des cosmétiques en tapant simplement leur nom dans le chat du groupe, sans commande."
+				"name": "Cosmétiques sans commande",
+				"itemDenomination": "cosmétiques sans commande",
+				"description": "Écrivez simplement le nom d’un cosmétique dans le chat du groupe pour en équiper le bot."
 			},
 			"setCosmeticsWithPrefix": {
-				"name": "Définir des cosmétiques avec préfixe",
-				"itemDenomination": "définir des cosmétiques",
-				"description": "Définir des cosmétiques en utilisant un préfixe, comme !floss."
+				"name": "Cosmétiques avec préfixe",
+				"itemDenomination": "cosmétiques avec préfixe",
+				"description": "Écrivez le préfixe et le nom d’un cosmétique pour en équiper le bot, par exemple !floss."
 			},
 			"acceptInvites": {
 				"name": "Accepter les invitations",
 				"itemDenomination": "accepter les invitations",
-				"description": "Accepter automatiquement les invitations et demandes de rejoindre le groupe."
+				"description": "Le bot accepte automatiquement les invitations et les demandes pour rejoindre le groupe."
 			},
 			"startBannedBots": {
-				"name": "Démarrer les bots bannis",
-				"itemDenomination": "démarrer les bots bannis",
-				"description": "Si activé, les bots démarreront même s'ils sont bannis du matchmaking."
+				"name": "Lancer les bots bannis",
+				"itemDenomination": "lancer les bots bannis",
+				"description": "Lance les bots même s’ils sont bannis du matchmaking."
 			}
 		}
 	},
@@ -232,167 +232,167 @@
 		"name": "Déclencheurs et actions"
 	},
 	"commandRestrictions": {
-		"name": "Restrictions de commandes",
+		"name": "Restrictions des commandes",
 		"settings": {
 			"onlyOwnerCommands": {
-				"name": "Commandes réservées au propriétaire",
+				"name": "Commandes de propriétaire",
 				"itemDenomination": "commande",
-				"description": "Commandes que seuls les propriétaires du bot peuvent utiliser."
+				"description": "Seuls les propriétaires peuvent utiliser ces commandes."
 			},
 			"onlyAdminCommands": {
-				"name": "Commandes réservées à l'administrateur",
+				"name": "Commandes d’administrateur",
 				"itemDenomination": "commande",
-				"description": "Commandes que seuls les administrateurs ou propriétaires peuvent utiliser."
+				"description": "Seuls les administrateurs et les propriétaires peuvent utiliser ces commandes."
 			},
 			"onlyWhitelistUsersCommands": {
-				"name": "Commandes pour utilisateurs sur liste blanche",
+				"name": "Commandes de la liste blanche",
 				"itemDenomination": "commande",
-				"description": "Commandes réservées aux utilisateurs sur liste blanche, administrateurs ou propriétaires."
+				"description": "Seuls les utilisateurs de la liste blanche, les administrateurs et les propriétaires peuvent utiliser ces commandes."
 			},
 			"onlyFriendsCommands": {
-				"name": "Commandes réservées aux amis",
+				"name": "Commandes pour les amis",
 				"itemDenomination": "commande",
-				"description": "Commandes disponibles uniquement pour les amis du bot."
+				"description": "Seuls les amis du bot peuvent utiliser ces commandes."
 			},
 			"onlyPartyMembersCommands": {
-				"name": "Commandes réservées aux membres du groupe",
+				"name": "Commandes pour les membres du groupe",
 				"itemDenomination": "commande",
-				"description": "Commandes disponibles uniquement pour les membres actuels du groupe."
+				"description": "Seules les personnes du groupe du bot peuvent utiliser ces commandes."
 			},
 			"onlyWhisperCommands": {
-				"name": "Commandes par DM uniquement",
+				"name": "Commandes par message privé",
 				"itemDenomination": "commande",
-				"description": "Commandes qui doivent être envoyées par message direct/DM."
+				"description": "Ces commandes ne fonctionnent que dans un message privé envoyé au bot."
 			}
 		}
 	},
 	"cosmetics": {
-		"name": "Personnalisation des cosmétiques",
+		"name": "Cosmétiques",
 		"settings": {
 			"startOutfit": {
-				"name": "Tenue de départ",
+				"name": "Tenue au démarrage",
 				"itemDenomination": "tenue",
-				"description": "Tenue(s) par défaut au démarrage du bot."
+				"description": "Le bot l’utilise au démarrage."
 			},
 			"startBackpack": {
-				"name": "Sac à dos de départ",
-				"itemDenomination": "sac à dos",
-				"description": "Sac(s) à dos par défaut au démarrage du bot."
+				"name": "Accessoire de dos au démarrage",
+				"itemDenomination": "accessoire de dos",
+				"description": "Le bot l’utilise au démarrage."
 			},
 			"startPickaxe": {
-				"name": "Pioche de départ",
+				"name": "Pioche au démarrage",
 				"itemDenomination": "pioche",
-				"description": "Pioche(s) par défaut au démarrage du bot."
+				"description": "Le bot l’utilise au démarrage."
 			},
 			"startShoes": {
-				"name": "Chaussures de départ",
+				"name": "Chaussures au démarrage",
 				"itemDenomination": "chaussures",
-				"description": "Chaussures par défaut au démarrage du bot."
-			},
-			"startBanner": {
-				"name": "Bannière de départ",
-				"itemDenomination": "bannière",
-				"description": "Bannière(s) par défaut au démarrage du bot."
-			},
-			"startBannerColor": {
-				"name": "Couleur de bannière de départ",
-				"itemDenomination": "couleur de bannière",
-				"description": "Couleur(s) de bannière par défaut au démarrage du bot."
-			},
-			"joinOutfit": {
-				"name": "Tenue à la jonction",
-				"itemDenomination": "tenue",
-				"description": "Tenue(s) à porter lors de la jonction d'un groupe."
-			},
-			"joinBackpack": {
-				"name": "Sac à dos à la jonction",
-				"itemDenomination": "sac à dos",
-				"description": "Sac(s) à dos à porter lors de la jonction d'un groupe."
-			},
-			"joinPickaxe": {
-				"name": "Pioche à la jonction",
-				"itemDenomination": "pioche",
-				"description": "Pioche(s) à utiliser lors de la jonction d'un groupe."
-			},
-			"joinEmote": {
-				"name": "Emote à la jonction",
-				"itemDenomination": "emote",
-				"description": "Emote(s) à effectuer lors de la jonction d'un groupe."
-			},
-			"joinSound": {
-				"name": "Son d'arrivée",
-				"itemDenomination": "son",
-				"description": "Son(s) joué(s) dans le chat vocal en rejoignant un groupe. Un son est choisi au hasard."
-			},
-			"joinShoes": {
-				"name": "Chaussures à la jonction",
-				"itemDenomination": "chaussures",
-				"description": "Chaussures à porter lors de la jonction d'un groupe."
-			},
-			"joinBanner": {
-				"name": "Bannière à la jonction",
-				"itemDenomination": "bannière",
-				"description": "Bannière(s) à définir lors de la jonction d'un groupe."
-			},
-			"joinBannerColor": {
-				"name": "Couleur de bannière à la jonction",
-				"itemDenomination": "couleur de bannière",
-				"description": "Couleur(s) de bannière à définir lors de la jonction d'un groupe."
-			},
-			"memberJoinOutfit": {
-				"name": "Tenue à l'arrivée d'un membre",
-				"itemDenomination": "tenue",
-				"description": "Tenue(s) à définir lorsqu'un membre rejoint le groupe."
-			},
-			"memberJoinBackpack": {
-				"name": "Sac à dos à l'arrivée d'un membre",
-				"itemDenomination": "sac à dos",
-				"description": "Sac(s) à dos à définir lorsqu'un membre rejoint le groupe."
-			},
-			"memberJoinPickaxe": {
-				"name": "Pioche à l'arrivée d'un membre",
-				"itemDenomination": "pioche",
-				"description": "Pioche(s) à définir lorsqu'un membre rejoint le groupe."
-			},
-			"memberJoinEmote": {
-				"name": "Emote à l'arrivée d'un membre",
-				"itemDenomination": "emote",
-				"description": "Emote(s) à définir lorsqu'un membre rejoint le groupe."
-			},
-			"memberJoinSound": {
-				"name": "Son d'arrivée d'un membre",
-				"itemDenomination": "son",
-				"description": "Son(s) joué(s) dans le chat vocal quand quelqu'un rejoint le groupe. Un son est choisi au hasard."
-			},
-			"memberJoinShoes": {
-				"name": "Chaussures à l'arrivée d'un membre",
-				"itemDenomination": "chaussures",
-				"description": "Chaussures à définir lorsqu'un membre rejoint le groupe."
-			},
-			"memberJoinBanner": {
-				"name": "Bannière à l'arrivée d'un membre",
-				"itemDenomination": "bannière",
-				"description": "Bannière(s) à définir lorsqu'un membre rejoint le groupe."
-			},
-			"memberJoinBannerColor": {
-				"name": "Couleur de bannière à l'arrivée d'un membre",
-				"itemDenomination": "couleur de bannière",
-				"description": "Couleur(s) de bannière à définir lorsqu'un membre rejoint le groupe."
+				"description": "Le bot l’utilise au démarrage."
 			},
 			"startSidekick": {
-				"name": "Sidekick de démarrage",
-				"itemDenomination": "sidekick",
-				"description": "Sidekick(s) par défaut au démarrage du bot."
+				"name": "Acolyte au démarrage",
+				"itemDenomination": "acolyte",
+				"description": "Le bot l’utilise au démarrage."
+			},
+			"startBanner": {
+				"name": "Bannière au démarrage",
+				"itemDenomination": "bannière",
+				"description": "Le bot l’utilise au démarrage."
+			},
+			"startBannerColor": {
+				"name": "Couleur de la bannière au démarrage",
+				"itemDenomination": "couleur de la bannière",
+				"description": "Le bot l’utilise au démarrage."
+			},
+			"joinOutfit": {
+				"name": "Tenue à l’arrivée dans un groupe",
+				"itemDenomination": "tenue",
+				"description": "Le bot l’utilise quand il rejoint un groupe."
+			},
+			"joinBackpack": {
+				"name": "Accessoire de dos à l’arrivée dans un groupe",
+				"itemDenomination": "accessoire de dos",
+				"description": "Le bot l’utilise quand il rejoint un groupe."
+			},
+			"joinPickaxe": {
+				"name": "Pioche à l’arrivée dans un groupe",
+				"itemDenomination": "pioche",
+				"description": "Le bot l’utilise quand il rejoint un groupe."
+			},
+			"joinEmote": {
+				"name": "Emote à l’arrivée dans un groupe",
+				"itemDenomination": "emote",
+				"description": "Le bot l’utilise quand il rejoint un groupe."
+			},
+			"joinSound": {
+				"name": "Son à l’arrivée dans un groupe",
+				"itemDenomination": "son",
+				"description": "Le bot le joue dans le chat vocal quand il rejoint un groupe. Si vous en choisissez plusieurs, l’un d’eux est tiré au hasard."
+			},
+			"joinShoes": {
+				"name": "Chaussures à l’arrivée dans un groupe",
+				"itemDenomination": "chaussures",
+				"description": "Le bot l’utilise quand il rejoint un groupe."
 			},
 			"joinSidekick": {
-				"name": "Sidekick à l'entrée",
-				"itemDenomination": "sidekick",
-				"description": "Sidekick(s) à l'entrée dans une fête."
+				"name": "Acolyte à l’arrivée dans un groupe",
+				"itemDenomination": "acolyte",
+				"description": "Le bot l’utilise quand il rejoint un groupe."
+			},
+			"joinBanner": {
+				"name": "Bannière à l’arrivée dans un groupe",
+				"itemDenomination": "bannière",
+				"description": "Le bot l’utilise quand il rejoint un groupe."
+			},
+			"joinBannerColor": {
+				"name": "Couleur de la bannière à l’arrivée dans un groupe",
+				"itemDenomination": "couleur de la bannière",
+				"description": "Le bot l’utilise quand il rejoint un groupe."
+			},
+			"memberJoinOutfit": {
+				"name": "Tenue à l’arrivée d’un membre",
+				"itemDenomination": "tenue",
+				"description": "Le bot l’utilise quand quelqu’un rejoint le groupe."
+			},
+			"memberJoinBackpack": {
+				"name": "Accessoire de dos à l’arrivée d’un membre",
+				"itemDenomination": "accessoire de dos",
+				"description": "Le bot l’utilise quand quelqu’un rejoint le groupe."
+			},
+			"memberJoinPickaxe": {
+				"name": "Pioche à l’arrivée d’un membre",
+				"itemDenomination": "pioche",
+				"description": "Le bot l’utilise quand quelqu’un rejoint le groupe."
+			},
+			"memberJoinEmote": {
+				"name": "Emote à l’arrivée d’un membre",
+				"itemDenomination": "emote",
+				"description": "Le bot l’utilise quand quelqu’un rejoint le groupe."
+			},
+			"memberJoinSound": {
+				"name": "Son à l’arrivée d’un membre",
+				"itemDenomination": "son",
+				"description": "Le bot le joue dans le chat vocal quand quelqu’un rejoint le groupe. Si vous en choisissez plusieurs, l’un d’eux est tiré au hasard."
+			},
+			"memberJoinShoes": {
+				"name": "Chaussures à l’arrivée d’un membre",
+				"itemDenomination": "chaussures",
+				"description": "Le bot l’utilise quand quelqu’un rejoint le groupe."
 			},
 			"memberJoinSidekick": {
-				"name": "Sidekick à l'arrivée d'un membre",
-				"itemDenomination": "sidekick",
-				"description": "Sidekick(s) à l'arrivée d'un membre."
+				"name": "Acolyte à l’arrivée d’un membre",
+				"itemDenomination": "acolyte",
+				"description": "Le bot l’utilise quand quelqu’un rejoint le groupe."
+			},
+			"memberJoinBanner": {
+				"name": "Bannière à l’arrivée d’un membre",
+				"itemDenomination": "bannière",
+				"description": "Le bot l’utilise quand quelqu’un rejoint le groupe."
+			},
+			"memberJoinBannerColor": {
+				"name": "Couleur de la bannière à l’arrivée d’un membre",
+				"itemDenomination": "couleur de la bannière",
+				"description": "Le bot l’utilise quand quelqu’un rejoint le groupe."
 			}
 		}
 	}

@@ -1,129 +1,145 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_party_members": "此命令仅适用于我的聚会成员。",
-			"only_for_private_messages": "此命令仅在私人消息中可用。",
-			"need_party_leader": "我需要成为党的负责人来执行此命令！",
-			"only_for_owners": "此命令仅适用于机器人所有者。",
-			"only_for_admins": "此命令仅适用于机器人管理员。",
-			"only_for_whitelist": "此命令仅适用于机器人白名单上的用户。"
+			"only_for_party_members": "只有我队伍中的成员才能使用此命令。",
+			"only_for_private_messages": "此命令只能在私信中使用。",
+			"need_party_leader": "我需要成为队长才能这样做。",
+			"only_for_owners": "只有机器人的所有者才能使用此命令。",
+			"only_for_admins": "只有机器人的管理员才能使用此命令。",
+			"only_for_whitelist": "只有机器人白名单中的用户才能使用此命令。",
+			"requires_author_target": "请指定一名用户，或关联你的 Epic Games 账号以选择自己。",
+			"command_loop": "此命令会无限重复，因此已被停止。"
 		},
 		"cosmetic_types": {
-			"outfit": "全套服装",
-			"backpack": "背包",
+			"outfit": "服装",
+			"backpack": "背饰",
+			"petcarrier": "宠物背包",
 			"emoji": "表情符号",
-			"emote": "表情",
-			"pickaxe": "Pickaxe",
-			"shoe": "鞋",
-			"sidekick": "搭档"
+			"emote": "动作",
+			"track": "即兴曲目",
+			"pickaxe": "镐",
+			"shoe": "鞋子",
+			"sidekick": "伙伴"
+		},
+		"track_instruments": {
+			"drum": "鼓",
+			"vox": "人声",
+			"bass": "贝斯",
+			"lead": "主音"
 		}
 	},
 	"all_items": {
 		"config": {
-			"description": "显示游戏的所有化妆品，可以添加一个可选的过滤器，您可以使用“ stop”命令停止。",
+			"description": "在机器人身上逐一展示游戏中的所有装饰品。使用 \"stop\" 结束。",
 			"usage": {
 				"filter": {
 					"name": "筛选",
 					"options": {
 						"outfits": "服装",
-						"backpacks": "背包",
+						"backpacks": "背饰",
 						"emojis": "表情符号",
-						"emotes": "情绪",
-						"pickaxes": "采摘",
-						"shoes": "鞋"
+						"emotes": "动作",
+						"pickaxes": "镐",
+						"shoes": "鞋子"
 					},
-					"description": "通过显示项目来设置的过滤器。"
+					"description": "只展示一种装饰品。"
 				},
 				"random_order": {
 					"name": "随机顺序",
-					"description": "使用随机订单而不是按最新订购。",
+					"description": "以随机顺序展示装饰品。",
 					"options": {
-						"yes": "是的",
-						"no": "不"
+						"yes": "是",
+						"no": "否"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"no_items": "无法获取物品。",
-				"items_already_displaying": "化妆品已经在显示，必须首先使用“停止”命令停止。",
-				"setting_items": "设置所有游戏项目... {{filtered}}",
-				"filtered_by": "（由{{filter}}过滤）",
-				"items_showed": "我已经完成了所有项目..."
+				"no_items": "无法加载装饰品。请稍后再试。",
+				"items_already_displaying": "我已经在展示装饰品了。请先使用 \"stop\"。",
+				"setting_items": "正在展示游戏中的所有装饰品... {{filtered}}",
+				"filtered_by": "（仅 {{filter}}）",
+				"items_showed": "完成！这是最后一件。"
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "设置机器人的背包。",
+			"description": "更换机器人的背饰。",
 			"usage": {
 				"query": {
-					"name": "背包名称或ID",
-					"description": "要设置的背包的名称或ID。"
+					"name": "背饰名称或 ID",
+					"description": "要装备的背饰的名称或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "背包{{item}}找不到！",
-				"backpack_changed": "将背包设置为{{name}}！ （{{id}}）"
+				"backpack_not_found": "找不到与“{{item}}”匹配的背饰。",
+				"backpack_changed": "背饰已更换为 {{name}}！({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "设置背包的变体。"
-		},
-		"run": {
-			"msg": {
-				"backpack_not_found": "机器人没有背包！",
-				"invalid_backpack": "背包无效！",
-				"variants_not_founded": "这个背包没有变体！",
-				"variants_select": "发送您要选择{{type}}的变体",
-				"variants_changed": "设置背包变体！"
-			}
-		}
-	},
-	"banner": {
-		"config": {
-			"description": "设置了机器人的横幅。",
+			"description": "更换机器人背饰的样式。",
 			"usage": {
-				"query": {
-					"name": "横幅名称或ID",
-					"description": "横幅的名称或ID设置。"
-				},
-				"color": {
-					"name": "颜色名称或ID",
-					"description": "要设置的颜色的名称或ID。"
+				"variants": {
+					"name": "样式",
+					"description": "要应用的各个样式的编号，用空格分隔。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "横幅{{item}}找不到！",
-				"color_not_found": "颜色{{item}}找不到！",
-				"banner_changed": "将横幅设置为{{name}}！ （{{id}}）"
+				"backpack_not_found": "机器人没有装备背饰。",
+				"invalid_backpack": "无法识别机器人的背饰。",
+				"variants_not_found": "机器人的背饰不能更换样式。",
+				"variants_select": "为 {{type}} 选择一个样式：",
+				"changed": "背饰样式已更换！"
+			}
+		}
+	},
+	"banner": {
+		"config": {
+			"description": "更换机器人的旗帜及其颜色。",
+			"usage": {
+				"query": {
+					"name": "旗帜名称或 ID",
+					"description": "要装备的旗帜的名称或 ID。"
+				},
+				"color": {
+					"name": "颜色名称或 ID",
+					"description": "要装备的颜色的名称或 ID。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"banner_not_found": "找不到与“{{item}}”匹配的旗帜。",
+				"color_not_found": "找不到与“{{item}}”匹配的颜色。",
+				"banner_changed": "旗帜已更换为 {{name}}！({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "卸下机器人的背包。"
+			"description": "卸下机器人的背饰。"
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "清理背包！"
+				"backpack_cleared": "背饰已卸下！"
 			}
 		}
 	},
 	"clear_emote": {
 		"config": {
-			"description": "停止机器人的舞蹈。"
+			"description": "停止机器人正在做的动作。"
 		},
 		"run": {
 			"msg": {
-				"emote_cleared": "清除了表情！"
+				"emote_cleared": "动作已停止！"
 			}
 		}
 	},
@@ -133,987 +149,1100 @@
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "清除的鞋子！"
+				"shoes_cleared": "鞋子已卸下！"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "卸下机器人的伙伴。"
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "伙伴已卸下！"
 			}
 		}
 	},
 	"copy": {
 		"config": {
-			"description": "复制用户的化妆品，或者，如果未指定参数，则将化妆品复制。",
+			"description": "复制队伍成员身上的装饰品。名称留空则复制你的。",
 			"usage": {
 				"filter": {
 					"name": "筛选",
 					"options": {
 						"all": "全部",
-						"outfit": "全套服装",
-						"backpack": "背包",
+						"outfit": "服装",
+						"backpack": "背饰",
 						"emoji": "表情符号",
-						"emote": "表情",
-						"pickaxe": "Pickaxe",
-						"shoes": "鞋",
-						"sidekick": "搭档"
+						"emote": "动作",
+						"pickaxe": "镐",
+						"shoes": "鞋子",
+						"sidekick": "伙伴"
 					},
-					"description": "复制化妆品时要设置的过滤器。"
+					"description": "要复制的内容。"
 				},
 				"query": {
-					"name": "会员名称或ID",
-					"description": "会员的名称或ID复制化妆品。"
+					"name": "队伍成员的名称或 ID",
+					"description": "要复制的队伍成员。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "找到了多个成员：",
-				"member_not_found": "成员{{member}}找不到！",
-				"member_not_at_party": "你不是我党的成员。",
-				"member_copied": "复制{{member}}{{filter}}！",
-				"filter": "使用过滤器{{filter}}"
+				"members_found": "有多名成员匹配。请选择一名：",
+				"member_not_found": "找不到与“{{member}}”匹配的队伍成员。",
+				"member_not_at_party": "你不在我的队伍中。",
+				"member_copied": "已复制 {{member}}！{{filter}}",
+				"filter": "（筛选：{{filter}}）"
 			}
 		}
 	},
 	"cosmetic": {
 		"config": {
-			"description": "设置机器人的化妆品。",
+			"description": "装备任意装饰品：服装、动作、背饰、镐等。",
 			"usage": {
 				"query": {
-					"name": "化妆品名称或ID",
-					"description": "设置化妆品的名称或ID。"
+					"name": "装饰品名称或 ID",
+					"description": "要装备的装饰品的名称或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "找不到化妆品{{query}}找不到！",
-				"cosmetic_changed": "将{{type}}设置为{{name}}！ （{{id}}）"
+				"cosmetic_not_found": "找不到与“{{query}}”匹配的装饰品。",
+				"cosmetic_changed": "{{type}}已更换为 {{name}}！({{id}})",
+				"instrument_select": "为 {{name}} 选择一种乐器：",
+				"instrument_not_found": "找不到与“{{query}}”匹配的乐器。"
 			}
 		}
 	},
 	"cosmetic_info": {
 		"config": {
-			"description": "显示有关化妆品的信息。",
+			"description": "显示装饰品的 ID、类型和样式数量。",
 			"usage": {
 				"query": {
-					"name": "化妆品名称或ID",
-					"description": "设置化妆品的名称或ID。"
+					"name": "装饰品名称或 ID",
+					"description": "要查询的装饰品的名称或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "找不到化妆品{{query}}找不到！"
+				"cosmetic_not_found": "找不到与“{{query}}”匹配的装饰品。"
 			}
 		}
 	},
 	"emoji": {
 		"config": {
-			"description": "设置机器人的表情符号。",
+			"description": "更换机器人的表情符号。",
 			"usage": {
 				"query": {
-					"name": "表情符号名称或ID",
-					"description": "要设置的表情符号的名称或ID。"
+					"name": "表情符号名称或 ID",
+					"description": "要装备的表情符号的名称或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emoji_not_found": "emoji {{query}}找不到！",
-				"emoji_changed": "将表情符号设置为{{name}}！ （{{id}}）"
+				"emoji_not_found": "找不到与“{{query}}”匹配的表情符号。",
+				"emoji_changed": "表情符号已更换为 {{name}}！({{id}})"
 			}
 		}
 	},
 	"emote": {
 		"config": {
-			"description": "设置机器人的表情。",
+			"description": "更换机器人的动作。",
 			"usage": {
 				"query": {
-					"name": "表情名称或ID",
-					"description": "符号的名称或ID设置。"
+					"name": "动作名称或 ID",
+					"description": "要装备的动作的名称或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emote_not_found": "emote {{query}}找不到！",
-				"emote_changed": "将表情符号设置为{{name}}！ （{{id}}）"
+				"emote_not_found": "找不到与“{{query}}”匹配的动作。",
+				"emote_changed": "动作已更换为 {{name}}！({{id}})"
 			}
 		}
 	},
 	"mimic": {
 		"config": {
-			"description": "如果未指定参数，则与用户相同或与您相同。 使用“停止”停止命令。",
+			"description": "队伍成员每次更换装饰品时都会跟着复制。名称留空则复制你。使用 \"stop\" 结束。",
 			"usage": {
 				"filter": {
 					"name": "筛选",
 					"options": {
 						"all": "全部",
-						"changes": "更改",
+						"changes": "仅新的更改",
 						"outfits": "服装",
-						"backpacks": "背包",
+						"backpacks": "背饰",
 						"emojis": "表情符号",
-						"emotes": "情绪",
-						"pickaxes": "采摘",
-						"shoes": "鞋",
-						"sidekicks": "搭档"
+						"emotes": "动作",
+						"pickaxes": "镐",
+						"shoes": "鞋子",
+						"sidekicks": "伙伴"
 					},
-					"description": "模仿化妆品时要设置的过滤器。"
+					"description": "要复制的内容。"
 				},
 				"query": {
-					"name": "会员名称或ID",
-					"description": "成员的名称或ID模仿化妆品。"
+					"name": "队伍成员的名称或 ID",
+					"description": "要模仿的队伍成员。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "找到了多个成员：",
-				"member_not_found": "成员{{query}}找不到！",
-				"member_not_at_party": "你不是我党的成员。",
-				"mimic_enabled": "启用模拟{{member}} {{filter}}！",
-				"filter": "使用过滤器{{filter}}"
+				"members_found": "有多名成员匹配。请选择一名：",
+				"member_not_found": "找不到与“{{query}}”匹配的队伍成员。",
+				"member_not_at_party": "你不在我的队伍中。",
+				"mimic_enabled": "正在模仿 {{member}}！{{filter}}",
+				"filter": "（筛选：{{filter}}）"
 			}
 		}
 	},
 	"new_items": {
 		"config": {
-			"description": "显示在游戏中添加的最新化妆品，可以添加一个可选的过滤器，您可以使用“停止”命令停止。",
+			"description": "在机器人身上逐一展示最新的装饰品。使用 \"stop\" 结束。",
 			"usage": {
 				"filter": {
 					"name": "筛选",
 					"options": {
 						"outfits": "服装",
-						"backpacks": "背包",
+						"backpacks": "背饰",
 						"emojis": "表情符号",
-						"emotes": "情绪",
-						"pickaxes": "采摘",
-						"shoes": "鞋"
+						"emotes": "动作",
+						"pickaxes": "镐",
+						"shoes": "鞋子"
 					},
-					"description": "通过显示项目来设置的过滤器。"
+					"description": "只展示一种装饰品。"
 				},
 				"random_order": {
 					"name": "随机顺序",
-					"description": "使用随机订单而不是按最新订购。",
+					"description": "以随机顺序展示装饰品。",
 					"options": {
-						"yes": "是的",
-						"no": "不"
+						"yes": "是",
+						"no": "否"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"type_error": "如果您想要过滤器，请确保有效，只有衣服，背包，表情符号，情绪，拾音器或鞋子。",
-				"cosmetic_fetch_error": "无法获取最近添加化妆品。",
-				"already_showing": "化妆品已经在显示，必须首先使用“停止”命令停止。",
-				"showing_cosmetics": "设置所有最近添加的项目... {{filter}}",
-				"filter": "（由{{filter}}过滤）",
-				"ended": "完成了所有最近添加的项目..."
+				"type_error": "没有这个筛选项。请使用 outfits、backpacks、emojis、emotes、pickaxes 或 shoes。",
+				"cosmetic_fetch_error": "无法加载装饰品。请稍后再试。",
+				"already_showing": "我已经在展示装饰品了。请先使用 \"stop\"。",
+				"showing_cosmetics": "正在展示最新的装饰品... {{filter}}",
+				"filter": "（仅 {{filter}}）",
+				"ended": "完成！这是最后一件。"
 			}
 		}
 	},
 	"outfit": {
 		"config": {
-			"description": "设置机器人的衣服。",
+			"description": "更换机器人的服装。",
 			"usage": {
 				"query": {
-					"name": "服装名称或ID",
-					"description": "要设置的服装的名称或ID。"
+					"name": "服装名称或 ID",
+					"description": "要装备的服装的名称或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "未找到服装{{query}}！",
-				"outfit_changed": "将衣服设置为{{name}}！ （{{id}}）"
+				"outfit_not_found": "找不到与“{{query}}”匹配的服装。",
+				"outfit_changed": "服装已更换为 {{name}}！({{id}})"
 			}
 		}
 	},
 	"outfit_variants": {
 		"config": {
-			"description": "设置服装的变体。"
+			"description": "更换机器人服装的样式。",
+			"usage": {
+				"variants": {
+					"name": "样式",
+					"description": "要应用的各个样式的编号，用空格分隔。"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "机器人没有衣服！",
-				"invalid_outfit": "无效的服装！",
-				"variants_not_found": "这件衣服没有变体！",
-				"variants_select": "发送您要选择{{type}}的变体",
-				"changed": "设置服装变体！"
+				"outfit_not_found": "机器人没有装备服装。",
+				"invalid_outfit": "无法识别机器人的服装。",
+				"variants_not_found": "机器人的服装不能更换样式。",
+				"variants_select": "为 {{type}} 选择一个样式：",
+				"changed": "服装样式已更换！"
 			}
 		}
 	},
 	"perfect_timing": {
 		"config": {
-			"description": "设置机器人的化妆品同步。",
+			"description": "在精确的时刻（每 5 秒）装备装饰品，让多个机器人同步进行。",
 			"usage": {
 				"query": {
-					"name": "化妆品名称或ID",
-					"description": "设置化妆品的名称或ID。"
+					"name": "装饰品名称或 ID",
+					"description": "要装备的装饰品的名称或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "找不到化妆品{{query}}找不到！",
-				"perfect_timing_success": "同步执行完美的时机...",
-				"perfect_timing_done": "将{{value}}同步到{{name}}！ （{{id}}）"
+				"cosmetic_not_found": "找不到与“{{query}}”匹配的装饰品。",
+				"perfect_timing_success": "正在等待精确的时刻...",
+				"perfect_timing_done": "已同步完成：{{name}}！({{id}})"
 			}
 		}
 	},
 	"pickaxe": {
 		"config": {
-			"description": "设置机器人的拾音器。",
+			"description": "更换机器人的镐。",
 			"usage": {
 				"query": {
-					"name": "选择名称或ID",
-					"description": "要设置的Pickaxe的名称或ID。"
+					"name": "镐名称或 ID",
+					"description": "要装备的镐的名称或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "挑选{{query}}找不到！",
-				"pickaxe_changed": "将Pickaxe设置为{{name}}！ （{{id}}）"
+				"pickaxe_not_found": "找不到与“{{query}}”匹配的镐。",
+				"pickaxe_changed": "镐已更换为 {{name}}！({{id}})"
 			}
 		}
 	},
 	"pickaxe_variants": {
 		"config": {
-			"description": "设置Pickaxe的变体。"
+			"description": "更换机器人镐的样式。",
+			"usage": {
+				"variants": {
+					"name": "样式",
+					"description": "要应用的各个样式的编号，用空格分隔。"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "机器人没有拾音器！",
-				"invalid_pickaxe": "无效的Pickaxe！",
-				"variants_not_found": "这个拾音器没有变体！",
-				"variants_select": "发送您要选择{{type}}的变体",
-				"changed": "设置Pickaxe变体！"
+				"pickaxe_not_found": "机器人没有装备镐。",
+				"invalid_pickaxe": "无法识别机器人的镐。",
+				"variants_not_found": "机器人的镐不能更换样式。",
+				"variants_select": "为 {{type}} 选择一个样式：",
+				"changed": "镐样式已更换！"
+			}
+		}
+	},
+	"petcarrier": {
+		"config": {
+			"description": "更换机器人的宠物背包。",
+			"usage": {
+				"query": {
+					"name": "宠物背包名称或 ID",
+					"description": "要装备的宠物背包的名称或 ID。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"petcarrier_not_found": "找不到与“{{query}}”匹配的宠物背包。",
+				"petcarrier_changed": "宠物背包已更换为 {{name}}！({{id}})"
 			}
 		}
 	},
 	"preset": {
 		"config": {
-			"description": "设置机器人的预设。 使用“无”去除化妆品。",
+			"description": "一次装备一整套装饰品。不想要的请填 \"none\"。",
 			"usage": {
 				"outfit": {
-					"name": "服装ID",
-					"description": "服装的身份证。"
+					"name": "服装 ID",
+					"description": "要装备的服装的 ID，或 \"none\"。"
 				},
 				"backpack": {
-					"name": "背包ID",
-					"description": "背包的ID。"
+					"name": "背饰 ID",
+					"description": "要装备的背饰的 ID，或 \"none\"。"
 				},
 				"pickaxe": {
-					"name": "选择ID",
-					"description": "Pickaxe的ID。"
+					"name": "镐 ID",
+					"description": "要装备的镐的 ID，或 \"none\"。"
 				},
 				"emote": {
-					"name": "emote id",
-					"description": "表情的ID。"
+					"name": "动作 ID",
+					"description": "要装备的动作的 ID，或 \"none\"。"
 				},
 				"shoes": {
-					"name": "鞋子ID",
-					"description": "鞋子的身份证。"
+					"name": "鞋子 ID",
+					"description": "要装备的鞋子的 ID，或 \"none\"。"
 				},
 				"sidekick": {
-					"name": "搭档ID",
-					"description": "搭档的ID。"
+					"name": "伙伴 ID",
+					"description": "要装备的伙伴的 ID，或 \"none\"。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"preset_changed": "设置预设！"
+				"preset_changed": "预设已应用！"
 			}
 		}
 	},
 	"shoes": {
 		"config": {
-			"description": "设置了机器人的鞋子。",
+			"description": "更换机器人的鞋子。",
 			"usage": {
 				"query": {
-					"name": "鞋子或身份证",
-					"description": "要设置的鞋子的名称或身份证。"
+					"name": "鞋子名称或 ID",
+					"description": "要装备的鞋子的名称或 ID。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "鞋子{{query}}找不到！",
-				"shoes_changed": "将鞋子设置为{{name}}！ （{{id}}）"
+				"shoes_not_found": "找不到与“{{query}}”匹配的鞋子。",
+				"shoes_changed": "鞋子已更换为 {{name}}！({{id}})"
 			}
 		}
 	},
 	"shoe_variants": {
 		"config": {
-			"description": "设置鞋子变体。"
+			"description": "更换机器人鞋子的样式。",
+			"usage": {
+				"variants": {
+					"name": "样式",
+					"description": "要应用的各个样式的编号，用空格分隔。"
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "机器人没有鞋子！",
-				"invalid_shoes": "无效的鞋子！",
-				"variants_not_found": "这双鞋没有变体！",
-				"variants_select": "发送您要选择{{type}}的变体",
-				"changed": "设置鞋子变体！"
+				"shoes_not_found": "机器人没有装备鞋子。",
+				"invalid_shoes": "无法识别机器人的鞋子。",
+				"variants_not_found": "机器人的鞋子不能更换样式。",
+				"variants_select": "为 {{type}} 选择一个样式：",
+				"changed": "鞋子样式已更换！"
 			}
 		}
 	},
 	"shop_items": {
 		"config": {
-			"description": "显示物料商店中的化妆品，可以添加一个可选的过滤器，您可以使用“停止”命令停止。",
+			"description": "在机器人身上逐一展示今天的道具商城。使用 \"stop\" 结束。",
 			"usage": {
 				"filter": {
 					"name": "筛选",
 					"options": {
 						"outfits": "服装",
-						"backpacks": "背包",
+						"backpacks": "背饰",
 						"emojis": "表情符号",
-						"emotes": "情绪",
-						"pickaxes": "采摘",
-						"shoes": "鞋"
+						"emotes": "动作",
+						"pickaxes": "镐",
+						"shoes": "鞋子"
 					},
-					"description": "通过显示项目来设置的过滤器。"
+					"description": "只展示一种装饰品。"
 				},
 				"random_order": {
 					"name": "随机顺序",
-					"description": "使用随机订单而不是按最新订购。",
+					"description": "以随机顺序展示装饰品。",
 					"options": {
-						"yes": "是的",
-						"no": "不"
+						"yes": "是",
+						"no": "否"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "如果您想要过滤器，请确保有效，只有衣服，背包，表情符号，情绪，拾音器或鞋子。",
-				"fetch_failed": "无法获取商店物品。",
-				"already_displaying": "化妆品已经在显示，必须首先使用“停止”命令停止。",
-				"showing_items": "设置商店中的所有项目... {{filter}}",
-				"filter": "（由{{query}}过滤）",
-				"ended": "我已经完成了商店中的所有物品..."
+				"invalid_type": "没有这个筛选项。请使用 outfits、backpacks、emojis、emotes、pickaxes 或 shoes。",
+				"fetch_failed": "无法加载装饰品。请稍后再试。",
+				"already_displaying": "我已经在展示装饰品了。请先使用 \"stop\"。",
+				"showing_items": "正在展示今天的道具商城... {{filter}}",
+				"filter": "（已筛选）",
+				"ended": "完成！这是最后一件。"
+			}
+		}
+	},
+	"track": {
+		"config": {
+			"description": "更换机器人的即兴曲目。",
+			"usage": {
+				"query": {
+					"name": "即兴曲目名称或 ID",
+					"description": "要装备的即兴曲目的名称或 ID。"
+				},
+				"instrument": {
+					"name": "乐器",
+					"description": "要演奏的部分：Drum、Vox、Bass 或 Lead。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"track_not_found": "找不到与“{{query}}”匹配的即兴曲目。",
+				"track_changed": "即兴曲目已更换为 {{name}}（{{instrument}}）！({{id}})",
+				"instrument_select": "为 {{name}} 选择一种乐器：",
+				"instrument_not_found": "找不到与“{{query}}”匹配的乐器。"
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "更换机器人的伙伴。",
+			"usage": {
+				"query": {
+					"name": "伙伴名称或 ID",
+					"description": "要装备的伙伴的名称或 ID。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "找不到与“{{query}}”匹配的伙伴。",
+				"sidekick_changed": "伙伴已更换为 {{name}}！({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "更换机器人伙伴的样式。",
+			"usage": {
+				"variants": {
+					"name": "样式",
+					"description": "要应用的各个样式的编号，用空格分隔。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "机器人没有装备伙伴。",
+				"invalid_sidekick": "无法识别机器人的伙伴。",
+				"variants_not_found": "机器人的伙伴不能更换样式。",
+				"variants_select": "为 {{type}} 选择一个样式：",
+				"changed": "伙伴样式已更换！"
 			}
 		}
 	},
 	"stop": {
 		"config": {
-			"description": "停止待处理的操作。"
+			"description": "停止机器人正在做的事：展示装饰品、模仿他人或做动作。"
 		},
 		"run": {
 			"msg": {
-				"stopped_items": "停止展示物品！",
-				"stopped_mimic": "停止模仿！",
-				"stopped_emote": "停止表情！",
-				"nothing_to_stop": "没什么可停止的！"
+				"stopped_items": "已停止展示装饰品！",
+				"stopped_mimic": "已停止模仿！",
+				"stopped_emote": "动作已停止！",
+				"nothing_to_stop": "没有需要停止的内容。"
 			}
 		}
 	},
 	"accept_all_friends": {
 		"config": {
-			"description": "接受机器人的所有未决朋友。"
+			"description": "接受机器人收到的所有好友请求。"
 		},
 		"run": {
 			"msg": {
-				"accepting_friends": "接受所有未决的朋友！",
-				"accepted_friends": "接受{{count}}朋友！"
+				"accepting_friends": "正在接受所有好友请求...",
+				"accepted_friends": "已接受的好友请求：{{count}}"
 			}
 		}
 	},
 	"accept_friend": {
 		"config": {
-			"description": "接受朋友请求。",
+			"description": "接受机器人收到的一个好友请求。",
 			"usage": {
 				"query": {
-					"name": "等待朋友的姓名或ID",
-					"description": "朋友的名称或ID等待接受。"
+					"name": "用户名或 ID",
+					"description": "发送请求的用户。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多个朋友：",
-				"friends_not_found": "朋友{{query}}找不到！",
-				"self_request": "等待的朋友请求是我的！",
-				"error": "等待的朋友不接受！",
-				"request_accepted": "等待的朋友{{name}}成功接受！"
+				"multiple_friends_found": "有多名用户匹配。请选择一名：",
+				"friends_not_found": "找不到“{{query}}”的好友请求。",
+				"self_request": "这个请求是我发送的，需要对方来接受。",
+				"error": "无法接受好友请求。",
+				"request_accepted": "我和 {{name}} 现在是好友了！"
 			}
 		}
 	},
 	"add_friend": {
 		"config": {
-			"description": "将朋友请求发送给用户或接受朋友请求。",
+			"description": "向用户发送好友请求，或接受对方的请求。",
 			"usage": {
 				"query": {
-					"name": "用户名或ID",
-					"description": "用户的名称或ID要添加。"
+					"name": "用户名或 ID",
+					"description": "要添加为好友的用户。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多个朋友：",
-				"friends_not_found": "朋友{{query}}找不到！",
-				"already_friends": "已经是朋友！",
-				"error": "无法添加用户！",
-				"request_sent": "朋友请求发送到{{name}}"
+				"multiple_friends_found": "有多名用户匹配。请选择一名：",
+				"friends_not_found": "找不到与“{{query}}”匹配的用户。",
+				"already_friends": "我们已经是好友了！",
+				"error": "无法添加该用户。",
+				"request_sent": "已向 {{name}} 发送好友请求！"
 			}
 		}
 	},
 	"block_user": {
 		"config": {
-			"description": "阻止用户。",
+			"description": "屏蔽一名用户。",
 			"usage": {
 				"query": {
-					"name": "用户名或ID",
-					"description": "用户的名称或ID要阻止。"
+					"name": "用户名或 ID",
+					"description": "要屏蔽的用户。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "找到了多个用户：",
-				"user_not_found": "用户{{query}}找不到！",
-				"error": "无法阻止{{name}}！",
-				"user_blocked": "用户{{name}}成功地阻止了！"
+				"multiple_users_found": "有多名用户匹配。请选择一名：",
+				"user_not_found": "找不到与“{{query}}”匹配的用户。",
+				"error": "无法屏蔽 {{name}}。",
+				"user_blocked": "已屏蔽 {{name}}。"
 			}
 		}
 	},
 	"decline_all_friends": {
 		"config": {
-			"description": "拒绝了所有尚待机​​器人的朋友。"
+			"description": "拒绝机器人收到的所有好友请求，并取消它发送的请求。"
 		},
 		"run": {
 			"msg": {
-				"declining_friends": "拒绝所有等待的朋友！",
-				"declined_friends": "拒绝{{count}}朋友！"
+				"declining_friends": "正在移除所有好友请求...",
+				"declined_friends": "已移除的好友请求：{{count}}"
 			}
 		}
 	},
 	"decline_friend": {
 		"config": {
-			"description": "拒绝或中止朋友请求。",
+			"description": "拒绝一个好友请求，或取消机器人发送的请求。",
 			"usage": {
 				"query": {
-					"name": "等待朋友的姓名或ID",
-					"description": "朋友的名称或身份证，等待拒绝或流产。"
+					"name": "用户名或 ID",
+					"description": "要拒绝或取消其请求的用户。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多个朋友：",
-				"friends_not_found": "朋友{{query}}找不到！",
-				"error": "待定的朋友没有被删除！",
-				"request_sent": "等待的朋友{{name}}成功地删除了！"
+				"multiple_friends_found": "有多名用户匹配。请选择一名：",
+				"friends_not_found": "找不到“{{query}}”的好友请求。",
+				"error": "无法移除好友请求。",
+				"request_sent": "已移除与 {{name}} 的好友请求。"
 			}
 		}
 	},
 	"friend_count": {
 		"config": {
-			"description": "显示了机器人的朋友的数量。"
+			"description": "显示机器人的好友、好友请求和已屏蔽用户的数量。"
 		},
 		"run": {
 			"msg": {
-				"info": "我有{{friends}}朋友，{{pending}}待定（{{incoming}}输入，{{outgoing}}向外发出）和{{blocked}} blocked！"
+				"info": "好友：{{friends}}。请求：{{pending}}（收到 {{incoming}}，发送 {{outgoing}}）。已屏蔽：{{blocked}}。"
 			}
 		}
 	},
 	"invite": {
 		"config": {
-			"description": "邀请朋友或您参加聚会。",
+			"description": "邀请你或一名好友加入机器人的队伍。",
 			"usage": {
 				"query": {
-					"name": "朋友的姓名或ID",
-					"description": "朋友的名字或ID邀请。"
+					"name": "好友的名称或 ID",
+					"description": "要邀请的好友。留空则邀请你自己。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"alone": "在与我的聚会上，需要邀请用户。",
-				"multiple_friends_found": "找到了多个朋友：",
-				"friends_not_found": "朋友{{query}}找不到！",
-				"already_on_party": "{{name}}已经在我的聚会中！",
-				"invite_error": "无法将邀请发送到{{name}}！",
-				"invite_sent": "邀请发送到{{name}}！"
+				"alone": "请告诉我要邀请哪位好友。",
+				"multiple_friends_found": "有多名好友匹配。请选择一名：",
+				"friends_not_found": "找不到与“{{query}}”匹配的好友。",
+				"already_on_party": "{{name}} 已经在我的队伍中了！",
+				"invite_error": "无法邀请 {{name}}。",
+				"invite_sent": "已向 {{name}} 发送邀请！"
 			}
 		}
 	},
 	"join": {
 		"config": {
-			"description": "加入您的聚会或某些用户聚会。",
+			"description": "让机器人加入你或好友的队伍。",
 			"usage": {
 				"query": {
-					"name": "朋友的姓名或ID",
-					"description": "朋友的姓名或ID加入。"
+					"name": "好友的名称或 ID",
+					"description": "要加入的好友。留空则加入你的队伍。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_param": "您需要成为我的朋友或指定朋友！",
-				"multiple_friends_found": "找到了多个朋友：",
-				"friend_not_found": "朋友{{query}}找不到！",
-				"already_on_party": "朋友已经在我的聚会中！",
-				"party_error": "{{name}}没有聚会！",
-				"join_request_error": "无法将加入请求发送到{{name}}！",
-				"joined": "加入{{name}}！",
-				"join_request_sent": "加入发送到{{name}}的请求！"
+				"invalid_param": "请先加我为好友，或告诉我要加入哪位好友。",
+				"multiple_friends_found": "有多名好友匹配。请选择一名：",
+				"friend_not_found": "找不到与“{{query}}”匹配的好友。",
+				"already_on_party": "我们已经在同一个队伍中了！",
+				"party_error": "{{name}} 不在队伍中。",
+				"join_request_error": "无法向 {{name}} 发送加入请求。",
+				"joined": "已加入 {{name}} 的队伍！",
+				"join_request_sent": "已向 {{name}} 发送加入请求！"
 			}
 		}
 	},
 	"promote": {
 		"config": {
-			"description": "如果您不指定参数，则会促进会员或使您成为领导者。",
+			"description": "让你或其他成员成为队长。",
 			"usage": {
 				"query": {
-					"name": "会员名称或ID",
-					"description": "党派的名称或ID上升。"
+					"name": "队伍成员的名称或 ID",
+					"description": "要成为队长的成员。留空则由你担任。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多个朋友：",
-				"member_not_found": "成员{{query}}找不到！",
-				"member_not_at_party": "你不是我党的成员。",
-				"member_promoted": "促进{{name}}！"
+				"multiple_friends_found": "有多名成员匹配。请选择一名：",
+				"member_not_found": "找不到与“{{query}}”匹配的队伍成员。",
+				"member_not_at_party": "你不在我的队伍中。",
+				"member_promoted": "{{name}} 现在是队长！",
+				"error": "无法让 {{name}} 成为队长。"
 			}
 		}
 	},
 	"remove_all_friends": {
 		"config": {
-			"description": "删除所有机器人的朋友。 管理员和所有者被排除在外。"
+			"description": "删除机器人的所有好友，所有者和管理员除外。"
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "删除所有朋友！",
-				"removed_friends": "删除了{{count}}朋友！"
+				"removing_friends": "正在删除所有好友...",
+				"removed_friends": "已删除的好友：{{count}}"
 			}
 		}
 	},
 	"remove_friend": {
 		"config": {
-			"description": "删除了机器人的朋友。",
+			"description": "删除机器人的一名好友。",
 			"usage": {
 				"query": {
-					"name": "朋友的姓名或ID",
-					"description": "朋友的姓名或ID要删除。"
+					"name": "好友的名称或 ID",
+					"description": "要删除的好友。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多个朋友：",
-				"friend_not_found": "朋友{{query}}找不到！",
-				"error": "无法删除{{name}}！",
-				"friend_removed": "朋友{{name}}成功删除了！"
+				"multiple_friends_found": "有多名好友匹配。请选择一名：",
+				"friend_not_found": "找不到与“{{query}}”匹配的好友。",
+				"error": "无法删除 {{name}}。",
+				"friend_removed": "我和 {{name}} 不再是好友了。"
 			}
 		}
 	},
 	"unblock_all_users": {
 		"config": {
-			"description": "解散机器人的所有阻止用户。"
+			"description": "解除机器人屏蔽的所有用户。"
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "解除所有阻止用户！",
-				"removed_friends": "未阻止{{count}}阻止用户！"
+				"unblocking_friends": "正在解除屏蔽... {{count}}"
 			}
 		}
 	},
 	"unblock_user": {
 		"config": {
-			"description": "解开用户。",
+			"description": "解除对一名用户的屏蔽。",
 			"usage": {
 				"query": {
-					"name": "用户名或ID",
-					"description": "用户的名称或ID取消阻止。"
+					"name": "用户名或 ID",
+					"description": "要解除屏蔽的用户。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "找到了多个用户：",
-				"user_not_found": "用户{{query}}找不到！",
-				"error": "不能解开{{name}}！",
-				"user_unblocked": "用户{{name}}成功地取消了封锁！"
+				"multiple_users_found": "有多名用户匹配。请选择一名：",
+				"user_not_found": "找不到与“{{query}}”匹配的用户。",
+				"error": "无法解除对 {{name}} 的屏蔽。",
+				"user_unblocked": "已解除对 {{name}} 的屏蔽。"
 			}
 		}
 	},
 	"user_info": {
 		"config": {
-			"description": "显示指定用户的信息。",
+			"description": "显示用户的 Epic Games ID 和已关联的账号。",
 			"usage": {
 				"query": {
-					"name": "用户名或ID",
-					"description": "用户的名称或ID。"
+					"name": "用户名或 ID",
+					"description": "要查询的用户。留空则查看你自己的信息。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "找到了多个用户：",
-				"user_not_found": "用户{{query}}找不到！"
+				"multiple_users_found": "有多名用户匹配。请选择一名：",
+				"user_not_found": "找不到与“{{query}}”匹配的用户。"
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "只有tnfangel可以访问此命令。"
+				"unauthorized_error": "只有 tnfAngel 才能使用此命令。"
 			}
 		}
 	},
 	"help": {
 		"config": {
-			"description": "显示帮助和指挥面板。",
+			"description": "显示所有命令，或某个命令的用法。",
 			"usage": {
 				"query": {
-					"name": "命令的名称或ID",
-					"description": "命令的名称或ID获得详细帮助。"
+					"name": "命令",
+					"description": "需要帮助的命令。"
 				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "向聚会发送消息。",
+			"description": "向队伍聊天发送消息。",
 			"usage": {
 				"message": {
-					"name": "信息",
-					"description": "将发送给聚会的消息。"
+					"name": "消息",
+					"description": "要发送的消息。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "向聚会发送消息"
+				"success": "消息已发送！"
 			}
 		}
 	},
 	"ping": {
 		"config": {
-			"description": "显示机器人的延迟。"
+			"description": "显示机器人的响应时间。"
 		},
 		"run": {
 			"msg": {
-				"measuring": "测量...",
-				"info": "p！ {{time}} MS"
+				"measuring": "正在测量...",
+				"info": "Pong! {{time}}ms"
 			}
 		}
 	},
 	"prev": {
 		"config": {
-			"description": "执行上一个命令。"
+			"description": "再次执行上一个命令。"
 		},
 		"run": {
 			"msg": {
-				"not_found": "以前的命令尚未执行！"
+				"not_found": "没有可以重复的上一个命令。"
 			}
 		}
 	},
 	"restart_bot": {
 		"config": {
-			"description": "重新启动当前机器人。"
+			"description": "重启此机器人。"
 		},
 		"run": {
 			"msg": {
-				"success": "机器人现在正在重新启动！"
+				"success": "正在重启机器人..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "重新启动当前类别。"
+			"description": "重启此机器人所在分类中的所有机器人。"
 		},
 		"run": {
 			"msg": {
-				"success": "该类别正在重新启动！"
+				"success": "正在重启分类...",
+				"error": "无法从这里重启分类。"
 			}
 		}
 	},
 	"restart_shard": {
 		"config": {
-			"description": "重新启动当前的碎片。"
+			"description": "重启此机器人所在的分片，即一起运行的一组机器人。"
 		},
 		"run": {
 			"msg": {
-				"success": "碎片现在正在重新启动！",
-				"error": "抱歉，该机器人在碎片中没有运行。"
+				"success": "正在重启分片...",
+				"error": "此机器人没有在分片中运行。"
 			}
 		}
 	},
 	"send": {
 		"config": {
-			"description": "将命令发送到指定机器人。",
+			"description": "在你的另一个机器人上执行命令。",
 			"usage": {
 				"bot": {
-					"name": "机器人ID",
-					"description": "机器人ID发送命令。"
+					"name": "机器人 ID",
+					"description": "要执行命令的机器人的 ID。"
 				},
 				"command": {
 					"name": "命令",
-					"description": "该命令要在机器人中执行。"
+					"description": "要执行的命令。"
 				},
 				"args": {
-					"name": "争论",
-					"description": "需要该命令的论点。"
+					"name": "参数",
+					"description": "如果命令需要，填写命令后面的内容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "将命令发送到bot {{user}}"
+				"sending_command": "正在向机器人 {{user}} 发送命令..."
 			}
 		}
 	},
 	"send_all": {
 		"config": {
-			"description": "向所有机器人发送命令。",
+			"description": "在你的所有机器人上执行命令。",
 			"usage": {
 				"command": {
 					"name": "命令",
-					"description": "该命令要在机器人中执行。"
+					"description": "要执行的命令。"
 				},
 				"args": {
-					"name": "争论",
-					"description": "需要该命令的论点。"
+					"name": "参数",
+					"description": "如果命令需要，填写命令后面的内容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "将命令发送到所有机器人..."
+				"sending_command": "正在向你的所有机器人发送命令..."
 			}
 		}
 	},
 	"send_category": {
 		"config": {
-			"description": "将命令发送到机器人类别。",
+			"description": "在此机器人所在分类的所有机器人上执行命令。",
 			"usage": {
 				"command": {
 					"name": "命令",
-					"description": "该命令要在机器人中执行。"
+					"description": "要执行的命令。"
 				},
 				"args": {
-					"name": "争论",
-					"description": "需要该命令的论点。"
+					"name": "参数",
+					"description": "如果命令需要，填写命令后面的内容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "将命令发送到我的碎片中的所有机器人...",
-				"error": "抱歉，此机器人在类别内没有运行。"
+				"sending_command": "正在向我所在分类的所有机器人发送命令...",
+				"error": "此机器人不在任何分类中。"
 			}
 		}
 	},
 	"send_number": {
 		"config": {
-			"description": "将命令发送到指定数量的机器人。",
+			"description": "在你指定数量的机器人上执行命令。",
 			"usage": {
 				"number": {
-					"name": "机器人数",
-					"description": "发送命令的机器人数。"
+					"name": "机器人数量",
+					"description": "有多少个机器人要执行命令。"
 				},
 				"command": {
 					"name": "命令",
-					"description": "该命令要在机器人中执行。"
+					"description": "要执行的命令。"
 				},
 				"args": {
-					"name": "争论",
-					"description": "需要该命令的论点。"
+					"name": "参数",
+					"description": "如果命令需要，填写命令后面的内容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"count_negative": "这个数字必须大于0！",
-				"sending_command": "将命令发送到{{number}} bot ..."
+				"count_negative": "数字必须至少为 1。",
+				"sending_command": "正在向你的机器人发送命令...（{{number}}）"
 			}
 		}
 	},
 	"send_party": {
 		"config": {
-			"description": "向共享同一方的所有机器人发送命令。",
+			"description": "在此队伍中你的所有机器人上执行命令。",
 			"usage": {
 				"command": {
 					"name": "命令",
-					"description": "该命令要在机器人中执行。"
+					"description": "要执行的命令。"
 				},
 				"args": {
-					"name": "争论",
-					"description": "需要该命令的论点。"
+					"name": "参数",
+					"description": "如果命令需要，填写命令后面的内容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "将命令发送到我的聚会中的所有机器人..."
+				"sending_command": "正在向我队伍中的所有机器人发送命令..."
 			}
 		}
 	},
 	"send_shard": {
 		"config": {
-			"description": "将命令发送到机器人的碎片。",
+			"description": "在此机器人所在分片的所有机器人上执行命令。",
 			"usage": {
 				"command": {
 					"name": "命令",
-					"description": "该命令要在机器人中执行。"
+					"description": "要执行的命令。"
 				},
 				"args": {
-					"name": "争论",
-					"description": "需要该命令的论点。"
+					"name": "参数",
+					"description": "如果命令需要，填写命令后面的内容。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "将命令发送到我的碎片中的所有机器人..."
+				"sending_command": "正在向我所在分片的所有机器人发送命令..."
 			}
 		}
 	},
 	"set_status": {
 		"config": {
-			"description": "设置机器人状态",
+			"description": "更改好友在机器人名称下方看到的状态消息。",
 			"usage": {
 				"status": {
-					"name": "地位",
-					"description": "机器人的新状态。"
+					"name": "状态",
+					"description": "新的状态消息。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "状态设置成功！"
+				"success": "状态已更改！"
 			}
 		}
 	},
 	"whisper": {
 		"config": {
-			"description": "向朋友发送私人消息。",
+			"description": "向机器人的一名好友发送私信。",
 			"usage": {
 				"query": {
-					"name": "朋友的姓名或ID",
-					"description": "朋友的姓名或ID发送私人消息。"
+					"name": "好友的名称或 ID",
+					"description": "接收消息的好友。"
 				},
 				"message": {
-					"name": "信息",
-					"description": "发送给朋友的消息。"
+					"name": "消息",
+					"description": "要发送的消息。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多个朋友：",
-				"friend_not_found": "朋友{{query}}找不到！",
-				"whisper_sent": "发送到{{name}}！"
+				"multiple_friends_found": "有多名好友匹配。请选择一名：",
+				"friend_not_found": "找不到与“{{query}}”匹配的好友。",
+				"whisper_sent": "已向 {{name}} 发送消息！"
 			}
 		}
 	},
 	"bp_level": {
 		"config": {
-			"description": "设置机器人的战斗级别。",
+			"description": "更改机器人显示的战斗通行证等级。",
 			"usage": {
 				"level": {
 					"name": "等级",
-					"description": "战斗通行证的设定水平。"
+					"description": "要显示的等级。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"bp_level_set": "将战斗传球级别设置为{{level}}！"
+				"bp_level_set": "战斗通行证等级已更改为 {{level}}！",
+				"error": "无法更改战斗通行证等级。"
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "清除自定义对接密钥。"
+			"description": "移除自定义匹配密钥。"
 		},
 		"run": {
 			"msg": {
-				"success": "清除了自定义对接密钥！"
+				"success": "自定义匹配密钥已移除！"
 			}
 		}
 	},
 	"crowns": {
 		"config": {
-			"description": "设置机器人冠。",
+			"description": "更改机器人显示的胜利皇冠数量。",
 			"usage": {
 				"crowns": {
 					"name": "皇冠",
-					"description": "冠冕。"
+					"description": "要显示的皇冠数量。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "将皇冠设置为{{crowns}}！"
+				"success": "皇冠数量已更改为 {{crowns}}！"
 			}
 		}
 	},
 	"hide": {
 		"config": {
-			"description": "隐藏派对的球员，或者如果您不指定参数，则会隐藏您。",
+			"description": "在大厅中隐藏你或其他队伍成员。",
 			"usage": {
 				"query": {
-					"name": "会员名称或ID",
-					"description": "党员的名称或ID隐藏。"
+					"name": "队伍成员的名称或 ID",
+					"description": "要隐藏的成员。留空则隐藏你自己。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多个朋友：",
-				"member_not_found": "成员{{query}}找不到！",
-				"member_not_at_party": "你不是我党的成员。",
-				"success": "隐藏{{name}}！"
+				"multiple_friends_found": "有多名成员匹配。请选择一名：",
+				"member_not_found": "找不到与“{{query}}”匹配的队伍成员。",
+				"member_not_at_party": "你不在我的队伍中。",
+				"success": "已隐藏 {{name}}！",
+				"error": "无法隐藏 {{name}}。"
 			}
 		}
 	},
 	"hide_all": {
 		"config": {
-			"description": "隐藏了聚会中的所有球员。"
+			"description": "隐藏队伍中的所有人。"
 		},
 		"run": {
 			"msg": {
-				"success": "隐藏所有成员！"
+				"success": "已隐藏所有人！",
+				"error": "无法隐藏队伍成员。"
 			}
 		}
 	},
 	"kick": {
 		"config": {
-			"description": "踢是聚会的球员。",
+			"description": "将一名成员踢出队伍。",
 			"usage": {
 				"query": {
-					"name": "会员名称或ID",
-					"description": "该党成员的名字或ID踢。"
+					"name": "队伍成员的名称或 ID",
+					"description": "要踢出的成员。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多个朋友：",
-				"member_not_found": "成员{{query}}找不到！",
-				"success": "踢{{name}}！"
+				"multiple_friends_found": "有多名成员匹配。请选择一名：",
+				"member_not_found": "找不到与“{{query}}”匹配的队伍成员。",
+				"success": "已踢出 {{name}}！",
+				"error": "无法踢出 {{name}}。"
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "踢派对中的所有球员。"
+			"description": "将所有人踢出队伍，你、白名单用户和你的机器人除外。"
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "踢{{name}}！",
-				"success": "完成所有成员！"
+				"user_kicked": "已踢出 {{name}}！",
+				"success": "完成！其他人都已被踢出。",
+				"error": "无法踢出 {{name}}。"
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "机器人离开聚会。"
+			"description": "让机器人离开队伍。"
 		},
 		"run": {
 			"msg": {
@@ -1123,200 +1252,1352 @@
 	},
 	"level": {
 		"config": {
-			"description": "设置机器人级别。",
+			"description": "更改机器人显示的等级。",
 			"usage": {
 				"level": {
 					"name": "等级",
-					"description": "要设置的级别。"
+					"description": "要显示的等级。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "将级别设置为{{level}}！"
+				"success": "等级已更改为 {{level}}！"
 			}
 		}
 	},
 	"match": {
 		"config": {
-			"description": "设定州玩游戏。",
+			"description": "让机器人看起来正在比赛中。",
 			"usage": {
 				"number": {
-					"name": "球员数量",
-					"description": "游戏中的玩家数量。"
+					"name": "剩余玩家",
+					"description": "要显示的剩余玩家数量。留空则随机。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "设置状态！"
+				"success": "我现在看起来正在比赛中！"
 			}
 		}
 	},
 	"party_info": {
 		"config": {
-			"description": "显示有关聚会的信息。"
+			"description": "显示队伍的 ID、人数、游戏模式和成员。"
 		}
 	},
 	"playlist": {
 		"config": {
-			"description": "设置党的播放列表。",
+			"description": "更改队伍的游戏模式。",
 			"usage": {
 				"query": {
-					"name": "播放列表的名称或ID",
-					"description": "要设置的播放列表的名称或ID。"
+					"name": "游戏模式或岛屿代码",
+					"description": "游戏模式的名称、ID 或岛屿代码。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "错误设置播放列表！",
-				"success": "将播放列表设置为{{query}}！"
+				"error": "无法设置该游戏模式。",
+				"success": "游戏模式已更改为 {{query}}！"
 			}
 		}
 	},
 	"privacy": {
 		"config": {
-			"description": "设定党的隐私。",
+			"description": "将队伍设为公开或私密。",
 			"usage": {
 				"privacy": {
 					"name": "隐私",
 					"options": {
-						"public": "民众",
-						"private": "私人的"
+						"public": "公开",
+						"private": "私密"
 					},
-					"description": "政党设定的隐私。"
+					"description": "谁可以加入队伍。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "将政党隐私设置为{{privacy}}！",
-				"error": "无效的隐私，必须是公共或私人的！"
+				"success": "队伍隐私：{{privacy}}",
+				"error": "请使用 public 或 private。"
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "设置机器人等级。",
+			"description": "更改机器人显示的段位。",
 			"usage": {
 				"rank": {
-					"name": "秩",
-					"description": "等级。"
+					"name": "段位",
+					"description": "要显示的段位编号。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "将等级设置为{{rank}}！"
+				"success": "段位已更改为 {{rank}}！"
 			}
 		}
 	},
 	"ready": {
 		"config": {
-			"description": "设置国家准备就绪。"
+			"description": "将机器人标记为已准备。"
 		},
 		"run": {
 			"msg": {
-				"warning": "警告：如果您想发起对接会，请不要使用此命令！ 只要自己打个准备就绪，我会自动打击。",
-				"success": "准备好！"
+				"warning": "开始游戏不需要这个命令：你点击准备，我也会跟着准备。",
+				"success": "已准备！"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "向聚会聊天发送消息。",
+			"description": "向队伍聊天发送消息。",
 			"usage": {
 				"message": {
-					"name": "信息",
-					"description": "将发送给聚会的消息。"
+					"name": "消息",
+					"description": "要发送的消息。"
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "在队伍语音聊天中播放声音。",
+			"usage": {
+				"sound": {
+					"name": "声音",
+					"description": "默认声音的名称，或你自己声音的 ID。"
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "此机器人的语音聊天已关闭。",
+				"party_empty": "队伍中没有人能听到。",
+				"play_failed": "无法播放声音：{{error}}",
+				"sound_not_found": "找不到与“{{query}}”匹配的声音。",
+				"playing": "正在播放声音！（{{seconds}} 秒）"
 			}
 		}
 	},
 	"set_custom_key": {
 		"config": {
-			"description": "设置一个自定义对接密钥。",
+			"description": "设置自定义匹配密钥。",
 			"usage": {
 				"key": {
 					"name": "自定义密钥",
-					"description": "要设置的自定义对接键。"
+					"description": "要使用的自定义匹配密钥。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "设置自定义对接密钥！"
+				"success": "自定义匹配密钥已设置！"
 			}
 		}
 	},
 	"show": {
 		"config": {
-			"description": "在聚会中显示隐藏的玩家，或者向您展示您是否没有指定参数。",
+			"description": "重新显示你或其他被隐藏的队伍成员。",
 			"usage": {
 				"query": {
-					"name": "会员名称或ID",
-					"description": "该党成员的名称或ID显示。"
+					"name": "队伍成员的名称或 ID",
+					"description": "要显示的成员。留空则显示你自己。"
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "找到了多个朋友：",
-				"member_not_found": "成员{{query}}找不到！",
-				"member_not_at_party": "你不是我党的成员。",
-				"success": "显示{{name}}！"
+				"multiple_friends_found": "有多名成员匹配。请选择一名：",
+				"member_not_found": "找不到与“{{query}}”匹配的队伍成员。",
+				"member_not_at_party": "你不在我的队伍中。",
+				"success": "已重新显示 {{name}}！"
 			}
 		}
 	},
 	"show_all": {
 		"config": {
-			"description": "展示聚会中所有隐藏的球员。"
+			"description": "重新显示所有被隐藏的队伍成员。"
 		},
 		"run": {
 			"msg": {
-				"success": "显示所有成员！"
+				"success": "已重新显示所有人！"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "设定国家参加。"
+			"description": "让机器人参加下一场比赛。"
 		},
 		"run": {
 			"msg": {
-				"success": "坐在..."
+				"success": "我会参加下一场比赛！"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "设定国家不参加。"
+			"description": "让机器人不参加下一场比赛。"
 		},
 		"run": {
 			"msg": {
-				"success": "坐..."
+				"success": "这一场我不参加！"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "设定州不玩游戏。"
+			"description": "让机器人不再看起来正在比赛中。"
 		},
 		"run": {
 			"msg": {
-				"success": "删除了比赛状态！"
+				"success": "我看起来不再是在比赛中了！"
 			}
 		}
 	},
 	"unready": {
 		"config": {
-			"description": "设置国家未准备就绪。"
+			"description": "将机器人标记为未准备。"
 		},
 		"run": {
 			"msg": {
-				"success": "还没准备好！"
+				"success": "未准备！"
 			}
 		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "根据条件执行两个分支中的一个。",
+				"usage": {
+					"condition": {
+						"name": "条件",
+						"description": "要检查的条件（真或假）。"
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "条件为真时执行。"
+					},
+					"false": {
+						"description": "条件为假时执行。"
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "按概率执行两个分支中的一个。",
+				"usage": {
+					"percentage": {
+						"name": "概率",
+						"description": "成功的概率，0 到 100。"
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "成功时执行。"
+					},
+					"failure": {
+						"description": "失败时执行。"
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "同时执行两个分支。",
+				"outputs": {
+					"out1": {
+						"description": "第一个分支。"
+					},
+					"out2": {
+						"description": "第二个分支。"
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "依次执行各个分支。",
+				"outputs": {
+					"seq1": {
+						"description": "第一个分支。"
+					},
+					"seq2": {
+						"description": "第二个分支。"
+					},
+					"seq3": {
+						"description": "第三个分支。"
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "执行情况与某个值匹配的分支。",
+				"usage": {
+					"value": {
+						"name": "值",
+						"description": "要检查的值。"
+					},
+					"case1": {
+						"name": "情况 1",
+						"description": "情况 1 的值。"
+					},
+					"case2": {
+						"name": "情况 2",
+						"description": "情况 2 的值。"
+					},
+					"case3": {
+						"name": "情况 3",
+						"description": "情况 3 的值。"
+					},
+					"case4": {
+						"name": "情况 4",
+						"description": "情况 4 的值。"
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "值与情况 1 匹配时执行。"
+					},
+					"out2": {
+						"description": "值与情况 2 匹配时执行。"
+					},
+					"out3": {
+						"description": "值与情况 3 匹配时执行。"
+					},
+					"out4": {
+						"description": "值与情况 4 匹配时执行。"
+					},
+					"default": {
+						"description": "没有任何情况匹配时执行。"
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "先执行一次，然后在满足条件时重复。",
+				"usage": {
+					"variable": {
+						"name": "变量名称",
+						"description": "要检查的变量。"
+					},
+					"operator": {
+						"name": "运算符",
+						"description": "如何比较这两个值。"
+					},
+					"value": {
+						"name": "预期值",
+						"description": "用来比较的值。"
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "要重复的步骤。"
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "对列表中的每一项执行一个分支。",
+				"usage": {
+					"items": {
+						"name": "项目",
+						"description": "要使用的列表。"
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "当前项目。"
+					},
+					"index": {
+						"description": "当前项目的位置。"
+					},
+					"loop": {
+						"description": "对每个项目执行。"
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "对范围内的每个数字执行一个分支。",
+				"usage": {
+					"start": {
+						"name": "开始",
+						"description": "范围的第一个数字。"
+					},
+					"end": {
+						"name": "结束",
+						"description": "范围的最后一个数字。"
+					},
+					"step": {
+						"name": "步长",
+						"description": "每次增加多少。"
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "当前数字。"
+					},
+					"loop": {
+						"description": "对每个数字执行。"
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "多次重复一个分支。",
+				"usage": {
+					"times": {
+						"name": "次数",
+						"description": "要重复多少次。"
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "当前重复的序号。"
+					},
+					"loop": {
+						"description": "每次重复时执行。"
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "重复执行，直到变量满足条件。",
+				"usage": {
+					"variable": {
+						"name": "变量名称",
+						"description": "要检查的变量。"
+					},
+					"operator": {
+						"name": "运算符",
+						"description": "如何比较这两个值。"
+					},
+					"value": {
+						"name": "预期值",
+						"description": "用来比较的值。"
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "条件为假时执行。"
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "变量满足条件时重复执行。",
+				"usage": {
+					"variable": {
+						"name": "变量名称",
+						"description": "要检查的变量。"
+					},
+					"operator": {
+						"name": "运算符",
+						"description": "如何比较这两个值。"
+					},
+					"value": {
+						"name": "预期值",
+						"description": "用来比较的值。"
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "条件为真时执行。"
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "获取列表中某个位置的项目。",
+				"usage": {
+					"items": {
+						"name": "项目",
+						"description": "要使用的列表。"
+					},
+					"index": {
+						"name": "位置",
+						"description": "项目的位置，从 0 开始。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "该位置的项目。"
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "将两段文本合并为一段。",
+				"usage": {
+					"text1": {
+						"name": "第一段文本",
+						"description": "起始文本。"
+					},
+					"text2": {
+						"name": "第二段文本",
+						"description": "要添加到末尾的文本（可选）。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "合并后的文本。"
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "将列表中的项目合并为一段文本。",
+				"usage": {
+					"delimiter": {
+						"name": "分隔符",
+						"description": "放在项目之间的文本。"
+					},
+					"items": {
+						"name": "项目",
+						"description": "要合并的项目。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "合并后的文本。"
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "统计列表中的项目数。",
+				"usage": {
+					"items": {
+						"name": "项目",
+						"description": "要使用的列表。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "项目数量。"
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "从列表中随机选择一个项目。",
+				"usage": {
+					"list": {
+						"name": "列表",
+						"description": "要使用的列表。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "选中的项目。"
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "在列表末尾添加一个项目。",
+				"usage": {
+					"items": {
+						"name": "项目",
+						"description": "要使用的列表。"
+					},
+					"item": {
+						"name": "项目",
+						"description": "要添加的项目。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "添加了项目的新列表。"
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "将两个列表合并为一个。",
+				"usage": {
+					"array1": {
+						"name": "第一个列表",
+						"description": "起始列表。"
+					},
+					"array2": {
+						"name": "第二个列表",
+						"description": "要添加到末尾的列表。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "包含所有项目的新列表。"
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "将用户添加到机器人的某个列表：黑名单、白名单、管理员、所有者，或从不自动添加的好友。",
+				"usage": {
+					"list": {
+						"name": "列表",
+						"description": "要将用户添加到的列表。"
+					},
+					"user": {
+						"name": "用户",
+						"description": "用户名或 Epic Games ID。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "用户是否已添加。"
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "将用户添加到机器人的某个列表：黑名单、白名单、管理员、所有者，或从不自动添加的好友。",
+				"usage": {
+					"list": {
+						"name": "列表",
+						"description": "要将用户添加到的列表。"
+					},
+					"user": {
+						"name": "用户",
+						"description": "用户名或 Epic Games ID。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "用户是否已添加。"
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "获取机器人屏蔽的用户的 Epic Games ID。",
+				"outputs": {
+					"result": {
+						"description": "已屏蔽用户的列表。"
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "查找一名队伍成员。",
+				"usage": {
+					"query": {
+						"name": "队伍成员",
+						"description": "用户名或 Epic Games ID。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "找到的队伍成员。"
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "获取机器人好友的 Epic Games ID。",
+				"outputs": {
+					"result": {
+						"description": "好友列表。"
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "获取机器人某个列表（例如白名单）中的 Epic Games ID。",
+				"usage": {
+					"list": {
+						"name": "列表",
+						"description": "要获取的列表。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "用户列表。"
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "获取机器人队伍的成员。",
+				"outputs": {
+					"result": {
+						"description": "队伍成员列表。"
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "获取机器人待处理好友请求的 Epic Games ID。",
+				"usage": {
+					"direction": {
+						"name": "方向",
+						"description": "收到或发送的请求。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "好友请求列表。"
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "获取对象的一个属性。",
+				"usage": {
+					"object": {
+						"name": "对象",
+						"description": "要使用的对象。"
+					},
+					"key": {
+						"name": "属性",
+						"description": "属性的名称。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "属性的值。"
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "获取对象所有属性的名称。",
+				"usage": {
+					"object": {
+						"name": "对象",
+						"description": "要使用的对象。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "名称列表。"
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "更改对象的属性，或添加该属性。",
+				"usage": {
+					"object": {
+						"name": "对象",
+						"description": "要使用的对象。"
+					},
+					"key": {
+						"name": "属性",
+						"description": "属性的名称。"
+					},
+					"value": {
+						"name": "值",
+						"description": "新的值。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "更新后的对象。"
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "获取对象所有属性的值。",
+				"usage": {
+					"object": {
+						"name": "对象",
+						"description": "要使用的对象。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "值的列表。"
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "将每个单词的首字母大写。",
+				"usage": {
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文本。"
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "检查文本是否以另一段文本结尾。",
+				"usage": {
+					"search": {
+						"name": "查找的文本",
+						"description": "要查找的文本。"
+					},
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "是否找到。"
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "检查文本是否包含另一段文本。",
+				"usage": {
+					"search": {
+						"name": "查找的文本",
+						"description": "要查找的文本。"
+					},
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "是否找到。"
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "统计文本中的字符数。",
+				"usage": {
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "字符数量。"
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "将文本转换为小写。",
+				"usage": {
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文本。"
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "在文本末尾添加字符，直到达到指定长度。",
+				"usage": {
+					"length": {
+						"name": "长度",
+						"description": "要达到的长度。"
+					},
+					"fill": {
+						"name": "填充内容",
+						"description": "要添加的字符。"
+					},
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文本。"
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "在文本开头添加字符，直到达到指定长度。",
+				"usage": {
+					"length": {
+						"name": "长度",
+						"description": "要达到的长度。"
+					},
+					"fill": {
+						"name": "填充内容",
+						"description": "要添加的字符。"
+					},
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文本。"
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "多次重复一段文本。",
+				"usage": {
+					"count": {
+						"name": "次数",
+						"description": "要重复多少次。"
+					},
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文本。"
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "用另一段文本替换部分文本。",
+				"usage": {
+					"search": {
+						"name": "查找的文本",
+						"description": "要查找的文本。"
+					},
+					"replacement": {
+						"name": "替换内容",
+						"description": "用来替换的文本。"
+					},
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文本。"
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "反转文本。",
+				"usage": {
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文本。"
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "拆分文本并返回其中一部分；未指定位置时返回所有部分。",
+				"usage": {
+					"delimiter": {
+						"name": "分隔符",
+						"description": "用来拆分的字符。"
+					},
+					"index": {
+						"name": "位置",
+						"description": "该部分的位置，从 0 开始。"
+					},
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "该部分，或所有部分的列表。"
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "检查文本是否以另一段文本开头。",
+				"usage": {
+					"search": {
+						"name": "查找的文本",
+						"description": "要查找的文本。"
+					},
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "是否找到。"
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "截取文本的一部分。",
+				"usage": {
+					"start": {
+						"name": "开始",
+						"description": "该部分开始的位置。"
+					},
+					"end": {
+						"name": "结束",
+						"description": "该部分结束的位置。"
+					},
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "文本的一部分。"
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "去除文本开头和末尾的空格。",
+				"usage": {
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文本。"
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "将文本转换为大写。",
+				"usage": {
+					"text": {
+						"name": "文本",
+						"description": "要使用的文本。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "得到的文本。"
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "比较两个值并返回真或假。",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "第一个值。"
+					},
+					"operator": {
+						"name": "运算符",
+						"description": "如何比较这两个值。"
+					},
+					"b": {
+						"name": "B",
+						"description": "第二个值。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "比较结果是否为真。"
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "检查值是否存在且不为空。",
+				"usage": {
+					"value": {
+						"name": "值",
+						"description": "要检查的值。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "存在且不为空时为真。"
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "在控制台中写入一条消息。",
+				"usage": {
+					"message": {
+						"name": "消息",
+						"description": "要写入的消息。"
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "进行简单的计算。",
+				"usage": {
+					"operation": {
+						"name": "运算",
+						"description": "要进行的运算：+、-、*、/ 或 %。"
+					},
+					"a": {
+						"name": "A",
+						"description": "第一个数字。"
+					},
+					"b": {
+						"name": "B",
+						"description": "第二个数字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "计算结果。"
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "在两个数字之间随机选择一个数字。",
+				"usage": {
+					"min": {
+						"name": "最小值",
+						"description": "最小的数字。"
+					},
+					"max": {
+						"name": "最大值",
+						"description": "最大的数字。"
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "随机数字。"
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "回复用户。",
+				"usage": {
+					"message": {
+						"name": "消息",
+						"description": "要发送的回复。"
+					},
+					"format": {
+						"name": "格式",
+						"description": "回复的格式。"
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "已发送的消息。"
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "等待一段时间再继续（最长 24 小时）。",
+				"usage": {
+					"delay": {
+						"name": "等待时间",
+						"description": "要等待的时间，例如 10s、5m 或 2h（最长 24h）。"
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "删除一个变量。\"Previous Result\" 和 \"Previous Success\" 保持不变。",
+				"usage": {
+					"name": {
+						"name": "名称",
+						"description": "要删除的变量。"
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "检查变量是否存在且有值。",
+				"usage": {
+					"name": {
+						"name": "名称",
+						"description": "要检查的变量。"
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "存在且不为空时为真。"
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "创建或更改一个变量。\"Previous Result\" 和 \"Previous Success\" 保持不变。",
+				"usage": {
+					"name": {
+						"name": "名称",
+						"description": "要创建或更改的变量。"
+					},
+					"value": {
+						"name": "值",
+						"description": "要保存的值。"
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "已保存的值。"
+					}
+				}
+			}
+		}
+	},
+	"chat": {
+		"invites_off": "抱歉，这个机器人不接受邀请。",
+		"busy": "我现在有点忙。忙完后我会接受你的邀请，你也可以试试其他机器人。",
+		"priority_user": "有优先用户正在使用这个机器人，所以我无法接受你的邀请。请试试其他机器人。",
+		"other_invite": "我正在接受另一个邀请。请稍后重试或使用其他机器人。",
+		"invite_failed": "我现在无法接受你的邀请。请重试或使用其他机器人。",
+		"too_many_bots": "抱歉，此大厅的活跃机器人数量已达上限（{{limit}}）。",
+		"found_several": "找到多个结果：",
+		"choose_number": "发送 1 到 {{count}} 之间的数字",
+		"choose_timeout": "时间到！你需要更快地发送 1 到 {{count}} 之间的数字。",
+		"choose_not_a_number": "这不是数字。请发送 1 到 {{count}} 之间的数字。",
+		"choose_out_of_range": "数字必须在 1 到 {{count}} 之间。",
+		"choose_region": "队长，我找不到你的匹配地区。请选择：",
+		"command_failed": "命令执行失败：{{error}}",
+		"command_not_found": "找不到命令。",
+		"not_in_party": "我不在队伍中。",
+		"no_send_commands": "会发送其他命令的命令不能在这里使用。",
+		"author_not_found": "我找不到发送此命令的用户。",
+		"trigger_loop": "触发器之间相互运行的次数过多，因此跳过了触发器“{{name}}”。",
+		"usage": "用法：{{usage}}",
+		"example": "示例：{{example}}",
+		"no_arguments": "此命令不需要参数。",
+		"extra_arguments": "此命令的参数过多。",
+		"required": "参数“{{name}}”为必填项。",
+		"required_option": "请为“{{name}}”选择一个选项：{{options}}",
+		"invalid_option": "“{{value}}”不是“{{name}}”的有效选项。请从以下选项中选择：{{options}}",
+		"not_a_number": "“{{name}}”必须是数字，而不是“{{value}}”。",
+		"not_a_boolean": "“{{name}}”必须是 true 或 false，而不是“{{value}}”。",
+		"not_an_object": "“{{name}}”必须是有效的 JSON 对象，而不是“{{value}}”。",
+		"choose_user": "请选择一个用户。",
+		"user": "用户 {{name}}",
+		"id": "ID：{{id}}",
+		"epic_account": "Epic Games 账户：{{answer}}",
+		"yes": "是",
+		"no": "否",
+		"unknown": "未知",
+		"party": "队伍信息",
+		"party_size": "队伍人数：{{size}}/{{max}}",
+		"playlist": "游戏模式：{{playlist}}",
+		"members": "成员：",
+		"help_commands": "可用命令",
+		"help_legend": "图例：<必填>、[可选]、$数字、| 多选一、...任意文本",
+		"help_not_found": "没有这个名称的命令。",
+		"help_command": "命令 {{name}} 的帮助",
+		"help_description": "说明：{{description}}",
+		"help_alias": "其他名称：{{names}}",
+		"help_private": "仅限私信",
+		"help_owners": "仅限所有者",
+		"help_admins": "仅限管理员",
+		"help_whitelist": "仅限白名单用户",
+		"sitting_out": "我这一场不参加，所以不会开始匹配。",
+		"matchmaking_off": "抱歉，这个机器人已关闭匹配。",
+		"not_ready": "我还不能开始匹配。请等待 10 秒后重试，或使用其他机器人。",
+		"mode_unsupported": "不支持游戏模式 {{mode}}。竞技模式和创意岛屿无法与这个机器人一起使用。",
+		"mode_not_allowed": "不支持游戏模式 {{mode}}。请选择双人、三人或四人小队，有无建造均可。",
+		"mode_checks": "要玩其他模式，请在分类设置中开启“关闭游戏模式检查”。只有默认模式完全支持机器人大厅。",
+		"mode_sitting_out": "我现在不参加。请选择支持的模式并重新准备。",
+		"squad_fill": "小队补位可能会让你匹配到真实玩家。建议将其关闭。",
+		"starting": "正在开始匹配...\n👀 祝你玩得开心！加入我们的 Discord：https://discord.fnlb.net",
+		"several_bots": "此队伍中有多个机器人，匹配可能会失败。请只保留一个机器人以避免错误。",
+		"match_started": "匹配完成。比赛中的真实玩家：{{players}}",
+		"match_cancelled": "匹配已取消。",
+		"match_failed": "匹配未能开始（{{mode}}）：{{error}}",
+		"no_party": "我不在队伍中。请重新邀请我。",
+		"invite_again": "我需要新的邀请才能开始匹配。请将我踢出后重新邀请。",
+		"party_too_small": "队伍中只有我一个人。请重新邀请我。",
+		"no_mode": "我无法读取当前的游戏模式。请切换到其他模式，再切换回来，然后重试。",
+		"cooldown": "抱歉，两场比赛之间我必须等待 20 分钟。请在 {{time}} 后重试，或使用其他机器人。",
+		"leader": "我是队长时无法开始匹配。请邀请我加入你的队伍，而不是加入我的队伍。",
+		"leader_kicked": "我是队长时无法开始匹配，所以把你踢出了队伍。请邀请我加入你的队伍，而不是加入我的队伍。",
+		"no_owner": "我找不到队长。请将我踢出后重新邀请。",
+		"no_region": "我找不到匹配地区。请稍后重试。",
+		"verify_failed": "无法验证比赛。请稍后重试。",
+		"banned": "抱歉，这个机器人已被禁止匹配。请重试或使用其他机器人。",
+		"timed_out": "匹配超过了 10 分钟的限制。请重试。",
+		"ticket_failed": "无法创建匹配票据。请稍后重试。",
+		"start_failed": "匹配未能开始。请重试。",
+		"epic_error": "Epic Games 停止了匹配：{{reason}}",
+		"real_players": "不允许与真实玩家匹配。请离开后重新邀请我。",
+		"owner_not_ready": "队长已不再处于准备状态。",
+		"members_loading": "部分队伍成员尚未完全加载。请稍等片刻后重试。"
 	}
 }

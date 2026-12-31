@@ -1,398 +1,398 @@
 {
 	"general": {
-		"name": "Genel Ayarlar",
+		"name": "Genel ayarlar",
 		"settings": {
 			"searchLangs": {
-				"name": "Kozmetik Arama Dili",
+				"name": "Kozmetik arama dilleri",
 				"itemDenomination": "dil",
-				"description": "Kozmetik aramak için kullanabileceğiniz diller."
+				"description": "Kozmetikleri arayabileceğin diller."
 			},
 			"platform": {
-				"name": "Platform Simgesi",
+				"name": "Platform simgesi",
 				"itemDenomination": "platform simgesi",
-				"description": "Bot için platform simgesini seçin (ör. PC, konsol)."
+				"description": "Botun yanında gösterilen platform, örneğin PC veya konsol."
 			},
 			"privacy": {
-				"name": "Grup Gizliliği",
-				"itemDenomination": "gizlilik",
-				"description": "Grup için varsayılan gizlilik ayarı, örneğin herkese açık veya özel.",
+				"name": "Grup gizliliği",
+				"itemDenomination": "grup gizliliği",
+				"description": "Varsayılan olarak botun grubuna kimlerin katılabileceği.",
 				"selectOptions": {
 					"private": "Özel",
-					"public": "Genel"
+					"public": "Herkese açık"
 				}
 			},
 			"prefixes": {
-				"name": "Önekler",
-				"itemDenomination": "önek",
-				"description": "Komutları tetiklemek için izin verilen önekler."
-			},
-			"statusText": {
-				"name": "Durum Mesajı",
-				"itemDenomination": "durum mesajı",
-				"description": "Botun gösterebileceği özel durum mesajları.",
-				"variables": {
-					"party_size": {
-						"name": "Grup Boyutu",
-						"description": "Grubun mevcut üye sayısı."
-					},
-					"party_max_size": {
-						"name": "Maksimum Grup Boyutu",
-						"description": "İzin verilen maksimum üye sayısı."
-					},
-					"busy_status": {
-						"name": "Meşgul Durumu",
-						"description": "Botun şu anda meşgul olup olmadığını gösterir."
-					},
-					"mms_status": {
-						"name": "Eşleştirme Durumu",
-						"description": "Mevcut eşleştirme durumu."
-					},
-					"friends_count": {
-						"name": "Arkadaş Sayısı",
-						"description": "Botun sahip olduğu toplam arkadaş sayısı."
-					},
-					"pending_friends_count": {
-						"name": "Bekleyen Arkadaşlık İstekleri",
-						"description": "Bekleyen arkadaşlık isteklerinin sayısı."
-					},
-					"blocked_users_count": {
-						"name": "Engellenen Kullanıcılar",
-						"description": "Bot tarafından engellenen kullanıcı sayısı."
-					}
-				}
-			},
-			"statusInterval": {
-				"name": "Durum Mesajı Aralığı",
-				"itemDenomination": "aralık (saniye)",
-				"description": "Durum mesajının ne sıklıkta değişeceği, saniye cinsinden."
-			},
-			"level": {
-				"name": "Seviye",
-				"itemDenomination": "seviye",
-				"description": "Botun kozmetik seviyesi."
-			},
-			"bpLevel": {
-				"name": "Battle Pass Seviyesi",
-				"itemDenomination": "battle pass seviyesi",
-				"description": "Botun kozmetik battle pass seviyesi."
+				"name": "Ön ekler",
+				"itemDenomination": "ön ek",
+				"description": "Komuttan önce gelen karakterler, örneğin \"!\"."
 			},
 			"statusType": {
-				"name": "Durum Türü",
-				"itemDenomination": "durum türü",
-				"description": "Botun çevrimiçi durumunun nasıl gösterildiği.",
+				"name": "Çevrimiçi durumu",
+				"itemDenomination": "çevrimiçi durumu",
+				"description": "Botun arkadaşlarına nasıl göründüğü.",
 				"selectOptions": {
 					"auto": "Otomatik",
 					"online": "Çevrimiçi",
 					"away": "Uzakta"
 				}
+			},
+			"statusText": {
+				"name": "Durum mesajları",
+				"itemDenomination": "durum mesajı",
+				"description": "Botun durumunda gösterdiği mesajlar.",
+				"variables": {
+					"party_size": {
+						"name": "Grup büyüklüğü",
+						"description": "Şu anda gruptaki üye sayısı."
+					},
+					"party_max_size": {
+						"name": "En fazla grup büyüklüğü",
+						"description": "Grupta olabilecek en fazla üye sayısı."
+					},
+					"busy_status": {
+						"name": "Meşgul durumu",
+						"description": "Botun meşgul olup olmadığını gösterir."
+					},
+					"mms_status": {
+						"name": "Eşleştirme durumu",
+						"description": "Şu anki eşleştirme durumunu gösterir."
+					},
+					"friends_count": {
+						"name": "Arkadaş sayısı",
+						"description": "Botun kaç arkadaşı olduğu."
+					},
+					"pending_friends_count": {
+						"name": "Bekleyen arkadaşlık istekleri",
+						"description": "Kaç arkadaşlık isteğinin beklediği."
+					},
+					"blocked_users_count": {
+						"name": "Engellenen kullanıcılar",
+						"description": "Botun kaç kullanıcıyı engellediği."
+					}
+				}
+			},
+			"statusInterval": {
+				"name": "Durum mesajı aralığı",
+				"itemDenomination": "saniye",
+				"description": "Her durum mesajının kaç saniye gösterileceği."
+			},
+			"level": {
+				"name": "Seviye",
+				"itemDenomination": "seviye",
+				"description": "Botun gösterdiği seviye. Yalnızca görseldir."
+			},
+			"bpLevel": {
+				"name": "Savaş Bileti seviyesi",
+				"itemDenomination": "savaş Bileti seviyesi",
+				"description": "Botun gösterdiği Savaş Bileti seviyesi. Yalnızca görseldir."
 			}
 		}
 	},
 	"userManagement": {
-		"name": "Kullanıcı Yönetimi",
+		"name": "Kullanıcı yönetimi",
 		"settings": {
 			"extraOwners": {
-				"name": "Ek Sahipler",
+				"name": "Ek sahipler",
 				"itemDenomination": "sahip",
-				"description": "Komutlara tam erişimi olan ek kullanıcılar."
+				"description": "Tüm komutları kullanabilen diğer kişiler."
 			},
 			"admins": {
 				"name": "Yöneticiler",
 				"itemDenomination": "yönetici",
-				"description": "Kısıtlı komutlar için yönetici ayrıcalıklarına sahip kullanıcılar."
+				"description": "Yönetici komutlarını kullanabilen kişiler."
 			},
 			"whitelistUsers": {
-				"name": "Beyaz Listeli Kullanıcılar",
-				"itemDenomination": "beyaz listeli kullanıcı",
-				"description": "Belirli kısıtlı komutları çalıştırabilen kullanıcılar."
+				"name": "Beyaz liste",
+				"itemDenomination": "kullanıcı",
+				"description": "Beyaz liste komutlarını kullanabilen kişiler."
 			},
 			"blacklistUsers": {
-				"name": "Kara Listeli Kullanıcılar",
-				"itemDenomination": "kara listeli kullanıcı",
-				"description": "Botu kullanması kısıtlanan veya engellenen kullanıcılar."
+				"name": "Kara liste",
+				"itemDenomination": "kullanıcı",
+				"description": "Botu kullanamayan kişiler."
 			},
 			"excludedAutoAddFriends": {
-				"name": "Otomatik Arkadaş Eklemeden Hariçler",
-				"itemDenomination": "hariç arkadaş",
-				"description": "Otomatik olarak arkadaş eklenmeyecek kullanıcılar."
+				"name": "Asla arkadaş ekleme",
+				"itemDenomination": "kullanıcı",
+				"description": "Bot bu kişileri otomatik olarak arkadaş eklemez."
 			},
 			"otherBots": {
-				"name": "Diğer Botlar",
-				"itemDenomination": "bot",
-				"description": "Sahip olmadığınız ve yoksaymak istediğiniz botlar."
+				"name": "Diğer botlar",
+				"itemDenomination": "diğer bot",
+				"description": "Sana ait olmayan ve botunun yok sayması gereken botlar."
 			}
 		}
 	},
 	"limitsAndBehavior": {
-		"name": "Sınırlar ve Davranış",
+		"name": "Sınırlar ve davranış",
 		"settings": {
 			"inviteTimeout": {
-				"name": "Davet Zaman Aşımı",
-				"itemDenomination": "zaman aşımı (saniye)",
-				"description": "Botun tekrar davet edilebilmesi için bekleme süresi, saniye cinsinden."
+				"name": "Davet bekleme süresi",
+				"itemDenomination": "saniye",
+				"description": "Botun yeniden davet edilebilmesi için geçmesi gereken saniye."
 			},
 			"maxBotsPerLobby": {
-				"name": "Grup Başına Maks Bot",
-				"itemDenomination": "grup başına maks bot",
-				"description": "Bir grupta izin verilen maksimum bot sayısı."
+				"name": "Grup başına en fazla bot",
+				"itemDenomination": "grup başına en fazla bot",
+				"description": "Bir grupta olabilecek en fazla bot sayısı."
 			},
 			"maxBotsPerLobbyWithOwner": {
-				"name": "Sahip Varken Maks Bot",
-				"itemDenomination": "grup başına maks bot",
-				"description": "Bir sahip varken izin verilen maksimum bot sayısı."
+				"name": "Sahip varken grup başına en fazla bot",
+				"itemDenomination": "sahip varken grup başına en fazla bot",
+				"description": "Grupta bir sahip varken olabilecek en fazla bot sayısı."
 			},
 			"maxBotsPerLobbyWithAdmin": {
-				"name": "Yönetici Varken Maks Bot",
-				"itemDenomination": "grup başına maks bot",
-				"description": "Bir yönetici varken izin verilen maksimum bot sayısı."
+				"name": "Yönetici varken grup başına en fazla bot",
+				"itemDenomination": "yönetici varken grup başına en fazla bot",
+				"description": "Grupta bir yönetici varken olabilecek en fazla bot sayısı."
 			},
 			"maxBotsPerLobbyWithWhitelistUser": {
-				"name": "Beyaz Listeli Kullanıcı Varken Maks Bot",
-				"itemDenomination": "beyaz listeli kullanıcı ile maks bot",
-				"description": "Bir beyaz listeli kullanıcı varken izin verilen maksimum bot sayısı."
+				"name": "Beyaz liste kullanıcısı varken grup başına en fazla bot",
+				"itemDenomination": "beyaz liste kullanıcısı varken grup başına en fazla bot",
+				"description": "Grupta bir beyaz liste kullanıcısı varken olabilecek en fazla bot sayısı."
 			},
 			"allowMatchmaking": {
-				"name": "Eşleştirmeye İzin Ver",
+				"name": "Eşleştirmeye izin ver",
 				"itemDenomination": "eşleştirmeye izin ver",
-				"description": "Bot ile eşleştirmeyi etkinleştir veya devre dışı bırak."
+				"description": "Botun maçlara katılmasını sağlar."
 			},
 			"leaveAfterMatchmaking": {
-				"name": "Eşleştirmeden Sonra Ayrıl",
+				"name": "Eşleştirmeden sonra ayrıl",
 				"itemDenomination": "eşleştirmeden sonra ayrıl",
-				"description": "Bot eşleştirme başladıktan sonra gruptan ayrılır."
+				"description": "Eşleştirme başlayınca bot gruptan ayrılır."
 			},
 			"disableMatchmakingChecks": {
-				"name": "Eşleştirme Kontrollerini Devre Dışı Bırak",
-				"itemDenomination": "eşleştirme kontrollerini devre dışı bırak",
-				"description": "Bot lobisi maçları arasındaki 20 dakikalık bekleme süresini kaldırır."
+				"name": "Eşleştirme beklemesini kapat",
+				"itemDenomination": "eşleştirme beklemesini kapat",
+				"description": "Bot lobisi maçları arasındaki 20 dakikalık beklemeyi kaldırır."
 			},
 			"disablePlaylistChecks": {
-				"name": "Oyun Modu Kontrollerini Devre Dışı Bırak",
-				"itemDenomination": "oyun modu kontrollerini devre dışı bırak",
-				"description": "Botun dereceli hariç tüm modlarda oynamasına izin ver. Diğer modlarda bot lobisi garanti edilmez."
+				"name": "Oyun modu kontrolünü kapat",
+				"itemDenomination": "oyun modu kontrolünü kapat",
+				"description": "Botun dereceli dışında her oyun modunu oynamasını sağlar. Diğer modlarda bot lobisi garanti edilmez."
 			},
 			"disableJoinMessages": {
-				"name": "Katılım Mesajlarını Devre Dışı Bırak",
-				"itemDenomination": "katılım mesajını devre dışı bırak",
-				"description": "Gruba katılırken mesajları devre dışı bırak."
+				"name": "Katılma mesajlarını kapat",
+				"itemDenomination": "katılma mesajlarını kapat",
+				"description": "Bot bir gruba katılınca mesaj göndermez."
 			},
 			"disableAutomaticMessages": {
-				"name": "Otomatik Mesajları Devre Dışı Bırak",
-				"itemDenomination": "otomatik mesajı devre dışı bırak",
-				"description": "Tüm otomatik mesajları devre dışı bırak."
+				"name": "Otomatik mesajları kapat",
+				"itemDenomination": "otomatik mesajları kapat",
+				"description": "Bot hiçbir otomatik mesaj göndermez."
 			},
 			"acceptFriendRequests": {
-				"name": "Arkadaşlık İsteklerini Kabul Et",
+				"name": "Arkadaşlık isteklerini kabul et",
 				"itemDenomination": "arkadaşlık isteklerini kabul et",
-				"description": "Gelen arkadaşlık isteklerini otomatik olarak kabul et."
+				"description": "Bot arkadaşlık isteklerini otomatik olarak kabul eder."
 			},
 			"sendFriendRequestOnJoinParty": {
-				"name": "Katılınca Arkadaşlık İsteği Gönder",
-				"itemDenomination": "arkadaşlık isteği gönder",
-				"description": "Bot gruba katıldığında tüm üyelere arkadaşlık isteği gönder."
+				"name": "Katılınca üyeleri ekle",
+				"itemDenomination": "katılınca üyeleri ekle",
+				"description": "Bot bir gruba katılınca gruptaki herkese arkadaşlık isteği gönderir."
 			},
 			"sendFriendRequestOnMemberJoinParty": {
-				"name": "Yeni Üye Katılınca Arkadaşlık İsteği Gönder",
-				"itemDenomination": "yeni üyeye arkadaşlık isteği gönder",
-				"description": "Yeni üyeler gruba katıldığında arkadaşlık isteği gönder."
+				"name": "Yeni üyeleri ekle",
+				"itemDenomination": "yeni üyeleri ekle",
+				"description": "Bot, gruba katılan her yeni üyeye arkadaşlık isteği gönderir."
 			},
 			"enableVoiceChat": {
-				"name": "Sesli Sohbeti Etkinleştir",
+				"name": "Sesli sohbet",
 				"itemDenomination": "sesli sohbet",
-				"description": "Botların parti sesli sohbetini kullanmasına izin verir: katılma sesleri, ses panosu ve SDK. Botları sessiz tutmak için kapatın."
+				"description": "Botların katılma sesleri, ses paneli ve SDK için grubun sesli sohbetini kullanmasını sağlar. Sessiz kalmaları için kapat."
 			},
 			"runCommandsWithoutPrefix": {
-				"name": "Öneksiz Komutları Çalıştır",
-				"itemDenomination": "komutları çalıştır",
-				"description": "Komutların önek olmadan çalıştırılmasına izin ver."
+				"name": "Ön eksiz komutlar",
+				"itemDenomination": "ön eksiz komutlar",
+				"description": "Ön ek yazmadan komut çalıştırmayı sağlar."
 			},
 			"setCosmeticsWithoutCommands": {
-				"name": "Komutsuz Kozmetik Ayarla",
-				"itemDenomination": "kozmetik ayarla",
-				"description": "Sadece grup sohbetine adını yazarak kozmetik ayarla, komut gerekmez."
+				"name": "Komutsuz kozmetikler",
+				"itemDenomination": "komutsuz kozmetikler",
+				"description": "Bota takmak için grup sohbetine yalnızca kozmetiğin adını yaz."
 			},
 			"setCosmeticsWithPrefix": {
-				"name": "Önek ile Kozmetik Ayarla",
-				"itemDenomination": "kozmetik ayarla",
-				"description": "Önek kullanarak kozmetik ayarla, örn. !floss."
+				"name": "Ön ekli kozmetikler",
+				"itemDenomination": "ön ekli kozmetikler",
+				"description": "Bota takmak için ön eki ve kozmetiğin adını yaz, örneğin !floss."
 			},
 			"acceptInvites": {
-				"name": "Davetleri Kabul Et",
+				"name": "Davetleri kabul et",
 				"itemDenomination": "davetleri kabul et",
-				"description": "Davetleri ve gruba katılma isteklerini otomatik olarak kabul et."
+				"description": "Bot grup davetlerini ve katılma isteklerini otomatik olarak kabul eder."
 			},
 			"startBannedBots": {
 				"name": "Yasaklı botları başlat",
 				"itemDenomination": "yasaklı botları başlat",
-				"description": "Etkinleştirilirse, eşleştirmeden yasaklı botlar bile başlar."
+				"description": "Eşleştirmeden yasaklı olsalar bile botları başlatır."
 			}
 		}
 	},
 	"triggers": {
-		"name": "Tetikleyiciler ve Eylemler"
+		"name": "Tetikleyiciler ve eylemler"
 	},
 	"commandRestrictions": {
-		"name": "Komut Kısıtlamaları",
+		"name": "Komut kısıtlamaları",
 		"settings": {
 			"onlyOwnerCommands": {
-				"name": "Sadece Sahip Komutları",
+				"name": "Sahip komutları",
 				"itemDenomination": "komut",
-				"description": "Sadece bot sahiplerinin kullanabileceği komutlar."
+				"description": "Bu komutları yalnızca sahipler kullanabilir."
 			},
 			"onlyAdminCommands": {
-				"name": "Sadece Yönetici Komutları",
+				"name": "Yönetici komutları",
 				"itemDenomination": "komut",
-				"description": "Sadece yöneticilerin veya sahiplerin kullanabileceği komutlar."
+				"description": "Bu komutları yalnızca yöneticiler ve sahipler kullanabilir."
 			},
 			"onlyWhitelistUsersCommands": {
-				"name": "Beyaz Listeli Kullanıcı Komutları",
+				"name": "Beyaz liste komutları",
 				"itemDenomination": "komut",
-				"description": "Sadece beyaz listeli kullanıcılar, yöneticiler veya sahipler için komutlar."
+				"description": "Bu komutları yalnızca beyaz listedekiler, yöneticiler ve sahipler kullanabilir."
 			},
 			"onlyFriendsCommands": {
-				"name": "Sadece Arkadaş Komutları",
+				"name": "Arkadaş komutları",
 				"itemDenomination": "komut",
-				"description": "Sadece botun arkadaşlarının kullanabileceği komutlar."
+				"description": "Bu komutları yalnızca botun arkadaşları kullanabilir."
 			},
 			"onlyPartyMembersCommands": {
-				"name": "Sadece Grup Üyesi Komutları",
+				"name": "Grup üyesi komutları",
 				"itemDenomination": "komut",
-				"description": "Sadece mevcut grup üyelerinin kullanabileceği komutlar."
+				"description": "Bu komutları yalnızca botun grubundakiler kullanabilir."
 			},
 			"onlyWhisperCommands": {
-				"name": "Sadece DM Komutları",
+				"name": "Özel mesaj komutları",
 				"itemDenomination": "komut",
-				"description": "Sadece DM ile gönderilmesi gereken komutlar."
+				"description": "Bu komutlar yalnızca bota gönderilen özel mesajda çalışır."
 			}
 		}
 	},
 	"cosmetics": {
-		"name": "Kozmetik Özelleştirme",
+		"name": "Kozmetikler",
 		"settings": {
 			"startOutfit": {
-				"name": "Başlangıç Kıyafeti",
+				"name": "Başlangıç: kıyafet",
 				"itemDenomination": "kıyafet",
-				"description": "Bot başlatıldığında varsayılan kıyafet."
+				"description": "Bot bunu başlayınca kullanır."
 			},
 			"startBackpack": {
-				"name": "Başlangıç Sırt Çantası",
-				"itemDenomination": "sırt çantası",
-				"description": "Bot başlatıldığında varsayılan sırt çantası."
+				"name": "Başlangıç: sırt süsü",
+				"itemDenomination": "sırt süsü",
+				"description": "Bot bunu başlayınca kullanır."
 			},
 			"startPickaxe": {
-				"name": "Başlangıç Kazması",
+				"name": "Başlangıç: kazma",
 				"itemDenomination": "kazma",
-				"description": "Bot başlatıldığında varsayılan kazma."
+				"description": "Bot bunu başlayınca kullanır."
 			},
 			"startShoes": {
-				"name": "Başlangıç Ayakkabısı",
+				"name": "Başlangıç: ayakkabı",
 				"itemDenomination": "ayakkabı",
-				"description": "Bot başlatıldığında varsayılan ayakkabı."
-			},
-			"startBanner": {
-				"name": "Başlangıç Afişi",
-				"itemDenomination": "afiş",
-				"description": "Bot başlatıldığında varsayılan afiş."
-			},
-			"startBannerColor": {
-				"name": "Başlangıç Afiş Rengi",
-				"itemDenomination": "afiş rengi",
-				"description": "Bot başlatıldığında varsayılan afiş rengi."
-			},
-			"joinOutfit": {
-				"name": "Katılınca Kıyafet",
-				"itemDenomination": "kıyafet",
-				"description": "Gruba katılınca giyilecek kıyafet."
-			},
-			"joinBackpack": {
-				"name": "Katılınca Sırt Çantası",
-				"itemDenomination": "sırt çantası",
-				"description": "Gruba katılınca takılacak sırt çantası."
-			},
-			"joinPickaxe": {
-				"name": "Katılınca Kazma",
-				"itemDenomination": "kazma",
-				"description": "Gruba katılınca kullanılacak kazma."
-			},
-			"joinEmote": {
-				"name": "Katılınca Emote",
-				"itemDenomination": "emote",
-				"description": "Gruba katılınca yapılacak emote."
-			},
-			"joinSound": {
-				"name": "Katılma Sesi",
-				"itemDenomination": "ses",
-				"description": "Bir partiye katılırken sesli sohbette çalınacak ses(ler). Rastgele biri seçilir."
-			},
-			"joinShoes": {
-				"name": "Katılınca Ayakkabı",
-				"itemDenomination": "ayakkabı",
-				"description": "Gruba katılınca giyilecek ayakkabı."
-			},
-			"joinBanner": {
-				"name": "Katılınca Afiş",
-				"itemDenomination": "afiş",
-				"description": "Gruba katılınca ayarlanacak afiş."
-			},
-			"joinBannerColor": {
-				"name": "Katılınca Afiş Rengi",
-				"itemDenomination": "afiş rengi",
-				"description": "Gruba katılınca ayarlanacak afiş rengi."
-			},
-			"memberJoinOutfit": {
-				"name": "Üye Katılınca Kıyafet",
-				"itemDenomination": "kıyafet",
-				"description": "Bir üye katılınca ayarlanacak kıyafet."
-			},
-			"memberJoinBackpack": {
-				"name": "Üye Katılınca Sırt Çantası",
-				"itemDenomination": "sırt çantası",
-				"description": "Bir üye katılınca ayarlanacak sırt çantası."
-			},
-			"memberJoinPickaxe": {
-				"name": "Üye Katılınca Kazma",
-				"itemDenomination": "kazma",
-				"description": "Bir üye katılınca ayarlanacak kazma."
-			},
-			"memberJoinEmote": {
-				"name": "Üye Katılınca Emote",
-				"itemDenomination": "emote",
-				"description": "Bir üye katılınca ayarlanacak emote."
-			},
-			"memberJoinSound": {
-				"name": "Üye Katılma Sesi",
-				"itemDenomination": "ses",
-				"description": "Biri partiye katıldığında sesli sohbette çalınacak ses(ler). Rastgele biri seçilir."
-			},
-			"memberJoinShoes": {
-				"name": "Üye Katılınca Ayakkabı",
-				"itemDenomination": "ayakkabı",
-				"description": "Bir üye katılınca ayarlanacak ayakkabı."
-			},
-			"memberJoinBanner": {
-				"name": "Üye Katılınca Afiş",
-				"itemDenomination": "afiş",
-				"description": "Bir üye katılınca ayarlanacak afiş."
-			},
-			"memberJoinBannerColor": {
-				"name": "Üye Katılınca Afiş Rengi",
-				"itemDenomination": "afiş rengi",
-				"description": "Bir üye katılınca ayarlanacak afiş rengi."
+				"description": "Bot bunu başlayınca kullanır."
 			},
 			"startSidekick": {
-				"name": "Başlangıç Sidekick",
-				"itemDenomination": "sidekick",
-				"description": "Bot başlarken varsayılan sidekick."
+				"name": "Başlangıç: yardımcı",
+				"itemDenomination": "yardımcı",
+				"description": "Bot bunu başlayınca kullanır."
+			},
+			"startBanner": {
+				"name": "Başlangıç: sancak",
+				"itemDenomination": "sancak",
+				"description": "Bot bunu başlayınca kullanır."
+			},
+			"startBannerColor": {
+				"name": "Başlangıç: sancak rengi",
+				"itemDenomination": "sancak rengi",
+				"description": "Bot bunu başlayınca kullanır."
+			},
+			"joinOutfit": {
+				"name": "Gruba katılınca: kıyafet",
+				"itemDenomination": "kıyafet",
+				"description": "Bot bunu bir gruba katılınca kullanır."
+			},
+			"joinBackpack": {
+				"name": "Gruba katılınca: sırt süsü",
+				"itemDenomination": "sırt süsü",
+				"description": "Bot bunu bir gruba katılınca kullanır."
+			},
+			"joinPickaxe": {
+				"name": "Gruba katılınca: kazma",
+				"itemDenomination": "kazma",
+				"description": "Bot bunu bir gruba katılınca kullanır."
+			},
+			"joinEmote": {
+				"name": "Gruba katılınca: ifade",
+				"itemDenomination": "ifade",
+				"description": "Bot bunu bir gruba katılınca kullanır."
+			},
+			"joinSound": {
+				"name": "Gruba katılınca: ses",
+				"itemDenomination": "ses",
+				"description": "Bot bir gruba katılınca bunu sesli sohbette çalar. Birden fazla seçersen biri rastgele seçilir."
+			},
+			"joinShoes": {
+				"name": "Gruba katılınca: ayakkabı",
+				"itemDenomination": "ayakkabı",
+				"description": "Bot bunu bir gruba katılınca kullanır."
 			},
 			"joinSidekick": {
-				"name": "Katılım Sidekick",
-				"itemDenomination": "sidekick",
-				"description": "Partiye katılırken sidekick."
+				"name": "Gruba katılınca: yardımcı",
+				"itemDenomination": "yardımcı",
+				"description": "Bot bunu bir gruba katılınca kullanır."
+			},
+			"joinBanner": {
+				"name": "Gruba katılınca: sancak",
+				"itemDenomination": "sancak",
+				"description": "Bot bunu bir gruba katılınca kullanır."
+			},
+			"joinBannerColor": {
+				"name": "Gruba katılınca: sancak rengi",
+				"itemDenomination": "sancak rengi",
+				"description": "Bot bunu bir gruba katılınca kullanır."
+			},
+			"memberJoinOutfit": {
+				"name": "Bir üye katılınca: kıyafet",
+				"itemDenomination": "kıyafet",
+				"description": "Bot bunu biri gruba katılınca kullanır."
+			},
+			"memberJoinBackpack": {
+				"name": "Bir üye katılınca: sırt süsü",
+				"itemDenomination": "sırt süsü",
+				"description": "Bot bunu biri gruba katılınca kullanır."
+			},
+			"memberJoinPickaxe": {
+				"name": "Bir üye katılınca: kazma",
+				"itemDenomination": "kazma",
+				"description": "Bot bunu biri gruba katılınca kullanır."
+			},
+			"memberJoinEmote": {
+				"name": "Bir üye katılınca: ifade",
+				"itemDenomination": "ifade",
+				"description": "Bot bunu biri gruba katılınca kullanır."
+			},
+			"memberJoinSound": {
+				"name": "Bir üye katılınca: ses",
+				"itemDenomination": "ses",
+				"description": "Biri gruba katılınca bot bunu sesli sohbette çalar. Birden fazla seçersen biri rastgele seçilir."
+			},
+			"memberJoinShoes": {
+				"name": "Bir üye katılınca: ayakkabı",
+				"itemDenomination": "ayakkabı",
+				"description": "Bot bunu biri gruba katılınca kullanır."
 			},
 			"memberJoinSidekick": {
-				"name": "Üye Katılım Sidekick",
-				"itemDenomination": "sidekick",
-				"description": "Üye partiye katıldığında sidekick."
+				"name": "Bir üye katılınca: yardımcı",
+				"itemDenomination": "yardımcı",
+				"description": "Bot bunu biri gruba katılınca kullanır."
+			},
+			"memberJoinBanner": {
+				"name": "Bir üye katılınca: sancak",
+				"itemDenomination": "sancak",
+				"description": "Bot bunu biri gruba katılınca kullanır."
+			},
+			"memberJoinBannerColor": {
+				"name": "Bir üye katılınca: sancak rengi",
+				"itemDenomination": "sancak rengi",
+				"description": "Bot bunu biri gruba katılınca kullanır."
 			}
 		}
 	}

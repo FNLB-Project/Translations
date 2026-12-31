@@ -1,560 +1,683 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_party_members": "Perintah ini hanya tersedia untuk anggota partai saya.",
-			"only_for_private_messages": "Perintah ini hanya tersedia dalam pesan pribadi.",
-			"need_party_leader": "Saya harus menjadi pemimpin partai untuk melaksanakan perintah ini!",
-			"only_for_owners": "Perintah ini hanya tersedia untuk pemilik bot.",
-			"only_for_admins": "Perintah ini hanya tersedia untuk administrator bot.",
-			"only_for_whitelist": "Perintah ini hanya tersedia untuk pengguna di daftar putih bot."
+			"only_for_party_members": "Hanya anggota party saya yang bisa memakai perintah ini.",
+			"only_for_private_messages": "Perintah ini hanya bisa dipakai di pesan pribadi.",
+			"need_party_leader": "Saya harus menjadi ketua party untuk melakukan itu.",
+			"only_for_owners": "Hanya pemilik bot yang bisa memakai perintah ini.",
+			"only_for_admins": "Hanya admin bot yang bisa memakai perintah ini.",
+			"only_for_whitelist": "Hanya pengguna di daftar putih bot yang bisa memakai perintah ini.",
+			"requires_author_target": "Sebutkan pengguna, atau hubungkan akun Epic Games Anda untuk memilih diri sendiri.",
+			"command_loop": "Perintah ini dihentikan karena akan berulang tanpa henti."
 		},
 		"cosmetic_types": {
-			"outfit": "Pakaian",
-			"backpack": "Ransel",
+			"outfit": "Outfit",
+			"backpack": "Aksesori punggung",
+			"petcarrier": "Tas hewan peliharaan",
 			"emoji": "Emoji",
 			"emote": "Emote",
+			"track": "Lagu",
 			"pickaxe": "Beliung",
 			"shoe": "Sepatu",
 			"sidekick": "Sidekick"
+		},
+		"track_instruments": {
+			"drum": "Drum",
+			"vox": "Vokal",
+			"bass": "Bas",
+			"lead": "Gitar utama"
 		}
 	},
 	"all_items": {
 		"config": {
-			"description": "Menampilkan semua kosmetik permainan, filter opsional dapat ditambahkan dan Anda dapat berhenti dengan perintah \"stop\".",
+			"description": "Menampilkan semua kosmetik di game pada bot, satu per satu. Pakai \"stop\" untuk mengakhiri.",
 			"usage": {
 				"filter": {
-					"name": "Menyaring",
+					"name": "Filter",
 					"options": {
-						"outfits": "Pakaian",
-						"backpacks": "Ransel",
+						"outfits": "Outfit",
+						"backpacks": "Aksesori punggung",
 						"emojis": "Emoji",
-						"emotes": "Emotes",
-						"pickaxes": "Pickaxes",
+						"emotes": "Emote",
+						"pickaxes": "Beliung",
 						"shoes": "Sepatu"
 					},
-					"description": "Filter yang akan diatur dengan menampilkan item."
+					"description": "Tampilkan satu jenis kosmetik saja."
 				},
 				"random_order": {
-					"name": "Pesanan acak",
-					"description": "Gunakan pesanan acak alih -alih memesan dengan yang terbaru terlebih dahulu.",
+					"name": "Urutan acak",
+					"description": "Tampilkan kosmetik dengan urutan acak.",
 					"options": {
 						"yes": "Ya",
-						"no": "TIDAK"
+						"no": "Tidak"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"no_items": "Tidak dapat mengambil item.",
-				"items_already_displaying": "Kosmetik sudah ditampilkan, pertama -tama harus dihentikan dengan perintah \"stop\".",
-				"setting_items": "Mengatur semua item game ... {{filtered}}",
-				"filtered_by": "(difilter oleh {{filter}})",
-				"items_showed": "Saya telah selesai menunjukkan semua item ..."
+				"no_items": "Kosmetik tidak bisa dimuat. Coba lagi nanti.",
+				"items_already_displaying": "Saya sudah menampilkan kosmetik. Pakai \"stop\" dulu.",
+				"setting_items": "Menampilkan semua kosmetik di game... {{filtered}}",
+				"filtered_by": "(hanya {{filter}})",
+				"items_showed": "Selesai! Itu yang terakhir."
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "Mengatur ransel bot.",
+			"description": "Mengganti aksesori punggung bot.",
 			"usage": {
 				"query": {
-					"name": "Nama ransel atau id",
-					"description": "Nama atau ID ransel yang akan diatur."
+					"name": "Nama atau ID aksesori punggung",
+					"description": "Nama atau ID aksesori punggung yang ingin dipakai."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "Backpack {{item}} tidak ditemukan!",
-				"backpack_changed": "Atur ransel ke {{name}}! ({{id}})"
+				"backpack_not_found": "Tidak ada aksesori punggung yang cocok dengan \"{{item}}\".",
+				"backpack_changed": "Aksesori punggung diganti ke {{name}}! ({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "Menetapkan varian ransel."
-		},
-		"run": {
-			"msg": {
-				"backpack_not_found": "Bot tidak memiliki ransel!",
-				"invalid_backpack": "Ransel tidak valid!",
-				"variants_not_founded": "Ransel ini tidak memiliki varian!",
-				"variants_select": "Kirim varian yang ingin Anda pilih untuk {{type}}",
-				"variants_changed": "Atur varian ransel!"
-			}
-		}
-	},
-	"banner": {
-		"config": {
-			"description": "Mengatur spanduk bot.",
+			"description": "Mengganti gaya aksesori punggung bot.",
 			"usage": {
-				"query": {
-					"name": "Nama atau ID spanduk",
-					"description": "Nama atau ID dari spanduk untuk ditetapkan."
-				},
-				"color": {
-					"name": "Nama warna atau ID",
-					"description": "Nama atau id warna yang akan diatur."
+				"variants": {
+					"name": "Gaya",
+					"description": "Nomor setiap gaya yang ingin dipakai, dipisahkan spasi."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "Banner {{item}} tidak ditemukan!",
-				"color_not_found": "Warna {{item}} tidak ditemukan!",
-				"banner_changed": "Atur spanduk ke {{name}}! ({{id}})"
+				"backpack_not_found": "Bot tidak memakai aksesori punggung.",
+				"invalid_backpack": "Aksesori punggung bot tidak dikenali.",
+				"variants_not_found": "Gaya aksesori punggung bot tidak bisa diganti.",
+				"variants_select": "Pilih gaya untuk {{type}}:",
+				"changed": "Gaya aksesori punggung diganti!"
+			}
+		}
+	},
+	"banner": {
+		"config": {
+			"description": "Mengganti panji bot dan warnanya.",
+			"usage": {
+				"query": {
+					"name": "Nama atau ID panji",
+					"description": "Nama atau ID panji yang ingin dipakai."
+				},
+				"color": {
+					"name": "Nama atau ID warna",
+					"description": "Nama atau ID warna yang ingin dipakai."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"banner_not_found": "Tidak ada panji yang cocok dengan \"{{item}}\".",
+				"color_not_found": "Tidak ada warna yang cocok dengan \"{{item}}\".",
+				"banner_changed": "Panji diganti ke {{name}}! ({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "Menghapus ransel bot."
+			"description": "Melepas aksesori punggung bot."
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "Backpack yang dibersihkan!"
+				"backpack_cleared": "Aksesori punggung dilepas!"
 			}
 		}
 	},
 	"clear_emote": {
 		"config": {
-			"description": "Menghentikan tarian bot."
+			"description": "Menghentikan emote yang sedang dilakukan bot."
 		},
 		"run": {
 			"msg": {
-				"emote_cleared": "EMOTE CLEARED!"
+				"emote_cleared": "Emote dihentikan!"
 			}
 		}
 	},
 	"clear_shoes": {
 		"config": {
-			"description": "Menghapus sepatu bot."
+			"description": "Melepas sepatu bot."
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "Sepatu yang dibersihkan!"
+				"shoes_cleared": "Sepatu dilepas!"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "Melepas sidekick bot."
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "Sidekick dilepas!"
 			}
 		}
 	},
 	"copy": {
 		"config": {
-			"description": "Salin kosmetik pengguna atau salin kosmetik kepada Anda jika tidak menentukan argumen.",
+			"description": "Menyalin kosmetik yang dipakai anggota party. Kosongkan nama untuk menyalin milik Anda.",
 			"usage": {
 				"filter": {
-					"name": "Menyaring",
+					"name": "Filter",
 					"options": {
 						"all": "Semua",
-						"outfit": "Pakaian",
-						"backpack": "Ransel",
+						"outfit": "Outfit",
+						"backpack": "Aksesori punggung",
 						"emoji": "Emoji",
 						"emote": "Emote",
 						"pickaxe": "Beliung",
 						"shoes": "Sepatu",
 						"sidekick": "Sidekick"
 					},
-					"description": "Filter untuk diatur saat menyalin kosmetik."
+					"description": "Yang ingin disalin."
 				},
 				"query": {
-					"name": "Nama Anggota atau ID",
-					"description": "Nama atau ID anggota untuk menyalin kosmetik."
+					"name": "Nama atau ID anggota party",
+					"description": "Anggota party yang ingin disalin."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Menemukan banyak anggota:",
-				"member_not_found": "Anggota {{member}} tidak ditemukan!",
-				"member_not_at_party": "Anda bukan anggota partai saya.",
-				"member_copied": "Disalin {{member}}{{filter}}!",
-				"filter": "dengan filter {{filter}}"
+				"members_found": "Beberapa anggota party cocok. Pilih satu:",
+				"member_not_found": "Tidak ada anggota party yang cocok dengan \"{{member}}\".",
+				"member_not_at_party": "Anda tidak ada di party saya.",
+				"member_copied": "{{member}} disalin! {{filter}}",
+				"filter": "(filter: {{filter}})"
 			}
 		}
 	},
 	"cosmetic": {
 		"config": {
-			"description": "Mengatur kosmetik bot.",
+			"description": "Memakai kosmetik apa pun: outfit, emote, aksesori punggung, beliung, dan lainnya.",
 			"usage": {
 				"query": {
 					"name": "Nama atau ID kosmetik",
-					"description": "Nama atau ID kosmetik untuk diatur."
+					"description": "Nama atau ID kosmetik yang ingin dipakai."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Cosmetic {{query}} tidak ditemukan!",
-				"cosmetic_changed": "Atur {{type}} ke {{name}}! ({{id}})"
+				"cosmetic_not_found": "Tidak ada kosmetik yang cocok dengan \"{{query}}\".",
+				"cosmetic_changed": "{{type}} diganti ke {{name}}! ({{id}})",
+				"instrument_select": "Pilih instrumen untuk {{name}}:",
+				"instrument_not_found": "Tidak ada instrumen yang cocok dengan \"{{query}}\"."
 			}
 		}
 	},
 	"cosmetic_info": {
 		"config": {
-			"description": "Menunjukkan info tentang kosmetik.",
+			"description": "Menampilkan ID, jenis, dan jumlah gaya sebuah kosmetik.",
 			"usage": {
 				"query": {
 					"name": "Nama atau ID kosmetik",
-					"description": "Nama atau ID kosmetik untuk diatur."
+					"description": "Nama atau ID kosmetik yang dicari."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Cosmetic {{query}} tidak ditemukan!"
+				"cosmetic_not_found": "Tidak ada kosmetik yang cocok dengan \"{{query}}\"."
 			}
 		}
 	},
 	"emoji": {
 		"config": {
-			"description": "Mengatur emoji bot.",
+			"description": "Mengganti emoji bot.",
 			"usage": {
 				"query": {
-					"name": "Nama atau id emoji",
-					"description": "Nama atau ID emoji untuk ditetapkan."
+					"name": "Nama atau ID emoji",
+					"description": "Nama atau ID emoji yang ingin dipakai."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emoji_not_found": "Emoji {{query}} tidak ditemukan!",
-				"emoji_changed": "Atur emoji ke {{name}}! ({{id}})"
+				"emoji_not_found": "Tidak ada emoji yang cocok dengan \"{{query}}\".",
+				"emoji_changed": "Emoji diganti ke {{name}}! ({{id}})"
 			}
 		}
 	},
 	"emote": {
 		"config": {
-			"description": "Mengatur emote bot.",
+			"description": "Mengganti emote bot.",
 			"usage": {
 				"query": {
-					"name": "Nama atau id emote",
-					"description": "Nama atau ID emote yang akan ditetapkan."
+					"name": "Nama atau ID emote",
+					"description": "Nama atau ID emote yang ingin dipakai."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emote_not_found": "Emote {{query}} tidak ditemukan!",
-				"emote_changed": "Atur emoji emote ke {{name}}! ({{id}})"
+				"emote_not_found": "Tidak ada emote yang cocok dengan \"{{query}}\".",
+				"emote_changed": "Emote diganti ke {{name}}! ({{id}})"
 			}
 		}
 	},
 	"mimic": {
 		"config": {
-			"description": "Melakukan hal yang sama dengan pengguna atau sama seperti Anda jika tidak menentukan argumen. Gunakan \"stop\" untuk menghentikan perintah.",
+			"description": "Terus menyalin anggota party setiap kali kosmetiknya berganti. Kosongkan nama untuk menyalin Anda. Pakai \"stop\" untuk mengakhiri.",
 			"usage": {
 				"filter": {
-					"name": "Menyaring",
+					"name": "Filter",
 					"options": {
 						"all": "Semua",
-						"changes": "Perubahan",
-						"outfits": "Pakaian",
-						"backpacks": "Ransel",
+						"changes": "Hanya perubahan baru",
+						"outfits": "Outfit",
+						"backpacks": "Aksesori punggung",
 						"emojis": "Emoji",
-						"emotes": "Emotes",
-						"pickaxes": "Pickaxes",
+						"emotes": "Emote",
+						"pickaxes": "Beliung",
 						"shoes": "Sepatu",
 						"sidekicks": "Sidekick"
 					},
-					"description": "Filter untuk diatur saat meniru kosmetik."
+					"description": "Yang ingin disalin."
 				},
 				"query": {
-					"name": "Nama Anggota atau ID",
-					"description": "Nama atau ID anggota untuk meniru kosmetik."
+					"name": "Nama atau ID anggota party",
+					"description": "Anggota party yang ingin ditiru."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Menemukan banyak anggota:",
-				"member_not_found": "Anggota {{query}} tidak ditemukan!",
-				"member_not_at_party": "Anda bukan anggota partai saya.",
-				"mimic_enabled": "Diaktifkan mimic untuk {{member}} {{filter}}!",
-				"filter": "dengan filter {{filter}}"
+				"members_found": "Beberapa anggota party cocok. Pilih satu:",
+				"member_not_found": "Tidak ada anggota party yang cocok dengan \"{{query}}\".",
+				"member_not_at_party": "Anda tidak ada di party saya.",
+				"mimic_enabled": "Sekarang meniru {{member}}! {{filter}}",
+				"filter": "(filter: {{filter}})"
 			}
 		}
 	},
 	"new_items": {
 		"config": {
-			"description": "Menampilkan kosmetik terbaru yang ditambahkan ke game, filter opsional dapat ditambahkan dan Anda dapat berhenti dengan perintah \"stop\".",
+			"description": "Menampilkan kosmetik terbaru pada bot, satu per satu. Pakai \"stop\" untuk mengakhiri.",
 			"usage": {
 				"filter": {
-					"name": "Menyaring",
+					"name": "Filter",
 					"options": {
-						"outfits": "Pakaian",
-						"backpacks": "Ransel",
+						"outfits": "Outfit",
+						"backpacks": "Aksesori punggung",
 						"emojis": "Emoji",
-						"emotes": "Emotes",
-						"pickaxes": "Pickaxes",
+						"emotes": "Emote",
+						"pickaxes": "Beliung",
 						"shoes": "Sepatu"
 					},
-					"description": "Filter yang akan diatur dengan menampilkan item."
+					"description": "Tampilkan satu jenis kosmetik saja."
 				},
 				"random_order": {
-					"name": "Pesanan acak",
-					"description": "Gunakan pesanan acak alih -alih memesan dengan yang terbaru terlebih dahulu.",
+					"name": "Urutan acak",
+					"description": "Tampilkan kosmetik dengan urutan acak.",
 					"options": {
 						"yes": "Ya",
-						"no": "TIDAK"
+						"no": "Tidak"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"type_error": "Jika Anda menginginkan filter, pastikan hanya valid, hanya pakaian, ransel, emoji, emotes, pickx atau sepatu.",
-				"cosmetic_fetch_error": "Tidak dapat mengambil kosmetik baru -baru ini menambahkan.",
-				"already_showing": "Kosmetik sudah ditampilkan, pertama -tama harus dihentikan dengan perintah \"stop\".",
-				"showing_cosmetics": "Mengatur semua item yang baru ditambahkan ... {{filter}}",
-				"filter": "(difilter oleh {{filter}})",
-				"ended": "Selesai menunjukkan semua item yang baru ditambahkan ..."
+				"type_error": "Filter itu tidak ada. Pakai outfits, backpacks, emojis, emotes, pickaxes, atau shoes.",
+				"cosmetic_fetch_error": "Kosmetik tidak bisa dimuat. Coba lagi nanti.",
+				"already_showing": "Saya sudah menampilkan kosmetik. Pakai \"stop\" dulu.",
+				"showing_cosmetics": "Menampilkan kosmetik terbaru... {{filter}}",
+				"filter": "(hanya {{filter}})",
+				"ended": "Selesai! Itu yang terakhir."
 			}
 		}
 	},
 	"outfit": {
 		"config": {
-			"description": "Mengatur pakaian bot.",
+			"description": "Mengganti outfit bot.",
 			"usage": {
 				"query": {
-					"name": "Nama pakaian atau id",
-					"description": "Nama atau ID pakaian yang akan ditetapkan."
+					"name": "Nama atau ID outfit",
+					"description": "Nama atau ID outfit yang ingin dipakai."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "Outfit {{query}} tidak ditemukan!",
-				"outfit_changed": "Atur pakaian ke {{name}}! ({{id}})"
+				"outfit_not_found": "Tidak ada outfit yang cocok dengan \"{{query}}\".",
+				"outfit_changed": "Outfit diganti ke {{name}}! ({{id}})"
 			}
 		}
 	},
 	"outfit_variants": {
 		"config": {
-			"description": "Menetapkan varian pakaian."
+			"description": "Mengganti gaya outfit bot.",
+			"usage": {
+				"variants": {
+					"name": "Gaya",
+					"description": "Nomor setiap gaya yang ingin dipakai, dipisahkan spasi."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "Bot tidak memiliki pakaian!",
-				"invalid_outfit": "Pakaian tidak valid!",
-				"variants_not_found": "Pakaian ini tidak memiliki varian!",
-				"variants_select": "Kirim varian yang ingin Anda pilih untuk {{type}}",
-				"changed": "Atur varian pakaian!"
+				"outfit_not_found": "Bot tidak memakai outfit.",
+				"invalid_outfit": "Outfit bot tidak dikenali.",
+				"variants_not_found": "Gaya outfit bot tidak bisa diganti.",
+				"variants_select": "Pilih gaya untuk {{type}}:",
+				"changed": "Gaya outfit diganti!"
 			}
 		}
 	},
 	"perfect_timing": {
 		"config": {
-			"description": "Menetapkan kosmetik bot yang disinkronkan.",
+			"description": "Memakai kosmetik pada saat yang tepat (setiap 5 detik), agar beberapa bot bisa melakukannya bersamaan.",
 			"usage": {
 				"query": {
 					"name": "Nama atau ID kosmetik",
-					"description": "Nama atau ID kosmetik untuk diatur."
+					"description": "Nama atau ID kosmetik yang ingin dipakai."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Cosmetic {{query}} tidak ditemukan!",
-				"perfect_timing_success": "Sinkronisasi untuk melakukan waktu yang tepat ...",
-				"perfect_timing_done": "Menyinkronkan {{value}} ke {{name}}! ({{id}})"
+				"cosmetic_not_found": "Tidak ada kosmetik yang cocok dengan \"{{query}}\".",
+				"perfect_timing_success": "Menunggu saat yang tepat...",
+				"perfect_timing_done": "Dilakukan bersamaan: {{name}}! ({{id}})"
 			}
 		}
 	},
 	"pickaxe": {
 		"config": {
-			"description": "Mengatur Pickaxe Bot.",
+			"description": "Mengganti beliung bot.",
 			"usage": {
 				"query": {
-					"name": "Nama atau ID Pickaxe",
-					"description": "Nama atau ID dari Pickaxe yang akan ditetapkan."
+					"name": "Nama atau ID beliung",
+					"description": "Nama atau ID beliung yang ingin dipakai."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Pickaxe {{query}} tidak ditemukan!",
-				"pickaxe_changed": "Atur pickaxe ke {{name}}! ({{id}})"
+				"pickaxe_not_found": "Tidak ada beliung yang cocok dengan \"{{query}}\".",
+				"pickaxe_changed": "Beliung diganti ke {{name}}! ({{id}})"
 			}
 		}
 	},
 	"pickaxe_variants": {
 		"config": {
-			"description": "Menetapkan varian Pickaxe."
+			"description": "Mengganti gaya beliung bot.",
+			"usage": {
+				"variants": {
+					"name": "Gaya",
+					"description": "Nomor setiap gaya yang ingin dipakai, dipisahkan spasi."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Bot tidak memiliki pickxe!",
-				"invalid_pickaxe": "Pickxe tidak valid!",
-				"variants_not_found": "Pickaxe ini tidak memiliki varian!",
-				"variants_select": "Kirim varian yang ingin Anda pilih untuk {{type}}",
-				"changed": "Atur varian Pickaxe!"
+				"pickaxe_not_found": "Bot tidak memakai beliung.",
+				"invalid_pickaxe": "Beliung bot tidak dikenali.",
+				"variants_not_found": "Gaya beliung bot tidak bisa diganti.",
+				"variants_select": "Pilih gaya untuk {{type}}:",
+				"changed": "Gaya beliung diganti!"
+			}
+		}
+	},
+	"petcarrier": {
+		"config": {
+			"description": "Mengganti tas hewan peliharaan bot.",
+			"usage": {
+				"query": {
+					"name": "Nama atau ID tas hewan peliharaan",
+					"description": "Nama atau ID tas hewan peliharaan yang ingin dipakai."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"petcarrier_not_found": "Tidak ada tas hewan peliharaan yang cocok dengan \"{{query}}\".",
+				"petcarrier_changed": "Tas hewan peliharaan diganti ke {{name}}! ({{id}})"
 			}
 		}
 	},
 	"preset": {
 		"config": {
-			"description": "Menetapkan preset bot. Gunakan \"none\" untuk menghilangkan kosmetik.",
+			"description": "Memakai satu set kosmetik lengkap sekaligus. Tulis \"none\" untuk yang tidak diinginkan.",
 			"usage": {
 				"outfit": {
-					"name": "ID pakaian",
-					"description": "ID pakaian."
+					"name": "ID outfit",
+					"description": "ID outfit yang ingin dipakai, atau \"none\"."
 				},
 				"backpack": {
-					"name": "ID ransel",
-					"description": "ID ransel."
+					"name": "ID aksesori punggung",
+					"description": "ID aksesori punggung yang ingin dipakai, atau \"none\"."
 				},
 				"pickaxe": {
-					"name": "ID Pickaxe",
-					"description": "ID Pickaxe."
+					"name": "ID beliung",
+					"description": "ID beliung yang ingin dipakai, atau \"none\"."
 				},
 				"emote": {
 					"name": "ID emote",
-					"description": "ID emote."
+					"description": "ID emote yang ingin dipakai, atau \"none\"."
 				},
 				"shoes": {
 					"name": "ID sepatu",
-					"description": "ID sepatu."
+					"description": "ID sepatu yang ingin dipakai, atau \"none\"."
 				},
 				"sidekick": {
-					"name": "ID Sidekick",
-					"description": "ID sidekick."
+					"name": "ID sidekick",
+					"description": "ID sidekick yang ingin dipakai, atau \"none\"."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"preset_changed": "Atur preset!"
+				"preset_changed": "Set diterapkan!"
 			}
 		}
 	},
 	"shoes": {
 		"config": {
-			"description": "Mengatur sepatu bot.",
+			"description": "Mengganti sepatu bot.",
 			"usage": {
 				"query": {
-					"name": "Nama sepatu atau id",
-					"description": "Nama atau ID sepatu yang akan diatur."
+					"name": "Nama atau ID sepatu",
+					"description": "Nama atau ID sepatu yang ingin dipakai."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "Sepatu {{query}} tidak ditemukan!",
-				"shoes_changed": "Atur sepatu ke {{name}}! ({{id}})"
+				"shoes_not_found": "Tidak ada sepatu yang cocok dengan \"{{query}}\".",
+				"shoes_changed": "Sepatu diganti ke {{name}}! ({{id}})"
 			}
 		}
 	},
 	"shoe_variants": {
 		"config": {
-			"description": "Mengatur varian sepatu."
+			"description": "Mengganti gaya sepatu bot.",
+			"usage": {
+				"variants": {
+					"name": "Gaya",
+					"description": "Nomor setiap gaya yang ingin dipakai, dipisahkan spasi."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "Bot tidak memiliki sepatu!",
-				"invalid_shoes": "Sepatu tidak valid!",
-				"variants_not_found": "Sepatu ini tidak memiliki varian!",
-				"variants_select": "Kirim varian yang ingin Anda pilih untuk {{type}}",
-				"changed": "Atur varian sepatu!"
+				"shoes_not_found": "Bot tidak memakai sepatu.",
+				"invalid_shoes": "Sepatu bot tidak dikenali.",
+				"variants_not_found": "Gaya sepatu bot tidak bisa diganti.",
+				"variants_select": "Pilih gaya untuk {{type}}:",
+				"changed": "Gaya sepatu diganti!"
 			}
 		}
 	},
 	"shop_items": {
 		"config": {
-			"description": "Menampilkan kosmetik dari toko item, filter opsional dapat ditambahkan dan Anda dapat berhenti dengan perintah \"stop\".",
+			"description": "Menampilkan toko item hari ini pada bot, satu per satu. Pakai \"stop\" untuk mengakhiri.",
 			"usage": {
 				"filter": {
-					"name": "Menyaring",
+					"name": "Filter",
 					"options": {
-						"outfits": "Pakaian",
-						"backpacks": "Ransel",
+						"outfits": "Outfit",
+						"backpacks": "Aksesori punggung",
 						"emojis": "Emoji",
-						"emotes": "Emotes",
-						"pickaxes": "Pickaxes",
+						"emotes": "Emote",
+						"pickaxes": "Beliung",
 						"shoes": "Sepatu"
 					},
-					"description": "Filter yang akan diatur dengan menampilkan item."
+					"description": "Tampilkan satu jenis kosmetik saja."
 				},
 				"random_order": {
-					"name": "Pesanan acak",
-					"description": "Gunakan pesanan acak alih -alih memesan dengan yang terbaru terlebih dahulu.",
+					"name": "Urutan acak",
+					"description": "Tampilkan kosmetik dengan urutan acak.",
 					"options": {
 						"yes": "Ya",
-						"no": "TIDAK"
+						"no": "Tidak"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "Jika Anda menginginkan filter, pastikan hanya valid, hanya pakaian, ransel, emoji, emotes, pickx atau sepatu.",
-				"fetch_failed": "Tidak dapat mengambil barang -barang toko.",
-				"already_displaying": "Kosmetik sudah ditampilkan, pertama -tama harus dihentikan dengan perintah \"stop\".",
-				"showing_items": "Mengatur semua item di toko ... {{filter}}",
-				"filter": "(difilter oleh {{query}})",
-				"ended": "Saya telah selesai menampilkan semua item di toko ..."
+				"invalid_type": "Filter itu tidak ada. Pakai outfits, backpacks, emojis, emotes, pickaxes, atau shoes.",
+				"fetch_failed": "Kosmetik tidak bisa dimuat. Coba lagi nanti.",
+				"already_displaying": "Saya sudah menampilkan kosmetik. Pakai \"stop\" dulu.",
+				"showing_items": "Menampilkan toko item hari ini... {{filter}}",
+				"filter": "(dengan filter)",
+				"ended": "Selesai! Itu yang terakhir."
+			}
+		}
+	},
+	"track": {
+		"config": {
+			"description": "Mengganti lagu bot.",
+			"usage": {
+				"query": {
+					"name": "Nama atau ID lagu",
+					"description": "Nama atau ID lagu yang ingin dipakai."
+				},
+				"instrument": {
+					"name": "Instrumen",
+					"description": "Bagian yang dimainkan: Drum, Vox, Bass, atau Lead."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"track_not_found": "Tidak ada lagu yang cocok dengan \"{{query}}\".",
+				"track_changed": "Lagu diganti ke {{name}} ({{instrument}})! ({{id}})",
+				"instrument_select": "Pilih instrumen untuk {{name}}:",
+				"instrument_not_found": "Tidak ada instrumen yang cocok dengan \"{{query}}\"."
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "Mengganti sidekick bot.",
+			"usage": {
+				"query": {
+					"name": "Nama atau ID sidekick",
+					"description": "Nama atau ID sidekick yang ingin dipakai."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "Tidak ada sidekick yang cocok dengan \"{{query}}\".",
+				"sidekick_changed": "Sidekick diganti ke {{name}}! ({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "Mengganti gaya sidekick bot.",
+			"usage": {
+				"variants": {
+					"name": "Gaya",
+					"description": "Nomor setiap gaya yang ingin dipakai, dipisahkan spasi."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "Bot tidak memakai sidekick.",
+				"invalid_sidekick": "Sidekick bot tidak dikenali.",
+				"variants_not_found": "Gaya sidekick bot tidak bisa diganti.",
+				"variants_select": "Pilih gaya untuk {{type}}:",
+				"changed": "Gaya sidekick diganti!"
 			}
 		}
 	},
 	"stop": {
 		"config": {
-			"description": "Berhenti operasi yang tertunda."
+			"description": "Menghentikan yang sedang dilakukan bot: menampilkan kosmetik, meniru seseorang, atau emote."
 		},
 		"run": {
 			"msg": {
-				"stopped_items": "Berhenti menunjukkan barang!",
-				"stopped_mimic": "Berhenti Mimic!",
-				"stopped_emote": "Berhenti emote!",
-				"nothing_to_stop": "Tidak ada yang bisa berhenti!"
+				"stopped_items": "Berhenti menampilkan kosmetik!",
+				"stopped_mimic": "Berhenti meniru!",
+				"stopped_emote": "Emote dihentikan!",
+				"nothing_to_stop": "Tidak ada yang perlu dihentikan."
 			}
 		}
 	},
 	"accept_all_friends": {
 		"config": {
-			"description": "Menerima semua teman bot yang tertunda."
+			"description": "Menerima semua permintaan pertemanan yang masuk ke bot."
 		},
 		"run": {
 			"msg": {
-				"accepting_friends": "Menerima semua teman yang tertunda!",
-				"accepted_friends": "Diterima {{count}} Friends!"
+				"accepting_friends": "Menerima semua permintaan pertemanan...",
+				"accepted_friends": "Permintaan pertemanan diterima: {{count}}"
 			}
 		}
 	},
 	"accept_friend": {
 		"config": {
-			"description": "Menerima permintaan pertemanan.",
+			"description": "Menerima permintaan pertemanan yang masuk ke bot.",
 			"usage": {
 				"query": {
-					"name": "Nama atau ID teman yang tertunda",
-					"description": "Nama atau ID teman yang tertunda untuk menerima."
+					"name": "Nama pengguna atau ID",
+					"description": "Pengguna yang mengirim permintaan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"friends_not_found": "Teman {{query}} tidak ditemukan!",
-				"self_request": "Permintaan pertemanan yang tertunda adalah milik saya!",
-				"error": "Teman yang tertunda tidak diterima!",
-				"request_accepted": "Teman tertunda {{name}} berhasil diterima!"
+				"multiple_friends_found": "Beberapa pengguna cocok. Pilih satu:",
+				"friends_not_found": "Tidak ada permintaan pertemanan dari \"{{query}}\".",
+				"self_request": "Permintaan itu saya yang kirim, jadi orang itu yang harus menerimanya.",
+				"error": "Permintaan pertemanan tidak bisa diterima.",
+				"request_accepted": "{{name}} dan saya sekarang berteman!"
 			}
 		}
 	},
 	"add_friend": {
 		"config": {
-			"description": "Kirim permintaan pertemanan ke pengguna atau terima permintaan pertemanan.",
+			"description": "Mengirim permintaan pertemanan ke pengguna, atau menerima permintaannya.",
 			"usage": {
 				"query": {
 					"name": "Nama pengguna atau ID",
-					"description": "Nama atau ID pengguna untuk ditambahkan."
+					"description": "Pengguna yang ingin ditambahkan sebagai teman."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"friends_not_found": "Teman {{query}} tidak ditemukan!",
-				"already_friends": "Sudah menjadi teman!",
-				"error": "Tidak dapat menambahkan pengguna!",
-				"request_sent": "Permintaan pertemanan dikirim ke {{name}}"
+				"multiple_friends_found": "Beberapa pengguna cocok. Pilih satu:",
+				"friends_not_found": "Tidak ada pengguna yang cocok dengan \"{{query}}\".",
+				"already_friends": "Kita sudah berteman!",
+				"error": "Pengguna itu tidak bisa ditambahkan.",
+				"request_sent": "Permintaan pertemanan dikirim ke {{name}}!"
 			}
 		}
 	},
@@ -564,160 +687,160 @@
 			"usage": {
 				"query": {
 					"name": "Nama pengguna atau ID",
-					"description": "Nama atau ID pengguna untuk memblokir."
+					"description": "Pengguna yang ingin diblokir."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Menemukan banyak pengguna:",
-				"user_not_found": "Pengguna {{query}} tidak ditemukan!",
-				"error": "Tidak dapat memblokir {{name}}!",
-				"user_blocked": "Pengguna {{name}} berhasil diblokir!"
+				"multiple_users_found": "Beberapa pengguna cocok. Pilih satu:",
+				"user_not_found": "Tidak ada pengguna yang cocok dengan \"{{query}}\".",
+				"error": "{{name}} tidak bisa diblokir.",
+				"user_blocked": "{{name}} sekarang diblokir."
 			}
 		}
 	},
 	"decline_all_friends": {
 		"config": {
-			"description": "Menolak semua teman bot yang tertunda."
+			"description": "Menolak semua permintaan pertemanan yang masuk ke bot dan membatalkan yang dikirimnya."
 		},
 		"run": {
 			"msg": {
-				"declining_friends": "Menolak semua teman yang tertunda!",
-				"declined_friends": "Ditolak {{count}} teman!"
+				"declining_friends": "Menghapus semua permintaan pertemanan...",
+				"declined_friends": "Permintaan pertemanan dihapus: {{count}}"
 			}
 		}
 	},
 	"decline_friend": {
 		"config": {
-			"description": "Menolak atau membatalkan permintaan pertemanan.",
+			"description": "Menolak permintaan pertemanan, atau membatalkan yang dikirim bot.",
 			"usage": {
 				"query": {
-					"name": "Nama atau ID teman yang tertunda",
-					"description": "Nama atau ID teman yang tertunda untuk menolak atau membatalkan."
+					"name": "Nama pengguna atau ID",
+					"description": "Pengguna yang permintaannya ingin ditolak atau dibatalkan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"friends_not_found": "Teman {{query}} tidak ditemukan!",
-				"error": "Teman yang tertunda tidak dihapus!",
-				"request_sent": "Teman tertunda {{name}} berhasil dihapus!"
+				"multiple_friends_found": "Beberapa pengguna cocok. Pilih satu:",
+				"friends_not_found": "Tidak ada permintaan pertemanan dari \"{{query}}\".",
+				"error": "Permintaan pertemanan tidak bisa dihapus.",
+				"request_sent": "Permintaan pertemanan dengan {{name}} dihapus."
 			}
 		}
 	},
 	"friend_count": {
 		"config": {
-			"description": "Menunjukkan jumlah teman bot."
+			"description": "Menampilkan jumlah teman, permintaan pertemanan, dan pengguna yang diblokir bot."
 		},
 		"run": {
 			"msg": {
-				"info": "Saya punya {{friends}} friends, {{pending}} tertunda ({{incoming}} masuk, {{outgoing}} outgoing) dan {{blocked}} diblokir!"
+				"info": "Teman: {{friends}}. Permintaan: {{pending}} ({{incoming}} masuk, {{outgoing}} terkirim). Diblokir: {{blocked}}."
 			}
 		}
 	},
 	"invite": {
 		"config": {
-			"description": "Mengundang teman atau Anda ke pesta.",
+			"description": "Mengundang Anda atau teman ke party bot.",
 			"usage": {
 				"query": {
 					"name": "Nama atau ID teman",
-					"description": "Nama atau ID teman yang harus diundang."
+					"description": "Teman yang ingin diundang. Kosongkan untuk mengundang diri sendiri."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"alone": "Di sebuah pesta dengan saya, pengguna untuk mengundang diperlukan.",
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"friends_not_found": "Teman {{query}} tidak ditemukan!",
-				"already_on_party": "{{name}} sudah ada di pesta saya!",
-				"invite_error": "Tidak dapat mengirim undangan ke {{name}}!",
-				"invite_sent": "Undangan Dikirim ke {{name}}!"
+				"alone": "Beri tahu saya teman mana yang ingin diundang.",
+				"multiple_friends_found": "Beberapa teman cocok. Pilih satu:",
+				"friends_not_found": "Tidak ada teman yang cocok dengan \"{{query}}\".",
+				"already_on_party": "{{name}} sudah ada di party saya!",
+				"invite_error": "{{name}} tidak bisa diundang.",
+				"invite_sent": "Undangan dikirim ke {{name}}!"
 			}
 		}
 	},
 	"join": {
 		"config": {
-			"description": "Bergabung dengan pesta Anda atau pesta pengguna.",
+			"description": "Membuat bot bergabung ke party Anda atau teman.",
 			"usage": {
 				"query": {
 					"name": "Nama atau ID teman",
-					"description": "Nama atau ID teman untuk bergabung."
+					"description": "Teman yang ingin diikuti. Kosongkan agar bot bergabung ke Anda."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_param": "Anda harus menjadi teman saya atau menentukan teman!",
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"friend_not_found": "Teman {{query}} tidak ditemukan!",
-				"already_on_party": "Teman sudah di pesta saya!",
-				"party_error": "{{name}} tidak mengadakan pesta!",
-				"join_request_error": "Tidak dapat mengirim permintaan bergabung ke {{name}}!",
+				"invalid_param": "Tambahkan saya sebagai teman dulu, atau beri tahu saya teman mana yang ingin diikuti.",
+				"multiple_friends_found": "Beberapa teman cocok. Pilih satu:",
+				"friend_not_found": "Tidak ada teman yang cocok dengan \"{{query}}\".",
+				"already_on_party": "Kita sudah ada di party yang sama!",
+				"party_error": "{{name}} tidak sedang di party.",
+				"join_request_error": "Permintaan bergabung ke {{name}} tidak bisa dikirim.",
 				"joined": "Bergabung dengan {{name}}!",
-				"join_request_sent": "Bergabunglah dengan permintaan yang dikirim ke {{name}}!"
+				"join_request_sent": "Permintaan bergabung dikirim ke {{name}}!"
 			}
 		}
 	},
 	"promote": {
 		"config": {
-			"description": "Mempromosikan anggota atau membuat Anda pemimpin jika Anda tidak menentukan argumen.",
+			"description": "Memberikan peran ketua party kepada Anda atau anggota lain.",
 			"usage": {
 				"query": {
-					"name": "Nama Anggota atau ID",
-					"description": "Nama atau ID dari Partai untuk naik."
+					"name": "Nama atau ID anggota party",
+					"description": "Anggota yang akan jadi ketua. Kosongkan untuk memilih diri sendiri."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"member_not_found": "Anggota {{query}} tidak ditemukan!",
-				"member_not_at_party": "Anda bukan anggota partai saya.",
-				"member_promoted": "Dipromosikan {{name}}!"
+				"multiple_friends_found": "Beberapa anggota party cocok. Pilih satu:",
+				"member_not_found": "Tidak ada anggota party yang cocok dengan \"{{query}}\".",
+				"member_not_at_party": "Anda tidak ada di party saya.",
+				"member_promoted": "{{name}} sekarang ketua party!",
+				"error": "{{name}} tidak bisa dijadikan ketua."
 			}
 		}
 	},
 	"remove_all_friends": {
 		"config": {
-			"description": "Menghapus semua teman bot. Admin dan pemilik dikecualikan."
+			"description": "Menghapus semua teman bot, kecuali pemilik dan adminnya."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Menghapus semua teman!",
-				"removed_friends": "Dihapus {{count}} teman!"
+				"removing_friends": "Menghapus semua teman...",
+				"removed_friends": "Teman dihapus: {{count}}"
 			}
 		}
 	},
 	"remove_friend": {
 		"config": {
-			"description": "Menghapus teman bot.",
+			"description": "Menghapus salah satu teman bot.",
 			"usage": {
 				"query": {
 					"name": "Nama atau ID teman",
-					"description": "Nama atau ID teman untuk dihapus."
+					"description": "Teman yang ingin dihapus."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"friend_not_found": "Teman {{query}} tidak ditemukan!",
-				"error": "Tidak dapat menghapus {{name}}!",
-				"friend_removed": "Teman {{name}} berhasil dihapus!"
+				"multiple_friends_found": "Beberapa teman cocok. Pilih satu:",
+				"friend_not_found": "Tidak ada teman yang cocok dengan \"{{query}}\".",
+				"error": "{{name}} tidak bisa dihapus.",
+				"friend_removed": "{{name}} dan saya tidak berteman lagi."
 			}
 		}
 	},
 	"unblock_all_users": {
 		"config": {
-			"description": "Buka blokir semua pengguna bot yang diblokir."
+			"description": "Membuka blokir semua orang yang diblokir bot."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Membatalkan blokir semua pengguna yang diblokir!",
-				"removed_friends": "Unblocked {{count}} pengguna yang diblokir!"
+				"unblocking_friends": "Membuka blokir pengguna... {{count}}"
 			}
 		}
 	},
@@ -727,596 +850,1754 @@
 			"usage": {
 				"query": {
 					"name": "Nama pengguna atau ID",
-					"description": "Nama atau ID pengguna untuk membuka blokir."
+					"description": "Pengguna yang ingin dibuka blokirnya."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Menemukan banyak pengguna:",
-				"user_not_found": "Pengguna {{query}} tidak ditemukan!",
-				"error": "Tidak dapat membuka blokir {{name}}!",
-				"user_unblocked": "Pengguna {{name}} Unlocked berhasil!"
+				"multiple_users_found": "Beberapa pengguna cocok. Pilih satu:",
+				"user_not_found": "Tidak ada pengguna yang cocok dengan \"{{query}}\".",
+				"error": "Blokir {{name}} tidak bisa dibuka.",
+				"user_unblocked": "{{name}} tidak diblokir lagi."
 			}
 		}
 	},
 	"user_info": {
 		"config": {
-			"description": "Menunjukkan informasi dari pengguna tertentu.",
+			"description": "Menampilkan ID Epic Games pengguna dan akun yang terhubung.",
 			"usage": {
 				"query": {
 					"name": "Nama pengguna atau ID",
-					"description": "Nama atau ID pengguna."
+					"description": "Pengguna yang dicari. Kosongkan untuk melihat data Anda."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Menemukan banyak pengguna:",
-				"user_not_found": "Pengguna {{query}} tidak ditemukan!"
+				"multiple_users_found": "Beberapa pengguna cocok. Pilih satu:",
+				"user_not_found": "Tidak ada pengguna yang cocok dengan \"{{query}}\"."
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "Hanya tnfangel yang memiliki akses ke perintah ini."
+				"unauthorized_error": "Hanya tnfAngel yang bisa memakai perintah ini."
 			}
 		}
 	},
 	"help": {
 		"config": {
-			"description": "Menampilkan Panel Bantuan dan Perintah.",
+			"description": "Menampilkan semua perintah, atau cara memakai salah satunya.",
 			"usage": {
 				"query": {
-					"name": "Nama atau id perintah",
-					"description": "Nama atau ID perintah untuk mendapatkan bantuan terperinci."
+					"name": "Perintah",
+					"description": "Perintah yang ingin Anda pelajari."
 				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "Mengirim pesan ke pesta.",
+			"description": "Mengirim pesan ke chat party.",
 			"usage": {
 				"message": {
 					"name": "Pesan",
-					"description": "Pesan yang akan dikirim ke pesta."
+					"description": "Pesan yang ingin dikirim."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Mengirim pesan ke pesta"
+				"success": "Pesan terkirim!"
 			}
 		}
 	},
 	"ping": {
 		"config": {
-			"description": "Menunjukkan latensi bot."
+			"description": "Menampilkan berapa lama bot merespons."
 		},
 		"run": {
 			"msg": {
-				"measuring": "Ukur...",
-				"info": "Pong! {{time}} ms"
+				"measuring": "Mengukur...",
+				"info": "Pong! {{time}}ms"
 			}
 		}
 	},
 	"prev": {
 		"config": {
-			"description": "Mengeksekusi perintah sebelumnya."
+			"description": "Mengulangi perintah terakhir."
 		},
 		"run": {
 			"msg": {
-				"not_found": "Perintah sebelumnya belum dieksekusi!"
+				"not_found": "Tidak ada perintah sebelumnya untuk diulangi."
 			}
 		}
 	},
 	"restart_bot": {
 		"config": {
-			"description": "Mulai ulang bot saat ini."
+			"description": "Memulai ulang bot ini."
 		},
 		"run": {
 			"msg": {
-				"success": "Bot sedang restart sekarang!"
+				"success": "Memulai ulang bot..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "Memulai kembali kategori saat ini."
+			"description": "Memulai ulang semua bot di kategori bot ini."
 		},
 		"run": {
 			"msg": {
-				"success": "Kategori ini sedang restart sekarang!"
+				"success": "Memulai ulang kategori...",
+				"error": "Kategori tidak bisa dimulai ulang dari sini."
 			}
 		}
 	},
 	"restart_shard": {
 		"config": {
-			"description": "Mulai ulang pecahan saat ini."
+			"description": "Memulai ulang shard bot ini, yaitu kumpulan bot yang berjalan bersama."
 		},
 		"run": {
 			"msg": {
-				"success": "Shard sedang restart sekarang!",
-				"error": "Maaf, bot ini tidak berjalan di dalam pecahan."
+				"success": "Memulai ulang shard...",
+				"error": "Bot ini tidak berjalan di dalam shard."
 			}
 		}
 	},
 	"send": {
 		"config": {
-			"description": "Mengirim perintah ke bot tertentu.",
+			"description": "Menjalankan perintah di bot Anda yang lain.",
 			"usage": {
 				"bot": {
-					"name": "Bot ID",
-					"description": "ID bot untuk mengirim perintah."
+					"name": "ID bot",
+					"description": "ID bot yang akan menjalankannya."
 				},
 				"command": {
-					"name": "Memerintah",
-					"description": "Perintah yang akan dieksekusi di bot."
+					"name": "Perintah",
+					"description": "Perintah yang ingin dijalankan."
 				},
 				"args": {
 					"name": "Argumen",
-					"description": "Argumen perintah diperlukan."
+					"description": "Yang Anda ketik setelah perintah, jika diperlukan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Mengirim perintah ke bot {{user}}"
+				"sending_command": "Mengirim perintah ke bot {{user}}..."
 			}
 		}
 	},
 	"send_all": {
 		"config": {
-			"description": "Mengirimkan perintah ke semua bot.",
+			"description": "Menjalankan perintah di semua bot Anda.",
 			"usage": {
 				"command": {
-					"name": "Memerintah",
-					"description": "Perintah yang akan dieksekusi di bot."
+					"name": "Perintah",
+					"description": "Perintah yang ingin dijalankan."
 				},
 				"args": {
 					"name": "Argumen",
-					"description": "Argumen perintah diperlukan."
+					"description": "Yang Anda ketik setelah perintah, jika diperlukan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Mengirim perintah ke semua bot ..."
+				"sending_command": "Mengirim perintah ke semua bot Anda..."
 			}
 		}
 	},
 	"send_category": {
 		"config": {
-			"description": "Mengirimkan perintah ke kategori bot.",
+			"description": "Menjalankan perintah di semua bot dalam kategori bot ini.",
 			"usage": {
 				"command": {
-					"name": "Memerintah",
-					"description": "Perintah yang akan dieksekusi di bot."
+					"name": "Perintah",
+					"description": "Perintah yang ingin dijalankan."
 				},
 				"args": {
 					"name": "Argumen",
-					"description": "Argumen perintah diperlukan."
+					"description": "Yang Anda ketik setelah perintah, jika diperlukan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Mengirim perintah ke semua bot di beling saya ...",
-				"error": "Maaf, bot ini tidak berjalan di dalam kategori."
+				"sending_command": "Mengirim perintah ke semua bot di kategori saya...",
+				"error": "Bot ini tidak ada di kategori mana pun."
 			}
 		}
 	},
 	"send_number": {
 		"config": {
-			"description": "Mengirimkan perintah ke sejumlah bot.",
+			"description": "Menjalankan perintah di sejumlah bot Anda, sebanyak yang Anda pilih.",
 			"usage": {
 				"number": {
 					"name": "Jumlah bot",
-					"description": "Jumlah bot untuk mengirim perintah."
+					"description": "Berapa bot yang akan menjalankannya."
 				},
 				"command": {
-					"name": "Memerintah",
-					"description": "Perintah yang akan dieksekusi di bot."
+					"name": "Perintah",
+					"description": "Perintah yang ingin dijalankan."
 				},
 				"args": {
 					"name": "Argumen",
-					"description": "Argumen perintah diperlukan."
+					"description": "Yang Anda ketik setelah perintah, jika diperlukan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"count_negative": "Jumlahnya harus lebih besar dari 0!",
-				"sending_command": "Mengirim perintah ke {{number}} bot ..."
+				"count_negative": "Jumlahnya harus minimal 1.",
+				"sending_command": "Mengirim perintah ke bot Anda... ({{number}})"
 			}
 		}
 	},
 	"send_party": {
 		"config": {
-			"description": "Mengirimkan perintah ke semua bot yang berbagi pihak yang sama.",
+			"description": "Menjalankan perintah di semua bot Anda dalam party ini.",
 			"usage": {
 				"command": {
-					"name": "Memerintah",
-					"description": "Perintah yang akan dieksekusi di bot."
+					"name": "Perintah",
+					"description": "Perintah yang ingin dijalankan."
 				},
 				"args": {
 					"name": "Argumen",
-					"description": "Argumen perintah diperlukan."
+					"description": "Yang Anda ketik setelah perintah, jika diperlukan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Mengirim perintah ke semua bot di pesta saya ..."
+				"sending_command": "Mengirim perintah ke semua bot di party saya..."
 			}
 		}
 	},
 	"send_shard": {
 		"config": {
-			"description": "Mengirimkan perintah ke pecahan bot.",
+			"description": "Menjalankan perintah di semua bot dalam shard bot ini.",
 			"usage": {
 				"command": {
-					"name": "Memerintah",
-					"description": "Perintah yang akan dieksekusi di bot."
+					"name": "Perintah",
+					"description": "Perintah yang ingin dijalankan."
 				},
 				"args": {
 					"name": "Argumen",
-					"description": "Argumen perintah diperlukan."
+					"description": "Yang Anda ketik setelah perintah, jika diperlukan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Mengirim perintah ke semua bot di beling saya ..."
+				"sending_command": "Mengirim perintah ke semua bot di shard saya..."
 			}
 		}
 	},
 	"set_status": {
 		"config": {
-			"description": "Menetapkan status bot",
+			"description": "Mengganti pesan status yang dilihat teman di bawah nama bot.",
 			"usage": {
 				"status": {
 					"name": "Status",
-					"description": "Status baru bot."
+					"description": "Pesan status baru."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Status set berhasil!"
+				"success": "Status diganti!"
 			}
 		}
 	},
 	"whisper": {
 		"config": {
-			"description": "Mengirim pesan pribadi ke teman.",
+			"description": "Mengirim pesan pribadi ke salah satu teman bot.",
 			"usage": {
 				"query": {
 					"name": "Nama atau ID teman",
-					"description": "Nama atau ID teman untuk mengirim pesan pribadi."
+					"description": "Teman yang akan menerima pesan."
 				},
 				"message": {
 					"name": "Pesan",
-					"description": "Pesan untuk dikirim ke teman."
+					"description": "Pesan yang ingin dikirim."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"friend_not_found": "Teman {{query}} tidak ditemukan!",
-				"whisper_sent": "Dikirim ke {{name}}!"
+				"multiple_friends_found": "Beberapa teman cocok. Pilih satu:",
+				"friend_not_found": "Tidak ada teman yang cocok dengan \"{{query}}\".",
+				"whisper_sent": "Pesan terkirim ke {{name}}!"
 			}
 		}
 	},
 	"bp_level": {
 		"config": {
-			"description": "Menetapkan level Battle Pass dari bot.",
+			"description": "Mengganti level Battle Pass yang ditampilkan bot.",
 			"usage": {
 				"level": {
-					"name": "Tingkat",
-					"description": "Level Battle Pass yang akan ditetapkan."
+					"name": "Level",
+					"description": "Level yang ingin ditampilkan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"bp_level_set": "Setel level pertempuran pass ke {{level}}!"
+				"bp_level_set": "Level Battle Pass diganti ke {{level}}!",
+				"error": "Level Battle Pass tidak bisa diganti."
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "Menghapus kunci perjodohan khusus."
+			"description": "Menghapus kunci matchmaking khusus."
 		},
 		"run": {
 			"msg": {
-				"success": "Membersihkan kunci perjodohan khusus!"
+				"success": "Kunci matchmaking khusus dihapus!"
 			}
 		}
 	},
 	"crowns": {
 		"config": {
-			"description": "Mengatur mahkota bot.",
+			"description": "Mengganti jumlah Mahkota Kemenangan yang ditampilkan bot.",
 			"usage": {
 				"crowns": {
 					"name": "Mahkota",
-					"description": "Mahkota untuk ditetapkan."
+					"description": "Jumlah mahkota yang ingin ditampilkan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Atur mahkota ke {{crowns}}!"
+				"success": "Mahkota diganti ke {{crowns}}!"
 			}
 		}
 	},
 	"hide": {
 		"config": {
-			"description": "Menyembunyikan pemain dari pesta atau menyembunyikan Anda jika Anda tidak menentukan argumen.",
+			"description": "Menyembunyikan Anda atau anggota party lain di lobi.",
 			"usage": {
 				"query": {
-					"name": "Nama Anggota atau ID",
-					"description": "Nama atau id anggota partai untuk bersembunyi."
+					"name": "Nama atau ID anggota party",
+					"description": "Anggota yang ingin disembunyikan. Kosongkan untuk menyembunyikan diri sendiri."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"member_not_found": "Anggota {{query}} tidak ditemukan!",
-				"member_not_at_party": "Anda bukan anggota partai saya.",
-				"success": "Tersembunyi {{name}}!"
+				"multiple_friends_found": "Beberapa anggota party cocok. Pilih satu:",
+				"member_not_found": "Tidak ada anggota party yang cocok dengan \"{{query}}\".",
+				"member_not_at_party": "Anda tidak ada di party saya.",
+				"success": "{{name}} sekarang tersembunyi!",
+				"error": "{{name}} tidak bisa disembunyikan."
 			}
 		}
 	},
 	"hide_all": {
 		"config": {
-			"description": "Menyembunyikan semua pemain di pesta."
+			"description": "Menyembunyikan semua orang di party."
 		},
 		"run": {
 			"msg": {
-				"success": "Tersembunyi semua anggota!"
+				"success": "Semua orang sekarang tersembunyi!",
+				"error": "Anggota party tidak bisa disembunyikan."
 			}
 		}
 	},
 	"kick": {
 		"config": {
-			"description": "Tendang pemain dari pesta.",
+			"description": "Mengeluarkan anggota dari party.",
 			"usage": {
 				"query": {
-					"name": "Nama Anggota atau ID",
-					"description": "Nama atau id anggota partai untuk menendang."
+					"name": "Nama atau ID anggota party",
+					"description": "Anggota yang ingin dikeluarkan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"member_not_found": "Anggota {{query}} tidak ditemukan!",
-				"success": "Ditendang {{name}}!"
+				"multiple_friends_found": "Beberapa anggota party cocok. Pilih satu:",
+				"member_not_found": "Tidak ada anggota party yang cocok dengan \"{{query}}\".",
+				"success": "{{name}} dikeluarkan!",
+				"error": "{{name}} tidak bisa dikeluarkan."
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "Menendang semua pemain di pesta."
+			"description": "Mengeluarkan semua orang dari party kecuali Anda, daftar putih, dan bot Anda."
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "Ditendang {{name}}!",
-				"success": "Selesai menendang semua anggota!"
+				"user_kicked": "{{name}} dikeluarkan!",
+				"success": "Selesai! Yang lain sudah dikeluarkan.",
+				"error": "{{name}} tidak bisa dikeluarkan."
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "Bot meninggalkan pesta."
+			"description": "Membuat bot keluar dari party."
 		},
 		"run": {
 			"msg": {
-				"success": "Selamat tinggal!"
+				"success": "Dah!"
 			}
 		}
 	},
 	"level": {
 		"config": {
-			"description": "Menetapkan level bot.",
+			"description": "Mengganti level yang ditampilkan bot.",
 			"usage": {
 				"level": {
-					"name": "Tingkat",
-					"description": "Level yang akan ditetapkan."
+					"name": "Level",
+					"description": "Level yang ingin ditampilkan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Atur level ke {{level}}!"
+				"success": "Level diganti ke {{level}}!"
 			}
 		}
 	},
 	"match": {
 		"config": {
-			"description": "Menetapkan negara untuk bermain game.",
+			"description": "Membuat bot terlihat sedang dalam pertandingan.",
 			"usage": {
 				"number": {
-					"name": "Jumlah pemain",
-					"description": "Jumlah pemain dalam permainan."
+					"name": "Pemain tersisa",
+					"description": "Jumlah pemain tersisa yang ditampilkan. Kosongkan untuk angka acak."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Diatur ke Playing State!"
+				"success": "Sekarang saya terlihat sedang dalam pertandingan!"
 			}
 		}
 	},
 	"party_info": {
 		"config": {
-			"description": "Menunjukkan informasi tentang partai."
+			"description": "Menampilkan ID, ukuran, mode game, dan anggota party."
 		}
 	},
 	"playlist": {
 		"config": {
-			"description": "Menetapkan daftar putar pesta.",
+			"description": "Mengganti mode game party.",
 			"usage": {
 				"query": {
-					"name": "Nama atau ID Daftar Putar",
-					"description": "Nama atau ID dari daftar putar yang akan ditetapkan."
+					"name": "Mode game atau kode pulau",
+					"description": "Nama, ID, atau kode pulau mode game."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "Kesalahan mengatur daftar putar!",
-				"success": "Atur playlist ke {{query}}!"
+				"error": "Mode game itu tidak bisa dipasang.",
+				"success": "Mode game diganti ke {{query}}!"
 			}
 		}
 	},
 	"privacy": {
 		"config": {
-			"description": "Menetapkan privasi partai.",
+			"description": "Membuat party menjadi publik atau privat.",
 			"usage": {
 				"privacy": {
-					"name": "Pribadi",
+					"name": "Privasi",
 					"options": {
 						"public": "Publik",
-						"private": "Pribadi"
+						"private": "Privat"
 					},
-					"description": "Privasi partai untuk ditetapkan."
+					"description": "Siapa yang bisa bergabung ke party."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Tetapkan privasi pesta ke {{privacy}}!",
-				"error": "Privasi tidak valid, harus publik atau pribadi!"
+				"success": "Privasi party: {{privacy}}",
+				"error": "Pakai public atau private."
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "Menetapkan peringkat bot.",
+			"description": "Mengganti peringkat yang ditampilkan bot.",
 			"usage": {
 				"rank": {
-					"name": "Pangkat",
-					"description": "Peringkat untuk ditetapkan."
+					"name": "Peringkat",
+					"description": "Nomor peringkat yang ingin ditampilkan."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Tetapkan peringkat ke {{rank}}!"
+				"success": "Peringkat diganti ke {{rank}}!"
 			}
 		}
 	},
 	"ready": {
 		"config": {
-			"description": "Mengatur negara untuk siap."
+			"description": "Menandai bot sebagai siap."
 		},
 		"run": {
 			"msg": {
-				"warning": "PERINGATAN: Jika Anda mencoba memulai perjodohan, jangan gunakan perintah ini! Cukup tekan sendiri dan saya akan menekan siap secara otomatis.",
+				"warning": "Anda tidak perlu perintah ini untuk bermain: tekan siap, dan saya akan ikut siap.",
 				"success": "Siap!"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "Kirim pesan ke obrolan pesta.",
+			"description": "Mengirim pesan ke chat party.",
 			"usage": {
 				"message": {
 					"name": "Pesan",
-					"description": "Pesan yang akan dikirim ke pesta."
+					"description": "Pesan yang ingin dikirim."
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "Memutar suara di chat suara party.",
+			"usage": {
+				"sound": {
+					"name": "Suara",
+					"description": "Nama suara bawaan, atau ID salah satu suara Anda."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "Chat suara nonaktif untuk bot ini.",
+				"party_empty": "Tidak ada orang di party yang bisa mendengarnya.",
+				"play_failed": "Suara tidak bisa diputar: {{error}}",
+				"sound_not_found": "Tidak ada suara yang cocok dengan \"{{query}}\".",
+				"playing": "Memutar suara! ({{seconds}} dtk)"
 			}
 		}
 	},
 	"set_custom_key": {
 		"config": {
-			"description": "Menetapkan kunci perjodohan khusus.",
+			"description": "Memasang kunci matchmaking khusus.",
 			"usage": {
 				"key": {
 					"name": "Kunci khusus",
-					"description": "Kunci perjodohan khusus untuk disetel."
+					"description": "Kunci matchmaking khusus yang ingin dipakai."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Atur Kunci Matchmaking Kustom!"
+				"success": "Kunci matchmaking khusus dipasang!"
 			}
 		}
 	},
 	"show": {
 		"config": {
-			"description": "Menunjukkan pemain tersembunyi dari pesta atau menunjukkan kepada Anda jika Anda tidak menentukan argumen.",
+			"description": "Menampilkan lagi Anda atau anggota party lain yang tersembunyi.",
 			"usage": {
 				"query": {
-					"name": "Nama Anggota atau ID",
-					"description": "Nama atau ID anggota partai untuk ditampilkan."
+					"name": "Nama atau ID anggota party",
+					"description": "Anggota yang ingin ditampilkan. Kosongkan untuk menampilkan diri sendiri."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Menemukan banyak teman:",
-				"member_not_found": "Anggota {{query}} tidak ditemukan!",
-				"member_not_at_party": "Anda bukan anggota partai saya.",
-				"success": "Ditampilkan {{name}}!"
+				"multiple_friends_found": "Beberapa anggota party cocok. Pilih satu:",
+				"member_not_found": "Tidak ada anggota party yang cocok dengan \"{{query}}\".",
+				"member_not_at_party": "Anda tidak ada di party saya.",
+				"success": "{{name}} terlihat lagi!"
 			}
 		}
 	},
 	"show_all": {
 		"config": {
-			"description": "Menampilkan semua pemain tersembunyi di pesta."
+			"description": "Menampilkan lagi semua anggota party yang tersembunyi."
 		},
 		"run": {
 			"msg": {
-				"success": "Ditampilkan semua anggota!"
+				"success": "Semua orang terlihat lagi!"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "Mengatur negara untuk berpartisipasi."
+			"description": "Membuat bot ikut di pertandingan berikutnya."
 		},
 		"run": {
 			"msg": {
-				"success": "Duduk di ..."
+				"success": "Saya ikut di pertandingan berikutnya!"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "Mengatur negara untuk tidak berpartisipasi."
+			"description": "Membuat bot tidak ikut di pertandingan berikutnya."
 		},
 		"run": {
 			"msg": {
-				"success": "Duduk di luar ..."
+				"success": "Saya tidak ikut kali ini!"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "Menetapkan negara untuk tidak bermain game."
+			"description": "Bot tidak lagi terlihat sedang dalam pertandingan."
 		},
 		"run": {
 			"msg": {
-				"success": "Status bermain yang dihapus!"
+				"success": "Saya tidak lagi terlihat sedang dalam pertandingan!"
 			}
 		}
 	},
 	"unready": {
 		"config": {
-			"description": "Mengatur negara untuk tidak siap."
+			"description": "Menandai bot sebagai belum siap."
 		},
 		"run": {
 			"msg": {
-				"success": "Belum Siap!"
+				"success": "Belum siap!"
 			}
 		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "Menjalankan salah satu dari dua cabang, tergantung kondisi.",
+				"usage": {
+					"condition": {
+						"name": "Kondisi",
+						"description": "Kondisi yang diperiksa (benar atau salah)."
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "Berjalan saat kondisi benar."
+					},
+					"false": {
+						"description": "Berjalan saat kondisi salah."
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "Menjalankan salah satu dari dua cabang secara acak.",
+				"usage": {
+					"percentage": {
+						"name": "Peluang",
+						"description": "Peluang berhasil, dari 0 sampai 100."
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "Berjalan jika berhasil."
+					},
+					"failure": {
+						"description": "Berjalan jika gagal."
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "Menjalankan kedua cabang secara bersamaan.",
+				"outputs": {
+					"out1": {
+						"description": "Cabang pertama."
+					},
+					"out2": {
+						"description": "Cabang kedua."
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "Menjalankan cabang satu demi satu.",
+				"outputs": {
+					"seq1": {
+						"description": "Cabang pertama."
+					},
+					"seq2": {
+						"description": "Cabang kedua."
+					},
+					"seq3": {
+						"description": "Cabang ketiga."
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "Menjalankan cabang yang kasusnya cocok dengan sebuah nilai.",
+				"usage": {
+					"value": {
+						"name": "Nilai",
+						"description": "Nilai yang diperiksa."
+					},
+					"case1": {
+						"name": "Kasus 1",
+						"description": "Nilai untuk kasus 1."
+					},
+					"case2": {
+						"name": "Kasus 2",
+						"description": "Nilai untuk kasus 2."
+					},
+					"case3": {
+						"name": "Kasus 3",
+						"description": "Nilai untuk kasus 3."
+					},
+					"case4": {
+						"name": "Kasus 4",
+						"description": "Nilai untuk kasus 4."
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "Berjalan saat nilai cocok dengan kasus 1."
+					},
+					"out2": {
+						"description": "Berjalan saat nilai cocok dengan kasus 2."
+					},
+					"out3": {
+						"description": "Berjalan saat nilai cocok dengan kasus 3."
+					},
+					"out4": {
+						"description": "Berjalan saat nilai cocok dengan kasus 4."
+					},
+					"default": {
+						"description": "Berjalan saat tidak ada kasus yang cocok."
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "Berjalan sekali, lalu berulang selama kondisi terpenuhi.",
+				"usage": {
+					"variable": {
+						"name": "Nama variabel",
+						"description": "Variabel yang diperiksa."
+					},
+					"operator": {
+						"name": "Operator",
+						"description": "Cara membandingkan kedua nilai."
+					},
+					"value": {
+						"name": "Nilai yang diharapkan",
+						"description": "Nilai pembanding."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Langkah yang diulang."
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "Menjalankan cabang untuk setiap item dalam daftar.",
+				"usage": {
+					"items": {
+						"name": "Item",
+						"description": "Daftar yang dipakai."
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "Item saat ini."
+					},
+					"index": {
+						"description": "Posisi item saat ini."
+					},
+					"loop": {
+						"description": "Berjalan untuk setiap item."
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "Menjalankan cabang untuk setiap angka dalam rentang.",
+				"usage": {
+					"start": {
+						"name": "Awal",
+						"description": "Angka pertama dalam rentang."
+					},
+					"end": {
+						"name": "Akhir",
+						"description": "Angka terakhir dalam rentang."
+					},
+					"step": {
+						"name": "Langkah",
+						"description": "Berapa yang ditambahkan setiap kali."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Angka saat ini."
+					},
+					"loop": {
+						"description": "Berjalan untuk setiap angka."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Mengulangi cabang beberapa kali.",
+				"usage": {
+					"times": {
+						"name": "Kali",
+						"description": "Berapa kali diulang."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Nomor pengulangan saat ini."
+					},
+					"loop": {
+						"description": "Berjalan di setiap pengulangan."
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "Berulang sampai variabel memenuhi kondisi.",
+				"usage": {
+					"variable": {
+						"name": "Nama variabel",
+						"description": "Variabel yang diperiksa."
+					},
+					"operator": {
+						"name": "Operator",
+						"description": "Cara membandingkan kedua nilai."
+					},
+					"value": {
+						"name": "Nilai yang diharapkan",
+						"description": "Nilai pembanding."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Berjalan saat kondisi salah."
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "Berulang selama variabel memenuhi kondisi.",
+				"usage": {
+					"variable": {
+						"name": "Nama variabel",
+						"description": "Variabel yang diperiksa."
+					},
+					"operator": {
+						"name": "Operator",
+						"description": "Cara membandingkan kedua nilai."
+					},
+					"value": {
+						"name": "Nilai yang diharapkan",
+						"description": "Nilai pembanding."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Berjalan selama kondisi benar."
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "Mengambil item pada posisi tertentu dalam daftar.",
+				"usage": {
+					"items": {
+						"name": "Item",
+						"description": "Daftar yang dipakai."
+					},
+					"index": {
+						"name": "Posisi",
+						"description": "Posisi item, dimulai dari 0."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Item pada posisi itu."
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "Menggabungkan dua teks menjadi satu.",
+				"usage": {
+					"text1": {
+						"name": "Teks pertama",
+						"description": "Teks awal."
+					},
+					"text2": {
+						"name": "Teks kedua",
+						"description": "Teks yang ditambahkan di akhir (opsional)."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks gabungan."
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "Menggabungkan item dalam daftar menjadi satu teks.",
+				"usage": {
+					"delimiter": {
+						"name": "Pemisah",
+						"description": "Teks di antara item."
+					},
+					"items": {
+						"name": "Item",
+						"description": "Item yang digabungkan."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks gabungan."
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "Menghitung item dalam daftar.",
+				"usage": {
+					"items": {
+						"name": "Item",
+						"description": "Daftar yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Jumlah item."
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "Memilih item acak dari daftar.",
+				"usage": {
+					"list": {
+						"name": "Daftar",
+						"description": "Daftar yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Item yang terpilih."
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "Menambahkan item ke akhir daftar.",
+				"usage": {
+					"items": {
+						"name": "Item",
+						"description": "Daftar yang dipakai."
+					},
+					"item": {
+						"name": "Item",
+						"description": "Item yang ditambahkan."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Daftar baru dengan item yang ditambahkan."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Menggabungkan dua daftar menjadi satu.",
+				"usage": {
+					"array1": {
+						"name": "Daftar pertama",
+						"description": "Daftar awal."
+					},
+					"array2": {
+						"name": "Daftar kedua",
+						"description": "Daftar yang ditambahkan di akhir."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Daftar baru berisi semua item."
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "Menambahkan pengguna ke salah satu daftar bot: daftar hitam, daftar putih, admin, pemilik, atau teman yang tidak pernah ditambahkan otomatis.",
+				"usage": {
+					"list": {
+						"name": "Daftar",
+						"description": "Daftar tempat pengguna ditambahkan."
+					},
+					"user": {
+						"name": "Pengguna",
+						"description": "Nama pengguna atau ID Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Apakah pengguna ditambahkan."
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "Menambahkan pengguna ke salah satu daftar bot: daftar hitam, daftar putih, admin, pemilik, atau teman yang tidak pernah ditambahkan otomatis.",
+				"usage": {
+					"list": {
+						"name": "Daftar",
+						"description": "Daftar tempat pengguna ditambahkan."
+					},
+					"user": {
+						"name": "Pengguna",
+						"description": "Nama pengguna atau ID Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Apakah pengguna ditambahkan."
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "Mengambil ID Epic Games pengguna yang diblokir bot.",
+				"outputs": {
+					"result": {
+						"description": "Daftar pengguna yang diblokir."
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "Mencari anggota party.",
+				"usage": {
+					"query": {
+						"name": "Anggota party",
+						"description": "Nama pengguna atau ID Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Anggota party yang ditemukan."
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "Mengambil ID Epic Games teman bot.",
+				"outputs": {
+					"result": {
+						"description": "Daftar teman."
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "Mengambil ID Epic Games dari salah satu daftar bot, misalnya daftar putih.",
+				"usage": {
+					"list": {
+						"name": "Daftar",
+						"description": "Daftar yang diambil."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Daftar pengguna."
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "Mengambil anggota party bot.",
+				"outputs": {
+					"result": {
+						"description": "Daftar anggota party."
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "Mengambil ID Epic Games dari permintaan pertemanan bot yang tertunda.",
+				"usage": {
+					"direction": {
+						"name": "Arah",
+						"description": "Permintaan yang masuk atau terkirim."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Daftar permintaan pertemanan."
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "Mengambil satu properti dari objek.",
+				"usage": {
+					"object": {
+						"name": "Objek",
+						"description": "Objek yang dipakai."
+					},
+					"key": {
+						"name": "Properti",
+						"description": "Nama properti."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Nilai properti."
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "Mengambil nama semua properti objek.",
+				"usage": {
+					"object": {
+						"name": "Objek",
+						"description": "Objek yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Daftar nama."
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "Mengubah properti objek, atau menambahkannya.",
+				"usage": {
+					"object": {
+						"name": "Objek",
+						"description": "Objek yang dipakai."
+					},
+					"key": {
+						"name": "Properti",
+						"description": "Nama properti."
+					},
+					"value": {
+						"name": "Nilai",
+						"description": "Nilai baru."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Objek yang diperbarui."
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "Mengambil nilai semua properti objek.",
+				"usage": {
+					"object": {
+						"name": "Objek",
+						"description": "Objek yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Daftar nilai."
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "Membuat huruf pertama setiap kata menjadi kapital.",
+				"usage": {
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks hasil."
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "Memeriksa apakah teks diakhiri dengan teks lain.",
+				"usage": {
+					"search": {
+						"name": "Teks yang dicari",
+						"description": "Teks yang ingin ditemukan."
+					},
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Apakah teks ditemukan."
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "Memeriksa apakah teks berisi teks lain.",
+				"usage": {
+					"search": {
+						"name": "Teks yang dicari",
+						"description": "Teks yang ingin ditemukan."
+					},
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Apakah teks ditemukan."
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "Menghitung karakter dalam teks.",
+				"usage": {
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Jumlah karakter."
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "Mengubah teks menjadi huruf kecil.",
+				"usage": {
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks hasil."
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "Menambahkan karakter di akhir teks sampai mencapai panjang tertentu.",
+				"usage": {
+					"length": {
+						"name": "Panjang",
+						"description": "Panjang yang ingin dicapai."
+					},
+					"fill": {
+						"name": "Pengisi",
+						"description": "Karakter yang ditambahkan."
+					},
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks hasil."
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "Menambahkan karakter di awal teks sampai mencapai panjang tertentu.",
+				"usage": {
+					"length": {
+						"name": "Panjang",
+						"description": "Panjang yang ingin dicapai."
+					},
+					"fill": {
+						"name": "Pengisi",
+						"description": "Karakter yang ditambahkan."
+					},
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks hasil."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Mengulangi teks beberapa kali.",
+				"usage": {
+					"count": {
+						"name": "Kali",
+						"description": "Berapa kali diulang."
+					},
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks hasil."
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "Mengganti bagian teks dengan teks lain.",
+				"usage": {
+					"search": {
+						"name": "Teks yang dicari",
+						"description": "Teks yang ingin ditemukan."
+					},
+					"replacement": {
+						"name": "Pengganti",
+						"description": "Teks yang dipasang sebagai gantinya."
+					},
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks hasil."
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "Membalik teks.",
+				"usage": {
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks hasil."
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "Memisahkan teks dan mengembalikan satu bagian, atau semuanya jika posisi tidak diisi.",
+				"usage": {
+					"delimiter": {
+						"name": "Pemisah",
+						"description": "Karakter tempat teks dipisahkan."
+					},
+					"index": {
+						"name": "Posisi",
+						"description": "Posisi bagian, dimulai dari 0."
+					},
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Bagian itu, atau daftar semua bagian."
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "Memeriksa apakah teks diawali dengan teks lain.",
+				"usage": {
+					"search": {
+						"name": "Teks yang dicari",
+						"description": "Teks yang ingin ditemukan."
+					},
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Apakah teks ditemukan."
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "Mengambil sebagian teks.",
+				"usage": {
+					"start": {
+						"name": "Awal",
+						"description": "Posisi awal bagian."
+					},
+					"end": {
+						"name": "Akhir",
+						"description": "Posisi akhir bagian."
+					},
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Bagian dari teks."
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "Menghapus spasi di awal dan akhir teks.",
+				"usage": {
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks hasil."
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "Mengubah teks menjadi huruf besar.",
+				"usage": {
+					"text": {
+						"name": "Teks",
+						"description": "Teks yang dipakai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Teks hasil."
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "Membandingkan dua nilai dan mengembalikan benar atau salah.",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "Nilai pertama."
+					},
+					"operator": {
+						"name": "Operator",
+						"description": "Cara membandingkan kedua nilai."
+					},
+					"b": {
+						"name": "B",
+						"description": "Nilai kedua."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Apakah perbandingannya benar."
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "Memeriksa apakah nilai ada dan tidak kosong.",
+				"usage": {
+					"value": {
+						"name": "Nilai",
+						"description": "Nilai yang diperiksa."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Benar jika ada dan tidak kosong."
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "Menulis pesan ke konsol.",
+				"usage": {
+					"message": {
+						"name": "Pesan",
+						"description": "Pesan yang ditulis."
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "Melakukan perhitungan sederhana.",
+				"usage": {
+					"operation": {
+						"name": "Operasi",
+						"description": "Operasi yang dilakukan: +, -, *, / atau %."
+					},
+					"a": {
+						"name": "A",
+						"description": "Angka pertama."
+					},
+					"b": {
+						"name": "B",
+						"description": "Angka kedua."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Hasil perhitungan."
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "Memilih angka acak di antara dua angka.",
+				"usage": {
+					"min": {
+						"name": "Minimum",
+						"description": "Angka terkecil."
+					},
+					"max": {
+						"name": "Maksimum",
+						"description": "Angka terbesar."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Angka acak."
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "Membalas pengguna.",
+				"usage": {
+					"message": {
+						"name": "Pesan",
+						"description": "Balasan yang dikirim."
+					},
+					"format": {
+						"name": "Format",
+						"description": "Format balasan."
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "Pesan yang terkirim."
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "Menunggu sebelum melanjutkan (paling lama 24 jam).",
+				"usage": {
+					"delay": {
+						"name": "Waktu tunggu",
+						"description": "Waktu tunggu, misalnya 10s, 5m, atau 2h (paling lama 24h)."
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "Menghapus variabel. \"Previous Result\" dan \"Previous Success\" tidak berubah.",
+				"usage": {
+					"name": {
+						"name": "Nama",
+						"description": "Variabel yang dihapus."
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "Memeriksa apakah variabel ada dan punya nilai.",
+				"usage": {
+					"name": {
+						"name": "Nama",
+						"description": "Variabel yang diperiksa."
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "Benar jika ada dan tidak kosong."
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "Membuat atau mengubah variabel. \"Previous Result\" dan \"Previous Success\" tidak berubah.",
+				"usage": {
+					"name": {
+						"name": "Nama",
+						"description": "Variabel yang dibuat atau diubah."
+					},
+					"value": {
+						"name": "Nilai",
+						"description": "Nilai yang disimpan."
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "Nilai yang tersimpan."
+					}
+				}
+			}
+		}
+	},
+	"chat": {
+		"invites_off": "Maaf, bot ini tidak menerima undangan.",
+		"busy": "Saya sedang agak sibuk. Saya akan menerima undangan Anda setelah selesai, atau Anda bisa mencoba bot lain.",
+		"priority_user": "Pengguna prioritas sedang memakai bot ini, jadi saya tidak bisa menerima undangan Anda. Coba bot lain.",
+		"other_invite": "Saya sedang menerima undangan lain. Coba lagi nanti atau gunakan bot lain.",
+		"invite_failed": "Saya tidak bisa menerima undangan Anda saat ini. Coba lagi atau gunakan bot lain.",
+		"too_many_bots": "Maaf, lobi ini sudah mencapai jumlah maksimum bot aktif ({{limit}}).",
+		"found_several": "Ditemukan beberapa hasil:",
+		"choose_number": "Kirim angka dari 1 sampai {{count}}",
+		"choose_timeout": "Waktu habis! Anda harus lebih cepat mengirim angka dari 1 sampai {{count}}.",
+		"choose_not_a_number": "Itu bukan angka. Kirim angka dari 1 sampai {{count}}.",
+		"choose_out_of_range": "Angkanya harus dari 1 sampai {{count}}.",
+		"choose_region": "Ketua party, saya tidak bisa menemukan wilayah matchmaking Anda. Silakan pilih:",
+		"command_failed": "Perintah gagal: {{error}}",
+		"command_not_found": "Perintah tidak ditemukan.",
+		"not_in_party": "Saya tidak berada di party.",
+		"no_send_commands": "Perintah yang mengirim perintah lain tidak bisa digunakan di sini.",
+		"author_not_found": "Saya tidak bisa menemukan pengguna yang mengirim perintah ini.",
+		"trigger_loop": "Pemicu \"{{name}}\" dilewati karena pemicu saling menjalankan terlalu banyak kali.",
+		"usage": "Penggunaan: {{usage}}",
+		"example": "Contoh: {{example}}",
+		"no_arguments": "Perintah ini tidak memerlukan argumen.",
+		"extra_arguments": "Terlalu banyak argumen untuk perintah ini.",
+		"required": "Parameter \"{{name}}\" wajib diisi.",
+		"required_option": "Pilih opsi untuk \"{{name}}\": {{options}}",
+		"invalid_option": "\"{{value}}\" bukan opsi yang valid untuk \"{{name}}\". Pilih salah satu: {{options}}",
+		"not_a_number": "\"{{name}}\" harus berupa angka, bukan \"{{value}}\".",
+		"not_a_boolean": "\"{{name}}\" harus true atau false, bukan \"{{value}}\".",
+		"not_an_object": "\"{{name}}\" harus berupa objek JSON yang valid, bukan \"{{value}}\".",
+		"choose_user": "Silakan pilih pengguna.",
+		"user": "Pengguna {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Akun Epic Games: {{answer}}",
+		"yes": "Ya",
+		"no": "Tidak",
+		"unknown": "Tidak diketahui",
+		"party": "Informasi party",
+		"party_size": "Ukuran party: {{size}}/{{max}}",
+		"playlist": "Mode game: {{playlist}}",
+		"members": "Anggota:",
+		"help_commands": "Perintah yang tersedia",
+		"help_legend": "Keterangan: <wajib>, [opsional], $angka, | salah satu, ...teks bebas",
+		"help_not_found": "Tidak ada perintah dengan nama itu.",
+		"help_command": "Bantuan untuk perintah {{name}}",
+		"help_description": "Deskripsi: {{description}}",
+		"help_alias": "Nama lain: {{names}}",
+		"help_private": "Hanya di pesan pribadi",
+		"help_owners": "Hanya untuk pemilik",
+		"help_admins": "Hanya untuk admin",
+		"help_whitelist": "Hanya untuk pengguna di daftar putih",
+		"sitting_out": "Saya tidak ikut bermain, jadi saya tidak akan memulai matchmaking.",
+		"matchmaking_off": "Maaf, matchmaking dimatikan di bot ini.",
+		"not_ready": "Saya belum bisa memulai matchmaking. Tunggu 10 detik lalu coba lagi, atau gunakan bot lain.",
+		"mode_unsupported": "Mode game {{mode}} tidak didukung. Mode kompetitif dan pulau kreatif tidak berfungsi dengan bot ini.",
+		"mode_not_allowed": "Mode game {{mode}} tidak didukung. Pilih Duo, Trio, atau Squad, dengan atau tanpa membangun.",
+		"mode_checks": "Untuk memainkan mode lain, aktifkan \"Matikan pemeriksaan mode game\" di pengaturan kategori. Lobi bot hanya didukung penuh di mode bawaan.",
+		"mode_sitting_out": "Sekarang saya tidak ikut bermain. Pilih mode yang didukung dan siap lagi.",
+		"squad_fill": "Pengisian squad bisa mempertemukan Anda dengan pemain sungguhan. Saya sarankan untuk mematikannya.",
+		"starting": "Memulai matchmaking...\n👀 Selamat bermain! Gabung ke Discord kami: https://discord.fnlb.net",
+		"several_bots": "Ada beberapa bot di party ini, jadi matchmaking bisa gagal. Sisakan satu bot saja untuk menghindari kesalahan.",
+		"match_started": "Matchmaking selesai. Pemain sungguhan dalam pertandingan: {{players}}",
+		"match_cancelled": "Matchmaking dibatalkan.",
+		"match_failed": "Matchmaking tidak dimulai ({{mode}}): {{error}}",
+		"no_party": "Saya tidak berada di party. Silakan undang saya lagi.",
+		"invite_again": "Saya perlu undangan baru untuk memulai matchmaking. Keluarkan saya lalu undang lagi.",
+		"party_too_small": "Saya sendirian di party. Silakan undang saya lagi.",
+		"no_mode": "Saya tidak bisa membaca mode game saat ini. Ganti ke mode lain, kembali ke mode ini, lalu coba lagi.",
+		"cooldown": "Maaf, saya harus menunggu 20 menit di antara pertandingan. Coba lagi dalam {{time}} atau gunakan bot lain.",
+		"leader": "Saya tidak bisa memulai matchmaking sebagai ketua party. Undang saya ke party Anda, jangan bergabung ke party saya.",
+		"leader_kicked": "Saya mengeluarkan Anda karena saya tidak bisa memulai matchmaking sebagai ketua party. Undang saya ke party Anda, jangan bergabung ke party saya.",
+		"no_owner": "Saya tidak bisa menemukan ketua party. Keluarkan saya lalu undang lagi.",
+		"no_region": "Saya tidak bisa menemukan wilayah matchmaking. Coba lagi nanti.",
+		"verify_failed": "Pertandingan tidak bisa diverifikasi. Coba lagi nanti.",
+		"banned": "Maaf, bot ini diblokir dari matchmaking. Coba lagi atau gunakan bot lain.",
+		"timed_out": "Matchmaking melewati batas 10 menit. Coba lagi.",
+		"ticket_failed": "Tiket matchmaking tidak bisa dibuat. Coba lagi nanti.",
+		"start_failed": "Matchmaking tidak dimulai. Coba lagi.",
+		"epic_error": "Epic Games menghentikan matchmaking: {{reason}}",
+		"real_players": "Matchmaking dengan pemain sungguhan tidak diizinkan. Keluar lalu undang saya lagi.",
+		"owner_not_ready": "Ketua party sudah tidak siap.",
+		"members_loading": "Beberapa anggota party belum selesai dimuat. Tunggu sebentar lalu coba lagi."
 	}
 }

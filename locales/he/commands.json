@@ -1,283 +1,52 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_private_messages": "פקודה זו זמינה רק בהודעות פרטיות.",
-			"only_for_owners": "הפקודה הזו זמינה רק לבעלי הבוט.",
-			"only_for_whitelist": "פקודה זו זמינה רק למשתמשים שנמצאים ברשימה המאושרת של הבוט.",
-			"only_for_party_members": "פקודה זו זמינה רק לחברי הפארטי שלי.",
-			"need_party_leader": "אני צריך להיות מנהיג הפארטי כדי לבצע את הפקודה הזו!",
-			"only_for_admins": "פקודה זו זמינה רק למנהלי בוטים."
+			"only_for_party_members": "רק חברי הקבוצה שלי יכולים להשתמש בפקודה הזו.",
+			"only_for_private_messages": "הפקודה הזו עובדת רק בהודעות פרטיות.",
+			"need_party_leader": "אני צריך להיות מנהיג הקבוצה כדי לעשות את זה.",
+			"only_for_owners": "רק הבעלים של הבוט יכולים להשתמש בפקודה הזו.",
+			"only_for_admins": "רק מנהלי הבוט יכולים להשתמש בפקודה הזו.",
+			"only_for_whitelist": "רק משתמשים ברשימה הלבנה של הבוט יכולים להשתמש בפקודה הזו.",
+			"requires_author_target": "יש לציין משתמש, או לחבר את חשבון Epic Games שלך כדי לבחור בעצמך.",
+			"command_loop": "עצרתי את הפקודה הזו כי היא הייתה חוזרת על עצמה בלי סוף."
 		},
 		"cosmetic_types": {
-			"outfit": "סקין",
-			"backpack": "תיק",
-			"emoji": "אמוג׳י",
+			"outfit": "תלבושת",
+			"backpack": "קישוט גב",
+			"petcarrier": "תיק חיית מחמד",
+			"emoji": "אימוג'י",
 			"emote": "ריקוד",
-			"pickaxe": "פיקקס",
+			"track": "רצועה",
+			"pickaxe": "מכוש",
 			"shoe": "נעליים",
-			"sidekick": "Sidekick"
+			"sidekick": "עוזר"
+		},
+		"track_instruments": {
+			"drum": "תופים",
+			"vox": "שירה",
+			"bass": "בס",
+			"lead": "גיטרה מובילה"
 		}
 	},
 	"all_items": {
 		"config": {
+			"description": "מציג על הבוט את כל הפריטים הקוסמטיים במשחק, אחד אחרי השני. לסיום יש להשתמש ב-\"stop\".",
 			"usage": {
 				"filter": {
-					"name": "פילטר",
+					"name": "סינון",
 					"options": {
-						"outfits": "סקינים",
-						"backpacks": "תיקים",
+						"outfits": "תלבושות",
+						"backpacks": "קישוטי גב",
 						"emojis": "אימוג'ים",
 						"emotes": "ריקודים",
-						"pickaxes": "פיקקסים",
+						"pickaxes": "מכושים",
 						"shoes": "נעליים"
 					},
-					"description": "הפילטר שיש להחיל בעת הצגת פריטים."
+					"description": "להציג רק סוג אחד של פריטים קוסמטיים."
 				},
 				"random_order": {
 					"name": "סדר אקראי",
-					"description": "הצג פריטים בסדר אקראי במקום לפי החדשים ביותר תחילה.",
-					"options": {
-						"yes": "כן",
-						"no": "לא"
-					}
-				}
-			},
-			"description": "מציג את כל הקוסמטיקה במשחק. ניתן להוסיף פילטר אופציונלי, וגם לעצור בעזרת הפקודה \"עצור\"."
-		},
-		"run": {
-			"msg": {
-				"setting_items": "מציג את כל פריטי המשחק... {{filtered}}",
-				"items_already_displaying": "‍מוצרי קוסמטיקה כבר מוצגים. אנא עצור אותם תחילה באמצעות הפקודה \"עצור\".",
-				"no_items": "לא ניתן להביא פריטים.",
-				"filtered_by": "(מסונן לפי {{filter}})",
-				"items_showed": "הצגת את כל הפריטים הסתיימה."
-			}
-		}
-	},
-	"unready": {
-		"run": {
-			"msg": {
-				"success": "לא מוכן!"
-			}
-		},
-		"config": {
-			"description": "מגדיר את המצב ל'לא מוכן'."
-		}
-	},
-	"clear_emote": {
-		"config": {
-			"description": "‍מפסיק את ריקוד הבוט."
-		},
-		"run": {
-			"msg": {
-				"emote_cleared": "ריקוד נוקה!"
-			}
-		}
-	},
-	"copy": {
-		"config": {
-			"description": "העתק את הקוסמטיקה של משתמש או העתק את הקוסמטיקה אליך אם לא צוין הסבר.",
-			"usage": {
-				"query": {
-					"description": "השם או מספר המזהה של המשתמש להעתקת הקוסמטיקה.",
-					"name": "השם או המספר המזהה של המשתמש"
-				},
-				"filter": {
-					"name": "סנן",
-					"options": {
-						"all": "הכל",
-						"outfit": "סקין",
-						"backpack": "תיק",
-						"emoji": "אמוג׳י",
-						"emote": "ריקוד",
-						"pickaxe": "פיקקס",
-						"shoes": "נעליים",
-						"sidekick": "Sidekick"
-					},
-					"description": "הפילטר שיש להגדיר בעת העתקת מוצרי קוסמטיקה."
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"members_found": "נמצאו מספר משתמשים:",
-				"member_not_found": "המשתמש {{member}} לא נמצא!",
-				"member_not_at_party": "אתה לא משתמש שנמצא בפארטי שלי.",
-				"member_copied": "{{member}} הועתק{{filter}}!",
-				"filter": " עם הפילטר {{filter}}"
-			}
-		}
-	},
-	"cosmetic": {
-		"config": {
-			"description": "מגדיר את הקוסמטיקה של הבוט.",
-			"usage": {
-				"query": {
-					"name": "השם או המספר המזהה של הקוסמטיקה",
-					"description": "השם או המספר המזהה של הפריט הקוסמטי שיש להגדיר."
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"cosmetic_not_found": "הקוסמטיקה {{query}} לא נמצאה!",
-				"cosmetic_changed": "ה-{{type}} הוגדר ל-{{name}}! ({{id}})"
-			}
-		}
-	},
-	"emoji": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "השם או המספר המזהה של האימוג'י שיש להגדיר.",
-					"name": "השם או המספר המזהה של האימוג'י"
-				}
-			},
-			"description": "מגדיר את האימוג'י של הבוט."
-		},
-		"run": {
-			"msg": {
-				"emoji_not_found": "האימוג'י {{query}} לא נמצא!",
-				"emoji_changed": "האימוג'י הוגדר ל- {{name}}! ({{id}})"
-			}
-		}
-	},
-	"emote": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "השם או המספר המזהה של הריקוד שיש להגדיר.",
-					"name": "השם או המספר המזהה של הריקוד"
-				}
-			},
-			"description": "ריקוד הבוט הוגדר."
-		},
-		"run": {
-			"msg": {
-				"emote_not_found": "הריקוד {{query}} לא נמצא!",
-				"emote_changed": "הריקוד (אימוג'י) הוגדר ל- {{name}}! ({{id}})"
-			}
-		}
-	},
-	"mimic": {
-		"config": {
-			"usage": {
-				"filter": {
-					"options": {
-						"emojis": "אימוג'ים",
-						"all": "הכל",
-						"changes": "שינויים",
-						"outfits": "סקינים",
-						"backpacks": "תיקים",
-						"emotes": "ריקודים",
-						"pickaxes": "פיקקסים",
-						"shoes": "נעליים",
-						"sidekicks": "Sidekick"
-					},
-					"description": "הפילטר שיש להגדיר‏ בעת חיקוי מוצרי קוסמטיקה.",
-					"name": "פילטר"
-				},
-				"query": {
-					"name": "השם או המספר המזהה של המשתמש",
-					"description": "‍השם או המספר המזהה של המשתמש לצורך חיקוי מוצרי קוסמטיקה."
-				}
-			},
-			"description": "עשה את אותו הדבר כמו משתמש או את אותו הדבר כמוך אם לא צוין אחד. השתמש בכפתור \"עצור\" כדי לעצור את הפקודה."
-		},
-		"run": {
-			"msg": {
-				"member_not_found": "המשתמש {{query}} לא נמצא!",
-				"members_found": "נמצאו מספר משתמשים:",
-				"member_not_at_party": "‬אתה לא משתמש בפארטי שלי.",
-				"mimic_enabled": "‍חיקוי הופעל עבור {{member}}{{filter}}!",
-				"filter": " עם הפילטר {{filter}}"
-			}
-		}
-	},
-	"new_items": {
-		"config": {
-			"description": "מציג את הקוסמטיקה האחרונה שנוספה למשחק. ניתן להוסיף פילטר אופציונלי, ולעצור בעזרת הפקודה \"עצור\".",
-			"usage": {
-				"random_order": {
-					"description": "השתמשו בסדר אקראי במקום לסדר לפי החדש ביותר תחילה.",
-					"name": "סדר אקראי",
-					"options": {
-						"yes": "כן",
-						"no": "לא"
-					}
-				},
-				"filter": {
-					"name": "פילטר",
-					"options": {
-						"outfits": "‍סקינים",
-						"backpacks": "תיקים",
-						"emojis": "אימוג'ים",
-						"emotes": "ריקודים",
-						"pickaxes": "פיקקסים",
-						"shoes": "נעליים"
-					},
-					"description": "הפילטר שיוגדר על ידי הצגת הפריטים."
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"already_showing": "הקוסמטיקה כבר מוצגת. יש לעצור אותה תחילה באמצעות הפקודה \"עצור\".",
-				"cosmetic_fetch_error": "‌לא ניתן להביא פריטי קוסמטיקה שנוספו לאחרונה.",
-				"type_error": "אם אתה רוצה פילטר, וודא שהוא חוקי. רק סקינים, תיקים, אימוג'ים, ריקודים, פיקקסים או נעליים.",
-				"showing_cosmetics": "מגדיר את כל הפריטים שנוספו לאחרונה... {{filter}}",
-				"filter": "(סונן על ידי {{filter}})",
-				"ended": "מסיים להציג את כל הפריטים שנוספו לאחרונה..."
-			}
-		}
-	},
-	"outfit_variants": {
-		"run": {
-			"msg": {
-				"variants_not_found": "לסקין הזה אין סטיילים!",
-				"outfit_not_found": "לבוט אין סקין!",
-				"invalid_outfit": "סקין לא חוקי!",
-				"variants_select": "הסטייל שברצונך לבחור עבור ה-{{type}}",
-				"changed": "הגדר את סטייל התיק!"
-			}
-		},
-		"config": {
-			"description": "מגדיר את סטייל הסקין."
-		}
-	},
-	"pickaxe_variants": {
-		"config": {
-			"description": "מגדיר את הסטיילים של הפיקקס."
-		},
-		"run": {
-			"msg": {
-				"pickaxe_not_found": "לבוט אין פיקקס!",
-				"invalid_pickaxe": "פיקקס לא חוקי!",
-				"variants_not_found": "לפיקקס הזה אין סטיילים!",
-				"variants_select": "הסטייל שאת/ה רוצה לבחור עבור {{type}}",
-				"changed": "מגדיר את סטייל הפיקקס!"
-			}
-		}
-	},
-	"shop_items": {
-		"config": {
-			"description": "מציג את מוצרי הקוסמטיקה מהחנות. ניתן להוסיף פילטר אופציונלי, ולעצור באמצעות הפקודה \"עצור\".",
-			"usage": {
-				"filter": {
-					"description": "הפילטר שיוגדר על ידי הצגת הפריטים.",
-					"options": {
-						"emotes": "ריקודים",
-						"outfits": "סקינים",
-						"backpacks": "תיקים",
-						"emojis": "אימוג'ים",
-						"pickaxes": "פיקקסים",
-						"shoes": "נעליים"
-					},
-					"name": "פילטר"
-				},
-				"random_order": {
-					"name": "סדר אקראי",
-					"description": "השתמש בסדר אקראי במקום לסדר לפי החדש ביותר תחילה.",
+					"description": "להציג את הפריטים הקוסמטיים בסדר אקראי.",
 					"options": {
 						"yes": "כן",
 						"no": "לא"
@@ -287,957 +56,1193 @@
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "אם את/ה רוצה פילטר, וודא שהוא חוקי. רק סקינים, תיקים אימוג'ים, ריקודים, פיקקסים או נעליים.",
-				"fetch_failed": "לא ניתן להציג את פריטי החנות.",
-				"already_displaying": "פריטי קוסמטיקה כבר מוצגים. יש לעצור אותם תחילה באמצעות הפקודה \"עצור\".",
-				"showing_items": "מגדיר את כל הפריטים בחנות...{{filter}}",
-				"filter": "(סונן על ידי {{query}})",
-				"ended": "סיימתי להציג את כל הפריטים בחנות..."
-			}
-		}
-	},
-	"accept_all_friends": {
-		"config": {
-			"description": "אשר את כל בקשות החברות הממתינות של הבוט."
-		},
-		"run": {
-			"msg": {
-				"accepting_friends": "מאשר את כל בקשות החברוץ הממתינות!",
-				"accepted_friends": "אושרו {{count}} חברים!"
-			}
-		}
-	},
-	"accept_friend": {
-		"run": {
-			"msg": {
-				"request_accepted": "החבר הממתין {{name}} אושר בהצלחה!",
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"friends_not_found": "החבר {{query}} לא נמצא!",
-				"self_request": "בקשת החברות הממתינה היא שלי!",
-				"error": "החבר הממתין לא אושר!"
-			}
-		},
-		"config": {
-			"usage": {
-				"query": {
-					"name": "השם או המספר המזהה של החבר הממתין",
-					"description": "השם או המספר המזהה של בקשת החברות הממתינה לאישור."
-				}
-			},
-			"description": "בקשת החברות אושרה."
-		}
-	},
-	"add_friend": {
-		"run": {
-			"msg": {
-				"friends_not_found": "החבר {{query}} לא נמצא!",
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"already_friends": "כבר חבר!",
-				"error": "לא ניתן להוסיף את המשתמש!",
-				"request_sent": "בקשת חברות נשלחה ל-{{name}}"
-			}
-		},
-		"config": {
-			"description": "שלח בקשת חברות למשתמש או אשר בקשת חברות.",
-			"usage": {
-				"query": {
-					"name": "שם משתמש או מספר מזהה",
-					"description": "שם המשתמש או המספר המזהה שיש להוסיף."
-				}
-			}
-		}
-	},
-	"block_user": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "שם המשתמש או המספר המזהה של המשתמש שיש לחסום.",
-					"name": "שם משתמש או מספר מזהה"
-				}
-			},
-			"description": "חוסם משתמש."
-		},
-		"run": {
-			"msg": {
-				"error": "לא ניתן לחסום את {{name}}!",
-				"multiple_users_found": "נמצאו מספר משתמשים:",
-				"user_not_found": "המשתמש {{query}} לא נמצא!",
-				"user_blocked": "המשתמש {{name}} נחסם בהצלחה!"
-			}
-		}
-	},
-	"decline_friend": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "שם המשתמש או המספר המזהה של החבר הממתין לדחייה או ביטול.",
-					"name": "שם משתמש או מספר מזהה של חבר ממתין"
-				}
-			},
-			"description": "דחה או בטל בקשת חברות."
-		},
-		"run": {
-			"msg": {
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"friends_not_found": "החבר {{query}}לא נמצא!",
-				"error": "חברים ממתינים לא נמחקו!",
-				"request_sent": "החבר הממתין {{name}} נמחק בהצלחה!"
-			}
-		}
-	},
-	"invite": {
-		"run": {
-			"msg": {
-				"already_on_party": "{{name}} כבר בפארטי שלי!",
-				"alone": "בפארטי איתי, הזמנת משתמש נדרשת.",
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"friends_not_found": "החבר {{query}} לא נמצא!",
-				"invite_error": "לא ניתן לשלוח את ההזמנה ל-{{name}}!",
-				"invite_sent": "ההזמנה נשלחה ל-{{name}}!"
-			}
-		},
-		"config": {
-			"description": "מזמין חבר או אותך לפארטי.",
-			"usage": {
-				"query": {
-					"name": "שם המשתמש או המספר המזהה של החבר",
-					"description": "שם המשתמש או המספר המזהה של החבר שיש להזמין."
-				}
-			}
-		}
-	},
-	"join": {
-		"run": {
-			"msg": {
-				"friend_not_found": "‍החבר {{query}} לא נמצא!",
-				"join_request_sent": "ברשת הצטרפות נשלחה ל-({{name}}!",
-				"invalid_param": "אתה צריך להיות חבר שלי או לציין חבר!",
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"already_on_party": "חבר כבר בפארטי!",
-				"party_error": "ל-({{name}} אין פארטי!",
-				"join_request_error": "לא ניתן לשלוח את בקשת ההצטרפות ל-({{name}}!",
-				"joined": "הצטרף ל-{{name}}!"
-			}
-		},
-		"config": {
-			"usage": {
-				"query": {
-					"name": "שם המשתמש או המספר המזהה של חבר",
-					"description": "שם המשתמש או המספר המזהה של החבר כדי להצטרף."
-				}
-			},
-			"description": "מצטרף לפארטי שלך או לפארטי של משתמש אחר."
-		}
-	},
-	"outfit": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "השם או המספר המזהה של הסקין שיש להגדיר.",
-					"name": "השם או המספר המזהה של הסקין"
-				}
-			},
-			"description": "מגדיר את סקין הבוט."
-		},
-		"run": {
-			"msg": {
-				"outfit_not_found": "הסקין {{query}}לא נמצא!",
-				"outfit_changed": "הסקין הוגדר ל- {{name}}! ({{id}}"
-			}
-		}
-	},
-	"perfect_timing": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "‌השם או המספר המזהה של הפריט הקוסמטי שיש להגדיר.",
-					"name": "השם או המספר המזהה של הפריט הקוסמטי"
-				}
-			},
-			"description": "הגדר את סנכרון את קוסמטיקת הבוט."
-		},
-		"run": {
-			"msg": {
-				"cosmetic_not_found": "הפריט הקוסמטי {{query}} לא נמצא!",
-				"perfect_timing_success": "מסנכרן לביצוע תזמון מושלם...",
-				"perfect_timing_done": "ה-{{value}} סונכרן ל-{{name}}! {{id}}"
-			}
-		}
-	},
-	"preset": {
-		"config": {
-			"usage": {
-				"pickaxe": {
-					"description": "המספר המזהה של הפיקקס.",
-					"name": "מספר מזהה של פיקקס"
-				},
-				"outfit": {
-					"name": "מספר מזהה של סקין",
-					"description": "המספר המזהה של הסקין."
-				},
-				"backpack": {
-					"name": "מספר מזהה של תיק",
-					"description": "המספר המזהה של התיק."
-				},
-				"emote": {
-					"name": "מספר מזהה של ריקוד",
-					"description": "המספר המזהה של הריקוד."
-				},
-				"shoes": {
-					"name": "מספר מזהה של נעליים",
-					"description": "המספר המזהה של הנעליים."
-				},
-				"sidekick": {
-					"name": "מזהה Sidekick",
-					"description": "מזהה ה-Sidekick."
-				}
-			},
-			"description": "מגדיר את הסט הקבוע מראש של הבוט. השתמש ב-\"\"ללא\" כדי למחוק פריט קוסמטי מסוים."
-		},
-		"run": {
-			"msg": {
-				"preset_changed": "הגדר את הסט הקבוע מראש!"
-			}
-		}
-	},
-	"stop": {
-		"run": {
-			"msg": {
-				"stopped_items": "הצגת הפריטים הופסקה!",
-				"stopped_mimic": "פעולת החיקוי הופסקה!",
-				"stopped_emote": "הריקוד הופסק!",
-				"nothing_to_stop": "אין כלום שניתן לעצור!"
-			}
-		},
-		"config": {
-			"description": "מפסיק פעולות בהמתנה."
-		}
-	},
-	"friend_count": {
-		"run": {
-			"msg": {
-				"info": "יש לי {{friends}} חברים, {{pending}} ממתינים, ({{incoming}} נכנסים, ({{outgoing}} יוצאים ו({{blocked}} חסומים!"
-			}
-		},
-		"config": {
-			"description": "מציג את מספר החברים של הבוט."
-		}
-	},
-	"send": {
-		"config": {
-			"description": "שולח פקודה לבוט מוגדר.",
-			"usage": {
-				"bot": {
-					"description": "המספר המזהה של הבוט שיש לשלוח לו את הפקודה.",
-					"name": "מספר מזהה של בוט"
-				},
-				"command": {
-					"name": "פקודה",
-					"description": "הפקודה שיש לבצע בבוט."
-				},
-				"args": {
-					"name": "טיעונים",
-					"description": "הטיעונים של הפקודה נדרשים."
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"sending_command": "שולח את הפקודה לבוט {{user}}"
-			}
-		}
-	},
-	"send_category": {
-		"run": {
-			"msg": {
-				"sending_command": "שולח פקודה לכל הבוטים ב'שרד'...",
-				"error": "סליחה, הבוט הזה לא רץ בתוך קטגוריה."
-			}
-		},
-		"config": {
-			"description": "שולח פקודה לקטגוריית הבוט.",
-			"usage": {
-				"command": {
-					"name": "פקודה",
-					"description": "הפקודה שיש לבצע בבוטים."
-				},
-				"args": {
-					"name": "טיעונים",
-					"description": "הטיעונים של הפקודה נדרשים."
-				}
-			}
-		}
-	},
-	"send_number": {
-		"config": {
-			"usage": {
-				"number": {
-					"description": "כמות הבוטים שיש לשלוח להם את הפקודה.",
-					"name": "כמות הבוטים"
-				},
-				"command": {
-					"name": "פקודה",
-					"description": "הפקודה שיש לבצע בבוטים."
-				},
-				"args": {
-					"name": "טיעונים",
-					"description": "הטיעונים של הפקודה נדרשים."
-				}
-			},
-			"description": "שולח פקודה לכמות בוטים מוגדרת."
-		},
-		"run": {
-			"msg": {
-				"count_negative": "המספר חייב להיות גדול מ-0!",
-				"sending_command": "שולח את הפקודה ל- {{number}} בוטים..."
-			}
-		}
-	},
-	"send_party": {
-		"config": {
-			"description": "שולח את הפקודה לכל הבוטים מחולקים את אותו הפארטי.",
-			"usage": {
-				"command": {
-					"name": "פקודה",
-					"description": "הפקודה שיש לבצע בבוטים."
-				},
-				"args": {
-					"name": "טיעונים",
-					"description": "הטיעונים של הפקודה נדרשים."
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"sending_command": "שולח פקודה לכל הבוטים בפארטי שלי..."
-			}
-		}
-	},
-	"send_shard": {
-		"config": {
-			"description": "שולח פקודה ל'שרד' של הבוט.",
-			"usage": {
-				"command": {
-					"name": "פקודה",
-					"description": "הפקודה שיש לבצע בבוטים."
-				},
-				"args": {
-					"name": "טיעונים",
-					"description": "הטיעונים של הפקודה נדרשים."
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"sending_command": "שולח פקודה לכל הבוטים ב'שרד' שלי..."
-			}
-		}
-	},
-	"crowns": {
-		"config": {
-			"usage": {
-				"crowns": {
-					"description": "כמות הכתרים שיש להגדיר.",
-					"name": "כתרים"
-				}
-			},
-			"description": "מגדיר את כמות הכתרים של הבוט."
-		},
-		"run": {
-			"msg": {
-				"success": "כמות הכתרים הוגדרה ל-{{crowns}}!"
-			}
-		}
-	},
-	"hide_all": {
-		"config": {
-			"description": "מסתיר את כל השחקנים בפארטי."
-		},
-		"run": {
-			"msg": {
-				"success": "כל המשתמשים הוסתרו!"
-			}
-		}
-	},
-	"ready": {
-		"run": {
-			"msg": {
-				"warning": "אזהרה: אם אתם מנסים להפעיל משחקים, אל תשתמשו בפקודה זו! - פשוט לחצו על כפתור 'מוכן' במשחק בעצמכם והבוט ילחץ גם אוטומטית.",
-				"success": "מוכן!"
-			}
-		},
-		"config": {
-			"description": "מגדיר את המצב ל'מוכן'."
-		}
-	},
-	"cosmetic_info": {
-		"config": {
-			"usage": {
-				"query": {
-					"name": "השם או המספר המזהה של פריט הקוסמטיקה",
-					"description": "השם או המספר המזהה של הפריט הקוסמטי שיש להגדיר."
-				}
-			},
-			"description": "מציג מידע על הפריט הקוסמטי."
-		},
-		"run": {
-			"msg": {
-				"cosmetic_not_found": "הפריט הקוסמטי {{query}} לא נמצא!"
-			}
-		}
-	},
-	"pickaxe": {
-		"config": {
-			"usage": {
-				"query": {
-					"name": "השם או המספר המזהה של הפיקקס",
-					"description": "השם או המספר המזהה של הפיקקס שיש להגדיר."
-				}
-			},
-			"description": "מגדיר את פיקקס הבוט."
-		},
-		"run": {
-			"msg": {
-				"pickaxe_not_found": "הפיקקס {{query}} לא נמצא!",
-				"pickaxe_changed": "הפיקקס הוגדר ל-{{name}}! {{id}}"
-			}
-		}
-	},
-	"shoes": {
-		"config": {
-			"description": "מגדיר את נעלי הבוט.",
-			"usage": {
-				"query": {
-					"description": "השם או המספר המזהה של הנעליים שיש להגדיר.",
-					"name": "‍המספר המזהה או השם של הנעליים"
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"shoes_not_found": "הנעליים {{query}} לא נמצאו!",
-				"shoes_changed": "הנעליים הוגדרו ל-{{name}}! {{id}}"
-			}
-		}
-	},
-	"shoe_variants": {
-		"run": {
-			"msg": {
-				"variants_not_found": "לנעליים האלו אין סטיילים!",
-				"shoes_not_found": "לבוט אין נעליים!",
-				"invalid_shoes": "נעליים לא חוקיות!",
-				"variants_select": "הסטייל שאת/ה רוצה לבחור עבור ה-{{type}}",
-				"changed": "סטייל הנעל הוגדר!"
-			}
-		},
-		"config": {
-			"description": "מגדיר את הסטיילים של הנעליים."
-		}
-	},
-	"decline_all_friends": {
-		"run": {
-			"msg": {
-				"declining_friends": "דוחה את כל החברים הממתינים!",
-				"declined_friends": "{{count}} חברים נדחו!"
-			}
-		},
-		"config": {
-			"description": "‍דוחה את כל בקשות החברות הממתינות של הבוט."
-		}
-	},
-	"remove_all_friends": {
-		"run": {
-			"msg": {
-				"removing_friends": "מוחק את כל החברים!",
-				"removed_friends": "{{count}} חברים נמחקו!"
-			}
-		},
-		"config": {
-			"description": "מוחק את כל החברים של הבוט. מנהלים ובעלים אינם כלולים."
-		}
-	},
-	"promote": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "שם המשתמש או המספר המזהה של הפארטי שעתיד לעלות.",
-					"name": "שם המשתמש או המספר המזהה של המשתמש"
-				}
-			},
-			"description": "מקדם חבר למנהיג הפארטי או ממנה אותך למנהיג הפארטי אם לא תפרט."
-		},
-		"run": {
-			"msg": {
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"member_not_found": "המשתמש {{query}} לא נמצא!",
-				"member_not_at_party": "אתה לא משתמש בפארטי שלי.",
-				"member_promoted": "{{name}} קודם!"
-			}
-		}
-	},
-	"remove_friend": {
-		"config": {
-			"usage": {
-				"query": {
-					"name": "שם משתמש או מספר מזהה של חבר",
-					"description": "שם המשתמש או המספר המזהה של החבר שיש למחוק."
-				}
-			},
-			"description": "מוחק חבר של הבוט."
-		},
-		"run": {
-			"msg": {
-				"friend_removed": "החבר {{name}} נמחק בהצלחה!",
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"friend_not_found": "החבר {{query}} לא נמצא!",
-				"error": "לא ניתן למחוק את {{name}}!"
-			}
-		}
-	},
-	"help": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "השם או המספר המזהה של הפקודה על מנת להשיג עבורה עזרה מפורטת.",
-					"name": "שם או מספר מזהה של הפקודה"
-				}
-			},
-			"description": "מציג את לוח העזרה והפקודות."
-		}
-	},
-	"ping": {
-		"run": {
-			"msg": {
-				"info": "פינג פונג! {{time}}ms",
-				"measuring": "‬מודד..."
-			}
-		},
-		"config": {
-			"description": "מציג את זמן העיכוב של הבוט."
-		}
-	},
-	"restart_bot": {
-		"run": {
-			"msg": {
-				"success": "הבוט מופעל מחדש עכשיו!"
-			}
-		},
-		"config": {
-			"description": "מפעיל מחדש את הבוט הנוכחי."
-		}
-	},
-	"send_all": {
-		"run": {
-			"msg": {
-				"sending_command": "שולח פקודה לכל הבוטים..."
-			}
-		},
-		"config": {
-			"description": "שולח את הפקודה לכל הבוטים.",
-			"usage": {
-				"command": {
-					"name": "פקודה",
-					"description": "הפקודה שיש לבצע בבוטים."
-				},
-				"args": {
-					"name": "טיעונים",
-					"description": "הטיעונים של הפקודות נדרשות."
-				}
-			}
-		}
-	},
-	"set_status": {
-		"config": {
-			"usage": {
-				"status": {
-					"description": "הסטטוס החדש של הבוט.",
-					"name": "סטטוס"
-				}
-			},
-			"description": "מגדיר את הסטטוס של הבוט"
-		},
-		"run": {
-			"msg": {
-				"success": "הסטטוס הוגדר בהצלחה!"
-			}
-		}
-	},
-	"whisper": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "השם או המספר המזהה של החבר שיש לשלוח לו הודעה פרטית.",
-					"name": "שם או מספר מזהה של חבר"
-				},
-				"message": {
-					"name": "הודעה",
-					"description": "ההודעה שיש לשלוח לחבר."
-				}
-			},
-			"description": "שולח הודעה פרטית לחבר."
-		},
-		"run": {
-			"msg": {
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"friend_not_found": "החבר {{query}} לא נמצא!",
-				"whisper_sent": "נשלח ל-{{name}}!"
-			}
-		}
-	},
-	"level": {
-		"config": {
-			"description": "מגדיר את רמת הבוט.",
-			"usage": {
-				"level": {
-					"name": "רמה",
-					"description": "הרמה שיש להגדיר."
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"success": "הרמה הוגדרה ל-{{level}}!"
-			}
-		}
-	},
-	"match": {
-		"config": {
-			"usage": {
-				"number": {
-					"description": "מספר השחקנים במשחק.",
-					"name": "מספר השחקנים"
-				}
-			},
-			"description": "מגדיר את המצב ל\"משחק משחק\"."
-		},
-		"run": {
-			"msg": {
-				"success": "מצב \"משחק\" הוגדר!"
-			}
-		}
-	},
-	"party_info": {
-		"config": {
-			"description": "מציג מידע על הפארטי."
-		}
-	},
-	"privacy": {
-		"config": {
-			"description": "מגדיר את פרטיות הפארטי.",
-			"usage": {
-				"privacy": {
-					"name": "פרטיות",
-					"options": {
-						"public": "ציבורי",
-						"private": "פרטי"
-					},
-					"description": "הפרטיות של הפארטי שיש להגדיר."
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"error": "פרטיות לא חוקית, זה חייב להיות או ציבורי או פרטי!",
-				"success": "פרטיות הפארטי הוגדרה ל-{{privacy}}!"
-			}
-		}
-	},
-	"set_custom_key": {
-		"run": {
-			"msg": {
-				"success": "הגדר קוד משחקים מותאם אישית!"
-			}
-		},
-		"config": {
-			"description": "מגדיר קוד משחקים מותאמים אישית.",
-			"usage": {
-				"key": {
-					"name": "קוד משחקים מותאמים אישית",
-					"description": "קוד המשחקים המותאמים אישית שיש להגדיר."
-				}
-			}
-		}
-	},
-	"unblock_all_users": {
-		"run": {
-			"msg": {
-				"removing_friends": "מבטל את החסימה של המשתמשים החסומים!",
-				"removed_friends": "בוטלה החסימה של {{count}} משתמשים חסומים!"
-			}
-		},
-		"config": {
-			"description": "מבטל את החסימה של כל המשתמשים החסומים של הבוט."
-		}
-	},
-	"unblock_user": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "שם המשתמש או המספר המזהה של המשתמש שיש לבטל לו חסימה.",
-					"name": "שם משתמש או מספר מזהה"
-				}
-			},
-			"description": "מבטל חסימה של משתמש."
-		},
-		"run": {
-			"msg": {
-				"multiple_users_found": "נמצאו מספר משתמשים:",
-				"user_not_found": "המשתמש {{query}} לא נמצא!",
-				"error": "לא ניתן לבטל את חסימת {{name}}!",
-				"user_unblocked": "בוטלה בהצלחה חסימת המשתמש {{name}}!"
-			}
-		}
-	},
-	"user_info": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "שם המשתמש או המספר המזהה של המשתמש.",
-					"name": "שם משתמש או מספר מזהה"
-				}
-			},
-			"description": "מציג את המידע של משתמש מסוים."
-		},
-		"run": {
-			"msg": {
-				"multiple_users_found": "נמצאו מספר משתמשים:",
-				"user_not_found": "המשתמש {{query}} לא נמצא!"
-			}
-		}
-	},
-	"restart_shard": {
-		"run": {
-			"msg": {
-				"success": "ה'שרד' מופעל מחדש עכשיו!",
-				"error": "סליחה, הבוט הזה לא רץ בתוך 'שרד'."
-			}
-		},
-		"config": {
-			"description": "מפעיל מחדש את השרד הנוכחי."
-		}
-	},
-	"bp_level": {
-		"run": {
-			"msg": {
-				"bp_level_set": "רמת הבאטל פאס הוגדרה ל-{{level}}!"
-			}
-		},
-		"config": {
-			"description": "מגדיר את רמת הבאטל פאס של הבוט.",
-			"usage": {
-				"level": {
-					"name": "רמה",
-					"description": "רמת הבאטל פאס שיש להגדיר."
-				}
-			}
-		}
-	},
-	"hide": {
-		"config": {
-			"description": "מסתיר שחקן מהפארטי או מסתיר אותך אם לא צוינו טיעונים.",
-			"usage": {
-				"query": {
-					"name": "שם או מספר מזהה של משתמש",
-					"description": "השם או המספר המזהה של משתמש הפארטי שיש להסתיר."
-				}
-			}
-		},
-		"run": {
-			"msg": {
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"member_not_found": "המשתמש {{query}} לא נמצא!",
-				"member_not_at_party": "אתה לא משתמש בפארטי שלי.",
-				"success": "{{name}} הוסתר!"
-			}
-		}
-	},
-	"kick": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "השם או המספר המזהה של השחקן שיש להעיף מהפארטי.",
-					"name": "שם או מספר מזהה של משתמש"
-				}
-			},
-			"description": "מעיף שחקן מהפארטי."
-		},
-		"run": {
-			"msg": {
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"member_not_found": "המשתמש {{query}} לא נמצא!",
-				"success": "{{name}} הועף!"
-			}
-		}
-	},
-	"show": {
-		"config": {
-			"usage": {
-				"query": {
-					"description": "השם או מספר המזהה של המשתמש של הפארטי שיש להציג.",
-					"name": "שם או מספר מזהה של משתמש"
-				}
-			},
-			"description": "מציג שחקן מוסתר מהקבוצה או מראה לך אם לא ציינת טיעונים."
-		},
-		"run": {
-			"msg": {
-				"multiple_friends_found": "נמצאו מספר חברים:",
-				"member_not_found": "המשתמש {{query}} לא נמצא!",
-				"member_not_at_party": "אתה לא משתמש בפארטי שלי.",
-				"success": "{{name}} הוצג!"
-			}
-		}
-	},
-	"show_all": {
-		"config": {
-			"description": "מציג את כל השחקנים המוסתרין שבפארטי."
-		},
-		"run": {
-			"msg": {
-				"success": "מציג את כל השחקנים!"
+				"no_items": "לא הצלחתי לטעון את הפריטים הקוסמטיים. כדאי לנסות שוב מאוחר יותר.",
+				"items_already_displaying": "אני כבר מציג פריטים קוסמטיים. קודם יש להשתמש ב-\"stop\".",
+				"setting_items": "מציג את כל הפריטים הקוסמטיים במשחק... {{filtered}}",
+				"filtered_by": "(רק {{filter}})",
+				"items_showed": "סיימתי! זה היה האחרון."
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "הגדר את תיק הבוט.",
+			"description": "משנה את קישוט הגב של הבוט.",
 			"usage": {
 				"query": {
-					"name": "שם או מספר זיהוי של תיק",
-					"description": "השם או המספר המזהה של התיק שיש להגדיר."
+					"name": "שם או מזהה של קישוט הגב",
+					"description": "שם או מזהה של קישוט הגב הרצוי לבוט."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "התיק {{item}} לא נמצא!",
-				"backpack_changed": "התיק הוגדר ל-{{name}}! ({{id}})"
+				"backpack_not_found": "לא נמצאה התאמה ל-\"{{item}}\". כדאי לבדוק את השם או המזהה של קישוט הגב.",
+				"backpack_changed": "קישוט גב: {{name}} ({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "מגדיר את הסטיילים של התיק."
-		},
-		"run": {
-			"msg": {
-				"backpack_not_found": "לבוט אין תיק!",
-				"invalid_backpack": "תיק לא חוקי!",
-				"variants_not_found": "לתיק הזה אין סטיילים!",
-				"variants_select": "שלח את הסטייל שברצונך לבחור עבור {{type}}.",
-				"variants_changed": "סטייל התיק הוגדר!"
-			}
-		}
-	},
-	"banner": {
-		"config": {
-			"description": "הגדר את באנר הבוט.",
+			"description": "משנה את הסגנון של קישוט הגב של הבוט.",
 			"usage": {
-				"query": {
-					"name": "שם או מספר מזהה של הבאנר",
-					"description": "השם או המספר המזהה של הבאנר שיש להגדיר."
-				},
-				"color": {
-					"name": "שם או מספר מזהה של צבע הבאנר",
-					"description": "השם או המספר המזהה של צבע הבאנר שיש להגדיר."
+				"variants": {
+					"name": "סגנונות",
+					"description": "המספר של כל סגנון, מופרדים ברווחים."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "הבאנר {{item}} לא נמצא!",
-				"color_not_found": "צבע הבאנר {{item}} לא נמצא!",
-				"banner_changed": "הבאנר הוגדר ל-{{name}}! ({{id}})"
+				"backpack_not_found": "אין לבוט קישוט גב.",
+				"invalid_backpack": "לא הצלחתי לזהות את קישוט הגב של הבוט.",
+				"variants_not_found": "אי אפשר לשנות את הסגנון של קישוט הגב של הבוט.",
+				"variants_select": "יש לבחור סגנון עבור {{type}}:",
+				"changed": "הסגנון של קישוט הגב השתנה!"
+			}
+		}
+	},
+	"banner": {
+		"config": {
+			"description": "משנה את הדגל של הבוט ואת הצבע שלו.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של הדגל",
+					"description": "שם או מזהה של הדגל הרצוי לבוט."
+				},
+				"color": {
+					"name": "שם או מזהה של הצבע",
+					"description": "שם או מזהה של הצבע הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"banner_not_found": "לא נמצאה התאמה ל-\"{{item}}\". כדאי לבדוק את השם או המזהה של הדגל.",
+				"color_not_found": "לא נמצאה התאמה ל-\"{{item}}\". כדאי לבדוק את השם או המזהה של הצבע.",
+				"banner_changed": "דגל: {{name}} ({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "מוחק את תיק הבוט."
+			"description": "מסיר את קישוט הגב של הבוט."
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "התיק נוקה!"
+				"backpack_cleared": "אין לבוט יותר קישוט גב!"
+			}
+		}
+	},
+	"clear_emote": {
+		"config": {
+			"description": "עוצר את הריקוד שהבוט עושה."
+		},
+		"run": {
+			"msg": {
+				"emote_cleared": "הריקוד נעצר!"
 			}
 		}
 	},
 	"clear_shoes": {
 		"config": {
-			"description": "מוחק את נעלי הבוט."
+			"description": "מסיר את הנעליים של הבוט."
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "‏נעליים נוקו!"
+				"shoes_cleared": "אין לבוט יותר נעליים!"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "מסיר את העוזר של הבוט."
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "אין לבוט יותר עוזר!"
+			}
+		}
+	},
+	"copy": {
+		"config": {
+			"description": "מעתיק את הפריטים הקוסמטיים של חבר קבוצה. השאירו את השם ריק כדי להעתיק את שלכם.",
+			"usage": {
+				"filter": {
+					"name": "סינון",
+					"options": {
+						"all": "הכול",
+						"outfit": "תלבושת",
+						"backpack": "קישוט גב",
+						"emoji": "אימוג'י",
+						"emote": "ריקוד",
+						"pickaxe": "מכוש",
+						"shoes": "נעליים",
+						"sidekick": "עוזר"
+					},
+					"description": "מה להעתיק."
+				},
+				"query": {
+					"name": "שם או מזהה של חבר הקבוצה",
+					"description": "חבר הקבוצה שיועתק."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"members_found": "נמצאו כמה חברי קבוצה מתאימים. יש לבחור אחד:",
+				"member_not_found": "לא נמצא חבר קבוצה בשם \"{{member}}\".",
+				"member_not_at_party": "אתם לא בקבוצה שלי.",
+				"member_copied": "העתקתי את {{member}}! {{filter}}",
+				"filter": "(סינון: {{filter}})"
+			}
+		}
+	},
+	"cosmetic": {
+		"config": {
+			"description": "מפעיל כל פריט קוסמטי: תלבושות, ריקודים, קישוטי גב, מכושים ועוד.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של הפריט הקוסמטי",
+					"description": "שם או מזהה של הפריט הקוסמטי הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"cosmetic_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של הפריט הקוסמטי.",
+				"cosmetic_changed": "{{type}}: {{name}} ({{id}})",
+				"instrument_select": "יש לבחור כלי נגינה עבור {{name}}:",
+				"instrument_not_found": "לא נמצא כלי נגינה בשם \"{{query}}\"."
+			}
+		}
+	},
+	"cosmetic_info": {
+		"config": {
+			"description": "מציג את המזהה, הסוג ומספר הסגנונות של פריט קוסמטי.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של הפריט הקוסמטי",
+					"description": "שם או מזהה של הפריט הקוסמטי לחיפוש."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"cosmetic_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של הפריט הקוסמטי."
+			}
+		}
+	},
+	"emoji": {
+		"config": {
+			"description": "משנה את האימוג'י של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של האימוג'י",
+					"description": "שם או מזהה של האימוג'י הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"emoji_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של האימוג'י.",
+				"emoji_changed": "אימוג'י: {{name}} ({{id}})"
+			}
+		}
+	},
+	"emote": {
+		"config": {
+			"description": "משנה את הריקוד של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של הריקוד",
+					"description": "שם או מזהה של הריקוד הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"emote_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של הריקוד.",
+				"emote_changed": "ריקוד: {{name}} ({{id}})"
+			}
+		}
+	},
+	"mimic": {
+		"config": {
+			"description": "מעתיק חבר קבוצה בכל פעם שהוא מחליף פריטים קוסמטיים. השאירו את השם ריק כדי שיעתיק אתכם. לסיום יש להשתמש ב-\"stop\".",
+			"usage": {
+				"filter": {
+					"name": "סינון",
+					"options": {
+						"all": "הכול",
+						"changes": "רק שינויים חדשים",
+						"outfits": "תלבושות",
+						"backpacks": "קישוטי גב",
+						"emojis": "אימוג'ים",
+						"emotes": "ריקודים",
+						"pickaxes": "מכושים",
+						"shoes": "נעליים",
+						"sidekicks": "עוזרים"
+					},
+					"description": "מה להעתיק."
+				},
+				"query": {
+					"name": "שם או מזהה של חבר הקבוצה",
+					"description": "חבר הקבוצה לחיקוי."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"members_found": "נמצאו כמה חברי קבוצה מתאימים. יש לבחור אחד:",
+				"member_not_found": "לא נמצא חבר קבוצה בשם \"{{query}}\".",
+				"member_not_at_party": "אתם לא בקבוצה שלי.",
+				"mimic_enabled": "עכשיו אני מחקה את {{member}}! {{filter}}",
+				"filter": "(סינון: {{filter}})"
+			}
+		}
+	},
+	"new_items": {
+		"config": {
+			"description": "מציג על הבוט את הפריטים הקוסמטיים החדשים ביותר, אחד אחרי השני. לסיום יש להשתמש ב-\"stop\".",
+			"usage": {
+				"filter": {
+					"name": "סינון",
+					"options": {
+						"outfits": "תלבושות",
+						"backpacks": "קישוטי גב",
+						"emojis": "אימוג'ים",
+						"emotes": "ריקודים",
+						"pickaxes": "מכושים",
+						"shoes": "נעליים"
+					},
+					"description": "להציג רק סוג אחד של פריטים קוסמטיים."
+				},
+				"random_order": {
+					"name": "סדר אקראי",
+					"description": "להציג את הפריטים הקוסמטיים בסדר אקראי.",
+					"options": {
+						"yes": "כן",
+						"no": "לא"
+					}
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"type_error": "הסינון הזה לא קיים. אפשר להשתמש ב-outfits, backpacks, emojis, emotes, pickaxes או shoes.",
+				"cosmetic_fetch_error": "לא הצלחתי לטעון את הפריטים הקוסמטיים. כדאי לנסות שוב מאוחר יותר.",
+				"already_showing": "אני כבר מציג פריטים קוסמטיים. קודם יש להשתמש ב-\"stop\".",
+				"showing_cosmetics": "מציג את הפריטים הקוסמטיים החדשים ביותר... {{filter}}",
+				"filter": "(רק {{filter}})",
+				"ended": "סיימתי! זה היה האחרון."
+			}
+		}
+	},
+	"outfit": {
+		"config": {
+			"description": "משנה את התלבושת של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של התלבושת",
+					"description": "שם או מזהה של התלבושת הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"outfit_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של התלבושת.",
+				"outfit_changed": "תלבושת: {{name}} ({{id}})"
+			}
+		}
+	},
+	"outfit_variants": {
+		"config": {
+			"description": "משנה את הסגנון של התלבושת של הבוט.",
+			"usage": {
+				"variants": {
+					"name": "סגנונות",
+					"description": "המספר של כל סגנון, מופרדים ברווחים."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"outfit_not_found": "אין לבוט תלבושת.",
+				"invalid_outfit": "לא הצלחתי לזהות את התלבושת של הבוט.",
+				"variants_not_found": "אי אפשר לשנות את הסגנון של התלבושת של הבוט.",
+				"variants_select": "יש לבחור סגנון עבור {{type}}:",
+				"changed": "הסגנון של התלבושת השתנה!"
+			}
+		}
+	},
+	"perfect_timing": {
+		"config": {
+			"description": "מפעיל פריט קוסמטי ברגע מדויק (כל 5 שניות), כדי שכמה בוטים יעשו את זה יחד.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של הפריט הקוסמטי",
+					"description": "שם או מזהה של הפריט הקוסמטי הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"cosmetic_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של הפריט הקוסמטי.",
+				"perfect_timing_success": "מחכה לרגע המדויק...",
+				"perfect_timing_done": "בוצע יחד: {{name}}! ({{id}})"
+			}
+		}
+	},
+	"pickaxe": {
+		"config": {
+			"description": "משנה את המכוש של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של המכוש",
+					"description": "שם או מזהה של המכוש הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"pickaxe_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של המכוש.",
+				"pickaxe_changed": "מכוש: {{name}} ({{id}})"
+			}
+		}
+	},
+	"pickaxe_variants": {
+		"config": {
+			"description": "משנה את הסגנון של המכוש של הבוט.",
+			"usage": {
+				"variants": {
+					"name": "סגנונות",
+					"description": "המספר של כל סגנון, מופרדים ברווחים."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"pickaxe_not_found": "אין לבוט מכוש.",
+				"invalid_pickaxe": "לא הצלחתי לזהות את המכוש של הבוט.",
+				"variants_not_found": "אי אפשר לשנות את הסגנון של המכוש של הבוט.",
+				"variants_select": "יש לבחור סגנון עבור {{type}}:",
+				"changed": "הסגנון של המכוש השתנה!"
+			}
+		}
+	},
+	"petcarrier": {
+		"config": {
+			"description": "משנה את תיק חיית המחמד של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של תיק חיית המחמד",
+					"description": "שם או מזהה של תיק חיית המחמד הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"petcarrier_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של תיק חיית המחמד.",
+				"petcarrier_changed": "תיק חיית מחמד: {{name}} ({{id}})"
+			}
+		}
+	},
+	"preset": {
+		"config": {
+			"description": "מפעיל סט שלם של פריטים קוסמטיים בבת אחת. כתבו \"none\" במה שאתם לא רוצים.",
+			"usage": {
+				"outfit": {
+					"name": "מזהה של התלבושת",
+					"description": "מזהה של התלבושת, או \"none\"."
+				},
+				"backpack": {
+					"name": "מזהה של קישוט הגב",
+					"description": "מזהה של קישוט הגב, או \"none\"."
+				},
+				"pickaxe": {
+					"name": "מזהה של המכוש",
+					"description": "מזהה של המכוש, או \"none\"."
+				},
+				"emote": {
+					"name": "מזהה של הריקוד",
+					"description": "מזהה של הריקוד, או \"none\"."
+				},
+				"shoes": {
+					"name": "מזהה של הנעליים",
+					"description": "מזהה של הנעליים, או \"none\"."
+				},
+				"sidekick": {
+					"name": "מזהה של העוזר",
+					"description": "מזהה של העוזר, או \"none\"."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"preset_changed": "הסט הופעל!"
+			}
+		}
+	},
+	"shoes": {
+		"config": {
+			"description": "משנה את הנעליים של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של הנעליים",
+					"description": "שם או מזהה של הנעליים הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"shoes_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של הנעליים.",
+				"shoes_changed": "נעליים: {{name}} ({{id}})"
+			}
+		}
+	},
+	"shoe_variants": {
+		"config": {
+			"description": "משנה את הסגנון של הנעליים של הבוט.",
+			"usage": {
+				"variants": {
+					"name": "סגנונות",
+					"description": "המספר של כל סגנון, מופרדים ברווחים."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"shoes_not_found": "אין לבוט נעליים.",
+				"invalid_shoes": "לא הצלחתי לזהות את הנעליים של הבוט.",
+				"variants_not_found": "אי אפשר לשנות את הסגנון של הנעליים של הבוט.",
+				"variants_select": "יש לבחור סגנון עבור {{type}}:",
+				"changed": "הסגנון של הנעליים השתנה!"
+			}
+		}
+	},
+	"shop_items": {
+		"config": {
+			"description": "מציג על הבוט את חנות הפריטים של היום, פריט אחרי פריט. לסיום יש להשתמש ב-\"stop\".",
+			"usage": {
+				"filter": {
+					"name": "סינון",
+					"options": {
+						"outfits": "תלבושות",
+						"backpacks": "קישוטי גב",
+						"emojis": "אימוג'ים",
+						"emotes": "ריקודים",
+						"pickaxes": "מכושים",
+						"shoes": "נעליים"
+					},
+					"description": "להציג רק סוג אחד של פריטים קוסמטיים."
+				},
+				"random_order": {
+					"name": "סדר אקראי",
+					"description": "להציג את הפריטים הקוסמטיים בסדר אקראי.",
+					"options": {
+						"yes": "כן",
+						"no": "לא"
+					}
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"invalid_type": "הסינון הזה לא קיים. אפשר להשתמש ב-outfits, backpacks, emojis, emotes, pickaxes או shoes.",
+				"fetch_failed": "לא הצלחתי לטעון את הפריטים הקוסמטיים. כדאי לנסות שוב מאוחר יותר.",
+				"already_displaying": "אני כבר מציג פריטים קוסמטיים. קודם יש להשתמש ב-\"stop\".",
+				"showing_items": "מציג את חנות הפריטים של היום... {{filter}}",
+				"filter": "(עם סינון)",
+				"ended": "סיימתי! זה היה האחרון."
+			}
+		}
+	},
+	"track": {
+		"config": {
+			"description": "משנה את הרצועה של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של הרצועה",
+					"description": "שם או מזהה של הרצועה הרצוי לבוט."
+				},
+				"instrument": {
+					"name": "כלי נגינה",
+					"description": "התפקיד לנגינה: Drum, Vox, Bass או Lead."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"track_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של הרצועה.",
+				"track_changed": "רצועה: {{name}}, {{instrument}} ({{id}})",
+				"instrument_select": "יש לבחור כלי נגינה עבור {{name}}:",
+				"instrument_not_found": "לא נמצא כלי נגינה בשם \"{{query}}\"."
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "משנה את העוזר של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של העוזר",
+					"description": "שם או מזהה של העוזר הרצוי לבוט."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "לא נמצאה התאמה ל-\"{{query}}\". כדאי לבדוק את השם או המזהה של העוזר.",
+				"sidekick_changed": "עוזר: {{name}} ({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "משנה את הסגנון של העוזר של הבוט.",
+			"usage": {
+				"variants": {
+					"name": "סגנונות",
+					"description": "המספר של כל סגנון, מופרדים ברווחים."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "אין לבוט עוזר.",
+				"invalid_sidekick": "לא הצלחתי לזהות את העוזר של הבוט.",
+				"variants_not_found": "אי אפשר לשנות את הסגנון של העוזר של הבוט.",
+				"variants_select": "יש לבחור סגנון עבור {{type}}:",
+				"changed": "הסגנון של העוזר השתנה!"
+			}
+		}
+	},
+	"stop": {
+		"config": {
+			"description": "עוצר את מה שהבוט עושה: הצגת פריטים קוסמטיים, חיקוי או ריקוד."
+		},
+		"run": {
+			"msg": {
+				"stopped_items": "הפסקתי להציג פריטים קוסמטיים!",
+				"stopped_mimic": "הפסקתי לחקות!",
+				"stopped_emote": "הריקוד נעצר!",
+				"nothing_to_stop": "אין מה לעצור."
+			}
+		}
+	},
+	"accept_all_friends": {
+		"config": {
+			"description": "מאשר את כל בקשות החברות שהבוט קיבל."
+		},
+		"run": {
+			"msg": {
+				"accepting_friends": "מאשר את כל בקשות החברות...",
+				"accepted_friends": "בקשות חברות שאושרו: {{count}}"
+			}
+		}
+	},
+	"accept_friend": {
+		"config": {
+			"description": "מאשר בקשת חברות שהבוט קיבל.",
+			"usage": {
+				"query": {
+					"name": "שם משתמש או מזהה",
+					"description": "המשתמש ששלח את הבקשה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_friends_found": "נמצאו כמה משתמשים מתאימים. יש לבחור אחד:",
+				"friends_not_found": "לא נמצאה בקשת חברות של \"{{query}}\".",
+				"self_request": "אני שלחתי את הבקשה הזו, אז הצד השני צריך לאשר אותה.",
+				"error": "לא הצלחתי לאשר את בקשת החברות.",
+				"request_accepted": "{{name}} ואני חברים עכשיו!"
+			}
+		}
+	},
+	"add_friend": {
+		"config": {
+			"description": "שולח למשתמש בקשת חברות, או מאשר את הבקשה שלו.",
+			"usage": {
+				"query": {
+					"name": "שם משתמש או מזהה",
+					"description": "המשתמש להוספה לחברים."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_friends_found": "נמצאו כמה משתמשים מתאימים. יש לבחור אחד:",
+				"friends_not_found": "לא נמצא משתמש בשם \"{{query}}\".",
+				"already_friends": "אנחנו כבר חברים!",
+				"error": "לא הצלחתי להוסיף את המשתמש הזה.",
+				"request_sent": "בקשת חברות נשלחה אל {{name}}!"
+			}
+		}
+	},
+	"block_user": {
+		"config": {
+			"description": "חוסם משתמש.",
+			"usage": {
+				"query": {
+					"name": "שם משתמש או מזהה",
+					"description": "המשתמש לחסימה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_users_found": "נמצאו כמה משתמשים מתאימים. יש לבחור אחד:",
+				"user_not_found": "לא נמצא משתמש בשם \"{{query}}\".",
+				"error": "לא הצלחתי לחסום את {{name}}.",
+				"user_blocked": "חסמתי את {{name}}."
+			}
+		}
+	},
+	"decline_all_friends": {
+		"config": {
+			"description": "דוחה את כל בקשות החברות שהבוט קיבל ומבטל את אלה ששלח."
+		},
+		"run": {
+			"msg": {
+				"declining_friends": "מסיר את כל בקשות החברות...",
+				"declined_friends": "בקשות חברות שהוסרו: {{count}}"
+			}
+		}
+	},
+	"decline_friend": {
+		"config": {
+			"description": "דוחה בקשת חברות, או מבטל בקשה שהבוט שלח.",
+			"usage": {
+				"query": {
+					"name": "שם משתמש או מזהה",
+					"description": "המשתמש שאת הבקשה שלו רוצים לדחות או לבטל."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_friends_found": "נמצאו כמה משתמשים מתאימים. יש לבחור אחד:",
+				"friends_not_found": "לא נמצאה בקשת חברות של \"{{query}}\".",
+				"error": "לא הצלחתי להסיר את בקשת החברות.",
+				"request_sent": "בקשת החברות עם {{name}} הוסרה."
+			}
+		}
+	},
+	"friend_count": {
+		"config": {
+			"description": "מציג כמה חברים, בקשות חברות ומשתמשים חסומים יש לבוט."
+		},
+		"run": {
+			"msg": {
+				"info": "חברים: {{friends}}. בקשות: {{pending}} ({{incoming}} התקבלו, {{outgoing}} נשלחו). חסומים: {{blocked}}."
+			}
+		}
+	},
+	"invite": {
+		"config": {
+			"description": "מזמין אתכם או חבר לקבוצה של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של החבר",
+					"description": "החבר להזמנה. השאירו ריק כדי להזמין את עצמכם."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"alone": "ספרו לי איזה חבר להזמין.",
+				"multiple_friends_found": "נמצאו כמה חברים מתאימים. יש לבחור אחד:",
+				"friends_not_found": "לא נמצא חבר בשם \"{{query}}\".",
+				"already_on_party": "{{name}} כבר בקבוצה שלי!",
+				"invite_error": "לא הצלחתי להזמין את {{name}}.",
+				"invite_sent": "הזמנה נשלחה אל {{name}}!"
+			}
+		}
+	},
+	"join": {
+		"config": {
+			"description": "מצרף את הבוט לקבוצה שלכם או של חבר.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של החבר",
+					"description": "החבר שאליו הבוט יצטרף. השאירו ריק כדי שיצטרף אליכם."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"invalid_param": "הוסיפו אותי קודם לחברים, או ספרו לי לאיזה חבר להצטרף.",
+				"multiple_friends_found": "נמצאו כמה חברים מתאימים. יש לבחור אחד:",
+				"friend_not_found": "לא נמצא חבר בשם \"{{query}}\".",
+				"already_on_party": "אנחנו כבר באותה קבוצה!",
+				"party_error": "{{name}} לא נמצא בקבוצה.",
+				"join_request_error": "לא הצלחתי לבקש להצטרף אל {{name}}.",
+				"joined": "הצטרפתי אל {{name}}!",
+				"join_request_sent": "ביקשתי להצטרף אל {{name}}!"
+			}
+		}
+	},
+	"promote": {
+		"config": {
+			"description": "מעביר לכם או לחבר קבוצה אחר את הנהגת הקבוצה.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של חבר הקבוצה",
+					"description": "החבר שינהיג. השאירו ריק כדי להנהיג בעצמכם."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_friends_found": "נמצאו כמה חברי קבוצה מתאימים. יש לבחור אחד:",
+				"member_not_found": "לא נמצא חבר קבוצה בשם \"{{query}}\".",
+				"member_not_at_party": "אתם לא בקבוצה שלי.",
+				"member_promoted": "{{name}} מוביל את הקבוצה עכשיו!",
+				"error": "לא הצלחתי להעביר את ההנהגה אל {{name}}."
+			}
+		}
+	},
+	"remove_all_friends": {
+		"config": {
+			"description": "מסיר את כל החברים של הבוט, חוץ מהבעלים והמנהלים."
+		},
+		"run": {
+			"msg": {
+				"removing_friends": "מסיר את כל החברים...",
+				"removed_friends": "חברים שהוסרו: {{count}}"
+			}
+		}
+	},
+	"remove_friend": {
+		"config": {
+			"description": "מסיר אחד מהחברים של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של החבר",
+					"description": "החבר להסרה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_friends_found": "נמצאו כמה חברים מתאימים. יש לבחור אחד:",
+				"friend_not_found": "לא נמצא חבר בשם \"{{query}}\".",
+				"error": "לא הצלחתי להסיר את {{name}}.",
+				"friend_removed": "{{name}} ואני כבר לא חברים."
+			}
+		}
+	},
+	"unblock_all_users": {
+		"config": {
+			"description": "מבטל את החסימה של כל מי שהבוט חסם."
+		},
+		"run": {
+			"msg": {
+				"unblocking_friends": "מבטל חסימות... {{count}}"
+			}
+		}
+	},
+	"unblock_user": {
+		"config": {
+			"description": "מבטל חסימה של משתמש.",
+			"usage": {
+				"query": {
+					"name": "שם משתמש או מזהה",
+					"description": "המשתמש לביטול החסימה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_users_found": "נמצאו כמה משתמשים מתאימים. יש לבחור אחד:",
+				"user_not_found": "לא נמצא משתמש בשם \"{{query}}\".",
+				"error": "לא הצלחתי לבטל את החסימה של {{name}}.",
+				"user_unblocked": "ביטלתי את החסימה של {{name}}."
+			}
+		}
+	},
+	"user_info": {
+		"config": {
+			"description": "מציג את מזהה Epic Games של משתמש ואת החשבונות המחוברים שלו.",
+			"usage": {
+				"query": {
+					"name": "שם משתמש או מזהה",
+					"description": "המשתמש לחיפוש. השאירו ריק כדי לראות את הפרטים שלכם."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_users_found": "נמצאו כמה משתמשים מתאימים. יש לבחור אחד:",
+				"user_not_found": "לא נמצא משתמש בשם \"{{query}}\"."
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "רק ל-tnfAngel יש גישה לפקודה הזו."
+				"unauthorized_error": "רק tnfAngel יכול להשתמש בפקודה הזו."
+			}
+		}
+	},
+	"help": {
+		"config": {
+			"description": "מציג את כל הפקודות, או איך להשתמש באחת מהן.",
+			"usage": {
+				"query": {
+					"name": "פקודה",
+					"description": "הפקודה שצריך עזרה בה."
+				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "שולח הודעה לפארטי.",
+			"description": "שולח הודעה לצ'אט הקבוצה.",
 			"usage": {
 				"message": {
 					"name": "הודעה",
-					"description": "ההודעה שיש לשלוח לפארטי."
+					"description": "ההודעה לשליחה."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "נשלחה הודעה לפארטי"
+				"success": "ההודעה נשלחה!"
+			}
+		}
+	},
+	"ping": {
+		"config": {
+			"description": "מציג כמה זמן לוקח לבוט להגיב."
+		},
+		"run": {
+			"msg": {
+				"measuring": "מודד...",
+				"info": "Pong! {{time}}ms"
 			}
 		}
 	},
 	"prev": {
 		"config": {
-			"description": "מבצע את הפקודה הקודמת."
+			"description": "מריץ שוב את הפקודה האחרונה."
 		},
 		"run": {
 			"msg": {
-				"not_found": "פקודה קודמת לא בוצעה!"
+				"not_found": "אין פקודה קודמת לחזור עליה."
+			}
+		}
+	},
+	"restart_bot": {
+		"config": {
+			"description": "מפעיל מחדש את הבוט הזה."
+		},
+		"run": {
+			"msg": {
+				"success": "מפעיל מחדש את הבוט..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "מפעיל מחדש את הקטגורייה הנוכחית."
+			"description": "מפעיל מחדש את כל הבוטים בקטגוריה של הבוט הזה."
 		},
 		"run": {
 			"msg": {
-				"success": "הקטגורייה מופעלת מחדש עכשיו!"
+				"success": "מפעיל מחדש את הקטגוריה...",
+				"error": "אי אפשר להפעיל מחדש את הקטגוריה מכאן."
+			}
+		}
+	},
+	"restart_shard": {
+		"config": {
+			"description": "מפעיל מחדש את ה-shard של הבוט הזה, כלומר את הבוטים שרצים יחד."
+		},
+		"run": {
+			"msg": {
+				"success": "מפעיל מחדש את ה-shard...",
+				"error": "הבוט הזה לא רץ בתוך shard."
+			}
+		}
+	},
+	"send": {
+		"config": {
+			"description": "מריץ פקודה על בוט אחר שלכם.",
+			"usage": {
+				"bot": {
+					"name": "מזהה הבוט",
+					"description": "המזהה של הבוט שיריץ אותה."
+				},
+				"command": {
+					"name": "פקודה",
+					"description": "הפקודה להרצה."
+				},
+				"args": {
+					"name": "ארגומנטים",
+					"description": "מה שהייתם כותבים אחרי הפקודה, אם היא צריכה משהו."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sending_command": "שולח את הפקודה לבוט {{user}}..."
+			}
+		}
+	},
+	"send_all": {
+		"config": {
+			"description": "מריץ פקודה על כל הבוטים שלכם.",
+			"usage": {
+				"command": {
+					"name": "פקודה",
+					"description": "הפקודה להרצה."
+				},
+				"args": {
+					"name": "ארגומנטים",
+					"description": "מה שהייתם כותבים אחרי הפקודה, אם היא צריכה משהו."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sending_command": "שולח את הפקודה לכל הבוטים שלכם..."
+			}
+		}
+	},
+	"send_category": {
+		"config": {
+			"description": "מריץ פקודה על כל הבוטים בקטגוריה של הבוט הזה.",
+			"usage": {
+				"command": {
+					"name": "פקודה",
+					"description": "הפקודה להרצה."
+				},
+				"args": {
+					"name": "ארגומנטים",
+					"description": "מה שהייתם כותבים אחרי הפקודה, אם היא צריכה משהו."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sending_command": "שולח את הפקודה לכל הבוטים בקטגוריה שלי...",
+				"error": "הבוט הזה לא נמצא באף קטגוריה."
+			}
+		}
+	},
+	"send_number": {
+		"config": {
+			"description": "מריץ פקודה על כמה בוטים שלכם שתבחרו.",
+			"usage": {
+				"number": {
+					"name": "מספר הבוטים",
+					"description": "כמה בוטים יריצו אותה."
+				},
+				"command": {
+					"name": "פקודה",
+					"description": "הפקודה להרצה."
+				},
+				"args": {
+					"name": "ארגומנטים",
+					"description": "מה שהייתם כותבים אחרי הפקודה, אם היא צריכה משהו."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"count_negative": "המספר חייב להיות 1 לפחות.",
+				"sending_command": "שולח את הפקודה לבוטים שלכם... ({{number}})"
+			}
+		}
+	},
+	"send_party": {
+		"config": {
+			"description": "מריץ פקודה על כל הבוטים שלכם בקבוצה הזו.",
+			"usage": {
+				"command": {
+					"name": "פקודה",
+					"description": "הפקודה להרצה."
+				},
+				"args": {
+					"name": "ארגומנטים",
+					"description": "מה שהייתם כותבים אחרי הפקודה, אם היא צריכה משהו."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sending_command": "שולח את הפקודה לכל הבוטים בקבוצה שלי..."
+			}
+		}
+	},
+	"send_shard": {
+		"config": {
+			"description": "מריץ פקודה על כל הבוטים ב-shard של הבוט הזה.",
+			"usage": {
+				"command": {
+					"name": "פקודה",
+					"description": "הפקודה להרצה."
+				},
+				"args": {
+					"name": "ארגומנטים",
+					"description": "מה שהייתם כותבים אחרי הפקודה, אם היא צריכה משהו."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sending_command": "שולח את הפקודה לכל הבוטים ב-shard שלי..."
+			}
+		}
+	},
+	"set_status": {
+		"config": {
+			"description": "משנה את הודעת הסטטוס שחברים רואים מתחת לשם הבוט.",
+			"usage": {
+				"status": {
+					"name": "סטטוס",
+					"description": "הודעת הסטטוס החדשה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"success": "הסטטוס השתנה!"
+			}
+		}
+	},
+	"whisper": {
+		"config": {
+			"description": "שולח הודעה פרטית לאחד מהחברים של הבוט.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של החבר",
+					"description": "החבר שיקבל את ההודעה."
+				},
+				"message": {
+					"name": "הודעה",
+					"description": "ההודעה לשליחה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_friends_found": "נמצאו כמה חברים מתאימים. יש לבחור אחד:",
+				"friend_not_found": "לא נמצא חבר בשם \"{{query}}\".",
+				"whisper_sent": "הודעה נשלחה אל {{name}}!"
+			}
+		}
+	},
+	"bp_level": {
+		"config": {
+			"description": "משנה את רמת ה-Battle Pass שהבוט מציג.",
+			"usage": {
+				"level": {
+					"name": "רמה",
+					"description": "הרמה להצגה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"bp_level_set": "רמת ה-Battle Pass השתנתה ל-{{level}}!",
+				"error": "לא הצלחתי לשנות את רמת ה-Battle Pass."
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "מנקה את קוד המשחקים המותאמים אישית."
+			"description": "מסיר את מפתח השידוך המותאם אישית."
 		},
 		"run": {
 			"msg": {
-				"success": "קוד המשחקים המותאמים אישית נוקה!"
+				"success": "מפתח השידוך המותאם אישית הוסר!"
+			}
+		}
+	},
+	"crowns": {
+		"config": {
+			"description": "משנה כמה כתרי ניצחון הבוט מציג.",
+			"usage": {
+				"crowns": {
+					"name": "כתרים",
+					"description": "מספר הכתרים להצגה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"success": "מספר הכתרים השתנה ל-{{crowns}}!"
+			}
+		}
+	},
+	"hide": {
+		"config": {
+			"description": "מסתיר אתכם או חבר קבוצה אחר בלובי.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של חבר הקבוצה",
+					"description": "חבר הקבוצה להסתרה. השאירו ריק כדי להסתיר את עצמכם."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_friends_found": "נמצאו כמה חברי קבוצה מתאימים. יש לבחור אחד:",
+				"member_not_found": "לא נמצא חבר קבוצה בשם \"{{query}}\".",
+				"member_not_at_party": "אתם לא בקבוצה שלי.",
+				"success": "הסתרתי את {{name}}!",
+				"error": "לא הצלחתי להסתיר את {{name}}."
+			}
+		}
+	},
+	"hide_all": {
+		"config": {
+			"description": "מסתיר את כל מי שבקבוצה."
+		},
+		"run": {
+			"msg": {
+				"success": "הסתרתי את כולם!",
+				"error": "לא הצלחתי להסתיר את חברי הקבוצה."
+			}
+		}
+	},
+	"kick": {
+		"config": {
+			"description": "מוציא חבר מהקבוצה.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של חבר הקבוצה",
+					"description": "חבר הקבוצה להוצאה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_friends_found": "נמצאו כמה חברי קבוצה מתאימים. יש לבחור אחד:",
+				"member_not_found": "לא נמצא חבר קבוצה בשם \"{{query}}\".",
+				"success": "הוצאתי את {{name}}!",
+				"error": "לא הצלחתי להוציא את {{name}}."
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "מעיף את כל השחקנים שבפארטי."
+			"description": "מוציא את כולם מהקבוצה, חוץ מכם, מהרשימה הלבנה ומהבוטים שלכם."
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "{{name}} הועף!",
-				"success": "העפת כל המשתמשים הסתיימה!"
+				"user_kicked": "הוצאתי את {{name}}!",
+				"success": "סיימתי! כל השאר הוצאו.",
+				"error": "לא הצלחתי להוציא את {{name}}."
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "הבוט עזב את הפארטי."
+			"description": "מוציא את הבוט מהקבוצה."
 		},
 		"run": {
 			"msg": {
@@ -1245,78 +1250,1354 @@
 			}
 		}
 	},
-	"playlist": {
+	"level": {
 		"config": {
-			"description": "מגדיר את המוד של הפארטי.",
+			"description": "משנה את הרמה שהבוט מציג.",
 			"usage": {
-				"query": {
-					"name": "שם או מספר מזהה של מוד",
-					"description": "השם או המספר המזהה של המוד שיש להגדיר."
+				"level": {
+					"name": "רמה",
+					"description": "הרמה להצגה."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "שגיאה בהגדרת מוד!",
-				"success": "המוד הוגדר ל-{{query}}!"
+				"success": "הרמה השתנתה ל-{{level}}!"
+			}
+		}
+	},
+	"match": {
+		"config": {
+			"description": "גורם לבוט להיראות כאילו הוא במשחק.",
+			"usage": {
+				"number": {
+					"name": "שחקנים שנותרו",
+					"description": "מספר השחקנים שנותרו להצגה. השאירו ריק למספר אקראי."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"success": "עכשיו אני נראה כאילו אני במשחק!"
+			}
+		}
+	},
+	"party_info": {
+		"config": {
+			"description": "מציג את המזהה, הגודל, מצב המשחק וחברי הקבוצה."
+		}
+	},
+	"playlist": {
+		"config": {
+			"description": "משנה את מצב המשחק של הקבוצה.",
+			"usage": {
+				"query": {
+					"name": "מצב משחק או קוד אי",
+					"description": "שם, מזהה או קוד אי של מצב המשחק."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"error": "לא הצלחתי להגדיר את מצב המשחק הזה.",
+				"success": "מצב המשחק השתנה ל-{{query}}!"
+			}
+		}
+	},
+	"privacy": {
+		"config": {
+			"description": "הופך את הקבוצה לציבורית או לפרטית.",
+			"usage": {
+				"privacy": {
+					"name": "פרטיות",
+					"options": {
+						"public": "ציבורית",
+						"private": "פרטית"
+					},
+					"description": "מי יכול להצטרף לקבוצה."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"success": "פרטיות הקבוצה: {{privacy}}",
+				"error": "אפשר להשתמש ב-public או ב-private."
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "מגדיר את ראנק הבוט.",
+			"description": "משנה את הדירוג שהבוט מציג.",
 			"usage": {
 				"rank": {
-					"name": "ראנק",
-					"description": "הראנק שיש להגדיר."
+					"name": "דירוג",
+					"description": "מספר הדירוג להצגה."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "הראנק הוגדר ל-{{rank}}!"
+				"success": "הדירוג השתנה ל-{{rank}}!"
+			}
+		}
+	},
+	"ready": {
+		"config": {
+			"description": "מסמן את הבוט כמוכן."
+		},
+		"run": {
+			"msg": {
+				"warning": "לא צריך את הפקודה הזו כדי לשחק: סמנו שאתם מוכנים ואני אעשה את אותו הדבר.",
+				"success": "מוכן!"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "שולח הודעה לצ'אט הפארטי.",
+			"description": "שולח הודעה לצ'אט הקבוצה.",
 			"usage": {
 				"message": {
 					"name": "הודעה",
-					"description": "ההודעה שיש לשלוח לפארטי."
+					"description": "ההודעה לשליחה."
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "משמיע צליל בצ'אט הקולי של הקבוצה.",
+			"usage": {
+				"sound": {
+					"name": "צליל",
+					"description": "שם של צליל ברירת מחדל, או מזהה של צליל שלכם."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "הצ'אט הקולי כבוי בבוט הזה.",
+				"party_empty": "אין אף אחד בקבוצה שישמע את זה.",
+				"play_failed": "לא הצלחתי להשמיע את הצליל: {{error}}",
+				"sound_not_found": "לא נמצא צליל בשם \"{{query}}\".",
+				"playing": "משמיע את הצליל! ({{seconds}} שנ')"
+			}
+		}
+	},
+	"set_custom_key": {
+		"config": {
+			"description": "מגדיר מפתח שידוך מותאם אישית.",
+			"usage": {
+				"key": {
+					"name": "מפתח מותאם אישית",
+					"description": "מפתח השידוך המותאם אישית לשימוש."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"success": "מפתח השידוך המותאם אישית הוגדר!"
+			}
+		}
+	},
+	"show": {
+		"config": {
+			"description": "מציג שוב אתכם או חבר קבוצה מוסתר אחר.",
+			"usage": {
+				"query": {
+					"name": "שם או מזהה של חבר הקבוצה",
+					"description": "חבר הקבוצה להצגה. השאירו ריק כדי להציג את עצמכם."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"multiple_friends_found": "נמצאו כמה חברי קבוצה מתאימים. יש לבחור אחד:",
+				"member_not_found": "לא נמצא חבר קבוצה בשם \"{{query}}\".",
+				"member_not_at_party": "אתם לא בקבוצה שלי.",
+				"success": "רואים שוב את {{name}}!"
+			}
+		}
+	},
+	"show_all": {
+		"config": {
+			"description": "מציג שוב את כל חברי הקבוצה המוסתרים."
+		},
+		"run": {
+			"msg": {
+				"success": "רואים שוב את כולם!"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "מגדיר את המצב ל'משתתף'."
+			"description": "הבוט ישתתף במשחק הבא."
 		},
 		"run": {
 			"msg": {
-				"success": "יושב ב..."
+				"success": "אני משתתף במשחק הבא!"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "מגדיר את המצב ל'לא משתתף'."
+			"description": "הבוט לא ישתתף במשחק הבא."
 		},
 		"run": {
 			"msg": {
-				"success": "יושב בחוץ..."
+				"success": "אני מוותר על המשחק הזה!"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "מגדיר את המצב ל'לא משחק משחק'."
+			"description": "הבוט מפסיק להיראות כאילו הוא במשחק."
 		},
 		"run": {
 			"msg": {
-				"success": "מצב 'משחק' נמחק!"
+				"success": "אני כבר לא נראה כאילו אני במשחק!"
 			}
 		}
+	},
+	"unready": {
+		"config": {
+			"description": "מסמן את הבוט כלא מוכן."
+		},
+		"run": {
+			"msg": {
+				"success": "לא מוכן!"
+			}
+		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "מריץ אחד משני ענפים לפי תנאי.",
+				"usage": {
+					"condition": {
+						"name": "תנאי",
+						"description": "התנאי לבדיקה (אמת או שקר)."
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "רץ כשהתנאי מתקיים."
+					},
+					"false": {
+						"description": "רץ כשהתנאי לא מתקיים."
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "מריץ אחד משני ענפים באקראי.",
+				"usage": {
+					"percentage": {
+						"name": "סיכוי",
+						"description": "סיכוי ההצלחה, מ-0 עד 100."
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "רץ בהצלחה."
+					},
+					"failure": {
+						"description": "רץ בכישלון."
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "מריץ את שני הענפים בו-זמנית.",
+				"outputs": {
+					"out1": {
+						"description": "הענף הראשון."
+					},
+					"out2": {
+						"description": "הענף השני."
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "מריץ את הענפים בזה אחר זה.",
+				"outputs": {
+					"seq1": {
+						"description": "הענף הראשון."
+					},
+					"seq2": {
+						"description": "הענף השני."
+					},
+					"seq3": {
+						"description": "הענף השלישי."
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "מריץ את הענף שהמקרה שלו תואם לערך.",
+				"usage": {
+					"value": {
+						"name": "ערך",
+						"description": "הערך לבדיקה."
+					},
+					"case1": {
+						"name": "מקרה 1",
+						"description": "הערך של מקרה 1."
+					},
+					"case2": {
+						"name": "מקרה 2",
+						"description": "הערך של מקרה 2."
+					},
+					"case3": {
+						"name": "מקרה 3",
+						"description": "הערך של מקרה 3."
+					},
+					"case4": {
+						"name": "מקרה 4",
+						"description": "הערך של מקרה 4."
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "רץ כשהערך תואם למקרה 1."
+					},
+					"out2": {
+						"description": "רץ כשהערך תואם למקרה 2."
+					},
+					"out3": {
+						"description": "רץ כשהערך תואם למקרה 3."
+					},
+					"out4": {
+						"description": "רץ כשהערך תואם למקרה 4."
+					},
+					"default": {
+						"description": "רץ כשאף מקרה לא תואם."
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "רץ פעם אחת, ואז חוזר כל עוד התנאי מתקיים.",
+				"usage": {
+					"variable": {
+						"name": "שם המשתנה",
+						"description": "המשתנה לבדיקה."
+					},
+					"operator": {
+						"name": "אופרטור",
+						"description": "איך להשוות בין שני הערכים."
+					},
+					"value": {
+						"name": "ערך צפוי",
+						"description": "הערך להשוואה."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "השלבים שחוזרים."
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "מריץ ענף עבור כל פריט ברשימה.",
+				"usage": {
+					"items": {
+						"name": "פריטים",
+						"description": "הרשימה לשימוש."
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "הפריט הנוכחי."
+					},
+					"index": {
+						"description": "המיקום של הפריט הנוכחי."
+					},
+					"loop": {
+						"description": "רץ עבור כל פריט."
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "מריץ ענף עבור כל מספר בטווח.",
+				"usage": {
+					"start": {
+						"name": "התחלה",
+						"description": "המספר הראשון בטווח."
+					},
+					"end": {
+						"name": "סוף",
+						"description": "המספר האחרון בטווח."
+					},
+					"step": {
+						"name": "קפיצה",
+						"description": "כמה להוסיף בכל פעם."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "המספר הנוכחי."
+					},
+					"loop": {
+						"description": "רץ עבור כל מספר."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "חוזר על ענף כמה פעמים.",
+				"usage": {
+					"times": {
+						"name": "פעמים",
+						"description": "כמה פעמים לחזור."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "מספר החזרה הנוכחית."
+					},
+					"loop": {
+						"description": "רץ בכל חזרה."
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "חוזר עד שמשתנה מקיים תנאי.",
+				"usage": {
+					"variable": {
+						"name": "שם המשתנה",
+						"description": "המשתנה לבדיקה."
+					},
+					"operator": {
+						"name": "אופרטור",
+						"description": "איך להשוות בין שני הערכים."
+					},
+					"value": {
+						"name": "ערך צפוי",
+						"description": "הערך להשוואה."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "רץ כשהתנאי לא מתקיים."
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "חוזר כל עוד משתנה מקיים תנאי.",
+				"usage": {
+					"variable": {
+						"name": "שם המשתנה",
+						"description": "המשתנה לבדיקה."
+					},
+					"operator": {
+						"name": "אופרטור",
+						"description": "איך להשוות בין שני הערכים."
+					},
+					"value": {
+						"name": "ערך צפוי",
+						"description": "הערך להשוואה."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "רץ כל עוד התנאי מתקיים."
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "מחזיר את הפריט שנמצא במיקום מסוים ברשימה.",
+				"usage": {
+					"items": {
+						"name": "פריטים",
+						"description": "הרשימה לשימוש."
+					},
+					"index": {
+						"name": "מיקום",
+						"description": "מיקום הפריט, החל מ-0."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הפריט במיקום הזה."
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "מחבר שני טקסטים לאחד.",
+				"usage": {
+					"text1": {
+						"name": "טקסט ראשון",
+						"description": "הטקסט שבהתחלה."
+					},
+					"text2": {
+						"name": "טקסט שני",
+						"description": "הטקסט שיתווסף בסוף (לא חובה)."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט המחובר."
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "מחבר את פריטי הרשימה לטקסט אחד.",
+				"usage": {
+					"delimiter": {
+						"name": "מפריד",
+						"description": "הטקסט שבין הפריטים."
+					},
+					"items": {
+						"name": "פריטים",
+						"description": "הפריטים לחיבור."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט המחובר."
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "סופר את הפריטים ברשימה.",
+				"usage": {
+					"items": {
+						"name": "פריטים",
+						"description": "הרשימה לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "מספר הפריטים."
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "בוחר פריט אקראי מרשימה.",
+				"usage": {
+					"list": {
+						"name": "רשימה",
+						"description": "הרשימה לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הפריט שנבחר."
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "מוסיף פריט לסוף הרשימה.",
+				"usage": {
+					"items": {
+						"name": "פריטים",
+						"description": "הרשימה לשימוש."
+					},
+					"item": {
+						"name": "פריט",
+						"description": "הפריט להוספה."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הרשימה החדשה עם הפריט שנוסף."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "מאחד שתי רשימות לאחת.",
+				"usage": {
+					"array1": {
+						"name": "רשימה ראשונה",
+						"description": "הרשימה שבהתחלה."
+					},
+					"array2": {
+						"name": "רשימה שנייה",
+						"description": "הרשימה שתתווסף בסוף."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "רשימה חדשה עם כל הפריטים."
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "מוסיף משתמש לאחת מהרשימות של הבוט: רשימה שחורה, רשימה לבנה, מנהלים, בעלים או חברים שלא מתווספים אוטומטית.",
+				"usage": {
+					"list": {
+						"name": "רשימה",
+						"description": "הרשימה שאליה יתווסף המשתמש."
+					},
+					"user": {
+						"name": "משתמש",
+						"description": "שם משתמש או מזהה Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "האם המשתמש נוסף."
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "מוסיף משתמש לאחת מהרשימות של הבוט: רשימה שחורה, רשימה לבנה, מנהלים, בעלים או חברים שלא מתווספים אוטומטית.",
+				"usage": {
+					"list": {
+						"name": "רשימה",
+						"description": "הרשימה שאליה יתווסף המשתמש."
+					},
+					"user": {
+						"name": "משתמש",
+						"description": "שם משתמש או מזהה Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "האם המשתמש נוסף."
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "מחזיר את מזהי Epic Games של המשתמשים שהבוט חסם.",
+				"outputs": {
+					"result": {
+						"description": "רשימת המשתמשים החסומים."
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "מוצא חבר קבוצה.",
+				"usage": {
+					"query": {
+						"name": "חבר קבוצה",
+						"description": "שם משתמש או מזהה Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "חבר הקבוצה שנמצא."
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "מחזיר את מזהי Epic Games של חברי הבוט.",
+				"outputs": {
+					"result": {
+						"description": "רשימת החברים."
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "מחזיר את מזהי Epic Games מאחת מהרשימות של הבוט, למשל הרשימה הלבנה.",
+				"usage": {
+					"list": {
+						"name": "רשימה",
+						"description": "הרשימה הרצויה."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "רשימת המשתמשים."
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "מחזיר את החברים בקבוצה של הבוט.",
+				"outputs": {
+					"result": {
+						"description": "רשימת חברי הקבוצה."
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "מחזיר את מזהי Epic Games של בקשות החברות הממתינות של הבוט.",
+				"usage": {
+					"direction": {
+						"name": "כיוון",
+						"description": "בקשות שהתקבלו או שנשלחו."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "רשימת בקשות החברות."
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "מחזיר מאפיין אחד של אובייקט.",
+				"usage": {
+					"object": {
+						"name": "אובייקט",
+						"description": "האובייקט לשימוש."
+					},
+					"key": {
+						"name": "מאפיין",
+						"description": "שם המאפיין."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "ערך המאפיין."
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "מחזיר את השמות של כל מאפייני האובייקט.",
+				"usage": {
+					"object": {
+						"name": "אובייקט",
+						"description": "האובייקט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "רשימת השמות."
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "משנה מאפיין של אובייקט, או מוסיף אותו.",
+				"usage": {
+					"object": {
+						"name": "אובייקט",
+						"description": "האובייקט לשימוש."
+					},
+					"key": {
+						"name": "מאפיין",
+						"description": "שם המאפיין."
+					},
+					"value": {
+						"name": "ערך",
+						"description": "הערך החדש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "האובייקט המעודכן."
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "מחזיר את הערכים של כל מאפייני האובייקט.",
+				"usage": {
+					"object": {
+						"name": "אובייקט",
+						"description": "האובייקט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "רשימת הערכים."
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "הופך את האות הראשונה של כל מילה לגדולה.",
+				"usage": {
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט שהתקבל."
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "בודק אם טקסט מסתיים בטקסט אחר.",
+				"usage": {
+					"search": {
+						"name": "טקסט לחיפוש",
+						"description": "הטקסט שמחפשים."
+					},
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "האם הטקסט נמצא."
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "בודק אם טקסט מכיל טקסט אחר.",
+				"usage": {
+					"search": {
+						"name": "טקסט לחיפוש",
+						"description": "הטקסט שמחפשים."
+					},
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "האם הטקסט נמצא."
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "סופר את התווים בטקסט.",
+				"usage": {
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "מספר התווים."
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "הופך טקסט לאותיות קטנות.",
+				"usage": {
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט שהתקבל."
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "מוסיף תווים לסוף הטקסט עד לאורך מסוים.",
+				"usage": {
+					"length": {
+						"name": "אורך",
+						"description": "האורך הרצוי."
+					},
+					"fill": {
+						"name": "מילוי",
+						"description": "התווים להוספה."
+					},
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט שהתקבל."
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "מוסיף תווים לתחילת הטקסט עד לאורך מסוים.",
+				"usage": {
+					"length": {
+						"name": "אורך",
+						"description": "האורך הרצוי."
+					},
+					"fill": {
+						"name": "מילוי",
+						"description": "התווים להוספה."
+					},
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט שהתקבל."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "חוזר על טקסט כמה פעמים.",
+				"usage": {
+					"count": {
+						"name": "פעמים",
+						"description": "כמה פעמים לחזור."
+					},
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט שהתקבל."
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "מחליף חלק מטקסט בטקסט אחר.",
+				"usage": {
+					"search": {
+						"name": "טקסט לחיפוש",
+						"description": "הטקסט שמחפשים."
+					},
+					"replacement": {
+						"name": "החלפה",
+						"description": "הטקסט שיבוא במקומו."
+					},
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט שהתקבל."
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "הופך את סדר הטקסט.",
+				"usage": {
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט שהתקבל."
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "מחלק טקסט ומחזיר חלק אחד, או את כולם אם לא צוין מיקום.",
+				"usage": {
+					"delimiter": {
+						"name": "מפריד",
+						"description": "התו שלפיו מחלקים."
+					},
+					"index": {
+						"name": "מיקום",
+						"description": "מיקום החלק, החל מ-0."
+					},
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "החלק, או רשימה של כל החלקים."
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "בודק אם טקסט מתחיל בטקסט אחר.",
+				"usage": {
+					"search": {
+						"name": "טקסט לחיפוש",
+						"description": "הטקסט שמחפשים."
+					},
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "האם הטקסט נמצא."
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "לוקח חלק מטקסט.",
+				"usage": {
+					"start": {
+						"name": "התחלה",
+						"description": "המיקום שבו החלק מתחיל."
+					},
+					"end": {
+						"name": "סוף",
+						"description": "המיקום שבו החלק מסתיים."
+					},
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "חלק מהטקסט."
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "מסיר את הרווחים מתחילת הטקסט ומסופו.",
+				"usage": {
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט שהתקבל."
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "הופך טקסט לאותיות גדולות.",
+				"usage": {
+					"text": {
+						"name": "טקסט",
+						"description": "הטקסט לשימוש."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "הטקסט שהתקבל."
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "משווה בין שני ערכים ומחזיר אמת או שקר.",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "הערך הראשון."
+					},
+					"operator": {
+						"name": "אופרטור",
+						"description": "איך להשוות בין שני הערכים."
+					},
+					"b": {
+						"name": "B",
+						"description": "הערך השני."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "האם ההשוואה נכונה."
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "בודק אם ערך קיים ולא ריק.",
+				"usage": {
+					"value": {
+						"name": "ערך",
+						"description": "הערך לבדיקה."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "אמת אם הוא קיים ולא ריק."
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "כותב הודעה למסוף.",
+				"usage": {
+					"message": {
+						"name": "הודעה",
+						"description": "ההודעה לכתיבה."
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "מבצע חישוב פשוט.",
+				"usage": {
+					"operation": {
+						"name": "פעולה",
+						"description": "הפעולה לביצוע: +, -, *, / או %."
+					},
+					"a": {
+						"name": "A",
+						"description": "המספר הראשון."
+					},
+					"b": {
+						"name": "B",
+						"description": "המספר השני."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "תוצאת החישוב."
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "בוחר מספר אקראי בין שני מספרים.",
+				"usage": {
+					"min": {
+						"name": "מינימום",
+						"description": "המספר הקטן ביותר."
+					},
+					"max": {
+						"name": "מקסימום",
+						"description": "המספר הגדול ביותר."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "המספר האקראי."
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "משיב למשתמש.",
+				"usage": {
+					"message": {
+						"name": "הודעה",
+						"description": "התשובה לשליחה."
+					},
+					"format": {
+						"name": "פורמט",
+						"description": "הפורמט של התשובה."
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "ההודעה שנשלחה."
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "ממתין לפני שממשיכים (עד 24 שעות).",
+				"usage": {
+					"delay": {
+						"name": "זמן המתנה",
+						"description": "זמן ההמתנה, למשל 10s, 5m או 2h (עד 24h)."
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "מוחק משתנה. \"Previous Result\" ו-\"Previous Success\" לא משתנים.",
+				"usage": {
+					"name": {
+						"name": "שם",
+						"description": "המשתנה למחיקה."
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "בודק אם משתנה קיים ויש לו ערך.",
+				"usage": {
+					"name": {
+						"name": "שם",
+						"description": "המשתנה לבדיקה."
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "אמת אם הוא קיים ולא ריק."
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "יוצר או משנה משתנה. \"Previous Result\" ו-\"Previous Success\" לא משתנים.",
+				"usage": {
+					"name": {
+						"name": "שם",
+						"description": "המשתנה ליצירה או לשינוי."
+					},
+					"value": {
+						"name": "ערך",
+						"description": "הערך לשמירה."
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "הערך שנשמר."
+					}
+				}
+			}
+		}
+	},
+	"chat": {
+		"invites_off": "מצטער, הבוט הזה לא מקבל הזמנות.",
+		"busy": "אני קצת עסוק כרגע. אקבל את ההזמנה כשאסיים, ואפשר גם לנסות בוט אחר.",
+		"priority_user": "משתמש עם עדיפות משתמש בבוט הזה כרגע, ולכן אי אפשר לקבל את ההזמנה. נסו בוט אחר.",
+		"other_invite": "אני מקבל הזמנה אחרת כרגע. נסו שוב מאוחר יותר או השתמשו בבוט אחר.",
+		"invite_failed": "אי אפשר לקבל את ההזמנה כרגע. נסו שוב או השתמשו בבוט אחר.",
+		"too_many_bots": "מצטער, בלובי הזה כבר יש את המספר המרבי של בוטים פעילים ({{limit}}).",
+		"found_several": "נמצאו כמה תוצאות:",
+		"choose_number": "שלחו מספר מ-1 עד {{count}}",
+		"choose_timeout": "הזמן נגמר! צריך לשלוח מהר יותר מספר מ-1 עד {{count}}.",
+		"choose_not_a_number": "זה לא מספר. שלחו מספר מ-1 עד {{count}}.",
+		"choose_out_of_range": "המספר חייב להיות מ-1 עד {{count}}.",
+		"choose_region": "למנהיג הקבוצה: לא מצאתי את אזור השידוך שלך. יש לבחור אזור:",
+		"command_failed": "הפקודה נכשלה: {{error}}",
+		"command_not_found": "הפקודה לא נמצאה.",
+		"not_in_party": "אני לא בקבוצה.",
+		"no_send_commands": "אי אפשר להשתמש כאן בפקודות ששולחות פקודות אחרות.",
+		"author_not_found": "לא מצאתי את המשתמש ששלח את הפקודה הזאת.",
+		"trigger_loop": "הטריגר \"{{name}}\" דולג כי טריגרים הפעילו זה את זה יותר מדי פעמים.",
+		"usage": "שימוש: {{usage}}",
+		"example": "דוגמה: {{example}}",
+		"no_arguments": "הפקודה הזאת לא מקבלת ארגומנטים.",
+		"extra_arguments": "יש יותר מדי ארגומנטים לפקודה הזאת.",
+		"required": "הפרמטר \"{{name}}\" הוא חובה.",
+		"required_option": "בחרו אפשרות עבור \"{{name}}\": {{options}}",
+		"invalid_option": "\"{{value}}\" היא לא אפשרות תקינה עבור \"{{name}}\". בחרו אחת מאלה: {{options}}",
+		"not_a_number": "הערך של \"{{name}}\" חייב להיות מספר, לא \"{{value}}\".",
+		"not_a_boolean": "הערך של \"{{name}}\" חייב להיות true או false, לא \"{{value}}\".",
+		"not_an_object": "הערך של \"{{name}}\" חייב להיות אובייקט JSON תקין, לא \"{{value}}\".",
+		"choose_user": "בחרו משתמש.",
+		"user": "משתמש {{name}}",
+		"id": "מזהה: {{id}}",
+		"epic_account": "חשבון Epic Games: {{answer}}",
+		"yes": "כן",
+		"no": "לא",
+		"unknown": "לא ידוע",
+		"party": "פרטי הקבוצה",
+		"party_size": "גודל הקבוצה: {{size}}/{{max}}",
+		"playlist": "מצב משחק: {{playlist}}",
+		"members": "חברים:",
+		"help_commands": "פקודות זמינות",
+		"help_legend": "מקרא: <חובה>, [אופציונלי], $מספר, | אחת מכמה, ...טקסט חופשי",
+		"help_not_found": "אין פקודה בשם הזה.",
+		"help_command": "עזרה לפקודה {{name}}",
+		"help_description": "תיאור: {{description}}",
+		"help_alias": "שמות נוספים: {{names}}",
+		"help_private": "רק בהודעות פרטיות",
+		"help_owners": "רק לבעלים",
+		"help_admins": "רק למנהלים",
+		"help_whitelist": "רק למשתמשים ברשימה הלבנה",
+		"sitting_out": "אני מוותר על המשחק הזה, ולכן לא אתחיל שידוך.",
+		"matchmaking_off": "מצטער, השידוך כבוי בבוט הזה.",
+		"not_ready": "אי אפשר להתחיל שידוך עדיין. חכו 10 שניות ונסו שוב, או השתמשו בבוט אחר.",
+		"mode_unsupported": "מצב המשחק {{mode}} לא נתמך. מצבים תחרותיים ואיים יצירתיים לא עובדים עם הבוט הזה.",
+		"mode_not_allowed": "מצב המשחק {{mode}} לא נתמך. בחרו זוגות, שלישיות או חוליות, עם בנייה או בלי.",
+		"mode_checks": "כדי לשחק במצבים אחרים, הפעילו את \"כיבוי בדיקת מצב המשחק\" בהגדרות הקטגוריה. לובי בוטים נתמך במלואו רק במצבי ברירת המחדל.",
+		"mode_sitting_out": "אני לא משתתף עכשיו. בחרו מצב נתמך וסמנו שוב שאתם מוכנים.",
+		"squad_fill": "מילוי חוליה יכול לשדך אתכם עם שחקנים אמיתיים. מומלץ לכבות אותו.",
+		"starting": "השידוך מתחיל...\n👀 תיהנו! הצטרפו ל-Discord שלנו: https://discord.fnlb.net",
+		"several_bots": "יש כמה בוטים בקבוצה הזאת, ולכן השידוך עלול להיכשל. השאירו רק בוט אחד כדי למנוע שגיאות.",
+		"match_started": "השידוך הסתיים. שחקנים אמיתיים במשחק: {{players}}",
+		"match_cancelled": "השידוך בוטל.",
+		"match_failed": "השידוך לא התחיל ({{mode}}): {{error}}",
+		"no_party": "אני לא בקבוצה. הזמינו אותי שוב.",
+		"invite_again": "צריך הזמנה חדשה כדי להתחיל שידוך. הוציאו אותי והזמינו אותי שוב.",
+		"party_too_small": "אני לבד בקבוצה. הזמינו אותי שוב.",
+		"no_mode": "לא הצלחתי לקרוא את מצב המשחק הנוכחי. עברו למצב אחר, חזרו למצב הזה ונסו שוב.",
+		"cooldown": "מצטער, צריך לחכות 20 דקות בין משחקים. נסו שוב בעוד {{time}} או השתמשו בבוט אחר.",
+		"leader": "אי אפשר להתחיל שידוך כשאני מנהיג הקבוצה. הזמינו אותי לקבוצה שלכם במקום להצטרף לשלי.",
+		"leader_kicked": "הוצאתי אתכם כי אי אפשר להתחיל שידוך כשאני מנהיג הקבוצה. הזמינו אותי לקבוצה שלכם במקום להצטרף לשלי.",
+		"no_owner": "לא מצאתי את מנהיג הקבוצה. הוציאו אותי והזמינו אותי שוב.",
+		"no_region": "לא מצאתי את אזור השידוך. נסו שוב מאוחר יותר.",
+		"verify_failed": "לא הצלחנו לאמת את המשחק. נסו שוב מאוחר יותר.",
+		"banned": "מצטער, הבוט הזה חסום משידוך. נסו שוב או השתמשו בבוט אחר.",
+		"timed_out": "השידוך עבר את המגבלה של 10 דקות. נסו שוב.",
+		"ticket_failed": "לא הצלחנו ליצור כרטיס שידוך. נסו שוב מאוחר יותר.",
+		"start_failed": "השידוך לא התחיל. נסו שוב.",
+		"epic_error": "Epic Games עצרה את השידוך: {{reason}}",
+		"real_players": "שידוך עם שחקנים אמיתיים אסור. צאו והזמינו אותי שוב.",
+		"owner_not_ready": "מנהיג הקבוצה כבר לא מוכן.",
+		"members_loading": "חלק מחברי הקבוצה עדיין לא נטענו לגמרי. חכו רגע ונסו שוב."
 	}
 }

@@ -1,723 +1,846 @@
 {
 	"handler": {
 		"errors": {
-			"only_for_party_members": "Lệnh này chỉ có sẵn cho các thành viên trong nhóm của tôi.",
-			"only_for_private_messages": "Lệnh này chỉ có sẵn trong các tin nhắn riêng tư.",
-			"need_party_leader": "Tôi cần phải là người lãnh đạo đảng để thực hiện lệnh này!",
-			"only_for_owners": "Lệnh này chỉ có sẵn cho chủ sở hữu bot.",
-			"only_for_admins": "Lệnh này chỉ có sẵn cho quản trị viên bot.",
-			"only_for_whitelist": "Lệnh này chỉ có sẵn cho người dùng trên danh sách trắng của bot."
+			"only_for_party_members": "Chỉ thành viên trong nhóm của tôi mới dùng được lệnh này.",
+			"only_for_private_messages": "Lệnh này chỉ dùng được trong tin nhắn riêng.",
+			"need_party_leader": "Tôi cần làm trưởng nhóm để làm việc đó.",
+			"only_for_owners": "Chỉ chủ sở hữu bot mới dùng được lệnh này.",
+			"only_for_admins": "Chỉ quản trị viên của bot mới dùng được lệnh này.",
+			"only_for_whitelist": "Chỉ người dùng trong danh sách trắng của bot mới dùng được lệnh này.",
+			"requires_author_target": "Hãy nêu tên một người dùng, hoặc kết nối tài khoản Epic Games để chọn chính bạn.",
+			"command_loop": "Tôi đã dừng lệnh này vì nó sẽ lặp lại mãi mãi."
 		},
 		"cosmetic_types": {
 			"outfit": "Trang phục",
-			"backpack": "Balo",
+			"backpack": "Phụ kiện lưng",
+			"petcarrier": "Túi đựng thú cưng",
 			"emoji": "Biểu tượng cảm xúc",
-			"emote": "Emote",
-			"pickaxe": "Pickaxe",
-			"shoe": "Đôi giày",
-			"sidekick": "Sidekick"
+			"emote": "Điệu nhảy",
+			"track": "Bài nhạc",
+			"pickaxe": "Cuốc",
+			"shoe": "Giày",
+			"sidekick": "Bạn đồng hành"
+		},
+		"track_instruments": {
+			"drum": "Trống",
+			"vox": "Giọng hát",
+			"bass": "Bass",
+			"lead": "Guitar chính"
 		}
 	},
 	"all_items": {
 		"config": {
-			"description": "Hiển thị tất cả các mỹ phẩm của trò chơi, một bộ lọc tùy chọn có thể được thêm vào và bạn có thể dừng lại với lệnh \"stop\".",
+			"description": "Lần lượt hiển thị mọi vật phẩm trang trí trong game trên bot. Dùng \"stop\" để kết thúc.",
 			"usage": {
 				"filter": {
-					"name": "Lọc",
+					"name": "Bộ lọc",
 					"options": {
 						"outfits": "Trang phục",
-						"backpacks": "Ba lô",
+						"backpacks": "Phụ kiện lưng",
 						"emojis": "Biểu tượng cảm xúc",
-						"emotes": "Cảm xúc",
-						"pickaxes": "Pickaxes",
-						"shoes": "Đôi giày"
+						"emotes": "Điệu nhảy",
+						"pickaxes": "Cuốc",
+						"shoes": "Giày"
 					},
-					"description": "Bộ lọc được đặt bằng cách hiển thị các mục."
+					"description": "Chỉ hiển thị một loại vật phẩm trang trí."
 				},
 				"random_order": {
 					"name": "Thứ tự ngẫu nhiên",
-					"description": "Sử dụng một đơn đặt hàng ngẫu nhiên thay vì đặt hàng theo mới nhất trước.",
+					"description": "Hiển thị vật phẩm trang trí theo thứ tự ngẫu nhiên.",
 					"options": {
-						"yes": "Đúng",
-						"no": "KHÔNG"
+						"yes": "Có",
+						"no": "Không"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"no_items": "Không thể lấy các mặt hàng.",
-				"items_already_displaying": "Mỹ phẩm đã được hiển thị, trước tiên nó phải được dừng lại với lệnh \"stop\".",
-				"setting_items": "Đặt tất cả các mục trò chơi ... {{filtered}}",
-				"filtered_by": "(Được lọc bởi {{filter}})",
-				"items_showed": "Tôi đã hoàn thành hiển thị tất cả các mặt hàng ..."
+				"no_items": "Không thể tải vật phẩm trang trí. Hãy thử lại sau.",
+				"items_already_displaying": "Tôi đang hiển thị vật phẩm trang trí rồi. Hãy dùng \"stop\" trước.",
+				"setting_items": "Đang hiển thị mọi vật phẩm trang trí trong game... {{filtered}}",
+				"filtered_by": "(chỉ {{filter}})",
+				"items_showed": "Xong! Đó là món cuối cùng."
 			}
 		}
 	},
 	"backpack": {
 		"config": {
-			"description": "Đặt ba lô của bot.",
+			"description": "Đổi phụ kiện lưng của bot.",
 			"usage": {
 				"query": {
-					"name": "Tên ba lô hoặc ID",
-					"description": "Tên hoặc ID của ba lô sẽ được đặt."
+					"name": "Tên hoặc ID phụ kiện lưng",
+					"description": "Tên hoặc ID phụ kiện lưng muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "Ba lô {{item}} Không tìm thấy!",
-				"backpack_changed": "Đặt ba lô thành {{name}}! ({{id}})"
+				"backpack_not_found": "Không tìm thấy phụ kiện lưng nào khớp với \"{{item}}\".",
+				"backpack_changed": "Đã đổi phụ kiện lưng thành {{name}}! ({{id}})"
 			}
 		}
 	},
 	"backpack_variants": {
 		"config": {
-			"description": "Đặt các biến thể của ba lô."
+			"description": "Đổi kiểu phụ kiện lưng của bot.",
+			"usage": {
+				"variants": {
+					"name": "Kiểu",
+					"description": "Số của từng kiểu muốn dùng, cách nhau bằng dấu cách."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"backpack_not_found": "Bot không có ba lô!",
-				"invalid_backpack": "Ba lô không hợp lệ!",
-				"variants_not_founded": "Ba lô này không có biến thể!",
-				"variants_select": "Gửi biến thể bạn muốn chọn cho {{type}}",
-				"variants_changed": "Đặt các biến thể ba lô!"
+				"backpack_not_found": "Bot không có phụ kiện lưng.",
+				"invalid_backpack": "Không nhận ra phụ kiện lưng của bot.",
+				"variants_not_found": "Không thể đổi kiểu phụ kiện lưng của bot.",
+				"variants_select": "Chọn một kiểu cho {{type}}:",
+				"changed": "Đã đổi kiểu phụ kiện lưng!"
 			}
 		}
 	},
 	"banner": {
 		"config": {
-			"description": "Đặt biểu ngữ của bot.",
+			"description": "Đổi cờ hiệu của bot và màu của nó.",
 			"usage": {
 				"query": {
-					"name": "Tên biểu ngữ hoặc ID",
-					"description": "Tên hoặc ID của biểu ngữ để đặt."
+					"name": "Tên hoặc ID cờ hiệu",
+					"description": "Tên hoặc ID cờ hiệu muốn dùng."
 				},
 				"color": {
-					"name": "Tên màu hoặc ID",
-					"description": "Tên hoặc id của màu để đặt."
+					"name": "Tên hoặc ID màu",
+					"description": "Tên hoặc ID màu muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"banner_not_found": "Banner {{item}} Không tìm thấy!",
-				"color_not_found": "Màu {{item}} không tìm thấy!",
-				"banner_changed": "Đặt biểu ngữ thành {{name}}! ({{id}})"
+				"banner_not_found": "Không tìm thấy cờ hiệu nào khớp với \"{{item}}\".",
+				"color_not_found": "Không tìm thấy màu nào khớp với \"{{item}}\".",
+				"banner_changed": "Đã đổi cờ hiệu thành {{name}}! ({{id}})"
 			}
 		}
 	},
 	"clear_backpack": {
 		"config": {
-			"description": "Loại bỏ ba lô của bot."
+			"description": "Bỏ phụ kiện lưng của bot."
 		},
 		"run": {
 			"msg": {
-				"backpack_cleared": "Backpack đã xóa!"
+				"backpack_cleared": "Đã bỏ phụ kiện lưng!"
 			}
 		}
 	},
 	"clear_emote": {
 		"config": {
-			"description": "Ngừng điệu nhảy của bot."
+			"description": "Dừng điệu nhảy mà bot đang làm."
 		},
 		"run": {
 			"msg": {
-				"emote_cleared": "Đã xóa Emote!"
+				"emote_cleared": "Đã dừng điệu nhảy!"
 			}
 		}
 	},
 	"clear_shoes": {
 		"config": {
-			"description": "Loại bỏ đôi giày của bot."
+			"description": "Bỏ giày của bot."
 		},
 		"run": {
 			"msg": {
-				"shoes_cleared": "Xóa giày!"
+				"shoes_cleared": "Đã bỏ giày!"
+			}
+		}
+	},
+	"clear_sidekick": {
+		"config": {
+			"description": "Bỏ bạn đồng hành của bot."
+		},
+		"run": {
+			"msg": {
+				"sidekick_cleared": "Đã bỏ bạn đồng hành!"
 			}
 		}
 	},
 	"copy": {
 		"config": {
-			"description": "Sao chép mỹ phẩm của người dùng hoặc sao chép mỹ phẩm cho bạn nếu không chỉ định các đối số.",
+			"description": "Sao chép vật phẩm trang trí của một thành viên nhóm. Để trống tên để sao chép của bạn.",
 			"usage": {
 				"filter": {
-					"name": "Lọc",
+					"name": "Bộ lọc",
 					"options": {
 						"all": "Tất cả",
 						"outfit": "Trang phục",
-						"backpack": "Balo",
+						"backpack": "Phụ kiện lưng",
 						"emoji": "Biểu tượng cảm xúc",
-						"emote": "Emote",
-						"pickaxe": "Pickaxe",
-						"shoes": "Đôi giày",
-						"sidekick": "Sidekick"
+						"emote": "Điệu nhảy",
+						"pickaxe": "Cuốc",
+						"shoes": "Giày",
+						"sidekick": "Bạn đồng hành"
 					},
-					"description": "Bộ lọc để đặt khi sao chép mỹ phẩm."
+					"description": "Những gì cần sao chép."
 				},
 				"query": {
-					"name": "Tên thành viên hoặc ID",
-					"description": "Tên hoặc ID của thành viên để sao chép mỹ phẩm."
+					"name": "Tên hoặc ID thành viên nhóm",
+					"description": "Thành viên nhóm cần sao chép."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Tìm thấy nhiều thành viên:",
-				"member_not_found": "Thành viên {{member}} Không tìm thấy!",
-				"member_not_at_party": "Bạn không phải là thành viên trong nhóm của tôi.",
-				"member_copied": "Đã sao chép {{member}}{{filter}}!",
-				"filter": "với bộ lọc {{filter}}"
+				"members_found": "Có nhiều thành viên trùng khớp. Hãy chọn một:",
+				"member_not_found": "Không tìm thấy thành viên nhóm nào khớp với \"{{member}}\".",
+				"member_not_at_party": "Bạn không ở trong nhóm của tôi.",
+				"member_copied": "Đã sao chép {{member}}! {{filter}}",
+				"filter": "(bộ lọc: {{filter}})"
 			}
 		}
 	},
 	"cosmetic": {
 		"config": {
-			"description": "Đặt mỹ phẩm của bot.",
+			"description": "Dùng bất kỳ vật phẩm trang trí nào: trang phục, điệu nhảy, phụ kiện lưng, cuốc và hơn thế nữa.",
 			"usage": {
 				"query": {
-					"name": "Tên hoặc ID mỹ phẩm",
-					"description": "Tên hoặc id của mỹ phẩm để đặt."
+					"name": "Tên hoặc ID vật phẩm trang trí",
+					"description": "Tên hoặc ID vật phẩm trang trí muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Mỹ phẩm {{query}} không tìm thấy!",
-				"cosmetic_changed": "Đặt {{type}} thành {{name}}! ({{id}})"
+				"cosmetic_not_found": "Không tìm thấy vật phẩm trang trí nào khớp với \"{{query}}\".",
+				"cosmetic_changed": "{{type}}: {{name}} ({{id}})",
+				"instrument_select": "Chọn một nhạc cụ cho {{name}}:",
+				"instrument_not_found": "Không tìm thấy nhạc cụ nào khớp với \"{{query}}\"."
 			}
 		}
 	},
 	"cosmetic_info": {
 		"config": {
-			"description": "Hiển thị thông tin về một mỹ phẩm.",
+			"description": "Hiển thị ID, loại và số kiểu của một vật phẩm trang trí.",
 			"usage": {
 				"query": {
-					"name": "Tên hoặc ID mỹ phẩm",
-					"description": "Tên hoặc id của mỹ phẩm để đặt."
+					"name": "Tên hoặc ID vật phẩm trang trí",
+					"description": "Tên hoặc ID vật phẩm trang trí cần tra cứu."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Mỹ phẩm {{query}} không tìm thấy!"
+				"cosmetic_not_found": "Không tìm thấy vật phẩm trang trí nào khớp với \"{{query}}\"."
 			}
 		}
 	},
 	"emoji": {
 		"config": {
-			"description": "Đặt biểu tượng cảm xúc của bot.",
+			"description": "Đổi biểu tượng cảm xúc của bot.",
 			"usage": {
 				"query": {
 					"name": "Tên hoặc ID biểu tượng cảm xúc",
-					"description": "Tên hoặc ID của biểu tượng cảm xúc để đặt."
+					"description": "Tên hoặc ID biểu tượng cảm xúc muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emoji_not_found": "Emoji {{query}} Không tìm thấy!",
-				"emoji_changed": "Đặt biểu tượng cảm xúc thành {{name}}! ({{id}})"
+				"emoji_not_found": "Không tìm thấy biểu tượng cảm xúc nào khớp với \"{{query}}\".",
+				"emoji_changed": "Đã đổi biểu tượng cảm xúc thành {{name}}! ({{id}})"
 			}
 		}
 	},
 	"emote": {
 		"config": {
-			"description": "Đặt emote của bot.",
+			"description": "Đổi điệu nhảy của bot.",
 			"usage": {
 				"query": {
-					"name": "Tên hoặc ID emote",
-					"description": "Tên hoặc id của emote để đặt."
+					"name": "Tên hoặc ID điệu nhảy",
+					"description": "Tên hoặc ID điệu nhảy muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"emote_not_found": "Emote {{query}} Không tìm thấy!",
-				"emote_changed": "Đặt Emoji Emote thành {{name}}! ({{id}})"
+				"emote_not_found": "Không tìm thấy điệu nhảy nào khớp với \"{{query}}\".",
+				"emote_changed": "Đã đổi điệu nhảy thành {{name}}! ({{id}})"
 			}
 		}
 	},
 	"mimic": {
 		"config": {
-			"description": "Giống như người dùng hoặc giống như bạn nếu không chỉ định các đối số. Sử dụng \"stop\" để dừng lệnh.",
+			"description": "Sao chép một thành viên nhóm mỗi khi họ đổi vật phẩm trang trí. Để trống tên để sao chép bạn. Dùng \"stop\" để kết thúc.",
 			"usage": {
 				"filter": {
-					"name": "Lọc",
+					"name": "Bộ lọc",
 					"options": {
 						"all": "Tất cả",
-						"changes": "Thay đổi",
+						"changes": "Chỉ thay đổi mới",
 						"outfits": "Trang phục",
-						"backpacks": "Ba lô",
+						"backpacks": "Phụ kiện lưng",
 						"emojis": "Biểu tượng cảm xúc",
-						"emotes": "Cảm xúc",
-						"pickaxes": "Pickaxes",
-						"shoes": "Đôi giày",
-						"sidekicks": "Sidekick"
+						"emotes": "Điệu nhảy",
+						"pickaxes": "Cuốc",
+						"shoes": "Giày",
+						"sidekicks": "Bạn đồng hành"
 					},
-					"description": "Bộ lọc để đặt khi bắt chước mỹ phẩm."
+					"description": "Những gì cần sao chép."
 				},
 				"query": {
-					"name": "Tên thành viên hoặc ID",
-					"description": "Tên hoặc ID của thành viên để bắt chước mỹ phẩm."
+					"name": "Tên hoặc ID thành viên nhóm",
+					"description": "Thành viên nhóm cần bắt chước."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"members_found": "Tìm thấy nhiều thành viên:",
-				"member_not_found": "Thành viên {{query}} không tìm thấy!",
-				"member_not_at_party": "Bạn không phải là thành viên trong nhóm của tôi.",
-				"mimic_enabled": "Đã bật bắt chước cho {{member}} {{filter}}!",
-				"filter": "với bộ lọc {{filter}}"
+				"members_found": "Có nhiều thành viên trùng khớp. Hãy chọn một:",
+				"member_not_found": "Không tìm thấy thành viên nhóm nào khớp với \"{{query}}\".",
+				"member_not_at_party": "Bạn không ở trong nhóm của tôi.",
+				"mimic_enabled": "Tôi đang bắt chước {{member}}! {{filter}}",
+				"filter": "(bộ lọc: {{filter}})"
 			}
 		}
 	},
 	"new_items": {
 		"config": {
-			"description": "Hiển thị các mỹ phẩm mới nhất được thêm vào trò chơi, một bộ lọc tùy chọn có thể được thêm vào và bạn có thể dừng lại với lệnh \"stop\".",
+			"description": "Lần lượt hiển thị các vật phẩm trang trí mới nhất trên bot. Dùng \"stop\" để kết thúc.",
 			"usage": {
 				"filter": {
-					"name": "Lọc",
+					"name": "Bộ lọc",
 					"options": {
 						"outfits": "Trang phục",
-						"backpacks": "Ba lô",
+						"backpacks": "Phụ kiện lưng",
 						"emojis": "Biểu tượng cảm xúc",
-						"emotes": "Cảm xúc",
-						"pickaxes": "Pickaxes",
-						"shoes": "Đôi giày"
+						"emotes": "Điệu nhảy",
+						"pickaxes": "Cuốc",
+						"shoes": "Giày"
 					},
-					"description": "Bộ lọc được đặt bằng cách hiển thị các mục."
+					"description": "Chỉ hiển thị một loại vật phẩm trang trí."
 				},
 				"random_order": {
 					"name": "Thứ tự ngẫu nhiên",
-					"description": "Sử dụng một đơn đặt hàng ngẫu nhiên thay vì đặt hàng theo mới nhất trước.",
+					"description": "Hiển thị vật phẩm trang trí theo thứ tự ngẫu nhiên.",
 					"options": {
-						"yes": "Đúng",
-						"no": "KHÔNG"
+						"yes": "Có",
+						"no": "Không"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"type_error": "Nếu bạn muốn có một bộ lọc, hãy đảm bảo là hợp lệ, chỉ trang phục, ba lô, biểu tượng cảm xúc, emote, pickaxes hoặc giày.",
-				"cosmetic_fetch_error": "Không thể tìm nạp gần đây thêm mỹ phẩm.",
-				"already_showing": "Mỹ phẩm đã được hiển thị, trước tiên nó phải được dừng lại với lệnh \"stop\".",
-				"showing_cosmetics": "Đặt tất cả các mục được thêm gần đây ... {{filter}}",
-				"filter": "(Được lọc bởi {{filter}})",
-				"ended": "Hoàn thành hiển thị tất cả các mục được thêm gần đây ..."
+				"type_error": "Không có bộ lọc đó. Hãy dùng outfits, backpacks, emojis, emotes, pickaxes hoặc shoes.",
+				"cosmetic_fetch_error": "Không thể tải vật phẩm trang trí. Hãy thử lại sau.",
+				"already_showing": "Tôi đang hiển thị vật phẩm trang trí rồi. Hãy dùng \"stop\" trước.",
+				"showing_cosmetics": "Đang hiển thị các vật phẩm trang trí mới nhất... {{filter}}",
+				"filter": "(chỉ {{filter}})",
+				"ended": "Xong! Đó là món cuối cùng."
 			}
 		}
 	},
 	"outfit": {
 		"config": {
-			"description": "Đặt trang phục của bot.",
+			"description": "Đổi trang phục của bot.",
 			"usage": {
 				"query": {
 					"name": "Tên hoặc ID trang phục",
-					"description": "Tên hoặc ID của trang phục sẽ được đặt."
+					"description": "Tên hoặc ID trang phục muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "Trang phục {{query}} Không tìm thấy!",
-				"outfit_changed": "Đặt trang phục thành {{name}}! ({{id}})"
+				"outfit_not_found": "Không tìm thấy trang phục nào khớp với \"{{query}}\".",
+				"outfit_changed": "Đã đổi trang phục thành {{name}}! ({{id}})"
 			}
 		}
 	},
 	"outfit_variants": {
 		"config": {
-			"description": "Đặt các biến thể của trang phục."
+			"description": "Đổi kiểu trang phục của bot.",
+			"usage": {
+				"variants": {
+					"name": "Kiểu",
+					"description": "Số của từng kiểu muốn dùng, cách nhau bằng dấu cách."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"outfit_not_found": "Bot không có trang phục!",
-				"invalid_outfit": "Trang phục không hợp lệ!",
-				"variants_not_found": "Trang phục này không có biến thể!",
-				"variants_select": "Gửi biến thể bạn muốn chọn cho {{type}}",
-				"changed": "Đặt các biến thể trang phục!"
+				"outfit_not_found": "Bot không có trang phục.",
+				"invalid_outfit": "Không nhận ra trang phục của bot.",
+				"variants_not_found": "Không thể đổi kiểu trang phục của bot.",
+				"variants_select": "Chọn một kiểu cho {{type}}:",
+				"changed": "Đã đổi kiểu trang phục!"
 			}
 		}
 	},
 	"perfect_timing": {
 		"config": {
-			"description": "Đặt mỹ phẩm của bot đồng bộ hóa.",
+			"description": "Dùng một vật phẩm trang trí vào đúng thời điểm (mỗi 5 giây), để nhiều bot làm cùng lúc.",
 			"usage": {
 				"query": {
-					"name": "Tên hoặc ID mỹ phẩm",
-					"description": "Tên hoặc id của mỹ phẩm để đặt."
+					"name": "Tên hoặc ID vật phẩm trang trí",
+					"description": "Tên hoặc ID vật phẩm trang trí muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"cosmetic_not_found": "Mỹ phẩm {{query}} không tìm thấy!",
-				"perfect_timing_success": "Đồng bộ hóa để thực hiện một thời gian hoàn hảo ...",
-				"perfect_timing_done": "Đồng bộ hóa {{value}} thành {{name}}! ({{id}})"
+				"cosmetic_not_found": "Không tìm thấy vật phẩm trang trí nào khớp với \"{{query}}\".",
+				"perfect_timing_success": "Đang chờ đúng thời điểm...",
+				"perfect_timing_done": "Đã làm cùng lúc: {{name}}! ({{id}})"
 			}
 		}
 	},
 	"pickaxe": {
 		"config": {
-			"description": "Đặt pickaxe của bot.",
+			"description": "Đổi cuốc của bot.",
 			"usage": {
 				"query": {
-					"name": "Tên hoặc ID Pickaxe",
-					"description": "Tên hoặc ID của bộ thu được được đặt."
+					"name": "Tên hoặc ID cuốc",
+					"description": "Tên hoặc ID cuốc muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Pickaxe {{query}} Không tìm thấy!",
-				"pickaxe_changed": "Đặt pickaxe thành {{name}}! ({{id}})"
+				"pickaxe_not_found": "Không tìm thấy cuốc nào khớp với \"{{query}}\".",
+				"pickaxe_changed": "Đã đổi cuốc thành {{name}}! ({{id}})"
 			}
 		}
 	},
 	"pickaxe_variants": {
 		"config": {
-			"description": "Đặt biến thể của Pickaxe."
+			"description": "Đổi kiểu cuốc của bot.",
+			"usage": {
+				"variants": {
+					"name": "Kiểu",
+					"description": "Số của từng kiểu muốn dùng, cách nhau bằng dấu cách."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"pickaxe_not_found": "Bot không có pickaxe!",
-				"invalid_pickaxe": "Pickaxe không hợp lệ!",
-				"variants_not_found": "Pickaxe này không có biến thể!",
-				"variants_select": "Gửi biến thể bạn muốn chọn cho {{type}}",
-				"changed": "Đặt các biến thể Pickaxe!"
+				"pickaxe_not_found": "Bot không có cuốc.",
+				"invalid_pickaxe": "Không nhận ra cuốc của bot.",
+				"variants_not_found": "Không thể đổi kiểu cuốc của bot.",
+				"variants_select": "Chọn một kiểu cho {{type}}:",
+				"changed": "Đã đổi kiểu cuốc!"
+			}
+		}
+	},
+	"petcarrier": {
+		"config": {
+			"description": "Đổi túi đựng thú cưng của bot.",
+			"usage": {
+				"query": {
+					"name": "Tên hoặc ID túi đựng thú cưng",
+					"description": "Tên hoặc ID túi đựng thú cưng muốn dùng."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"petcarrier_not_found": "Không tìm thấy túi đựng thú cưng nào khớp với \"{{query}}\".",
+				"petcarrier_changed": "Đã đổi túi đựng thú cưng thành {{name}}! ({{id}})"
 			}
 		}
 	},
 	"preset": {
 		"config": {
-			"description": "Đặt cài đặt trước của bot. Sử dụng \"none\" để loại bỏ mỹ phẩm.",
+			"description": "Dùng cả bộ vật phẩm trang trí cùng một lúc. Ghi \"none\" cho những món bạn không muốn.",
 			"usage": {
 				"outfit": {
 					"name": "ID trang phục",
-					"description": "ID của trang phục."
+					"description": "ID trang phục muốn dùng, hoặc \"none\"."
 				},
 				"backpack": {
-					"name": "ID ba lô",
-					"description": "ID của ba lô."
+					"name": "ID phụ kiện lưng",
+					"description": "ID phụ kiện lưng muốn dùng, hoặc \"none\"."
 				},
 				"pickaxe": {
-					"name": "ID Pickaxe",
-					"description": "ID của pickaxe."
+					"name": "ID cuốc",
+					"description": "ID cuốc muốn dùng, hoặc \"none\"."
 				},
 				"emote": {
-					"name": "ID emote",
-					"description": "ID của emote."
+					"name": "ID điệu nhảy",
+					"description": "ID điệu nhảy muốn dùng, hoặc \"none\"."
 				},
 				"shoes": {
 					"name": "ID giày",
-					"description": "ID của đôi giày."
+					"description": "ID giày muốn dùng, hoặc \"none\"."
 				},
 				"sidekick": {
-					"name": "ID Sidekick",
-					"description": "ID của sidekick."
+					"name": "ID bạn đồng hành",
+					"description": "ID bạn đồng hành muốn dùng, hoặc \"none\"."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"preset_changed": "Đặt cài đặt trước!"
+				"preset_changed": "Đã áp dụng bộ!"
 			}
 		}
 	},
 	"shoes": {
 		"config": {
-			"description": "Đặt giày của bot.",
+			"description": "Đổi giày của bot.",
 			"usage": {
 				"query": {
 					"name": "Tên hoặc ID giày",
-					"description": "Tên hoặc ID của đôi giày sẽ được đặt."
+					"description": "Tên hoặc ID giày muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "Giày {{query}} Không tìm thấy!",
-				"shoes_changed": "Đặt giày thành {{name}}! ({{id}})"
+				"shoes_not_found": "Không tìm thấy giày nào khớp với \"{{query}}\".",
+				"shoes_changed": "Đã đổi giày thành {{name}}! ({{id}})"
 			}
 		}
 	},
 	"shoe_variants": {
 		"config": {
-			"description": "Đặt các biến thể giày."
+			"description": "Đổi kiểu giày của bot.",
+			"usage": {
+				"variants": {
+					"name": "Kiểu",
+					"description": "Số của từng kiểu muốn dùng, cách nhau bằng dấu cách."
+				}
+			}
 		},
 		"run": {
 			"msg": {
-				"shoes_not_found": "Bot không có giày!",
-				"invalid_shoes": "Giày không hợp lệ!",
-				"variants_not_found": "Đôi giày này không có biến thể!",
-				"variants_select": "Gửi biến thể bạn muốn chọn cho {{type}}",
-				"changed": "Đặt các biến thể giày!"
+				"shoes_not_found": "Bot không có giày.",
+				"invalid_shoes": "Không nhận ra giày của bot.",
+				"variants_not_found": "Không thể đổi kiểu giày của bot.",
+				"variants_select": "Chọn một kiểu cho {{type}}:",
+				"changed": "Đã đổi kiểu giày!"
 			}
 		}
 	},
 	"shop_items": {
 		"config": {
-			"description": "Hiển thị mỹ phẩm từ cửa hàng vật phẩm, một bộ lọc tùy chọn có thể được thêm vào và bạn có thể dừng lại với lệnh \"stop\".",
+			"description": "Lần lượt hiển thị cửa hàng vật phẩm hôm nay trên bot. Dùng \"stop\" để kết thúc.",
 			"usage": {
 				"filter": {
-					"name": "Lọc",
+					"name": "Bộ lọc",
 					"options": {
 						"outfits": "Trang phục",
-						"backpacks": "Ba lô",
+						"backpacks": "Phụ kiện lưng",
 						"emojis": "Biểu tượng cảm xúc",
-						"emotes": "Cảm xúc",
-						"pickaxes": "Pickaxes",
-						"shoes": "Đôi giày"
+						"emotes": "Điệu nhảy",
+						"pickaxes": "Cuốc",
+						"shoes": "Giày"
 					},
-					"description": "Bộ lọc được đặt bằng cách hiển thị các mục."
+					"description": "Chỉ hiển thị một loại vật phẩm trang trí."
 				},
 				"random_order": {
 					"name": "Thứ tự ngẫu nhiên",
-					"description": "Sử dụng một đơn đặt hàng ngẫu nhiên thay vì đặt hàng theo mới nhất trước.",
+					"description": "Hiển thị vật phẩm trang trí theo thứ tự ngẫu nhiên.",
 					"options": {
-						"yes": "Đúng",
-						"no": "KHÔNG"
+						"yes": "Có",
+						"no": "Không"
 					}
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_type": "Nếu bạn muốn có một bộ lọc, hãy đảm bảo là hợp lệ, chỉ trang phục, ba lô, biểu tượng cảm xúc, emote, pickaxes hoặc giày.",
-				"fetch_failed": "Không thể lấy các mặt hàng cửa hàng.",
-				"already_displaying": "Mỹ phẩm đã được hiển thị, trước tiên nó phải được dừng lại với lệnh \"stop\".",
-				"showing_items": "Đặt tất cả các mặt hàng trong cửa hàng ... {{filter}}",
-				"filter": "(Được lọc bởi {{query}})",
-				"ended": "Tôi đã hoàn thành hiển thị tất cả các mặt hàng trong cửa hàng ..."
+				"invalid_type": "Không có bộ lọc đó. Hãy dùng outfits, backpacks, emojis, emotes, pickaxes hoặc shoes.",
+				"fetch_failed": "Không thể tải vật phẩm trang trí. Hãy thử lại sau.",
+				"already_displaying": "Tôi đang hiển thị vật phẩm trang trí rồi. Hãy dùng \"stop\" trước.",
+				"showing_items": "Đang hiển thị cửa hàng vật phẩm hôm nay... {{filter}}",
+				"filter": "(có bộ lọc)",
+				"ended": "Xong! Đó là món cuối cùng."
+			}
+		}
+	},
+	"track": {
+		"config": {
+			"description": "Đổi bài nhạc của bot.",
+			"usage": {
+				"query": {
+					"name": "Tên hoặc ID bài nhạc",
+					"description": "Tên hoặc ID bài nhạc muốn dùng."
+				},
+				"instrument": {
+					"name": "Nhạc cụ",
+					"description": "Phần sẽ chơi: Drum, Vox, Bass hoặc Lead."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"track_not_found": "Không tìm thấy bài nhạc nào khớp với \"{{query}}\".",
+				"track_changed": "Đã đổi bài nhạc thành {{name}} ({{instrument}})! ({{id}})",
+				"instrument_select": "Chọn một nhạc cụ cho {{name}}:",
+				"instrument_not_found": "Không tìm thấy nhạc cụ nào khớp với \"{{query}}\"."
+			}
+		}
+	},
+	"sidekick": {
+		"config": {
+			"description": "Đổi bạn đồng hành của bot.",
+			"usage": {
+				"query": {
+					"name": "Tên hoặc ID bạn đồng hành",
+					"description": "Tên hoặc ID bạn đồng hành muốn dùng."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "Không tìm thấy bạn đồng hành nào khớp với \"{{query}}\".",
+				"sidekick_changed": "Đã đổi bạn đồng hành thành {{name}}! ({{id}})"
+			}
+		}
+	},
+	"sidekick_variants": {
+		"config": {
+			"description": "Đổi kiểu bạn đồng hành của bot.",
+			"usage": {
+				"variants": {
+					"name": "Kiểu",
+					"description": "Số của từng kiểu muốn dùng, cách nhau bằng dấu cách."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"sidekick_not_found": "Bot không có bạn đồng hành.",
+				"invalid_sidekick": "Không nhận ra bạn đồng hành của bot.",
+				"variants_not_found": "Không thể đổi kiểu bạn đồng hành của bot.",
+				"variants_select": "Chọn một kiểu cho {{type}}:",
+				"changed": "Đã đổi kiểu bạn đồng hành!"
 			}
 		}
 	},
 	"stop": {
 		"config": {
-			"description": "Ngừng hoạt động đang chờ xử lý."
+			"description": "Dừng việc bot đang làm: hiển thị vật phẩm, bắt chước ai đó hoặc một điệu nhảy."
 		},
 		"run": {
 			"msg": {
-				"stopped_items": "Ngừng hiển thị các mặt hàng!",
-				"stopped_mimic": "Dừng bắt chước!",
-				"stopped_emote": "Đã dừng lại!",
-				"nothing_to_stop": "Không có gì để dừng lại!"
+				"stopped_items": "Đã dừng hiển thị vật phẩm trang trí!",
+				"stopped_mimic": "Đã dừng bắt chước!",
+				"stopped_emote": "Đã dừng điệu nhảy!",
+				"nothing_to_stop": "Không có gì để dừng."
 			}
 		}
 	},
 	"accept_all_friends": {
 		"config": {
-			"description": "Chấp nhận tất cả những người bạn đang chờ xử lý của bot."
+			"description": "Chấp nhận mọi lời mời kết bạn mà bot nhận được."
 		},
 		"run": {
 			"msg": {
-				"accepting_friends": "Chấp nhận tất cả những người bạn đang chờ xử lý!",
-				"accepted_friends": "Được chấp nhận {{count}} bạn bè!"
+				"accepting_friends": "Đang chấp nhận mọi lời mời kết bạn...",
+				"accepted_friends": "Lời mời kết bạn đã chấp nhận: {{count}}"
 			}
 		}
 	},
 	"accept_friend": {
 		"config": {
-			"description": "Chấp nhận một yêu cầu kết bạn.",
+			"description": "Chấp nhận một lời mời kết bạn mà bot nhận được.",
 			"usage": {
 				"query": {
-					"name": "Tên bạn bè đang chờ xử lý hoặc ID",
-					"description": "Tên hoặc ID của người bạn đang chờ chấp nhận."
+					"name": "Tên người dùng hoặc ID",
+					"description": "Người dùng đã gửi lời mời."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"friends_not_found": "Bạn {{query}} không tìm thấy!",
-				"self_request": "Yêu cầu kết bạn đang chờ xử lý là của tôi!",
-				"error": "Bạn bè đang chờ xử lý không được chấp nhận!",
-				"request_accepted": "Bạn bè đang chờ xử lý {{name}} được chấp nhận thành công!"
+				"multiple_friends_found": "Có nhiều người dùng trùng khớp. Hãy chọn một:",
+				"friends_not_found": "Không tìm thấy lời mời kết bạn nào của \"{{query}}\".",
+				"self_request": "Lời mời đó do tôi gửi, nên người kia phải chấp nhận.",
+				"error": "Không thể chấp nhận lời mời kết bạn.",
+				"request_accepted": "{{name}} và tôi giờ đã là bạn bè!"
 			}
 		}
 	},
 	"add_friend": {
 		"config": {
-			"description": "Gửi yêu cầu kết bạn cho người dùng hoặc chấp nhận yêu cầu kết bạn.",
+			"description": "Gửi lời mời kết bạn cho một người dùng, hoặc chấp nhận lời mời của họ.",
 			"usage": {
 				"query": {
 					"name": "Tên người dùng hoặc ID",
-					"description": "Tên hoặc ID của người dùng để thêm."
+					"description": "Người dùng muốn thêm làm bạn."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"friends_not_found": "Bạn {{query}} không tìm thấy!",
-				"already_friends": "Đã là một người bạn!",
-				"error": "Không thể thêm người dùng!",
-				"request_sent": "Yêu cầu kết bạn được gửi đến {{name}}"
+				"multiple_friends_found": "Có nhiều người dùng trùng khớp. Hãy chọn một:",
+				"friends_not_found": "Không tìm thấy người dùng nào khớp với \"{{query}}\".",
+				"already_friends": "Chúng ta đã là bạn bè rồi!",
+				"error": "Không thể thêm người dùng đó.",
+				"request_sent": "Đã gửi lời mời kết bạn cho {{name}}!"
 			}
 		}
 	},
 	"block_user": {
 		"config": {
-			"description": "Chặn người dùng.",
+			"description": "Chặn một người dùng.",
 			"usage": {
 				"query": {
 					"name": "Tên người dùng hoặc ID",
-					"description": "Tên hoặc ID của người dùng để chặn."
+					"description": "Người dùng cần chặn."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Tìm thấy nhiều người dùng:",
-				"user_not_found": "Người dùng {{query}} không tìm thấy!",
-				"error": "Không thể chặn {{name}}!",
-				"user_blocked": "Người dùng {{name}} bị chặn thành công!"
+				"multiple_users_found": "Có nhiều người dùng trùng khớp. Hãy chọn một:",
+				"user_not_found": "Không tìm thấy người dùng nào khớp với \"{{query}}\".",
+				"error": "Không thể chặn {{name}}.",
+				"user_blocked": "{{name}} đã bị chặn."
 			}
 		}
 	},
 	"decline_all_friends": {
 		"config": {
-			"description": "Từ chối tất cả những người bạn đang chờ xử lý của bot."
+			"description": "Từ chối mọi lời mời kết bạn bot nhận được và hủy những lời mời bot đã gửi."
 		},
 		"run": {
 			"msg": {
-				"declining_friends": "Từ chối tất cả những người bạn đang chờ xử lý!",
-				"declined_friends": "Từ chối {{count}} bạn bè!"
+				"declining_friends": "Đang xóa mọi lời mời kết bạn...",
+				"declined_friends": "Lời mời kết bạn đã xóa: {{count}}"
 			}
 		}
 	},
 	"decline_friend": {
 		"config": {
-			"description": "Từ chối hoặc hủy bỏ một yêu cầu kết bạn.",
+			"description": "Từ chối một lời mời kết bạn, hoặc hủy lời mời bot đã gửi.",
 			"usage": {
 				"query": {
-					"name": "Tên bạn bè đang chờ xử lý hoặc ID",
-					"description": "Tên hoặc ID của người bạn đang chờ từ chối hoặc hủy bỏ."
+					"name": "Tên người dùng hoặc ID",
+					"description": "Người dùng có lời mời bạn muốn từ chối hoặc hủy."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"friends_not_found": "Bạn {{query}} không tìm thấy!",
-				"error": "Bạn bè đang chờ xử lý không được gỡ bỏ!",
-				"request_sent": "Bạn bè đang chờ xử lý {{name}} đã bị xóa thành công!"
+				"multiple_friends_found": "Có nhiều người dùng trùng khớp. Hãy chọn một:",
+				"friends_not_found": "Không tìm thấy lời mời kết bạn nào của \"{{query}}\".",
+				"error": "Không thể xóa lời mời kết bạn.",
+				"request_sent": "Đã xóa lời mời kết bạn với {{name}}."
 			}
 		}
 	},
 	"friend_count": {
 		"config": {
-			"description": "Hiển thị số lượng bạn bè của bot."
+			"description": "Hiển thị số bạn bè, lời mời kết bạn và người dùng bị chặn của bot."
 		},
 		"run": {
 			"msg": {
-				"info": "Tôi có {{friends}} bạn bè, {{pending}}"
+				"info": "Bạn bè: {{friends}}. Lời mời: {{pending}} (đã nhận {{incoming}}, đã gửi {{outgoing}}). Đã chặn: {{blocked}}."
 			}
 		}
 	},
 	"invite": {
 		"config": {
-			"description": "Mời một người bạn hoặc bạn đến bữa tiệc.",
+			"description": "Mời bạn hoặc một người bạn vào nhóm của bot.",
 			"usage": {
 				"query": {
 					"name": "Tên hoặc ID bạn bè",
-					"description": "Tên hoặc ID của người bạn để mời."
+					"description": "Bạn bè cần mời. Để trống để mời chính bạn."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"alone": "Trong một bữa tiệc với tôi, người dùng để mời là bắt buộc.",
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"friends_not_found": "Bạn {{query}} không tìm thấy!",
-				"already_on_party": "{{name}} đã có trong bữa tiệc của tôi!",
-				"invite_error": "Không thể gửi lời mời đến {{name}}!",
-				"invite_sent": "Lời mời được gửi đến {{name}}!"
+				"alone": "Hãy cho tôi biết cần mời người bạn nào.",
+				"multiple_friends_found": "Có nhiều bạn bè trùng khớp. Hãy chọn một:",
+				"friends_not_found": "Không tìm thấy bạn bè nào khớp với \"{{query}}\".",
+				"already_on_party": "{{name}} đã ở trong nhóm của tôi!",
+				"invite_error": "Không thể mời {{name}}.",
+				"invite_sent": "Đã gửi lời mời cho {{name}}!"
 			}
 		}
 	},
 	"join": {
 		"config": {
-			"description": "Tham gia bữa tiệc của bạn hoặc một số bữa tiệc của người dùng.",
+			"description": "Cho bot vào nhóm của bạn hoặc của một người bạn.",
 			"usage": {
 				"query": {
 					"name": "Tên hoặc ID bạn bè",
-					"description": "Tên hoặc ID của người bạn để tham gia."
+					"description": "Bạn bè cần vào cùng nhóm. Để trống để bot vào nhóm của bạn."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"invalid_param": "Bạn cần phải là bạn của tôi hoặc chỉ định một người bạn!",
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"friend_not_found": "Bạn {{query}} không tìm thấy!",
-				"already_on_party": "Bạn đã ở trong bữa tiệc của tôi!",
-				"party_error": "{{name}} không có một bữa tiệc!",
-				"join_request_error": "Không thể gửi yêu cầu tham gia đến {{name}}!",
-				"joined": "Đã tham gia vào {{name}}!",
-				"join_request_sent": "Tham gia yêu cầu được gửi đến {{name}}!"
+				"invalid_param": "Hãy kết bạn với tôi trước, hoặc cho tôi biết cần vào nhóm của ai.",
+				"multiple_friends_found": "Có nhiều bạn bè trùng khớp. Hãy chọn một:",
+				"friend_not_found": "Không tìm thấy bạn bè nào khớp với \"{{query}}\".",
+				"already_on_party": "Chúng ta đã ở cùng một nhóm!",
+				"party_error": "{{name}} không ở trong nhóm nào.",
+				"join_request_error": "Không thể xin vào nhóm của {{name}}.",
+				"joined": "Đã vào nhóm của {{name}}!",
+				"join_request_sent": "Đã xin vào nhóm của {{name}}!"
 			}
 		}
 	},
 	"promote": {
 		"config": {
-			"description": "Thúc đẩy thành viên hoặc khiến bạn lãnh đạo nếu bạn không chỉ định các đối số.",
+			"description": "Trao quyền trưởng nhóm cho bạn hoặc một thành viên khác.",
 			"usage": {
 				"query": {
-					"name": "Tên thành viên hoặc ID",
-					"description": "Tên hoặc id của bên để thăng thiên."
+					"name": "Tên hoặc ID thành viên nhóm",
+					"description": "Thành viên sẽ làm trưởng nhóm. Để trống để chọn chính bạn."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"member_not_found": "Thành viên {{query}} không tìm thấy!",
-				"member_not_at_party": "Bạn không phải là thành viên trong nhóm của tôi.",
-				"member_promoted": "Được thăng chức {{name}}!"
+				"multiple_friends_found": "Có nhiều thành viên trùng khớp. Hãy chọn một:",
+				"member_not_found": "Không tìm thấy thành viên nhóm nào khớp với \"{{query}}\".",
+				"member_not_at_party": "Bạn không ở trong nhóm của tôi.",
+				"member_promoted": "{{name}} giờ là trưởng nhóm!",
+				"error": "Không thể trao quyền trưởng nhóm cho {{name}}."
 			}
 		}
 	},
 	"remove_all_friends": {
 		"config": {
-			"description": "Loại bỏ tất cả những người bạn của bot. Quản trị viên và chủ sở hữu bị loại trừ."
+			"description": "Xóa mọi bạn bè của bot, trừ chủ sở hữu và quản trị viên."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Loại bỏ tất cả bạn bè!",
-				"removed_friends": "Đã xóa {{count}} bạn bè!"
+				"removing_friends": "Đang xóa mọi bạn bè...",
+				"removed_friends": "Bạn bè đã xóa: {{count}}"
 			}
 		}
 	},
 	"remove_friend": {
 		"config": {
-			"description": "Loại bỏ bạn của một bot.",
+			"description": "Xóa một người bạn của bot.",
 			"usage": {
 				"query": {
 					"name": "Tên hoặc ID bạn bè",
-					"description": "Tên hoặc ID của người bạn để xóa."
+					"description": "Bạn bè cần xóa."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"friend_not_found": "Bạn {{query}} không tìm thấy!",
-				"error": "Không thể xóa {{name}}!",
-				"friend_removed": "Bạn {{name}} đã xóa thành công!"
+				"multiple_friends_found": "Có nhiều bạn bè trùng khớp. Hãy chọn một:",
+				"friend_not_found": "Không tìm thấy bạn bè nào khớp với \"{{query}}\".",
+				"error": "Không thể xóa {{name}}.",
+				"friend_removed": "{{name}} và tôi không còn là bạn bè."
 			}
 		}
 	},
 	"unblock_all_users": {
 		"config": {
-			"description": "Chụp tất cả những người dùng bị chặn của bot."
+			"description": "Bỏ chặn tất cả những người bot đã chặn."
 		},
 		"run": {
 			"msg": {
-				"removing_friends": "Bỏ chặn tất cả người dùng bị chặn!",
-				"removed_friends": "Bỏ chặn {{count}} Người dùng bị chặn!"
+				"unblocking_friends": "Đang bỏ chặn người dùng... {{count}}"
 			}
 		}
 	},
@@ -727,393 +850,399 @@
 			"usage": {
 				"query": {
 					"name": "Tên người dùng hoặc ID",
-					"description": "Tên hoặc ID của người dùng để bỏ chặn."
+					"description": "Người dùng cần bỏ chặn."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Tìm thấy nhiều người dùng:",
-				"user_not_found": "Người dùng {{query}} không tìm thấy!",
-				"error": "Không thể bỏ chặn {{name}}!",
-				"user_unblocked": "Người dùng {{name}} bỏ chặn thành công!"
+				"multiple_users_found": "Có nhiều người dùng trùng khớp. Hãy chọn một:",
+				"user_not_found": "Không tìm thấy người dùng nào khớp với \"{{query}}\".",
+				"error": "Không thể bỏ chặn {{name}}.",
+				"user_unblocked": "{{name}} không còn bị chặn."
 			}
 		}
 	},
 	"user_info": {
 		"config": {
-			"description": "Hiển thị thông tin của một người dùng được chỉ định.",
+			"description": "Hiển thị ID Epic Games và các tài khoản đã kết nối của một người dùng.",
 			"usage": {
 				"query": {
 					"name": "Tên người dùng hoặc ID",
-					"description": "Tên hoặc ID của người dùng."
+					"description": "Người dùng cần tra cứu. Để trống để xem thông tin của bạn."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_users_found": "Tìm thấy nhiều người dùng:",
-				"user_not_found": "Người dùng {{query}} không tìm thấy!"
+				"multiple_users_found": "Có nhiều người dùng trùng khớp. Hãy chọn một:",
+				"user_not_found": "Không tìm thấy người dùng nào khớp với \"{{query}}\"."
 			}
 		}
 	},
 	"eval": {
 		"run": {
 			"msg": {
-				"unauthorized_error": "Chỉ TNFangel có quyền truy cập vào lệnh này."
+				"unauthorized_error": "Chỉ tnfAngel mới dùng được lệnh này."
 			}
 		}
 	},
 	"help": {
 		"config": {
-			"description": "Hiển thị bảng trợ giúp và bảng lệnh.",
+			"description": "Hiển thị mọi lệnh, hoặc cách dùng một lệnh.",
 			"usage": {
 				"query": {
-					"name": "Tên hoặc ID của lệnh",
-					"description": "Tên hoặc ID của lệnh để nhận trợ giúp chi tiết."
+					"name": "Lệnh",
+					"description": "Lệnh bạn cần trợ giúp."
 				}
 			}
 		}
 	},
 	"message": {
 		"config": {
-			"description": "Gửi một tin nhắn cho bữa tiệc.",
+			"description": "Gửi tin nhắn vào khung chat nhóm.",
 			"usage": {
 				"message": {
 					"name": "Tin nhắn",
-					"description": "Thông điệp sẽ được gửi đến bữa tiệc."
+					"description": "Tin nhắn muốn gửi."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Đã gửi tin nhắn cho bữa tiệc"
+				"success": "Đã gửi tin nhắn!"
 			}
 		}
 	},
 	"ping": {
 		"config": {
-			"description": "Cho thấy độ trễ của bot."
+			"description": "Hiển thị thời gian phản hồi của bot."
 		},
 		"run": {
 			"msg": {
-				"measuring": "Đo lường ...",
-				"info": "Pong! {{time}} MS"
+				"measuring": "Đang đo...",
+				"info": "Pong! {{time}}ms"
 			}
 		}
 	},
 	"prev": {
 		"config": {
-			"description": "Thực thi lệnh trước đó."
+			"description": "Chạy lại lệnh gần nhất."
 		},
 		"run": {
 			"msg": {
-				"not_found": "Một lệnh trước đó đã không được thực thi!"
+				"not_found": "Không có lệnh nào trước đó để chạy lại."
 			}
 		}
 	},
 	"restart_bot": {
 		"config": {
-			"description": "Khởi động lại bot hiện tại."
+			"description": "Khởi động lại bot này."
 		},
 		"run": {
 			"msg": {
-				"success": "Bot đang khởi động lại ngay bây giờ!"
+				"success": "Đang khởi động lại bot..."
 			}
 		}
 	},
 	"restart_category": {
 		"config": {
-			"description": "Khởi động lại danh mục hiện tại."
+			"description": "Khởi động lại mọi bot trong danh mục của bot này."
 		},
 		"run": {
 			"msg": {
-				"success": "Các thể loại đang khởi động lại ngay bây giờ!"
+				"success": "Đang khởi động lại danh mục...",
+				"error": "Không thể khởi động lại danh mục từ đây."
 			}
 		}
 	},
 	"restart_shard": {
 		"config": {
-			"description": "Khởi động lại Shard hiện tại."
+			"description": "Khởi động lại shard của bot này, tức nhóm bot chạy cùng nhau."
 		},
 		"run": {
 			"msg": {
-				"success": "Shard đang khởi động lại ngay bây giờ!",
-				"error": "Xin lỗi, bot này không chạy bên trong một mảnh vỡ."
+				"success": "Đang khởi động lại shard...",
+				"error": "Bot này không chạy trong shard."
 			}
 		}
 	},
 	"send": {
 		"config": {
-			"description": "Gửi một lệnh đến một chỉ định bot.",
+			"description": "Chạy một lệnh trên một bot khác của bạn.",
 			"usage": {
 				"bot": {
 					"name": "ID bot",
-					"description": "ID bot để gửi lệnh."
+					"description": "ID của bot sẽ chạy lệnh."
 				},
 				"command": {
-					"name": "Yêu cầu",
-					"description": "Lệnh sẽ được thực thi trong bot."
+					"name": "Lệnh",
+					"description": "Lệnh cần chạy."
 				},
 				"args": {
-					"name": "Lập luận",
-					"description": "Các đối số của lệnh được yêu cầu."
+					"name": "Tham số",
+					"description": "Những gì bạn sẽ gõ sau lệnh, nếu lệnh cần."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Gửi lệnh đến bot {{user}}"
+				"sending_command": "Đang gửi lệnh đến bot {{user}}..."
 			}
 		}
 	},
 	"send_all": {
 		"config": {
-			"description": "Gửi một lệnh cho tất cả các bot.",
+			"description": "Chạy một lệnh trên tất cả bot của bạn.",
 			"usage": {
 				"command": {
-					"name": "Yêu cầu",
-					"description": "Lệnh sẽ được thực thi trong bot."
+					"name": "Lệnh",
+					"description": "Lệnh cần chạy."
 				},
 				"args": {
-					"name": "Lập luận",
-					"description": "Các đối số của lệnh được yêu cầu."
+					"name": "Tham số",
+					"description": "Những gì bạn sẽ gõ sau lệnh, nếu lệnh cần."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Gửi lệnh đến tất cả các bot ..."
+				"sending_command": "Đang gửi lệnh đến tất cả bot của bạn..."
 			}
 		}
 	},
 	"send_category": {
 		"config": {
-			"description": "Gửi lệnh đến danh mục của bot.",
+			"description": "Chạy một lệnh trên mọi bot trong danh mục của bot này.",
 			"usage": {
 				"command": {
-					"name": "Yêu cầu",
-					"description": "Lệnh sẽ được thực thi trong bot."
+					"name": "Lệnh",
+					"description": "Lệnh cần chạy."
 				},
 				"args": {
-					"name": "Lập luận",
-					"description": "Các đối số của lệnh được yêu cầu."
+					"name": "Tham số",
+					"description": "Những gì bạn sẽ gõ sau lệnh, nếu lệnh cần."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Gửi lệnh đến tất cả các bot trong mảnh vỡ của tôi ...",
-				"error": "Xin lỗi, bot này không chạy bên trong một danh mục."
+				"sending_command": "Đang gửi lệnh đến mọi bot trong danh mục của tôi...",
+				"error": "Bot này không thuộc danh mục nào."
 			}
 		}
 	},
 	"send_number": {
 		"config": {
-			"description": "Gửi một lệnh đến một số lượng bot chỉ định.",
+			"description": "Chạy một lệnh trên số bot của bạn mà bạn chọn.",
 			"usage": {
 				"number": {
 					"name": "Số lượng bot",
-					"description": "Số lượng bot để gửi lệnh."
+					"description": "Bao nhiêu bot sẽ chạy lệnh."
 				},
 				"command": {
-					"name": "Yêu cầu",
-					"description": "Lệnh sẽ được thực thi trong bot."
+					"name": "Lệnh",
+					"description": "Lệnh cần chạy."
 				},
 				"args": {
-					"name": "Lập luận",
-					"description": "Các đối số của lệnh được yêu cầu."
+					"name": "Tham số",
+					"description": "Những gì bạn sẽ gõ sau lệnh, nếu lệnh cần."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"count_negative": "Số phải lớn hơn 0!",
-				"sending_command": "Gửi lệnh đến {{number}} bots ..."
+				"count_negative": "Số phải từ 1 trở lên.",
+				"sending_command": "Đang gửi lệnh đến các bot của bạn... ({{number}})"
 			}
 		}
 	},
 	"send_party": {
 		"config": {
-			"description": "Gửi một lệnh cho tất cả các bot có cùng một bên.",
+			"description": "Chạy một lệnh trên tất cả bot của bạn trong nhóm này.",
 			"usage": {
 				"command": {
-					"name": "Yêu cầu",
-					"description": "Lệnh sẽ được thực thi trong bot."
+					"name": "Lệnh",
+					"description": "Lệnh cần chạy."
 				},
 				"args": {
-					"name": "Lập luận",
-					"description": "Các đối số của lệnh được yêu cầu."
+					"name": "Tham số",
+					"description": "Những gì bạn sẽ gõ sau lệnh, nếu lệnh cần."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Gửi lệnh cho tất cả các bot trong bữa tiệc của tôi ..."
+				"sending_command": "Đang gửi lệnh đến tất cả bot trong nhóm của tôi..."
 			}
 		}
 	},
 	"send_shard": {
 		"config": {
-			"description": "Gửi lệnh đến mảnh vỡ của bot.",
+			"description": "Chạy một lệnh trên mọi bot trong shard của bot này.",
 			"usage": {
 				"command": {
-					"name": "Yêu cầu",
-					"description": "Lệnh sẽ được thực thi trong bot."
+					"name": "Lệnh",
+					"description": "Lệnh cần chạy."
 				},
 				"args": {
-					"name": "Lập luận",
-					"description": "Các đối số của lệnh được yêu cầu."
+					"name": "Tham số",
+					"description": "Những gì bạn sẽ gõ sau lệnh, nếu lệnh cần."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"sending_command": "Gửi lệnh đến tất cả các bot trong mảnh vỡ của tôi ..."
+				"sending_command": "Đang gửi lệnh đến mọi bot trong shard của tôi..."
 			}
 		}
 	},
 	"set_status": {
 		"config": {
-			"description": "Đặt trạng thái bot",
+			"description": "Đổi dòng trạng thái mà bạn bè thấy dưới tên bot.",
 			"usage": {
 				"status": {
 					"name": "Trạng thái",
-					"description": "Tình trạng mới của bot."
+					"description": "Dòng trạng thái mới."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Trạng thái đặt thành công!"
+				"success": "Đã đổi trạng thái!"
 			}
 		}
 	},
 	"whisper": {
 		"config": {
-			"description": "Gửi tin nhắn riêng cho một người bạn.",
+			"description": "Gửi tin nhắn riêng cho một người bạn của bot.",
 			"usage": {
 				"query": {
 					"name": "Tên hoặc ID bạn bè",
-					"description": "Tên hoặc ID của người bạn để gửi tin nhắn riêng tư."
+					"description": "Người bạn sẽ nhận tin nhắn."
 				},
 				"message": {
 					"name": "Tin nhắn",
-					"description": "Tin nhắn để gửi cho người bạn."
+					"description": "Tin nhắn muốn gửi."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"friend_not_found": "Bạn {{query}} không tìm thấy!",
-				"whisper_sent": "Đã gửi đến {{name}}!"
+				"multiple_friends_found": "Có nhiều bạn bè trùng khớp. Hãy chọn một:",
+				"friend_not_found": "Không tìm thấy bạn bè nào khớp với \"{{query}}\".",
+				"whisper_sent": "Đã gửi tin nhắn cho {{name}}!"
 			}
 		}
 	},
 	"bp_level": {
 		"config": {
-			"description": "Đặt cấp độ Battle Pass của bot.",
+			"description": "Đổi cấp Battle Pass mà bot hiển thị.",
 			"usage": {
 				"level": {
-					"name": "Mức độ",
-					"description": "Mức độ của trận chiến được thiết lập."
+					"name": "Cấp",
+					"description": "Cấp muốn hiển thị."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"bp_level_set": "Đặt cấp độ Battle Pass thành {{level}}!"
+				"bp_level_set": "Đã đổi cấp Battle Pass thành {{level}}!",
+				"error": "Không thể đổi cấp Battle Pass."
 			}
 		}
 	},
 	"clear_custom_key": {
 		"config": {
-			"description": "Xóa khóa mai mối tùy chỉnh."
+			"description": "Xóa mã ghép trận tùy chỉnh."
 		},
 		"run": {
 			"msg": {
-				"success": "Xóa khóa mai mối tùy chỉnh!"
+				"success": "Đã xóa mã ghép trận tùy chỉnh!"
 			}
 		}
 	},
 	"crowns": {
 		"config": {
-			"description": "Đặt vương miện bot.",
+			"description": "Đổi số Vương miện chiến thắng mà bot hiển thị.",
 			"usage": {
 				"crowns": {
 					"name": "Vương miện",
-					"description": "Các vương miện để thiết lập."
+					"description": "Số vương miện muốn hiển thị."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Đặt vương miện thành {{crowns}}!"
+				"success": "Đã đổi số vương miện thành {{crowns}}!"
 			}
 		}
 	},
 	"hide": {
 		"config": {
-			"description": "Ẩn một người chơi khỏi bữa tiệc hoặc che giấu bạn nếu bạn không chỉ định các đối số.",
+			"description": "Ẩn bạn hoặc một thành viên khác trong sảnh.",
 			"usage": {
 				"query": {
-					"name": "Tên thành viên hoặc ID",
-					"description": "Tên hoặc ID của thành viên của bên để ẩn."
+					"name": "Tên hoặc ID thành viên nhóm",
+					"description": "Thành viên cần ẩn. Để trống để ẩn chính bạn."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"member_not_found": "Thành viên {{query}} không tìm thấy!",
-				"member_not_at_party": "Bạn không phải là thành viên trong nhóm của tôi.",
-				"success": "Ẩn {{name}}!"
+				"multiple_friends_found": "Có nhiều thành viên trùng khớp. Hãy chọn một:",
+				"member_not_found": "Không tìm thấy thành viên nhóm nào khớp với \"{{query}}\".",
+				"member_not_at_party": "Bạn không ở trong nhóm của tôi.",
+				"success": "Đã ẩn {{name}}!",
+				"error": "Không thể ẩn {{name}}."
 			}
 		}
 	},
 	"hide_all": {
 		"config": {
-			"description": "Che giấu tất cả các cầu thủ trong bữa tiệc."
+			"description": "Ẩn mọi người trong nhóm."
 		},
 		"run": {
 			"msg": {
-				"success": "Ẩn tất cả các thành viên!"
+				"success": "Đã ẩn mọi người!",
+				"error": "Không thể ẩn các thành viên nhóm."
 			}
 		}
 	},
 	"kick": {
 		"config": {
-			"description": "Kick là một người chơi từ bữa tiệc.",
+			"description": "Đuổi một thành viên khỏi nhóm.",
 			"usage": {
 				"query": {
-					"name": "Tên thành viên hoặc ID",
-					"description": "Tên hoặc ID của thành viên của đảng để đá."
+					"name": "Tên hoặc ID thành viên nhóm",
+					"description": "Thành viên cần đuổi."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"member_not_found": "Thành viên {{query}} không tìm thấy!",
-				"success": "Đá {{name}}!"
+				"multiple_friends_found": "Có nhiều thành viên trùng khớp. Hãy chọn một:",
+				"member_not_found": "Không tìm thấy thành viên nhóm nào khớp với \"{{query}}\".",
+				"success": "Đã đuổi {{name}}!",
+				"error": "Không thể đuổi {{name}}."
 			}
 		}
 	},
 	"kick_all": {
 		"config": {
-			"description": "Đá tất cả các cầu thủ trong bữa tiệc."
+			"description": "Đuổi mọi người khỏi nhóm, trừ bạn, danh sách trắng và các bot của bạn."
 		},
 		"run": {
 			"msg": {
-				"user_kicked": "Đá {{name}}!",
-				"success": "Hoàn thành đá tất cả các thành viên!"
+				"user_kicked": "Đã đuổi {{name}}!",
+				"success": "Xong! Đã đuổi những người còn lại.",
+				"error": "Không thể đuổi {{name}}."
 			}
 		}
 	},
 	"leave": {
 		"config": {
-			"description": "Bot rời khỏi bữa tiệc."
+			"description": "Cho bot rời nhóm."
 		},
 		"run": {
 			"msg": {
@@ -1123,200 +1252,1352 @@
 	},
 	"level": {
 		"config": {
-			"description": "Đặt cấp độ bot.",
+			"description": "Đổi cấp mà bot hiển thị.",
 			"usage": {
 				"level": {
-					"name": "Mức độ",
-					"description": "Mức độ được thiết lập."
+					"name": "Cấp",
+					"description": "Cấp muốn hiển thị."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Đặt cấp độ thành {{level}}!"
+				"success": "Đã đổi cấp thành {{level}}!"
 			}
 		}
 	},
 	"match": {
 		"config": {
-			"description": "Đặt nhà nước để chơi một trò chơi.",
+			"description": "Làm cho bot trông như đang trong trận.",
 			"usage": {
 				"number": {
-					"name": "Số lượng người chơi",
-					"description": "Số lượng người chơi trong trò chơi."
+					"name": "Số người chơi còn lại",
+					"description": "Số người chơi còn lại muốn hiển thị. Để trống để chọn ngẫu nhiên."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Đặt để chơi trạng thái!"
+				"success": "Giờ trông tôi như đang trong trận!"
 			}
 		}
 	},
 	"party_info": {
 		"config": {
-			"description": "Hiển thị thông tin về bữa tiệc."
+			"description": "Hiển thị ID, kích thước, chế độ chơi và thành viên của nhóm."
 		}
 	},
 	"playlist": {
 		"config": {
-			"description": "Đặt danh sách phát của bữa tiệc.",
+			"description": "Đổi chế độ chơi của nhóm.",
 			"usage": {
 				"query": {
-					"name": "Tên hoặc ID của danh sách phát",
-					"description": "Tên hoặc ID của danh sách phát được đặt."
+					"name": "Chế độ chơi hoặc mã đảo",
+					"description": "Tên, ID hoặc mã đảo của chế độ chơi."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"error": "Cài đặt lỗi danh sách phát!",
-				"success": "Đặt danh sách phát thành {{query}}!"
+				"error": "Không thể đặt chế độ chơi đó.",
+				"success": "Đã đổi chế độ chơi thành {{query}}!"
 			}
 		}
 	},
 	"privacy": {
 		"config": {
-			"description": "Đặt sự riêng tư của bên.",
+			"description": "Đặt nhóm thành công khai hoặc riêng tư.",
 			"usage": {
 				"privacy": {
-					"name": "Sự riêng tư",
+					"name": "Quyền riêng tư",
 					"options": {
-						"public": "Công cộng",
+						"public": "Công khai",
 						"private": "Riêng tư"
 					},
-					"description": "Sự riêng tư của bên để thiết lập."
+					"description": "Ai có thể vào nhóm."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Đặt quyền riêng tư của bên thành {{privacy}}!",
-				"error": "Quyền riêng tư không hợp lệ, phải công khai hoặc riêng tư!"
+				"success": "Quyền riêng tư của nhóm: {{privacy}}",
+				"error": "Hãy dùng public hoặc private."
 			}
 		}
 	},
 	"rank": {
 		"config": {
-			"description": "Đặt thứ hạng bot.",
+			"description": "Đổi hạng mà bot hiển thị.",
 			"usage": {
 				"rank": {
-					"name": "Thứ hạng",
-					"description": "Thứ hạng để thiết lập."
+					"name": "Hạng",
+					"description": "Số của hạng muốn hiển thị."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Đặt thứ hạng thành {{rank}}!"
+				"success": "Đã đổi hạng thành {{rank}}!"
 			}
 		}
 	},
 	"ready": {
 		"config": {
-			"description": "Đặt trạng thái để sẵn sàng."
+			"description": "Đánh dấu bot là sẵn sàng."
 		},
 		"run": {
 			"msg": {
-				"warning": "CẢNH BÁO: Nếu bạn đang cố gắng bắt đầu mai mối, đừng sử dụng lệnh này! Chỉ cần tự mình sẵn sàng và tôi sẽ tự động đánh sẵn.",
+				"warning": "Bạn không cần lệnh này để chơi: hãy bấm sẵn sàng và tôi sẽ làm theo.",
 				"success": "Sẵn sàng!"
 			}
 		}
 	},
 	"say": {
 		"config": {
-			"description": "Gửi tin nhắn cho cuộc trò chuyện bên.",
+			"description": "Gửi tin nhắn vào khung chat nhóm.",
 			"usage": {
 				"message": {
 					"name": "Tin nhắn",
-					"description": "Thông điệp sẽ được gửi đến bữa tiệc."
+					"description": "Tin nhắn muốn gửi."
 				}
+			}
+		}
+	},
+	"sound": {
+		"config": {
+			"description": "Phát một âm thanh trong chat thoại của nhóm.",
+			"usage": {
+				"sound": {
+					"name": "Âm thanh",
+					"description": "Tên một âm thanh mặc định, hoặc ID âm thanh của bạn."
+				}
+			}
+		},
+		"run": {
+			"msg": {
+				"voice_disabled": "Chat thoại đang tắt với bot này.",
+				"party_empty": "Không có ai trong nhóm để nghe.",
+				"play_failed": "Không thể phát âm thanh: {{error}}",
+				"sound_not_found": "Không tìm thấy âm thanh nào khớp với \"{{query}}\".",
+				"playing": "Đang phát âm thanh! ({{seconds}} giây)"
 			}
 		}
 	},
 	"set_custom_key": {
 		"config": {
-			"description": "Đặt khóa mai mối tùy chỉnh.",
+			"description": "Đặt mã ghép trận tùy chỉnh.",
 			"usage": {
 				"key": {
-					"name": "Khóa tùy chỉnh",
-					"description": "Khóa mai mối tùy chỉnh để đặt."
+					"name": "Mã tùy chỉnh",
+					"description": "Mã ghép trận tùy chỉnh muốn dùng."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"success": "Đặt khóa mai mối tùy chỉnh!"
+				"success": "Đã đặt mã ghép trận tùy chỉnh!"
 			}
 		}
 	},
 	"show": {
 		"config": {
-			"description": "Hiển thị một người chơi ẩn từ bữa tiệc hoặc hiển thị cho bạn nếu bạn không chỉ định các đối số.",
+			"description": "Hiện lại bạn hoặc một thành viên khác đang bị ẩn.",
 			"usage": {
 				"query": {
-					"name": "Tên thành viên hoặc ID",
-					"description": "Tên hoặc ID của thành viên của bên để hiển thị."
+					"name": "Tên hoặc ID thành viên nhóm",
+					"description": "Thành viên cần hiện. Để trống để hiện chính bạn."
 				}
 			}
 		},
 		"run": {
 			"msg": {
-				"multiple_friends_found": "Tìm thấy nhiều người bạn:",
-				"member_not_found": "Thành viên {{query}} không tìm thấy!",
-				"member_not_at_party": "Bạn không phải là thành viên trong nhóm của tôi.",
-				"success": "Hiển thị {{name}}!"
+				"multiple_friends_found": "Có nhiều thành viên trùng khớp. Hãy chọn một:",
+				"member_not_found": "Không tìm thấy thành viên nhóm nào khớp với \"{{query}}\".",
+				"member_not_at_party": "Bạn không ở trong nhóm của tôi.",
+				"success": "Đã hiện lại {{name}}!"
 			}
 		}
 	},
 	"show_all": {
 		"config": {
-			"description": "Cho thấy tất cả các cầu thủ ẩn trong bữa tiệc."
+			"description": "Hiện lại tất cả thành viên nhóm đang bị ẩn."
 		},
 		"run": {
 			"msg": {
-				"success": "Hiển thị tất cả các thành viên!"
+				"success": "Đã hiện lại mọi người!"
 			}
 		}
 	},
 	"sit_in": {
 		"config": {
-			"description": "Đặt nhà nước để tham gia."
+			"description": "Cho bot tham gia trận tiếp theo."
 		},
 		"run": {
 			"msg": {
-				"success": "Ngồi trong ..."
+				"success": "Tôi sẽ tham gia trận tiếp theo!"
 			}
 		}
 	},
 	"sit_out": {
 		"config": {
-			"description": "Đặt trạng thái không tham gia."
+			"description": "Cho bot nghỉ trận tiếp theo."
 		},
 		"run": {
 			"msg": {
-				"success": "Ngồi ra ngoài ..."
+				"success": "Tôi nghỉ trận này!"
 			}
 		}
 	},
 	"unmatch": {
 		"config": {
-			"description": "Đặt nhà nước để không chơi một trò chơi."
+			"description": "Bot không còn trông như đang trong trận."
 		},
 		"run": {
 			"msg": {
-				"success": "Đã loại bỏ trạng thái chơi!"
+				"success": "Trông tôi không còn như đang trong trận nữa!"
 			}
 		}
 	},
 	"unready": {
 		"config": {
-			"description": "Đặt trạng thái thành chưa sẵn sàng."
+			"description": "Đánh dấu bot là chưa sẵn sàng."
 		},
 		"run": {
 			"msg": {
 				"success": "Chưa sẵn sàng!"
 			}
 		}
+	},
+	"control-flow": {
+		"branch": {
+			"config": {
+				"description": "Chạy một trong hai nhánh tùy theo điều kiện.",
+				"usage": {
+					"condition": {
+						"name": "Điều kiện",
+						"description": "Điều kiện cần kiểm tra (đúng hoặc sai)."
+					}
+				},
+				"outputs": {
+					"true": {
+						"description": "Chạy khi điều kiện đúng."
+					},
+					"false": {
+						"description": "Chạy khi điều kiện sai."
+					}
+				}
+			}
+		},
+		"chance": {
+			"config": {
+				"description": "Chạy ngẫu nhiên một trong hai nhánh.",
+				"usage": {
+					"percentage": {
+						"name": "Tỷ lệ",
+						"description": "Tỷ lệ thành công, từ 0 đến 100."
+					}
+				},
+				"outputs": {
+					"success": {
+						"description": "Chạy khi thành công."
+					},
+					"failure": {
+						"description": "Chạy khi thất bại."
+					}
+				}
+			}
+		},
+		"parallel": {
+			"config": {
+				"description": "Chạy cả hai nhánh cùng lúc.",
+				"outputs": {
+					"out1": {
+						"description": "Nhánh thứ nhất."
+					},
+					"out2": {
+						"description": "Nhánh thứ hai."
+					}
+				}
+			}
+		},
+		"sequence": {
+			"config": {
+				"description": "Chạy lần lượt từng nhánh.",
+				"outputs": {
+					"seq1": {
+						"description": "Nhánh thứ nhất."
+					},
+					"seq2": {
+						"description": "Nhánh thứ hai."
+					},
+					"seq3": {
+						"description": "Nhánh thứ ba."
+					}
+				}
+			}
+		},
+		"switch_case": {
+			"config": {
+				"description": "Chạy nhánh có trường hợp khớp với một giá trị.",
+				"usage": {
+					"value": {
+						"name": "Giá trị",
+						"description": "Giá trị cần kiểm tra."
+					},
+					"case1": {
+						"name": "Trường hợp 1",
+						"description": "Giá trị của trường hợp 1."
+					},
+					"case2": {
+						"name": "Trường hợp 2",
+						"description": "Giá trị của trường hợp 2."
+					},
+					"case3": {
+						"name": "Trường hợp 3",
+						"description": "Giá trị của trường hợp 3."
+					},
+					"case4": {
+						"name": "Trường hợp 4",
+						"description": "Giá trị của trường hợp 4."
+					}
+				},
+				"outputs": {
+					"out1": {
+						"description": "Chạy khi giá trị khớp với trường hợp 1."
+					},
+					"out2": {
+						"description": "Chạy khi giá trị khớp với trường hợp 2."
+					},
+					"out3": {
+						"description": "Chạy khi giá trị khớp với trường hợp 3."
+					},
+					"out4": {
+						"description": "Chạy khi giá trị khớp với trường hợp 4."
+					},
+					"default": {
+						"description": "Chạy khi không trường hợp nào khớp."
+					}
+				}
+			}
+		},
+		"do_while": {
+			"config": {
+				"description": "Chạy một lần, rồi lặp lại khi điều kiện còn đúng.",
+				"usage": {
+					"variable": {
+						"name": "Tên biến",
+						"description": "Biến cần kiểm tra."
+					},
+					"operator": {
+						"name": "Toán tử",
+						"description": "Cách so sánh hai giá trị."
+					},
+					"value": {
+						"name": "Giá trị mong đợi",
+						"description": "Giá trị dùng để so sánh."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Các bước được lặp lại."
+					}
+				}
+			}
+		},
+		"for_each": {
+			"config": {
+				"description": "Chạy một nhánh cho mỗi mục trong danh sách.",
+				"usage": {
+					"items": {
+						"name": "Các mục",
+						"description": "Danh sách được dùng."
+					}
+				},
+				"outputs": {
+					"item": {
+						"description": "Mục hiện tại."
+					},
+					"index": {
+						"description": "Vị trí của mục hiện tại."
+					},
+					"loop": {
+						"description": "Chạy cho mỗi mục."
+					}
+				}
+			}
+		},
+		"for_range": {
+			"config": {
+				"description": "Chạy một nhánh cho mỗi số trong khoảng.",
+				"usage": {
+					"start": {
+						"name": "Bắt đầu",
+						"description": "Số đầu tiên của khoảng."
+					},
+					"end": {
+						"name": "Kết thúc",
+						"description": "Số cuối cùng của khoảng."
+					},
+					"step": {
+						"name": "Bước",
+						"description": "Cộng thêm bao nhiêu mỗi lần."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Số hiện tại."
+					},
+					"loop": {
+						"description": "Chạy cho mỗi số."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Lặp lại một nhánh nhiều lần.",
+				"usage": {
+					"times": {
+						"name": "Số lần",
+						"description": "Lặp lại bao nhiêu lần."
+					}
+				},
+				"outputs": {
+					"index": {
+						"description": "Số thứ tự của lần lặp hiện tại."
+					},
+					"loop": {
+						"description": "Chạy ở mỗi lần lặp."
+					}
+				}
+			}
+		},
+		"until_loop": {
+			"config": {
+				"description": "Lặp lại cho đến khi một biến thỏa điều kiện.",
+				"usage": {
+					"variable": {
+						"name": "Tên biến",
+						"description": "Biến cần kiểm tra."
+					},
+					"operator": {
+						"name": "Toán tử",
+						"description": "Cách so sánh hai giá trị."
+					},
+					"value": {
+						"name": "Giá trị mong đợi",
+						"description": "Giá trị dùng để so sánh."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Chạy khi điều kiện sai."
+					}
+				}
+			}
+		},
+		"while_loop": {
+			"config": {
+				"description": "Lặp lại khi một biến còn thỏa điều kiện.",
+				"usage": {
+					"variable": {
+						"name": "Tên biến",
+						"description": "Biến cần kiểm tra."
+					},
+					"operator": {
+						"name": "Toán tử",
+						"description": "Cách so sánh hai giá trị."
+					},
+					"value": {
+						"name": "Giá trị mong đợi",
+						"description": "Giá trị dùng để so sánh."
+					}
+				},
+				"outputs": {
+					"loop": {
+						"description": "Chạy khi điều kiện còn đúng."
+					}
+				}
+			}
+		}
+	},
+	"functions": {
+		"array_at": {
+			"config": {
+				"description": "Lấy mục ở một vị trí trong danh sách.",
+				"usage": {
+					"items": {
+						"name": "Các mục",
+						"description": "Danh sách được dùng."
+					},
+					"index": {
+						"name": "Vị trí",
+						"description": "Vị trí của mục, bắt đầu từ 0."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Mục ở vị trí đó."
+					}
+				}
+			}
+		},
+		"concat": {
+			"config": {
+				"description": "Nối hai văn bản thành một.",
+				"usage": {
+					"text1": {
+						"name": "Văn bản thứ nhất",
+						"description": "Văn bản ban đầu."
+					},
+					"text2": {
+						"name": "Văn bản thứ hai",
+						"description": "Văn bản thêm vào cuối (không bắt buộc)."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản đã nối."
+					}
+				}
+			}
+		},
+		"array_join": {
+			"config": {
+				"description": "Nối các mục trong danh sách thành một văn bản.",
+				"usage": {
+					"delimiter": {
+						"name": "Dấu phân cách",
+						"description": "Văn bản đặt giữa các mục."
+					},
+					"items": {
+						"name": "Các mục",
+						"description": "Các mục cần nối."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản đã nối."
+					}
+				}
+			}
+		},
+		"array_length": {
+			"config": {
+				"description": "Đếm số mục trong danh sách.",
+				"usage": {
+					"items": {
+						"name": "Các mục",
+						"description": "Danh sách được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Số lượng mục."
+					}
+				}
+			}
+		},
+		"pick": {
+			"config": {
+				"description": "Chọn ngẫu nhiên một mục trong danh sách.",
+				"usage": {
+					"list": {
+						"name": "Danh sách",
+						"description": "Danh sách được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Mục được chọn."
+					}
+				}
+			}
+		},
+		"array_push": {
+			"config": {
+				"description": "Thêm một mục vào cuối danh sách.",
+				"usage": {
+					"items": {
+						"name": "Các mục",
+						"description": "Danh sách được dùng."
+					},
+					"item": {
+						"name": "Mục",
+						"description": "Mục cần thêm."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Danh sách mới có mục đã thêm."
+					}
+				}
+			}
+		},
+		"array_concat": {
+			"config": {
+				"description": "Gộp hai danh sách thành một.",
+				"usage": {
+					"array1": {
+						"name": "Danh sách thứ nhất",
+						"description": "Danh sách ban đầu."
+					},
+					"array2": {
+						"name": "Danh sách thứ hai",
+						"description": "Danh sách thêm vào cuối."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Danh sách mới có tất cả các mục."
+					}
+				}
+			}
+		},
+		"add_to_bot_list": {
+			"config": {
+				"description": "Thêm người dùng vào một danh sách của bot: danh sách đen, danh sách trắng, quản trị viên, chủ sở hữu hoặc bạn bè không bao giờ được thêm tự động.",
+				"usage": {
+					"list": {
+						"name": "Danh sách",
+						"description": "Danh sách để thêm người dùng vào."
+					},
+					"user": {
+						"name": "Người dùng",
+						"description": "Tên người dùng hoặc ID Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Cho biết người dùng đã được thêm hay chưa."
+					}
+				}
+			}
+		},
+		"blacklist": {
+			"config": {
+				"description": "Thêm người dùng vào một danh sách của bot: danh sách đen, danh sách trắng, quản trị viên, chủ sở hữu hoặc bạn bè không bao giờ được thêm tự động.",
+				"usage": {
+					"list": {
+						"name": "Danh sách",
+						"description": "Danh sách để thêm người dùng vào."
+					},
+					"user": {
+						"name": "Người dùng",
+						"description": "Tên người dùng hoặc ID Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Cho biết người dùng đã được thêm hay chưa."
+					}
+				}
+			}
+		},
+		"bot_blocked_users": {
+			"config": {
+				"description": "Lấy ID Epic Games của những người dùng bot đã chặn.",
+				"outputs": {
+					"result": {
+						"description": "Danh sách người dùng bị chặn."
+					}
+				}
+			}
+		},
+		"bot_find_party_member": {
+			"config": {
+				"description": "Tìm một thành viên nhóm.",
+				"usage": {
+					"query": {
+						"name": "Thành viên nhóm",
+						"description": "Tên người dùng hoặc ID Epic Games."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Thành viên nhóm tìm được."
+					}
+				}
+			}
+		},
+		"bot_friends": {
+			"config": {
+				"description": "Lấy ID Epic Games của bạn bè bot.",
+				"outputs": {
+					"result": {
+						"description": "Danh sách bạn bè."
+					}
+				}
+			}
+		},
+		"bot_lists": {
+			"config": {
+				"description": "Lấy ID Epic Games trong một danh sách của bot, chẳng hạn danh sách trắng.",
+				"usage": {
+					"list": {
+						"name": "Danh sách",
+						"description": "Danh sách cần lấy."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Danh sách người dùng."
+					}
+				}
+			}
+		},
+		"bot_party_members": {
+			"config": {
+				"description": "Lấy các thành viên trong nhóm của bot.",
+				"outputs": {
+					"result": {
+						"description": "Danh sách thành viên nhóm."
+					}
+				}
+			}
+		},
+		"bot_pending_friends": {
+			"config": {
+				"description": "Lấy ID Epic Games của các lời mời kết bạn đang chờ của bot.",
+				"usage": {
+					"direction": {
+						"name": "Chiều",
+						"description": "Lời mời đã nhận hoặc đã gửi."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Danh sách lời mời kết bạn."
+					}
+				}
+			}
+		},
+		"object_get_property": {
+			"config": {
+				"description": "Lấy một thuộc tính của đối tượng.",
+				"usage": {
+					"object": {
+						"name": "Đối tượng",
+						"description": "Đối tượng được dùng."
+					},
+					"key": {
+						"name": "Thuộc tính",
+						"description": "Tên thuộc tính."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Giá trị của thuộc tính."
+					}
+				}
+			}
+		},
+		"object_keys": {
+			"config": {
+				"description": "Lấy tên mọi thuộc tính của đối tượng.",
+				"usage": {
+					"object": {
+						"name": "Đối tượng",
+						"description": "Đối tượng được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Danh sách tên."
+					}
+				}
+			}
+		},
+		"object_set_property": {
+			"config": {
+				"description": "Đổi một thuộc tính của đối tượng, hoặc thêm mới.",
+				"usage": {
+					"object": {
+						"name": "Đối tượng",
+						"description": "Đối tượng được dùng."
+					},
+					"key": {
+						"name": "Thuộc tính",
+						"description": "Tên thuộc tính."
+					},
+					"value": {
+						"name": "Giá trị",
+						"description": "Giá trị mới."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Đối tượng đã cập nhật."
+					}
+				}
+			}
+		},
+		"object_values": {
+			"config": {
+				"description": "Lấy giá trị mọi thuộc tính của đối tượng.",
+				"usage": {
+					"object": {
+						"name": "Đối tượng",
+						"description": "Đối tượng được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Danh sách giá trị."
+					}
+				}
+			}
+		},
+		"capitalize": {
+			"config": {
+				"description": "Viết hoa chữ cái đầu của mỗi từ.",
+				"usage": {
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản kết quả."
+					}
+				}
+			}
+		},
+		"endsWith": {
+			"config": {
+				"description": "Kiểm tra xem văn bản có kết thúc bằng văn bản khác không.",
+				"usage": {
+					"search": {
+						"name": "Văn bản cần tìm",
+						"description": "Văn bản muốn tìm."
+					},
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Cho biết có tìm thấy hay không."
+					}
+				}
+			}
+		},
+		"includes": {
+			"config": {
+				"description": "Kiểm tra xem văn bản có chứa văn bản khác không.",
+				"usage": {
+					"search": {
+						"name": "Văn bản cần tìm",
+						"description": "Văn bản muốn tìm."
+					},
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Cho biết có tìm thấy hay không."
+					}
+				}
+			}
+		},
+		"length": {
+			"config": {
+				"description": "Đếm số ký tự trong văn bản.",
+				"usage": {
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Số ký tự."
+					}
+				}
+			}
+		},
+		"lowercase": {
+			"config": {
+				"description": "Chuyển văn bản thành chữ thường.",
+				"usage": {
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản kết quả."
+					}
+				}
+			}
+		},
+		"pad_end": {
+			"config": {
+				"description": "Thêm ký tự vào cuối văn bản cho đến khi đủ độ dài.",
+				"usage": {
+					"length": {
+						"name": "Độ dài",
+						"description": "Độ dài cần đạt."
+					},
+					"fill": {
+						"name": "Ký tự đệm",
+						"description": "Các ký tự cần thêm."
+					},
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản kết quả."
+					}
+				}
+			}
+		},
+		"pad_start": {
+			"config": {
+				"description": "Thêm ký tự vào đầu văn bản cho đến khi đủ độ dài.",
+				"usage": {
+					"length": {
+						"name": "Độ dài",
+						"description": "Độ dài cần đạt."
+					},
+					"fill": {
+						"name": "Ký tự đệm",
+						"description": "Các ký tự cần thêm."
+					},
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản kết quả."
+					}
+				}
+			}
+		},
+		"repeat": {
+			"config": {
+				"description": "Lặp lại văn bản nhiều lần.",
+				"usage": {
+					"count": {
+						"name": "Số lần",
+						"description": "Lặp lại bao nhiêu lần."
+					},
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản kết quả."
+					}
+				}
+			}
+		},
+		"replace": {
+			"config": {
+				"description": "Thay một phần văn bản bằng văn bản khác.",
+				"usage": {
+					"search": {
+						"name": "Văn bản cần tìm",
+						"description": "Văn bản muốn tìm."
+					},
+					"replacement": {
+						"name": "Văn bản thay thế",
+						"description": "Văn bản đặt vào chỗ đó."
+					},
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản kết quả."
+					}
+				}
+			}
+		},
+		"reverse": {
+			"config": {
+				"description": "Đảo ngược văn bản.",
+				"usage": {
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản kết quả."
+					}
+				}
+			}
+		},
+		"split": {
+			"config": {
+				"description": "Tách văn bản và trả về một phần, hoặc tất cả nếu không nêu vị trí.",
+				"usage": {
+					"delimiter": {
+						"name": "Dấu phân cách",
+						"description": "Ký tự dùng để tách."
+					},
+					"index": {
+						"name": "Vị trí",
+						"description": "Vị trí của phần, bắt đầu từ 0."
+					},
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Phần đó, hoặc danh sách mọi phần."
+					}
+				}
+			}
+		},
+		"startsWith": {
+			"config": {
+				"description": "Kiểm tra xem văn bản có bắt đầu bằng văn bản khác không.",
+				"usage": {
+					"search": {
+						"name": "Văn bản cần tìm",
+						"description": "Văn bản muốn tìm."
+					},
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Cho biết có tìm thấy hay không."
+					}
+				}
+			}
+		},
+		"substring": {
+			"config": {
+				"description": "Lấy một phần của văn bản.",
+				"usage": {
+					"start": {
+						"name": "Bắt đầu",
+						"description": "Vị trí bắt đầu của phần."
+					},
+					"end": {
+						"name": "Kết thúc",
+						"description": "Vị trí kết thúc của phần."
+					},
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Một phần của văn bản."
+					}
+				}
+			}
+		},
+		"trim": {
+			"config": {
+				"description": "Xóa khoảng trắng ở đầu và cuối văn bản.",
+				"usage": {
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản kết quả."
+					}
+				}
+			}
+		},
+		"uppercase": {
+			"config": {
+				"description": "Chuyển văn bản thành chữ hoa.",
+				"usage": {
+					"text": {
+						"name": "Văn bản",
+						"description": "Văn bản được dùng."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Văn bản kết quả."
+					}
+				}
+			}
+		},
+		"compare": {
+			"config": {
+				"description": "So sánh hai giá trị và trả về đúng hoặc sai.",
+				"usage": {
+					"a": {
+						"name": "A",
+						"description": "Giá trị thứ nhất."
+					},
+					"operator": {
+						"name": "Toán tử",
+						"description": "Cách so sánh hai giá trị."
+					},
+					"b": {
+						"name": "B",
+						"description": "Giá trị thứ hai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Cho biết phép so sánh có đúng không."
+					}
+				}
+			}
+		},
+		"is_valid": {
+			"config": {
+				"description": "Kiểm tra xem giá trị có tồn tại và không trống.",
+				"usage": {
+					"value": {
+						"name": "Giá trị",
+						"description": "Giá trị cần kiểm tra."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Đúng nếu tồn tại và không trống."
+					}
+				}
+			}
+		},
+		"log": {
+			"config": {
+				"description": "Ghi một tin nhắn vào bảng điều khiển.",
+				"usage": {
+					"message": {
+						"name": "Tin nhắn",
+						"description": "Tin nhắn cần ghi."
+					}
+				}
+			}
+		},
+		"math": {
+			"config": {
+				"description": "Thực hiện một phép tính cơ bản.",
+				"usage": {
+					"operation": {
+						"name": "Phép tính",
+						"description": "Phép tính cần làm: +, -, *, / hoặc %."
+					},
+					"a": {
+						"name": "A",
+						"description": "Số thứ nhất."
+					},
+					"b": {
+						"name": "B",
+						"description": "Số thứ hai."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Kết quả phép tính."
+					}
+				}
+			}
+		},
+		"random": {
+			"config": {
+				"description": "Chọn một số ngẫu nhiên giữa hai số.",
+				"usage": {
+					"min": {
+						"name": "Nhỏ nhất",
+						"description": "Số nhỏ nhất."
+					},
+					"max": {
+						"name": "Lớn nhất",
+						"description": "Số lớn nhất."
+					}
+				},
+				"outputs": {
+					"result": {
+						"description": "Số ngẫu nhiên."
+					}
+				}
+			}
+		},
+		"reply": {
+			"config": {
+				"description": "Trả lời người dùng.",
+				"usage": {
+					"message": {
+						"name": "Tin nhắn",
+						"description": "Câu trả lời cần gửi."
+					},
+					"format": {
+						"name": "Định dạng",
+						"description": "Định dạng của câu trả lời."
+					}
+				},
+				"outputs": {
+					"message": {
+						"description": "Tin nhắn đã gửi."
+					}
+				}
+			}
+		},
+		"wait": {
+			"config": {
+				"description": "Chờ trước khi tiếp tục (tối đa 24 giờ).",
+				"usage": {
+					"delay": {
+						"name": "Thời gian chờ",
+						"description": "Thời gian chờ, chẳng hạn 10s, 5m hoặc 2h (tối đa 24h)."
+					}
+				}
+			}
+		},
+		"delete_variable": {
+			"config": {
+				"description": "Xóa một biến. \"Previous Result\" và \"Previous Success\" giữ nguyên.",
+				"usage": {
+					"name": {
+						"name": "Tên",
+						"description": "Biến cần xóa."
+					}
+				}
+			}
+		},
+		"is_valid_variable": {
+			"config": {
+				"description": "Kiểm tra xem biến có tồn tại và có giá trị không.",
+				"usage": {
+					"name": {
+						"name": "Tên",
+						"description": "Biến cần kiểm tra."
+					}
+				},
+				"outputs": {
+					"isValid": {
+						"description": "Đúng nếu tồn tại và không trống."
+					}
+				}
+			}
+		},
+		"set_variable": {
+			"config": {
+				"description": "Tạo hoặc đổi một biến. \"Previous Result\" và \"Previous Success\" giữ nguyên.",
+				"usage": {
+					"name": {
+						"name": "Tên",
+						"description": "Biến cần tạo hoặc đổi."
+					},
+					"value": {
+						"name": "Giá trị",
+						"description": "Giá trị cần lưu."
+					}
+				},
+				"outputs": {
+					"value": {
+						"description": "Giá trị đã lưu."
+					}
+				}
+			}
+		}
+	},
+	"chat": {
+		"invites_off": "Xin lỗi, bot này không nhận lời mời.",
+		"busy": "Tôi đang hơi bận. Tôi sẽ nhận lời mời của bạn khi xong việc, hoặc bạn có thể thử bot khác.",
+		"priority_user": "Một người dùng ưu tiên đang dùng bot này nên tôi không thể nhận lời mời của bạn. Hãy thử bot khác.",
+		"other_invite": "Tôi đang nhận một lời mời khác. Hãy thử lại sau hoặc dùng bot khác.",
+		"invite_failed": "Hiện tôi không thể nhận lời mời của bạn. Hãy thử lại hoặc dùng bot khác.",
+		"too_many_bots": "Xin lỗi, sảnh này đã có số bot hoạt động tối đa ({{limit}}).",
+		"found_several": "Tìm thấy nhiều kết quả:",
+		"choose_number": "Gửi một số từ 1 đến {{count}}",
+		"choose_timeout": "Hết giờ! Bạn cần gửi một số từ 1 đến {{count}} nhanh hơn.",
+		"choose_not_a_number": "Đó không phải là số. Hãy gửi một số từ 1 đến {{count}}.",
+		"choose_out_of_range": "Số phải từ 1 đến {{count}}.",
+		"choose_region": "Trưởng nhóm ơi, tôi không tìm thấy khu vực ghép trận của bạn. Hãy chọn:",
+		"command_failed": "Lệnh không thành công: {{error}}",
+		"command_not_found": "Không tìm thấy lệnh.",
+		"not_in_party": "Tôi không ở trong nhóm nào.",
+		"no_send_commands": "Không thể dùng ở đây các lệnh gửi lệnh khác.",
+		"author_not_found": "Tôi không tìm thấy người dùng đã gửi lệnh này.",
+		"trigger_loop": "Trình kích hoạt \"{{name}}\" bị bỏ qua vì các trình kích hoạt đã chạy lẫn nhau quá nhiều lần.",
+		"usage": "Cách dùng: {{usage}}",
+		"example": "Ví dụ: {{example}}",
+		"no_arguments": "Lệnh này không có đối số.",
+		"extra_arguments": "Có quá nhiều đối số cho lệnh này.",
+		"required": "Tham số \"{{name}}\" là bắt buộc.",
+		"required_option": "Chọn một tùy chọn cho \"{{name}}\": {{options}}",
+		"invalid_option": "\"{{value}}\" không phải là tùy chọn hợp lệ cho \"{{name}}\". Hãy chọn một trong số: {{options}}",
+		"not_a_number": "\"{{name}}\" phải là một số, không phải \"{{value}}\".",
+		"not_a_boolean": "\"{{name}}\" phải là true hoặc false, không phải \"{{value}}\".",
+		"not_an_object": "\"{{name}}\" phải là đối tượng JSON hợp lệ, không phải \"{{value}}\".",
+		"choose_user": "Hãy chọn một người dùng.",
+		"user": "Người dùng {{name}}",
+		"id": "ID: {{id}}",
+		"epic_account": "Tài khoản Epic Games: {{answer}}",
+		"yes": "Có",
+		"no": "Không",
+		"unknown": "Không rõ",
+		"party": "Thông tin nhóm",
+		"party_size": "Quy mô nhóm: {{size}}/{{max}}",
+		"playlist": "Chế độ chơi: {{playlist}}",
+		"members": "Thành viên:",
+		"help_commands": "Các lệnh có sẵn",
+		"help_legend": "Chú thích: <bắt buộc>, [tùy chọn], $số, | một trong số đó, ...văn bản tự do",
+		"help_not_found": "Không có lệnh nào tên như vậy.",
+		"help_command": "Trợ giúp cho lệnh {{name}}",
+		"help_description": "Mô tả: {{description}}",
+		"help_alias": "Tên khác: {{names}}",
+		"help_private": "Chỉ trong tin nhắn riêng",
+		"help_owners": "Chỉ dành cho chủ sở hữu",
+		"help_admins": "Chỉ dành cho quản trị viên",
+		"help_whitelist": "Chỉ dành cho người dùng trong danh sách trắng",
+		"sitting_out": "Tôi không tham gia trận này nên sẽ không bắt đầu ghép trận.",
+		"matchmaking_off": "Xin lỗi, tính năng ghép trận đang tắt trên bot này.",
+		"not_ready": "Tôi chưa thể bắt đầu ghép trận. Hãy đợi 10 giây rồi thử lại, hoặc dùng bot khác.",
+		"mode_unsupported": "Chế độ chơi {{mode}} không được hỗ trợ. Các chế độ thi đấu và đảo sáng tạo không hoạt động với bot này.",
+		"mode_not_allowed": "Chế độ chơi {{mode}} không được hỗ trợ. Hãy chọn Cặp Đôi, Bộ Ba hoặc Đội, có hoặc không có xây dựng.",
+		"mode_checks": "Để chơi các chế độ khác, hãy bật \"Tắt kiểm tra chế độ chơi\" trong cài đặt danh mục. Sảnh bot chỉ được hỗ trợ đầy đủ ở các chế độ mặc định.",
+		"mode_sitting_out": "Giờ tôi không tham gia. Hãy chọn một chế độ được hỗ trợ rồi sẵn sàng lại.",
+		"squad_fill": "Tính năng lấp đầy đội có thể ghép bạn với người chơi thật. Tôi khuyên bạn nên tắt đi.",
+		"starting": "Đang bắt đầu ghép trận...\n👀 Chúc vui vẻ! Tham gia Discord của chúng tôi: https://discord.fnlb.net",
+		"several_bots": "Nhóm này có nhiều bot nên ghép trận có thể thất bại. Hãy chỉ giữ lại một bot để tránh lỗi.",
+		"match_started": "Ghép trận xong. Số người chơi thật trong trận: {{players}}",
+		"match_cancelled": "Đã hủy ghép trận.",
+		"match_failed": "Ghép trận không bắt đầu được ({{mode}}): {{error}}",
+		"no_party": "Tôi không ở trong nhóm nào. Hãy mời lại tôi.",
+		"invite_again": "Tôi cần một lời mời mới để bắt đầu ghép trận. Hãy đuổi tôi ra rồi mời lại.",
+		"party_too_small": "Tôi đang ở một mình trong nhóm. Hãy mời lại tôi.",
+		"no_mode": "Tôi không đọc được chế độ chơi hiện tại. Hãy chuyển sang chế độ khác, quay lại chế độ này rồi thử lại.",
+		"cooldown": "Xin lỗi, tôi phải đợi 20 phút giữa các trận. Hãy thử lại sau {{time}} hoặc dùng bot khác.",
+		"leader": "Tôi không thể bắt đầu ghép trận khi là trưởng nhóm. Hãy mời tôi vào nhóm của bạn thay vì vào nhóm của tôi.",
+		"leader_kicked": "Tôi đã đuổi bạn vì tôi không thể bắt đầu ghép trận khi là trưởng nhóm. Hãy mời tôi vào nhóm của bạn thay vì vào nhóm của tôi.",
+		"no_owner": "Tôi không tìm thấy trưởng nhóm. Hãy đuổi tôi ra rồi mời lại.",
+		"no_region": "Tôi không tìm thấy khu vực ghép trận. Hãy thử lại sau.",
+		"verify_failed": "Không thể xác minh trận đấu. Hãy thử lại sau.",
+		"banned": "Xin lỗi, bot này đã bị cấm ghép trận. Hãy thử lại hoặc dùng bot khác.",
+		"timed_out": "Ghép trận đã vượt quá giới hạn 10 phút. Hãy thử lại.",
+		"ticket_failed": "Không thể tạo vé ghép trận. Hãy thử lại sau.",
+		"start_failed": "Ghép trận không bắt đầu được. Hãy thử lại.",
+		"epic_error": "Epic Games đã dừng ghép trận: {{reason}}",
+		"real_players": "Không được phép ghép trận với người chơi thật. Hãy rời đi rồi mời lại tôi.",
+		"owner_not_ready": "Trưởng nhóm không còn sẵn sàng nữa.",
+		"members_loading": "Một số thành viên trong nhóm chưa tải xong. Hãy đợi một chút rồi thử lại."
 	}
 }
